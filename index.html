@@ -1108,6 +1108,8 @@ else window.SunCalc = SunCalc;
 <script>
 {
 const FISH=['Akya','Barakuda','Barbun','Çinekop','Çipura','Çizgili lahoz - Plaka gridası','Dil balığı','Eşkina','Fangri','Granyöz','Iskarmoz','İskatarya','İskorpit','İsparoz','İstavrit','İzmarit','Kalkan balığı','Karagöz','Kefal','Kırlangıç','Kolyoz','Kum gridası','Kupez','Lambuka','Levrek','Lokum','Lüfer','Melanurya','Mercan','Mezgit','Mırmır','Minekop','Orfoz','Orkinos','Palamut','Sargoz','Sarpa','Sinarit','Tekir','Trança','Zargana','Züber - Şeytan'];
+const ART=['Çapari','Jig','Kaşık','Rapala','Silikon'];
+const COLORS=['Beyaz','Gümüş','Altın','Mor','Pembe','Kırmızı','Kırmızı-beyaz','Turuncu','Sarı','Yeşil','Mavi','Siyah','Kahverengi','Doğal / balık rengi','Fosforlu','Simli'];
 const ALIAS={'Minekop':['kötek','götek','karakulak','minakop'],'İsparoz':['ispari','isparı','isparoz'],'Kupez':['gopez','kupes'],'Granyöz':['sarıağız','granyoz','sariagiz'],'Çipura':['çupra','çipra'],'Lüfer':['kofana','sarıkanat','defne yaprağı'],'Kefal':['has kefal','sarıkulak','topan','pulatarina'],'Sinarit':['sinagrit'],'Fangri':['fangiri'],'Barbun':['barbunya'],'Iskarmoz':['sarıkuyruk','avcı balığı'],'Kum gridası':['grida','girida','beyaz lahoz','lagos'],'Çizgili lahoz - Plaka gridası':['grida','girida','lahoz','lahos','plaka','istira'],'Züber - Şeytan':['züber','şeytan','taş hanisi','kaya hanisi','izbir','grida'],'Orkinos':['ton balığı','ton','mavi yüzgeçli ton'],'Palamut':['torik','çingene palamudu','zindandelen'],'Lambuka':['mahi mahi','mahi'],'İskorpit':['lipsoz','iskorpit'],'İskatarya':['iskatari'],'Sargoz':['sargos'],'Eşkina':['eşkine'],'Barakuda':['deniz turnası','iskarmoz turna'],'Orfoz':['lahoz'],'Mırmır':['mırmırı'],'Levrek':['lavrek','kuzu levrek'],'Kalkan balığı':['kalkan'],'Dil balığı':['dil'],'İstavrit':['karagöz istavrit','kraça'],'Çinekop':['çinakop'],'Mezgit':['bakalyaro'],'Akya':['akya balığı'],'Melanurya':['melanur'],'Zargana':['zargan']};
 const BALIAS={'Çapari':['çapara'],'Silikon':['shad','soft'],'Rapala':['maket balık','sahte balık'],'Boru kurdu':['boru'],'Jig':['jigging','slow jig'],'Kaşık':['spoon'],'Ekmek / hamur':['ekmek','hamur'],'Madya':['midye kabuklu'],'Karides':['karides']};
 const fold=t=>String(t||'').toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i'}[c]));
@@ -1131,7 +1133,7 @@ function attachAC(inp,list,al,box,pick,empty){
     if(!del&&ms.length&&ms[0].rank===0&&typed.trim()){const full=ms[0].n;if(full.length>typed.length&&fold(full).startsWith(fold(typed))){inp.value=typed+full.slice(typed.length);try{inp.setSelectionRange(typed.length,full.length)}catch(x){}}}
   });
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const ms=findMatches(list,al,inp.value);if(ms.length)pick(ms[0].n)}});
-  inp.addEventListener('change',()=>{const ms=findMatches(list,al,inp.value);if(ms.length&&fold(ms[0].n)===fold(inp.value.trim()))pick(ms[0].n)});
+  inp.addEventListener('change',()=>{if(!inp.isConnected||document.activeElement!==inp&&!inp.value.trim())return;const ms=findMatches(list,al,inp.value);if(ms.length&&fold(ms[0].n)===fold(inp.value.trim()))pick(ms[0].n)});
   if(inp.value.trim())draw(findMatches(list,al,inp.value));
 }
 const BAITS=['Ahtapot','Bibi','Boru kurdu','Çapari','Çin kurdu','Ekmek / hamur','Hamsi','Jig','Kalamar','Karides','Kaşık','Madya','Mamun','Midye','Rapala','Sardalya','Silikon','Solucan','Sülünez','Tavuk','Yengeç'];
@@ -1140,48 +1142,50 @@ const LIMITS={'Akya':{cm:40,ban:[[4,15,5,15]]},'Iskarmoz':{cm:30,ban:[[4,15,5,15
 const MON=['','Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const banTxt=b=>b.map(r=>r[1]+' '+MON[r[0]]+'–'+r[3]+' '+MON[r[2]]).join(', ');
 const inBan=(b,d)=>!!b&&b.some(r=>{const v=(d.getMonth()+1)*100+d.getDate();return v>=r[0]*100+r[1]&&v<=r[2]*100+r[3]});
+/* Kartlar: [Latince ad, nerede bulunur, derinlik, en verimli dönem, sevdiği yemler, ipucu] — derinlikler FishBase ve sahil avcılığı kaynaklarından */
 const INFO={
-'Kum gridası':['Epinephelus aeneus (beyaz lahoz)','Kumlu-çamurlu dipler, 20–200 m','Mayıs–Ekim','Canlı balık, kalamar, ahtapot','Kumluk düzlüklerde dolaşır; diplere yakın canlı yemle dene.'],
-'Züber - Şeytan':['Mycteroperca rubra','Kayalık dipler, 15–30 m (200 m\'ye kadar)','İlkbahar–yaz','Canlı balık; jig, slow jig','Akdeniz ve güney Ege\'de yaygın; zıpkıncılar "şeytan" der.'],
-'Minekop':['Umbrina cirrosa','Kumluk kıyılar, nehir ağızları','Ekim–Mart','Boru kurdu, karides, yengeç, mamun','Gece ve dalgalı-bulanık suda iştahlı; dip takımı.'],
-
-'Akya':['Lichia amia','Açık kıyılar, burunlar, akıntılı yerler','Mayıs sonu–Kasım','Canlı istavrit, kefal yavrusu; büyük rapala','Hızlı ve güçlü bir avcı; sabah erken ve akşamüstü yüzeyde kovalar.'],
-'Barakuda':['Sphyraena spp.','Kıyıya yakın açık su, dalgakıran uçları','Haziran–Kasım','Canlı istavrit, kefal; rapala, silikon','Alacakaranlıkta ve gece liman ışıkları altında avlanır; dişleri keskindir.'],
-'Iskarmoz':['Seriola dumerili (sarıkuyruk yavrusu)','Açık kıyılar, burunlar, yüzer cisimlerin altı','Ağustos–Kasım','Canlı istavrit, kaşık, jig','Sürü halinde dolaşır; hızlı çekilen sahtelere iyi gelir.'],
-'Barbun':['Mullus barbatus','Kumlu-çamurlu dipler','Eylül–Mart','Boru kurdu, sülünez, karides','Dip takımıyla, ince misina ve küçük iğneyle.'],
-'Çinekop':['Pomatomus saltatrix (yavru lüfer)','Boğazlar, kıyı akıntıları','Eylül–Kasım','Çapari, küçük kaşık, sardalya parçası','Lüferin yavrusudur; yasal sınır lüferle aynı.'],
-'Çipura':['Sparus aurata','Kumluk ve yosunlu kıyılar, lagün ağızları','Eylül–Aralık','Midye, yengeç, karides, boru kurdu','Çekingendir; sakin havada sabah ve akşam, dip takımıyla.'],
-'Dil balığı':['Solea solea','Kumlu-çamurlu dipler','Ekim–Aralık, Şubat sonrası','Boru kurdu, solucan','Gece dibe yapışık yemlenir; yavaş, sabırlı av.'],
-'Eşkina':['Sciaena umbra','Kayalık, mağaralı kıyılar','Haziran–Ekim','Karides, yengeç, boru kurdu','Gece ve alacakaranlıkta çıkar; ürkek.'],
-'Fangri':['Pagrus pagrus','Kayalık ve karışık dipler, 20 m ve altı','Nisan–Ekim','Kalamar, karides, ahtapot parçası','Tekneden dip avı; jig ile de alınır.'],
-'Granyöz':['Argyrosomus regius (sarıağız)','Nehir ağızları, kumluk kıyılar','Nisan–Haziran, Ekim–Kasım','Canlı kefal, kalamar, karides','Gece ve bulanık suda iştahlı; büyük boylara ulaşır.'],
-'İskatarya':['Spondyliosoma cantharus','Yosunlu kaya ve çayırlık dipler','Nisan–Eylül','Midye, boru kurdu, karides','Gündüz sürü halinde dolaşır.'],
-'İskorpit':['Scorpaena porcus','Kayalık kıyılar, liman taşları','Yıl boyu','Karides, kalamar, balık parçası','Dikenleri zehirlidir, dikkatli tut. Gece aktiftir.'],
-'İsparoz':['Diplodus annularis','Kıyı yosunlukları, liman içleri','Mayıs–Ekim','Boru kurdu, midye, ekmek','Küçük iğneyle kıyıdan kolay alınır.'],
-'İstavrit':['Trachurus spp.','Kıyı ve açık su, liman ışıkları','Yıl boyu, en iyi Eylül–Kasım','Çapari, karides, hamsi parçası','Akşam ve gece ışık altında toplanır.'],
-'İzmarit':['Spicara spp.','Kayalık ve çayırlık dipler','Kasım–Mart','Boru kurdu, karides, çapari','Kışın sürü halinde, orta derinlikte.'],
-'Kalkan balığı':['Scophthalmus maximus','Kumlu dipler, özellikle Karadeniz','Ekim–Mart','Canlı küçük balık, hamsi','Ağır dip takımı; yasak döneme dikkat.'],
-'Karagöz':['Diplodus vulgaris','Kayalık kıyılar','Ekim–Mart','Karides, boru kurdu, midye','Dalgalı ve bulanık suda iştahı artar.'],
-'Kefal':['Mugilidae','Liman, nehir ağzı, kıyı','Yıl boyu','Ekmek, hamur, boru kurdu','Şamandıralı takımla; türüne göre boy sınırı değişir.'],
-'Kırlangıç':['Chelidonichthys lucerna','Kumlu-çamurlu dipler','Kasım–Mart','Karides, kalamar, balık parçası','Tekneden dip avı.'],
-'Kolyoz':['Scomber colias','Açık su, kıyıya yakın sürüler','Ağustos–Kasım','Çapari, sardalya parçası','Sürü gelince seri vurur.'],
-'Kupez':['Boops boops','Kıyı ve liman, orta su','Yıl boyu','Ekmek, hamur, karides','Çok yaygın; yem kapıcıdır.'],
-'Çizgili lahoz - Plaka gridası':['Epinephelus costae','Kayalık dipler, 20–100 m','Mayıs–Ekim','Canlı balık, kalamar, ahtapot','Mağaralara kaçar; güçlü takım gerekir.'],
-'Lambuka':['Coryphaena hippurus','Açık deniz, yüzer nesneler altı','Ağustos–Aralık','Trol sahtesi, canlı balık','Tekneden trol; yasak döneme dikkat.'],
-'Levrek':['Dicentrarchus labrax','Kayalık kıyılar, dalgakıranlar, nehir ağızları','Ekim–Mart','Karides, boru kurdu, canlı kefal; rapala, silikon','Fırtına sonrası bulanık ve köpüklü suda, alacakaranlıkta en iyi.'],
-'Lüfer':['Pomatomus saltatrix','Boğazlar, akıntılı kıyılar','Ekim–Aralık','Sardalya, istavrit; kaşık, rapala','Göç zamanı Marmara ve Karadeniz’de yoğun; çelik tel önerilir.'],
-'Melanurya':['Oblada melanura','Kayalık kıyılar, yüzeye yakın','Mayıs–Kasım','Ekmek, hamur, karides','Dalgalı suda yüzeyde; ince takım ister.'],
-'Mercan':['Pagellus erythrinus','Kumlu-kayalık karışık dipler','Nisan–Eylül','Karides, kalamar, boru kurdu','Tekneden dip avı, 20–80 m.'],
-'Mezgit':['Merlangius merlangus','Kumlu-çamurlu dipler (Karadeniz, Marmara)','Kasım–Mart','Hamsi, karides, çapari','Kışın soğuk suda yoğun.'],
-'Mırmır':['Lithognathus mormyrus','Kumluk sığ kıyılar','Haziran–Ekim','Boru kurdu, sülünez, midye','Kıyıdan surf casting ile.'],
-'Orfoz':['Epinephelus marginatus','Kayalık mağaralı dipler','Mayıs–Ekim','Canlı balık, ahtapot, kalamar','Koruma önemi yüksek; büyükleri yaşlıdır, serbest bırakmayı düşün.'],
-'Orkinos':['Thunnus thynnus','Açık deniz','Haziran–Ekim','Canlı balık, büyük sahte','Özel izin (e-BCD) ve yasak dönem kuralları var.'],
-'Palamut':['Sarda sarda','Açık su, göç yolları','Ağustos–Kasım','Çapari, kaşık, sardalya','Göçle Karadeniz’den Marmara’ya iner; yasak döneme dikkat.'],
-'Sargoz':['Diplodus sargus','Kayalık, dalga vuran kıyılar','Ekim–Mart','Midye, yengeç, karides','Dalgalı ve köpüklü suda, kış aylarında iştahlı.'],
-'Sarpa':['Sarpa salpa','Yosunlu kayalar, sığ kıyılar','Yıl boyu','Ekmek, hamur, yosun','Otçuldur; ince takım ve küçük iğneyle.'],
-'Sinarit':['Dentex dentex','Kayalık dipler, 15–100 m','Nisan–Ekim','Canlı balık, kalamar; jig','Güçlü avcıdır; sabah erken tekneden.'],
-'Tekir':['Mullus surmuletus','Kayalık-kumluk karışık dipler','Eylül–Mart','Boru kurdu, karides','Küçük iğne, ince dip takımı.'],
-'Zargana':['Belone belone','Yüzeye yakın, kıyılar','Ekim–Mayıs','Balık şeridi, küçük kaşık','Ağzı serttir; şamandıralı yüzey takımı.']};
+'Akya':['Lichia amia','Açık kıyılar, burunlar, akıntılı yerler','0–50 m; genelde yüzey ile 10 m arası','Mayıs sonu–Kasım','Canlı yem (istavrit, kefal yavrusu); büyük rapala, yüzey sahtesi','Hızlı ve güçlü bir avcı; sabah erken ve akşamüstü yüzeyde kovalar.'],
+'Barakuda':['Sphyraena spp.','Kıyıya yakın açık su, dalgakıran uçları','0–100 m; genelde 0–20 m','Haziran–Kasım','Canlı yem; rapala, silikon','Alacakaranlıkta ve gece liman ışıkları altında avlanır; dişleri keskindir, tel köstek önerilir.'],
+'Barbun':['Mullus barbatus','Kumlu-çamurlu dipler','10–300 m; genelde 20–100 m','Eylül–Mart','Boru kurdu, sülünez, karides','Dip takımıyla, ince misina ve küçük iğneyle.'],
+'Çinekop':['Pomatomus saltatrix (yavru lüfer)','Boğazlar, kıyı akıntıları','0–30 m; yüzey ve orta su','Eylül–Aralık','Çapari, küçük kaşık, sardalya parçası','Lüferin yavrusudur; yasal sınır lüferle aynı.'],
+'Çipura':['Sparus aurata','Kumluk ve yosunlu kıyılar, lagün ağızları','0–30 m (150 m’ye kadar); genelde 1–10 m','Eylül–Aralık, Mart–Mayıs','Midye, yengeç, karides, boru kurdu','Çekingendir; sakin havada sabah ve akşam, ince dip takımıyla.'],
+'Çizgili lahoz - Plaka gridası':['Epinephelus costae','Kayalık dipler, taş aralıkları','20–300 m; genelde 20–100 m','Mayıs–Ekim','Canlı yem, kalamar, ahtapot','Mağaralara kaçar; güçlü takım gerekir.'],
+'Dil balığı':['Solea solea','Kumlu-çamurlu dipler','0–150 m; genelde 10–60 m','Ekim–Aralık, Şubat ortası–Nisan','Boru kurdu, sülünez, solucan','Gece dibe yapışık yemlenir; yavaş, sabırlı av.'],
+'Eşkina':['Sciaena umbra','Kayalık, mağaralı kıyılar','5–200 m; genelde 5–30 m','Haziran–Ekim','Karides, yengeç, boru kurdu, canlı yem','Gece ve alacakaranlıkta çıkar; ürkektir.'],
+'Fangri':['Pagrus pagrus','Kayalık ve karışık dipler','10–250 m; genelde 30–80 m','Nisan–Ekim','Kalamar, karides, ahtapot parçası; jig','Tekneden dip avı; slow jig ile de alınır.'],
+'Granyöz':['Argyrosomus regius','Nehir ağızları, kumluk kıyılar','15–300 m; kıyıda genelde 2–20 m','Nisan–Haziran, Ekim–Kasım','Canlı yem, kalamar, karides','Gece ve bulanık suda iştahlı; büyük boylara ulaşır.'],
+'Iskarmoz':['Seriola dumerili (sarıkuyruk yavrusu)','Açık kıyılar, burunlar, yüzer cisimlerin altı','0–50 m; yavrular yüzeye yakın','Ağustos–Kasım','Canlı yem; kaşık, jig','Sürü halinde dolaşır; hızlı çekilen sahtelere iyi gelir.'],
+'İskatarya':['Spondyliosoma cantharus','Yosunlu kaya ve çayırlık dipler','5–300 m; genelde 5–50 m','Nisan–Eylül','Midye, boru kurdu, karides','Gündüz sürü halinde dolaşır.'],
+'İskorpit':['Scorpaena porcus','Kayalık kıyılar, liman taşları','1–40 m; daha derinde de bulunur','Yıl boyu','Karides, kalamar, balık parçası','Dikenleri zehirlidir, dikkatli tut. Gece aktiftir.'],
+'İsparoz':['Diplodus annularis','Kıyı yosunlukları, liman içleri','0–90 m; genelde 0–20 m','Mayıs–Ekim','Boru kurdu, midye, ekmek','Küçük iğneyle kıyıdan kolay alınır.'],
+'İstavrit':['Trachurus spp.','Kıyı ve açık su, liman ışıkları','0–500 m; genelde 10–100 m, gece yüzeye çıkar','Yıl boyu, en iyi Eylül–Kasım','Çapari, karides, hamsi parçası','Akşam ve gece ışık altında toplanır.'],
+'İzmarit':['Spicara spp.','Kayalık ve çayırlık dipler','15–150 m; kışın genelde 30–80 m','Kasım–Mart','Boru kurdu, karides, çapari','Kışın sürü halinde, orta derinlikte.'],
+'Kalkan balığı':['Scophthalmus maximus','Kumlu dipler, özellikle Karadeniz','20–100 m; genelde 20–70 m','Ekim–Mart','Canlı küçük balık, hamsi','Ağır dip takımı; yasak döneme dikkat.'],
+'Karagöz':['Diplodus vulgaris','Kayalık kıyılar','0–160 m; genelde 0–30 m','Ekim–Mart','Karides, boru kurdu, midye','Dalgalı ve bulanık suda iştahı artar.'],
+'Kefal':['Mugilidae','Liman, nehir ağzı, kıyı','0–20 m; yüzeye yakın','Yıl boyu','Ekmek, hamur, boru kurdu','Şamandıralı takımla; türüne göre boy sınırı değişir.'],
+'Kırlangıç':['Chelidonichthys lucerna','Kumlu-çamurlu dipler','20–300 m; genelde 20–100 m','Kasım–Mart','Karides, kalamar, balık parçası','Tekneden dip avı.'],
+'Kolyoz':['Scomber colias','Açık su, kıyıya yakın sürüler','0–300 m; genelde 0–50 m','Ağustos–Kasım','Çapari, sardalya parçası','Sürü gelince seri vurur.'],
+'Kum gridası':['Epinephelus aeneus','Kumlu-çamurlu dipler','20–200 m; genelde 20–100 m','Mayıs–Ekim','Canlı yem, kalamar, ahtapot','Kumluk düzlüklerde dolaşır; dibe yakın canlı yemle dene.'],
+'Kupez':['Boops boops','Kıyı ve liman, orta su','0–350 m; kıyıda genelde 0–30 m','Yıl boyu','Ekmek, hamur, karides','Çok yaygın; yem kapıcıdır.'],
+'Lambuka':['Coryphaena hippurus','Açık deniz, yüzer nesneler altı','0–85 m; genelde yüzey ile 10 m arası','Ağustos–Aralık','Trolling sahtesi, canlı yem','Tekneden trolling; yasak döneme dikkat.'],
+'Levrek':['Dicentrarchus labrax','Kayalık kıyılar, dalgakıranlar, nehir ağızları','0–100 m; kıyıda genelde 1–10 m','Ekim–Mart','Karides, boru kurdu, canlı yem; rapala, silikon','Fırtına sonrası bulanık ve köpüklü suda, alacakaranlıkta en iyi.'],
+'Lokum':['Sillago suezensis','Kumluk sığ kıyılar, kumlu-çamurlu dipler','0–70 m; en yoğun 10 m civarı','Haziran–Eylül','Karides, boru kurdu; küçük jig','Kızıldeniz kökenli göçmen tür; gündüz sürü halinde, hafif dip takımıyla.'],
+'Lüfer':['Pomatomus saltatrix','Boğazlar, akıntılı kıyılar','0–200 m; genelde 0–50 m','Ekim–Aralık','Sardalya, istavrit; kaşık, rapala','Göç zamanı Marmara ve Karadeniz’de yoğun; çelik tel önerilir.'],
+'Melanurya':['Oblada melanura','Kayalık kıyılar, yüzeye yakın','0–30 m; genelde yüzeye yakın','Mayıs–Kasım','Ekmek, hamur, karides','Dalgalı suda yüzeyde; ince takım ister.'],
+'Mercan':['Pagellus erythrinus','Kumlu-kayalık karışık dipler','20–300 m; genelde 20–100 m','Nisan–Eylül','Karides, kalamar, boru kurdu','Tekneden dip avı.'],
+'Mezgit':['Merlangius merlangus','Kumlu-çamurlu dipler (Karadeniz, Marmara)','10–200 m; genelde 30–100 m','Kasım–Mart','Hamsi, karides, çapari','Kışın soğuk suda yoğun.'],
+'Minekop':['Umbrina cirrosa','Kumluk kıyılar, nehir ağızları','0–100 m; genelde 1–20 m','Ekim–Mart','Boru kurdu, karides, yengeç, mamun','Gece ve dalgalı-bulanık suda iştahlı; dip takımı.'],
+'Mırmır':['Lithognathus mormyrus','Kumluk sığ kıyılar','0–150 m; genelde 0–15 m, dalga kırılma hattı','Haziran–Ekim','Boru kurdu, sülünez, midye','Kıyıdan surfcasting ile.'],
+'Orfoz':['Epinephelus marginatus','Kayalık mağaralı dipler','8–300 m; genelde 10–50 m','Mayıs–Ekim','Canlı yem, ahtapot, kalamar','Koruma önemi yüksek; büyükleri yaşlıdır, serbest bırakmayı düşün.'],
+'Orkinos':['Thunnus thynnus','Açık deniz','Yüzeyden 1000 m’ye kadar; avda genelde yüzey–100 m','Haziran–Ekim','Canlı yem, büyük sahte','Özel izin (e-BCD) ve yasak dönem kuralları var.'],
+'Palamut':['Sarda sarda','Açık su, göç yolları','0–200 m; genelde yüzey–50 m','Ağustos–Kasım','Çapari, kaşık, sardalya','Göçle Karadeniz’den Marmara’ya iner; yasak döneme dikkat.'],
+'Sargoz':['Diplodus sargus','Kayalık, dalga vuran kıyılar','0–50 m; genelde 1–15 m','Ekim–Mart','Midye, yengeç, karides','Dalgalı ve köpüklü suda, kış aylarında iştahlı.'],
+'Sarpa':['Sarpa salpa','Yosunlu kayalar, sığ kıyılar','0–70 m; genelde 0–15 m','Yıl boyu','Ekmek, hamur, yosun','Otçuldur; ince takım ve küçük iğneyle.'],
+'Sinarit':['Dentex dentex','Kayalık dipler','0–200 m; genelde 15–100 m','Nisan–Ekim','Canlı yem, kalamar; jig','Güçlü avcıdır; sabah erken tekneden.'],
+'Tekir':['Mullus surmuletus','Kayalık-kumluk karışık dipler','5–400 m; genelde 5–60 m','Eylül–Mart','Boru kurdu, karides','Küçük iğne, ince dip takımı.'],
+'Trança':['Dentex gibbosus','Kayalık ve taşlık dipler, kıta sahanlığı','20–220 m; büyükler genelde 50 m’den derin','Nisan–Ekim','Canlı yem, kalamar, ahtapot; jig, slow jig','Güçlü bir dip avcısı; tekneden canlı yem ve jig ile.'],
+'Zargana':['Belone belone','Yüzeye yakın, kıyılar','0–10 m; yüzey','Ekim–Mayıs','Balık şeridi, küçük kaşık','Ağzı serttir; şamandıralı yüzey takımı.'],
+'Züber - Şeytan':['Mycteroperca rubra','Kayalık dipler','15–200 m; genelde 15–30 m','İlkbahar–yaz','Canlı yem; jig, slow jig','Akdeniz ve güney Ege’de yaygın; zıpkıncılar “şeytan” der.']};
 const DAYS=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
 const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const DIRS=['K','KD','D','GD','G','GB','B','KB'];
@@ -1201,7 +1205,7 @@ const coordTxt=(la,lo)=>dms(la,'K','G')+' · '+dms(lo,'D','B');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 
 const S={filt:'',lat:DEF.lat,lon:DEF.lon,name:DEF.name,src:'default',data:null,err:'',loading:true,tab:'today',open:-1,sel:null,map:null,marker:null,pt:null,ptData:null,ptDepth:null,ptLoading:false,forLog:false,
-  log:{lat:null,lon:null,src:'',q:'',sp:'Levrek',other:'',len:'',w:'',bait:'',bq:'',bother:'',time:'',note:'',priv:false,msg:''},catches:store.get('bit_catches',[])};
+  log:{lat:null,lon:null,src:'',q:'',sp:'Levrek',other:'',len:'',w:'',bait:'',color:'',bq:'',bother:'',time:'',note:'',priv:false,msg:''},catches:store.get('bit_catches',[])};
 const cache={};
 
 function saveOffline(r){
@@ -1357,6 +1361,7 @@ function renderMap(){
     $('#gpsMap').onclick=()=>locate(true);
   }
   setTimeout(()=>S.map&&S.map.invalidateSize(),60);
+  if(!S.pt&&!S.forLog&&!S.forWeek&&S.map){pickPoint(S.lat,S.lon);return}
   $('#ctag').textContent=S.pt?coordTxt(S.pt.lat,S.pt.lon):'Bir noktaya dokun';
   renderPoint();
 }
@@ -1372,7 +1377,7 @@ async function pickPoint(lat,lon){
 function renderPoint(){
   const el=$('#pcard');if(!el)return;
   if(S.forLog&&!S.pt){el.innerHTML='<div class="ok">Av günlüğü için haritada bir noktaya dokun.</div>';return}
-  if(S.forWeek){el.innerHTML='<div class="ok">7 günlük tahmin için haritada bir noktaya dokun.</div>';if(!S.pt)return}
+  if(S.forWeek){el.innerHTML='<div class="ok" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>7 günlük tahmin için haritada bir noktaya dokun.</span><button class="btn" id="wkBack" style="min-height:38px;flex:none">Kapat</button></div>';$('#wkBack').onclick=()=>{S.forWeek=false;showTab('week')};return}
   if(!S.pt){el.innerHTML='';return}
   if(S.ptLoading){el.innerHTML='<div class="load"><div class="spin"></div>Bu noktanın verileri yükleniyor…</div>';return}
   const D=S.ptData;if(!D){el.innerHTML='<div class="note">Bu nokta için veri alınamadı.</div>';return}
@@ -1382,7 +1387,7 @@ function renderPoint(){
   const dep=S.ptDepth;const land=dep!=null&&dep>0;
   const depTxt=dep===undefined?'…':dep==null?'Alınamadı':dep>0?'Kara ('+Math.round(dep)+' m)':'~'+Math.round(-dep)+' m (tahmini)';
   const mj=s.major.map(m=>hm(m.t)).join(' · ')||'—';
-  el.innerHTML=(land?'<div class="note">Burası karada görünüyor. Denizde ya da kıyıya yakın bir noktaya dokun.</div>':'')+'<div class="card"><div class="row"><div><div class="mute" style="text-transform:uppercase;letter-spacing:.04em">Seçilen nokta</div><h2 class="num" style="font-size:17px">'+coordTxt(S.pt.lat,S.pt.lon)+'</h2></div><div class="badge" style="background:'+col(cur.score)+';color:'+ink(cur.score)+'"><span style="font-size:28px;font-weight:700;line-height:1">'+cur.score+'</span><span style="font-size:11px">/ 100</span></div></div><b style="display:block;margin-top:8px;font-size:18px;color:'+vcol(cur.score)+'">'+verdict(cur.score)+'</b><div class="grid2" style="margin-top:12px"><div class="tile"><span>Rüzgâr</span><b>'+(o.ws!=null?dirName(o.wd)+' '+Math.round(o.ws)+' km/s':'—')+'</b></div><div class="tile"><span>Dalga</span><b>'+(o.wh!=null?fmt1(o.wh)+' m':'—')+'</b></div><div class="tile"><span>Deniz suyu</span><b>'+(o.sst!=null?fmt1(o.sst)+' °C':'—')+'</b></div><div class="tile"><span>Basınç</span><b>'+pressAt(D,h0)+'</b></div><div class="tile"><span>Derinlik</span><b>'+depTxt+'</b></div><div class="tile"><span>Akıntı</span><b>'+(o.cv!=null?fmt1(o.cv)+' km/s · '+dirName(o.cd):'—')+'</b></div><div class="tile"><span>Major saatleri</span><b>'+mj+'</b></div><div class="tile"><span>En iyi saat (24 sa)</span><b>'+pad(bi.getHours())+':00 · '+bv+'</b></div></div><div class="grid2" style="margin-top:12px"><button class="btn pri" id="toLog">Av günlüğü</button><button class="btn" id="goMe" aria-label="Konumuma git"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Konumuma git</button></div><div class="grid2" style="margin-top:8px"><a class="btn" id="ptDir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+S.pt.lat.toFixed(5)+','+S.pt.lon.toFixed(5)+'">Yol tarifi al</a><button class="btn" id="ptShare">Konumu paylaş</button></div></div>';
+  el.innerHTML=(land?'<div class="note">Burası karada görünüyor. Denizde ya da kıyıya yakın bir noktaya dokun.</div>':'')+'<div class="card"><div class="row"><div><div class="mute" style="text-transform:uppercase;letter-spacing:.04em">Seçilen nokta</div><h2 class="num" style="font-size:17px">'+coordTxt(S.pt.lat,S.pt.lon)+'</h2></div><div class="badge" style="background:'+col(cur.score)+';color:'+ink(cur.score)+'"><span style="font-size:28px;font-weight:700;line-height:1">'+cur.score+'</span><span style="font-size:11px">/ 100</span></div></div><b style="display:block;margin-top:8px;font-size:18px;color:'+vcol(cur.score)+'">'+verdict(cur.score)+'</b><div class="grid2" style="margin-top:12px"><div class="tile"><span>Rüzgâr</span><b>'+(o.ws!=null?dirName(o.wd)+' '+Math.round(o.ws)+' km/s':'—')+'</b></div><div class="tile"><span>Dalga</span><b>'+(o.wh!=null?fmt1(o.wh)+' m':'—')+'</b></div><div class="tile"><span>Deniz suyu</span><b>'+(o.sst!=null?fmt1(o.sst)+' °C':'—')+'</b></div><div class="tile"><span>Basınç</span><b>'+pressAt(D,h0)+'</b></div><div class="tile"><span>Derinlik</span><b>'+depTxt+'</b></div><div class="tile"><span>Akıntı</span><b>'+(o.cv!=null?fmt1(o.cv)+' km/s · '+dirName(o.cd):'—')+'</b></div><div class="tile"><span>Major saatleri</span><b>'+mj+'</b></div><div class="tile"><span>En iyi saat (24 sa)</span><b>'+pad(bi.getHours())+':00 · '+bv+'</b></div></div><div class="grid2" style="margin-top:12px"><button class="btn pri" id="toLog">Av kaydet</button><button class="btn" id="goMe" aria-label="Konumuma git"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Mevcut konumuma git</button></div><div class="grid2" style="margin-top:8px"><a class="btn" id="ptDir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+S.pt.lat.toFixed(5)+','+S.pt.lon.toFixed(5)+'">Yol tarifi al</a><button class="btn" id="ptShare">Konumu paylaş</button></div></div>';
   $('#toLog').onclick=()=>{S.log.lat=S.pt.lat;S.log.lon=S.pt.lon;S.log.src='map';S.log.msg='Haritada seçtiğin nokta konuma eklendi.';showTab('log')};
   $('#ptShare').onclick=()=>shareLoc(S.pt.lat,S.pt.lon,'Mera');
   $('#goMe').onclick=()=>locate(true);
@@ -1399,9 +1404,9 @@ const REM={list:store.get('bit_rem',[]),timers:{}};
 function remSave(){REM.list=REM.list.filter(r=>r.at>Date.now()-36e5);store.set('bit_rem',REM.list)}
 function remFire(r){try{if('Notification' in window&&Notification.permission==='granted'){const show=()=>new Notification('Av hatırlatıcısı',{body:r.text,tag:r.id});if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification('Av hatırlatıcısı',{body:r.text,tag:r.id}):show()).catch(show)}else show()}}catch(e){}alertNote('Hatırlatıcı: '+r.text)}
 function remArm(){Object.values(REM.timers).forEach(clearTimeout);REM.timers={};const n=Date.now();REM.list.forEach(r=>{const d=r.at-n;if(d>0&&d<2147483000)REM.timers[r.id]=setTimeout(()=>{r.done=true;remSave();remFire(r);if(S.tab==='week')renderWeek()},d)})}
-async function remAdd(at,text){
+async function remAdd(at,text,slot){
   let perm='default';try{if('Notification' in window){perm=Notification.permission;if(perm==='default')perm=await Notification.requestPermission()}}catch(e){}
-  REM.list.push({id:'r'+Date.now(),at,text});remSave();remArm();return perm;
+  REM.list.push({id:'r'+Date.now(),at,text,slot});remSave();remArm();return perm;
 }
 function renderWeek(){
   const el=$('#tab-week'),W=S.wk||{lat:S.lat,lon:S.lon,name:S.name,data:S.data,loading:S.loading,src:S.src};
@@ -1409,7 +1414,7 @@ function renderWeek(){
   const bindHead=()=>{$('#wGps').onclick=()=>{S.wk=null;S.sel=null;locate(true);renderWeek()};$('#wMap').onclick=()=>{S.forWeek=true;S.forLog=false;showTab('map')}};
   if(!W.data){el.innerHTML=head+(W.loading?'<div class="load"><div class="spin"></div>Yükleniyor…</div>':'<div class="note">'+esc(W.err||'Veri yok.')+'</div>');bindHead();return}
   const D=W.data,now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const days=[],cols=[];let best=null;
+  const days=[],cols=[],fut=[];
   for(let d=0;d<7;d++){
     const day=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+d),s=solunar(day,W.lat,W.lon);let dmax=0;
     for(let k=0;k<8;k++){
@@ -1417,14 +1422,14 @@ function renderWeek(){
       const hs=[0,1,2].map(j=>new Date(day.getFullYear(),day.getMonth(),day.getDate(),k*3+j));
       const have=hs.filter(h=>D.H[key(h)]);
       if(!have.length){cols.push({d,k,day,none:true});continue}
-      const sc=Math.round(have.reduce((a,h)=>a+hourScore(h,D,W.lat,W.lon).score,0)/have.length);
+      const sc=Math.max(...have.map(h=>hourScore(h,D,W.lat,W.lon).score));
       const mid=D.H[key(hs[1])]||D.H[key(have[0])];
       const inS=x=>x.t>=hs[0]&&x.t<new Date(hs[0].getTime()+3*36e5);
       const mm=s.major.some(inS)?'M':s.minor.some(inS)?'m':'';
       const prv=D.H[key(new Date(hs[1].getTime()-3*36e5))];
       const c={d,k,day,sc,mm,o:mid,dp:prv&&prv.p!=null&&mid.p!=null?mid.p-prv.p:null};
       cols.push(c);dmax=Math.max(dmax,sc);
-      if(hs[2]>=new Date(now.getTime()-36e5)&&(!best||sc>best.sc))best=c;
+      if(hs[2]>=new Date(now.getTime()-36e5))fut.push(c);
     }
     days.push({day,dmax});
   }
@@ -1432,7 +1437,8 @@ function renderWeek(){
   const lab=(h,t)=>'<div style="height:'+h+'px">'+t+'</div>';
   const dayLabel=d=>DAYS[d.getDay()]+' '+d.getDate();
   const slotTxt=c=>dayLabel(c.day)+' '+MONTHS[c.day.getMonth()]+' · '+pad(c.k*3)+':00–'+pad(c.k*3+3)+':00';
-  const bestCard=best?'<div class="card" style="background:#3A2C10;border:1px solid #F5B544"><div class="row"><div><div class="mute" style="color:#E9D3A6;text-transform:uppercase;letter-spacing:.04em">Haftanın en iyi zamanı</div><b class="num" style="font-size:18px">'+slotTxt(best)+'</b></div><span class="num" style="font-size:34px;font-weight:700;color:#F5B544">'+best.sc+'</span></div></div>':'';
+  const top3=fut.slice().sort((a,b)=>b.sc-a.sc||a.d-b.d||a.k-b.k).slice(0,3);
+  const bestCard=top3.length?'<div class="card" style="background:#3A2C10;border:1px solid #F5B544"><div class="mute" style="color:#E9D3A6;text-transform:uppercase;letter-spacing:.04em">Haftanın en iyi 3 zamanı</div>'+top3.map((b,j)=>'<button type="button" data-top="'+cols.indexOf(b)+'" style="width:100%;background:none;border:none;border-top:'+(j?'1px solid #5A4520':'none')+';padding:10px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left"><b class="num" style="font-size:16px">'+(j+1)+'. '+slotTxt(b)+(b.mm==='M'?' · Major':b.mm==='m'?' · Minor':'')+'</b><span class="num" style="font-size:26px;font-weight:700;color:#F5B544">'+b.sc+'</span></button>').join('')+'<div class="mute" style="color:#E9D3A6">Dokun, tabloda göster.</div></div>':'';
   let html='<div class="tbl"><div class="lab">'+lab(48,'')+lab(28,'Saat')+lab(48,'<b style="color:#EAF2F8">Puan</b>')+lab(28,'Major / Minor')+lab(52,'Rüzgâr km/s')+lab(32,'Dalga m')+lab(32,'Basınç')+lab(32,'Su °C')+'</div><div class="sc" id="wsc"><div class="in2">';
   days.forEach((dy,di)=>{
     html+='<div class="day"><div class="dh">'+dayLabel(dy.day)+' <span class="mm" style="width:auto;padding:0 7px;height:22px;border-radius:11px;background:'+col(dy.dmax)+';color:'+ink(dy.dmax)+'">'+dy.dmax+'</span></div><div class="cols">';
@@ -1445,20 +1451,25 @@ function renderWeek(){
   html+='</div></div></div>';
   const c=cols[S.sel];let det='';
   if(c&&!c.none){const o=c.o;const adv=c.sc>=80?'Aktivite yüksek. Ay periyodu, ışık ve basınç bu pencerede birleşiyor; bu saati kaçırma.':c.sc>=60?'İyi bir pencere. Kıyıdan ya da tekneden denemeye değer.':'Sakin pencere. Hazırlık ya da mera değişikliği için kullan.';
-    const st=new Date(c.day.getFullYear(),c.day.getMonth(),c.day.getDate(),c.k*3),en=new Date(st.getTime()+3*36e5),past=st<=now;
-    const has=REM.list.some(r=>r.at===st.getTime());
-    const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Balık avı · puan '+c.sc)+'&dates='+[st,en].map(d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+'0000').join('/')+'&details='+encodeURIComponent(W.name+' · '+coordTxt(W.lat,W.lon))+'&location='+encodeURIComponent(W.lat.toFixed(5)+','+W.lon.toFixed(5));
-    c.remBtns=past?'':'<div class="grid2" style="margin-top:12px"><button class="btn '+(has?'on':'pri')+'" id="remAdd"'+(has?' disabled':'')+'>'+(has?'Hatırlatıcı kurulu':'Hatırlatıcı ekle')+'</button><a class="btn" target="_blank" rel="noopener" href="'+gcal+'">Takvime ekle</a></div>';c.st=st;
+    const st=new Date(c.day.getFullYear(),c.day.getMonth(),c.day.getDate(),c.k*3),en=new Date(st.getTime()+3*36e5),past=en<=now;
+    const has=REM.list.some(r=>r.slot===st.getTime());
+    const dflt=new Date(Math.max(st.getTime()-36e5,Date.now()+5*60e3)),dtl=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+    const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Balık avı'+(c.mm==='M'?' · Major':c.mm==='m'?' · Minor':'')+' · puan '+c.sc)+'&dates='+[st,en].map(d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+'0000').join('/')+'&details='+encodeURIComponent(W.name+' · '+coordTxt(W.lat,W.lon))+'&location='+encodeURIComponent(W.lat.toFixed(5)+','+W.lon.toFixed(5));
+    c.remBtns=past?'':'<div class="grid2" style="margin-top:12px"><button class="btn '+(has?'on':'pri')+'" id="remOpen">'+(has?'Hatırlatıcı kurulu':'Hatırlatıcı ekle')+'</button><a class="btn" target="_blank" rel="noopener" href="'+gcal+'">Takvime ekle</a></div>'+(S.remOpen?'<div class="shp"><label class="f" for="remAt">Bana ne zaman hatırlatılsın?<input id="remAt" class="in" type="datetime-local" value="'+dtl(dflt)+'" min="'+dtl(new Date())+'"></label><div class="mute" style="margin-top:6px">Av zamanı sabit: '+slotTxt(c)+'</div><div class="grid2" style="margin-top:8px"><button class="btn pri" id="remAdd">Kaydet</button><button class="btn" id="remX">Vazgeç</button></div></div>':'');c.st=st;
     det='<div class="card" style="border:1px solid #F5B544"><div class="mute" style="text-transform:uppercase;letter-spacing:.04em">Seçilen saat</div><div class="row" style="margin-top:4px"><b class="num" style="font-size:18px">'+slotTxt(c)+'</b><div class="badge" style="width:52px;height:52px;background:'+col(c.sc)+';color:'+ink(c.sc)+';font-size:20px;font-weight:700">'+c.sc+'</div></div><div class="soft" style="font-size:13px;margin-top:6px">'+(o.ws!=null?'Rüzgâr '+dirName(o.wd)+' '+Math.round(o.ws)+' km/s':'')+(o.wh!=null?' · Dalga '+fmt1(o.wh)+' m':'')+(o.p!=null?' · '+Math.round(o.p)+' hPa'+(c.dp!=null?(c.dp<=-.5?' ↘':c.dp>=.5?' ↗':' →'):''):'')+(o.sst!=null?' · Su '+fmt1(o.sst)+' °C':'')+(c.mm==='M'?' · Major':c.mm==='m'?' · Minor':'')+'</div><p style="margin:8px 0 0;font-size:14px">'+adv+'</p>'+c.remBtns+'</div>'}
   const upc=REM.list.filter(r=>r.at>Date.now()).sort((a,b)=>a.at-b.at);
-  const remList=upc.length?'<div class="card"><h2>Hatırlatıcılarım</h2>'+upc.map(r=>'<div class="row" style="margin-top:8px;font-size:14px"><span>'+esc(r.text)+'</span><button class="btn" data-rdel="'+r.id+'" style="min-height:34px;font-size:13px">Sil</button></div>').join('')+'<p class="mute" style="margin:8px 0 0">Bildirim, program açıkken ya da arka planda dururken gelir. Kesin hatırlatma için “Takvime ekle”yi de kullanabilirsin.</p></div>':'';
+  const remList=upc.length?'<div class="card"><h2>Hatırlatıcılarım</h2>'+upc.map(r=>{const d=new Date(r.at);return '<div class="row" style="margin-top:8px;font-size:14px"><span>'+esc(r.text)+'<br><span class="mute">Hatırlatma: '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+hm(d)+'</span></span><button class="btn" data-rdel="'+r.id+'" style="min-height:34px;font-size:13px">Sil</button></div>'}).join('')+'<p class="mute" style="margin:8px 0 0">Bildirim, program açıkken ya da arka planda dururken gelir. Kesin hatırlatma için “Takvime ekle”yi de kullanabilirsin.</p></div>':'';
   const leg='<div class="leg"><span><span class="mm" style="background:#F5B544;color:#1A1305">M</span>Major</span><span><span class="mm" style="border:1px solid #F5B544;color:#F5B544;box-sizing:border-box">m</span>Minor</span><span>'+arrow(0)+'Rüzgârın estiği yön</span><span><i style="background:#4FD1C5;width:10px;height:10px;border-radius:3px;display:inline-block"></i>60 ve üzeri belirgin</span></div>';
   const sc0=$('#wsc')?$('#wsc').scrollLeft:0;
   const offW=D.offline?'<div class="note" style="background:#1D2A3A;border-color:#7CB7FF;color:#D6E8FF">Çevrimdışı mod: son kaydedilen tahmin gösteriliyor ('+new Date(D.at).getDate()+' '+MONTHS[new Date(D.at).getMonth()]+' '+hm(new Date(D.at))+').</div>':'';
   el.innerHTML=head+offW+bestCard+'<div class="row" style="margin-top:16px"><h2>3 saatlik tablo</h2><span class="mute">← yana kaydır →</span></div>'+html+leg+det+remList+infoBtn('infoW');
   $('#wsc').scrollLeft=sc0;bindHead();bindInfo(el);
-  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.c;renderWeek()});
-  if($('#remAdd'))$('#remAdd').onclick=async()=>{const p=await remAdd(c.st.getTime(),slotTxt(c)+' · puan '+c.sc+' · '+W.name);renderWeek();if(p==='denied')alertNote('Bildirim izni kapalı. Hatırlatıcı kaydedildi ama bildirim gelmeyebilir; telefon ayarlarından bildirime izin ver ya da “Takvime ekle”yi kullan.');else alertNote('Hatırlatıcı eklendi.')};
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.c;S.remOpen=false;renderWeek()});
+  el.querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.top;renderWeek();const cell=el.querySelector('[data-c="'+S.sel+'"]'),sc=$('#wsc');if(cell&&sc){sc.scrollLeft=Math.max(0,cell.getBoundingClientRect().left-sc.getBoundingClientRect().left+sc.scrollLeft-sc.clientWidth/2+22);cell.scrollIntoView({block:'center',behavior:'smooth'})}});
+  if($('#remOpen'))$('#remOpen').onclick=()=>{S.remOpen=!S.remOpen;renderWeek()};
+  if($('#remX'))$('#remX').onclick=()=>{S.remOpen=false;renderWeek()};
+  if($('#remAdd'))$('#remAdd').onclick=async()=>{const v=$('#remAt').value,at=v?new Date(v).getTime():NaN;if(!isFinite(at)||at<Date.now()){alertNote('Geçerli, ileri bir tarih ve saat seç.');return}
+    const p=await remAdd(at,'Av zamanı: '+slotTxt(c)+(c.mm==='M'?' · Major':c.mm==='m'?' · Minor':'')+' · puan '+c.sc+' · '+W.name,c.st.getTime());S.remOpen=false;renderWeek();if(p==='denied')alertNote('Bildirim izni kapalı. Hatırlatıcı kaydedildi ama bildirim gelmeyebilir; telefon ayarlarından bildirime izin ver ya da “Takvime ekle”yi kullan.');else alertNote('Hatırlatıcı eklendi.')};
   el.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>{REM.list=REM.list.filter(r=>r.id!==b.dataset.rdel);remSave();remArm();renderWeek()});
 }
 
@@ -1495,11 +1506,14 @@ function renderLog(){
   '<form id="lf"><div class="card"><div class="row"><h2>Konum</h2><span style="font-size:12px;color:#4FD1C5">Zorunlu · '+srcL+'</span></div><b class="num" style="display:block;margin-top:8px;color:#F5B544;font-size:16px">'+coordTxt(g.lat,g.lon)+'</b><div class="grid2" style="margin-top:10px"><button type="button" class="btn '+(g.src==='gps'?'on':'')+'" id="lgps">Şu anki konumum</button><button type="button" class="btn '+(g.src==='map'?'on':'')+'" id="lmap">Haritadan seç</button></div><div class="grid2" style="margin-top:10px"><label class="f" for="llat">Enlem (K)<input id="llat" class="in" inputmode="decimal" value="'+g.lat.toFixed(5)+'"></label><label class="f" for="llon">Boylam (D)<input id="llon" class="in" inputmode="decimal" value="'+g.lon.toFixed(5)+'"></label></div><label style="display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:14px"><input type="checkbox" id="lpriv" '+(g.priv?'checked':'')+' style="width:20px;height:20px;accent-color:#F5B544">Konumu gizli tut, sadece bende kalsın</label></div>'+
   '<div class="card"><h2>Av</h2><div class="mute" style="margin-top:10px">Balık türü</div><div class="grid2" style="margin-top:4px"><div><label class="sr" for="lq">Balık türünü yazarak ara</label><input id="lq" class="in" placeholder="Yaz: lev…" value="'+esc(g.q)+'" autocomplete="off" style="border-color:#F5B544"></div><div><label class="sr" for="lsp">Listeden seç</label><select id="lsp" class="in">'+FISH.concat('Diğer').map(f=>'<option'+(f===g.sp?' selected':'')+'>'+esc(f)+'</option>').join('')+'</select></div></div><div id="sug"></div>'+
   (()=>{const L0=LIMITS[g.sp];if(!L0||!L0.cm)return '<div class="mute" style="margin-top:6px">Bu tür için tebliğde boy sınırı yok.</div>';const nb=inBan(L0.ban,new Date());return '<div style="margin-top:8px;padding:10px 12px;border-radius:12px;background:'+(nb?'#3A1A14':'#0E2234')+';border:1px solid '+(nb?'#FF9B7A':'#23415E')+';font-size:13px"><b>Yasal en küçük boy: '+L0.cm+' cm</b>'+(L0.note?' · '+esc(L0.note):'')+(L0.ban?'<br><span style="color:'+(nb?'#FF9B7A':'#9FB3C8')+'">Av yasağı: '+banTxt(L0.ban)+(nb?' — şu an yasak dönem':'')+'</span>':'')+'</div>'})()+(g.sp==='Diğer'?'<label class="f" for="loth" style="margin-top:10px">Balığın adı<input id="loth" class="in" value="'+esc(g.other)+'" placeholder="Balığın adını yaz"></label>':'')+
-  '<div class="grid2" style="margin-top:10px"><label class="f" for="llen">Boy (cm)<input id="llen" class="in" inputmode="decimal" value="'+esc(g.len)+'" placeholder="ör. 42"></label><label class="f" for="lw">Ağırlık (g)<input id="lw" class="in" inputmode="numeric" value="'+esc(g.w)+'" placeholder="ör. 900"></label><label class="f" for="lt">Saat<input id="lt" class="in" type="time" value="'+esc(g.time)+'"></label></div><div class="mute" style="margin-top:12px">Yem / sahte</div><div class="grid2" style="margin-top:4px"><div><label class="sr" for="lbq">Yemi yazarak ara</label><input id="lbq" class="in" placeholder="Yaz: kar…" value="'+esc(g.bq)+'" autocomplete="off" style="border-color:#F5B544"></div><div><label class="sr" for="lbs">Listeden seç</label><select id="lbs" class="in"><option value="">Seç</option>'+BAITS.concat('Diğer').map(f=>'<option'+(f===g.bait?' selected':'')+'>'+esc(f)+'</option>').join('')+'</select></div></div><div id="bsug"></div>'+(g.bait==='Diğer'?'<label class="f" for="lbo" style="margin-top:10px">Yemin adı<input id="lbo" class="in" value="'+esc(g.bother)+'" placeholder="Yemin adını yaz"></label>':'')+'<div style="margin-top:12px"><input type="file" id="lph" accept="image/*" class="sr">'+(g.photo?'<img src="'+g.photo+'" alt="Avın fotoğrafı" style="width:100%;border-radius:14px;display:block;margin-bottom:8px">':'')+'<div class="grid2"><label for="lph" class="btn" style="border-style:dashed">'+(g.photo?'Fotoğrafı değiştir':'Fotoğraf ekle')+'</label>'+(g.photo?'<button type="button" class="btn" id="lphx">Fotoğrafı kaldır</button>':'')+'</div></div><label class="f" for="ln" style="margin-top:10px">Not<textarea id="ln" class="in" placeholder="Su bulanıktı, akıntı batıya…">'+esc(g.note)+'</textarea></label></div>'+
+  '<div class="grid2" style="margin-top:10px"><label class="f" for="llen">Boy (cm)<input id="llen" class="in" inputmode="decimal" value="'+esc(g.len)+'" placeholder="ör. 42"></label><label class="f" for="lw">Ağırlık (g)<input id="lw" class="in" inputmode="numeric" value="'+esc(g.w)+'" placeholder="ör. 900"></label><label class="f" for="lt">Saat<input id="lt" class="in" type="time" value="'+esc(g.time)+'"></label></div><div id="lenWarn"></div><div class="mute" style="margin-top:12px">Yem / sahte</div><div class="grid2" style="margin-top:4px"><div><label class="sr" for="lbq">Yemi yazarak ara</label><input id="lbq" class="in" placeholder="Yaz: kar…" value="'+esc(g.bq)+'" autocomplete="off" style="border-color:#F5B544"></div><div><label class="sr" for="lbs">Listeden seç</label><select id="lbs" class="in"><option value="">Seç</option>'+BAITS.concat('Diğer').map(f=>'<option'+(f===g.bait?' selected':'')+'>'+esc(f)+'</option>').join('')+'</select></div></div><div id="bsug"></div>'+(ART.includes(g.bait)?'<label class="f" for="lcol" style="margin-top:10px">Renk<input id="lcol" class="in" list="colors" value="'+esc(g.color)+'" placeholder="ör. beyaz, mor, gümüş" autocomplete="off"></label><datalist id="colors">'+COLORS.map(x=>'<option value="'+x+'">').join('')+'</datalist>':'')+(g.bait==='Diğer'?'<label class="f" for="lbo" style="margin-top:10px">Yemin adı<input id="lbo" class="in" value="'+esc(g.bother)+'" placeholder="Yemin adını yaz"></label>':'')+'<div style="margin-top:12px"><input type="file" id="lph" accept="image/*" class="sr">'+(g.photo?'<img src="'+g.photo+'" alt="Avın fotoğrafı" style="width:100%;border-radius:14px;display:block;margin-bottom:8px">':'')+'<div class="grid2"><label for="lph" class="btn" style="border-style:dashed">'+(g.photo?'Fotoğrafı değiştir':'Fotoğraf ekle')+'</label>'+(g.photo?'<button type="button" class="btn" id="lphx">Fotoğrafı kaldır</button>':'')+'</div></div><label class="f" for="ln" style="margin-top:10px">Not<textarea id="ln" class="in" placeholder="Su bulanıktı, akıntı batıya…">'+esc(g.note)+'</textarea></label></div>'+
   '<button class="btn pri" type="submit" style="width:100%;margin-top:14px;min-height:52px;font-size:16px">Kaydet</button></form>'+
   '<p class="mute" style="text-align:center">O anın ay, basınç, rüzgâr, dalga ve su sıcaklığı otomatik kaydedilir.</p>'+
   report()+'<div style="margin-top:18px"><h2>Kayıtlı avlar ('+shown().length+')</h2>'+(shown().length?shown().slice().reverse().map(c=>'<div class="log">'+(c.photo?'<img src="'+c.photo+'" alt="'+esc(c.fish)+' fotoğrafı" style="width:100%;border-radius:12px;display:block;margin-bottom:8px">':'')+'<div class="row"><b style="font-size:16px">'+esc(c.fish)+'</b><span class="mute">'+esc(c.date)+' '+esc(c.time)+'</span></div><div class="mute" style="margin-top:2px">'+esc(c.coord)+(c.priv?' · gizli':'')+'</div><div class="soft" style="font-size:13px;margin-top:4px">'+[c.len?c.len+' cm':'',c.w?c.w+' g':'',c.bait].filter(Boolean).map(esc).join(' · ')+'</div><div class="soft" style="font-size:13px;margin-top:4px">Puan '+esc(c.score)+' · '+esc(c.cond)+'</div>'+(c.note?'<div class="mute" style="margin-top:4px">'+esc(c.note)+'</div>':'')+'<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn" data-share="'+esc(c.id)+'" style="min-height:36px;font-size:13px">Paylaş</button><button type="button" class="btn" data-del="'+esc(c.id)+'" style="min-height:36px;font-size:13px">Sil</button></div>'+(S.shareOpen===c.id?'<div class="shp">'+(c.priv?'<div class="mute">Bu avın konumu gizli kaydedildi; paylaşımda konum gönderilmez.</div>':'<label style="display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px"><input type="checkbox" id="shLoc" style="width:20px;height:20px;accent-color:#F5B544">Konumu ekle</label>')+'<div class="grid2" style="margin-top:6px"><button type="button" class="btn pri" data-go="'+esc(c.id)+'" style="min-height:40px">Paylaş</button><button type="button" class="btn" data-shx="1" style="min-height:40px">Vazgeç</button></div></div>':'')+'</div>').join(''):'<p class="mute">Henüz kayıt yok. İlk avını kaydettiğinde burada görünür.</p>')+'</div>';
-  const keep=()=>{g.len=$('#llen').value;g.w=$('#lw').value;g.time=$('#lt').value;g.note=$('#ln').value;g.priv=$('#lpriv').checked;if($('#loth'))g.other=$('#loth').value;if($('#lbo'))g.bother=$('#lbo').value};
+  const keep=()=>{g.len=$('#llen').value;g.w=$('#lw').value;g.time=$('#lt').value;g.note=$('#ln').value;g.priv=$('#lpriv').checked;if($('#loth'))g.other=$('#loth').value;if($('#lbo'))g.bother=$('#lbo').value;if($('#lcol'))g.color=$('#lcol').value};
+  const lenCheck=()=>{const Lm=LIMITS[g.sp],v=parseFloat(String($('#llen').value).replace(',','.')),w=$('#lenWarn');if(!w)return;
+    w.innerHTML=(Lm&&Lm.cm&&isFinite(v)&&v<Lm.cm)?'<div class="note" style="background:#3A1A14;border-color:#FF9B7A;color:#FFD9CC">'+esc(g.sp)+' için yasal en küçük boy '+Lm.cm+' cm. Yasal boy limitinin altındadır. Sürdürülebilir avcılık için balığı serbest bırakmanızı rica ederiz.</div>':''};
+  $('#llen').addEventListener('change',lenCheck);$('#llen').addEventListener('blur',lenCheck);lenCheck();
   $('#lgps').onclick=()=>{keep();g.msg='';if(!navigator.geolocation){g.msg='Bu tarayıcı konum vermiyor.';renderLog();return}
     navigator.geolocation.getCurrentPosition(p=>{g.lat=p.coords.latitude;g.lon=p.coords.longitude;g.src='gps';g.msg='GPS konumu alındı.';renderLog()},()=>{g.msg='Konum izni verilmedi. Haritadan seçebilir ya da koordinatı elle yazabilirsin.';renderLog()},{enableHighAccuracy:true,timeout:15000})};
   $('#lmap').onclick=()=>{keep();S.forLog=true;g.msg='';showTab('map')};
@@ -1507,11 +1521,12 @@ function renderLog(){
   $('#llat').onchange=coordIn;$('#llon').onchange=coordIn;
   const nf='Bulunamadı. Listeden “Diğer”i seçip adını yazabilirsin.';
   $('#lq').addEventListener('input',e=>{g.q=e.target.value});
-  attachAC($('#lq'),FISH,ALIAS,$('#sug'),n=>{keep();g.sp=n;g.q='';renderLog()},nf);
+  attachAC($('#lq'),FISH,ALIAS,$('#sug'),n=>{keep();g.sp=n;g.q='';S.focusNext='#llen';renderLog()},nf);
   $('#lbq').addEventListener('input',e=>{g.bq=e.target.value});
-  attachAC($('#lbq'),BAITS,BALIAS,$('#bsug'),n=>{keep();g.bait=n;g.bq='';renderLog()},nf);
-  $('#lbs').onchange=e=>{keep();g.bait=e.target.value;g.bq='';renderLog()};
-  $('#lsp').onchange=e=>{keep();g.sp=e.target.value;g.q='';renderLog()};
+  attachAC($('#lbq'),BAITS,BALIAS,$('#bsug'),n=>{keep();g.bait=n;g.bq='';S.focusNext=ART.includes(n)?'#lcol':'#ln';renderLog()},nf);
+  $('#lbs').onchange=e=>{keep();g.bait=e.target.value;g.bq='';S.focusNext=ART.includes(g.bait)?'#lcol':'#ln';renderLog()};
+  $('#lsp').onchange=e=>{keep();g.sp=e.target.value;g.q='';S.focusNext='#llen';renderLog()};
+  if(S.focusNext){const sel=S.focusNext;S.focusNext=null;const go=()=>{const f=$(sel);if(f)f.focus()};go();setTimeout(go,0);setTimeout(go,60)}
   $('#lph').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;keep();const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);g.photo=cv.toDataURL('image/jpeg',.75);URL.revokeObjectURL(u);renderLog()};im.onerror=()=>{g.msg='Fotoğraf açılamadı.';renderLog()};im.src=u};
   if($('#lphx'))$('#lphx').onclick=()=>{keep();g.photo='';renderLog()};
   if($('#rf'))$('#rf').onchange=e=>{keep();S.filt=e.target.value;renderLog()};
@@ -1521,11 +1536,11 @@ function renderLog(){
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.armed){S.catches=S.catches.filter(c=>c.id!==b.dataset.del);store.set('bit_catches',S.catches);renderLog()}else{b.dataset.armed=1;b.textContent='Silmek için tekrar dokun';b.style.borderColor='#FF9B7A'}});
   $('#lf').onsubmit=async e=>{e.preventDefault();keep();
     const Lm=LIMITS[g.sp],lenN=parseFloat(String(g.len).replace(',','.'));
-    if(Lm&&Lm.ban&&inBan(Lm.ban,new Date())){g.msg='';g.err='Av yasağı dönemindedir. Sürdürülebilir avcılık için balığı serbest bırakmanızı rica ederiz.';renderLog();window.scrollTo(0,0);return}
+    if(Lm&&Lm.ban&&inBan(Lm.ban,new Date())){if(!confirm(g.sp+' için şu an av yasağı dönemindedir. Sürdürülebilir avcılık için balığı serbest bırakmanızı rica ederiz.\n\nYine de kaydetmek istiyor musunuz?')){g.msg='';g.err='Av yasağı dönemindedir. Sürdürülebilir avcılık için balığı serbest bırakmanızı rica ederiz.';renderLog();window.scrollTo(0,0);return}}
     if(Lm&&Lm.cm){if(!isFinite(lenN)){g.msg='';g.err=g.sp+' için yasal boy sınırı var; kaydetmek için boyu gir.';renderLog();window.scrollTo(0,0);return}
-      if(lenN<Lm.cm){g.msg='';g.err='Yasal boy limitinin altındadır. Sürdürülebilir avcılık için balığı serbest bırakmanızı rica ederiz.';renderLog();window.scrollTo(0,0);return}}
+      if(lenN<Lm.cm&&!confirm('Yasal boy limitinin altındadır ('+g.sp+': en az '+Lm.cm+' cm). Sürdürülebilir avcılık için balığı serbest bırakmanızı rica ederiz.\n\nYine de kaydetmek istiyor musunuz?')){g.msg='';g.err='Yasal boy limitinin altındadır. Sürdürülebilir avcılık için balığı serbest bırakmanızı rica ederiz.';renderLog();window.scrollTo(0,0);return}}
     g.err='';
-    const fish=g.sp==='Diğer'?(g.other.trim()||'Diğer'):g.sp;const bait=g.bait==='Diğer'?(g.bother.trim()||'Diğer'):g.bait;
+    const fish=g.sp==='Diğer'?(g.other.trim()||'Diğer'):g.sp;const bait0=g.bait==='Diğer'?(g.bother.trim()||'Diğer'):g.bait,bait=bait0&&ART.includes(g.bait)&&g.color.trim()?bait0+' ('+g.color.trim()+')':bait0;
     const sb=e.target.querySelector('[type=submit]');sb.textContent='Kaydediliyor…';sb.disabled=true;
     const [hh,mi]=(g.time||'00:00').split(':').map(Number),n=new Date(),when=new Date(n.getFullYear(),n.getMonth(),n.getDate(),hh||0,mi||0);
     let score='—',cond='koşullar alınamadı';
@@ -1534,7 +1549,7 @@ function renderLog(){
     S.catches.push({id:String(Date.now()),fish,len:g.len,w:g.w,bait,photo:g.photo||'',time:g.time,date:n.getDate()+' '+MONTHS[n.getMonth()]+' '+n.getFullYear(),lat:g.lat,lon:g.lon,coord:coordTxt(g.lat,g.lon),priv:g.priv,note:g.note,score,cond});
     let saved=store.set('bit_catches',S.catches),pmsg='';
     if(!saved&&g.photo){S.catches[S.catches.length-1].photo='';saved=store.set('bit_catches',S.catches);pmsg=' Telefonda yer kalmadığı için fotoğraf kaydedilemedi.'}
-    Object.assign(g,{photo:'',len:'',w:'',bq:'',bother:'',note:'',other:'',q:'',time:'',msg:fish+' kaydedildi.'+pmsg});renderLog();window.scrollTo(0,0)};
+    Object.assign(g,{photo:'',len:'',w:'',bq:'',bother:'',color:'',note:'',other:'',q:'',time:'',msg:fish+' kaydedildi; aşağıdaki kayıtlı avlarda görünüyor.'+pmsg});S.filt='';renderLog();window.scrollTo(0,0)};
 }
 
 async function shareLoc(lat,lon,title){
@@ -1549,7 +1564,7 @@ function shareCatch(c,withLoc){
   const la=c.lat!=null?c.lat.toFixed(5):'',lo=c.lon!=null?c.lon.toFixed(5):'';
   const url=withLoc&&la?'https://maps.google.com/?q='+la+','+lo:'';
   const locLine=withLoc&&la?'Konum: '+coordTxt(c.lat,c.lon):'Konum gizli tutulmuştur';
-  const text=c.fish+[c.len?' · '+c.len+' cm':'',c.w?' · '+c.w+' g':''].join('')+' — '+c.date+(url?'\n'+locLine+'\nHaritada gör: '+url:'\n'+locLine);
+  const text=c.fish+[c.len?' · '+c.len+' cm':'',c.w?' · '+c.w+' g':''].join('')+' — '+c.date+(c.time?' '+c.time:'')+(url?'\n'+locLine+'\nHaritada gör: '+url:'\n'+locLine);
   const fallbackText=async()=>{try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
     try{await navigator.clipboard.writeText(text);alertNote('Paylaşım metni kopyalandı; WhatsApp ya da mesaja yapıştırabilirsin.');return}catch(e){}
     alertNote(text)};
@@ -1558,7 +1573,7 @@ function shareCatch(c,withLoc){
     x.fillStyle='#0B1B2B';x.fillRect(0,0,W,H);if(im)x.drawImage(im,0,0,W,ph);
     x.fillStyle='#F5B544';x.fillRect(0,ph,W,8);
     x.fillStyle='#EAF2F8';x.font='700 64px "Space Grotesk",Inter,sans-serif';x.fillText(c.fish,48,ph+96);
-    x.fillStyle='#C9D7E4';x.font='500 38px Inter,sans-serif';x.fillText([c.len?c.len+' cm':'',c.w?c.w+' g':'',c.date].filter(Boolean).join('  ·  '),48,ph+156);
+    x.fillStyle='#C9D7E4';x.font='500 38px Inter,sans-serif';x.fillText([c.len?c.len+' cm':'',c.w?c.w+' g':'',c.date+(c.time?' '+c.time:'')].filter(Boolean).join('  ·  '),48,ph+156);
     x.fillStyle=withLoc&&la?'#F5B544':'#9FB3C8';x.font='500 30px Inter,sans-serif';x.fillText(locLine,48,ph+212);
     cv.toBlob(async bl=>{const f=new File([bl],'av-'+c.id+'.jpg',{type:'image/jpeg'});
       try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -1572,7 +1587,7 @@ function renderFish(){
   const I=INFO[n],L0=LIMITS[n],nb=L0&&inBan(L0.ban,now);
   const row=(k,v)=>v?'<div style="margin-top:10px"><div class="mute">'+k+'</div><div style="font-size:14px">'+esc(v)+'</div></div>':'';
   const card=n?'<div class="card"><div class="row"><div><h2 style="font-size:22px">'+esc(n)+'</h2>'+(I?'<i class="mute">'+esc(I[0])+'</i>':'')+'</div>'+(L0&&L0.cm?'<span class="mm" style="width:auto;padding:0 10px;height:26px;border-radius:13px;background:'+(nb?'#3A1A14':'#0E2234')+';color:'+(nb?'#FF9B7A':'#C9D7E4')+';font-weight:600">'+(nb?'Yasak dönem':'en az '+L0.cm+' cm')+'</span>':'')+'</div>'+
-    (I?row('Nerede bulunur',I[1])+row('En verimli dönem',I[2])+row('Sevdiği yemler',I[3])+row('İpucu',I[4]):'<p class="mute" style="margin:10px 0 0">Bu türün bilgi kartı henüz hazırlanmadı.</p>')+
+    (I?row('Nerede bulunur',I[1])+row('Derinlik',I[2])+row('En verimli dönem',I[3])+row('Sevdiği yemler',I[4])+row('İpucu',I[5]):'<p class="mute" style="margin:10px 0 0">Bu türün bilgi kartı henüz hazırlanmadı.</p>')+
     row('Yasal en küçük boy',L0&&L0.cm?L0.cm+' cm'+(L0.note?' · '+L0.note:''):'Tebliğde boy sınırı yok')+(L0&&L0.ban?row('Av yasağı',banTxt(L0.ban)):'')+'</div>':'<p class="mute" style="margin-top:14px">Bir balık adı yaz ya da listeden seç.</p>';
   el.innerHTML='<h1>Balıklar</h1><p class="mute" style="margin:4px 0 0">Tür bilgileri ve yasal sınırlar.</p><div class="grid2" style="margin-top:10px"><div><label class="sr" for="fq">Balık ara</label><input id="fq" class="in" placeholder="Yaz: lev…" autocomplete="off" style="border-color:#F5B544"></div><div><label class="sr" for="fs">Listeden seç</label><select id="fs" class="in"><option value="">Seç</option>'+FISH.map(f=>'<option'+(f===n?' selected':'')+'>'+esc(f)+'</option>').join('')+'</select></div></div><div id="fsug"></div>'+card+'<p class="mute" style="margin-top:14px">Yasal sınırlar: 6/2 Numaralı Amatör Su Ürünleri Avcılığı Tebliği (2024–2028). Dönem bilgileri genel rehberdir, bölgeye göre değişir.</p>';
   const pick=v=>{S.fsel=v;renderFish()};
