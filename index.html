@@ -720,7 +720,8 @@ nav.tabs button.on{color:var(--amber)}
 .fac .tr i{display:block;height:8px;border-radius:4px}
 #map{height:380px;border-radius:22px;overflow:hidden;margin-top:12px;background:#133A57}
 .leaflet-container{font:inherit;background:#133A57}
-.coordtag{position:absolute;left:10px;top:10px;z-index:500;padding:6px 10px;border-radius:10px;background:rgba(11,27,43,.9);font-family:'Space Grotesk',monospace;font-weight:600;font-size:13px;color:var(--amber);pointer-events:none}
+.coordtag{position:absolute;left:10px;top:10px;z-index:500;padding:6px 10px;border-radius:10px;background:rgba(11,27,43,.9);font-family:'Space Grotesk',monospace;font-weight:600;font-size:13px;color:var(--amber);pointer-events:none;display:flex;align-items:center;gap:8px}
+.coordtag .tsh{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;border:0;border-radius:9px;background:var(--amber);color:#1A1305;font:700 12.5px Inter,sans-serif;padding:4px 8px;cursor:pointer}
 .mapbox{position:relative}
 .gpsbtn{position:absolute;right:10px;bottom:34px;z-index:500;width:46px;height:46px;border-radius:23px;border:none;background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .badge{width:72px;height:72px;flex:none;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif}
@@ -1253,29 +1254,45 @@ const cache={};
 function saveOffline(r){
   const idx=store.get('bit_wx_idx',[]).filter(x=>x!==r.k);idx.unshift(r.k);
   while(idx.length>6)try{localStorage.removeItem('bit_wx_'+idx.pop())}catch(e){}
-  store.set('bit_wx_'+r.k,{H:r.H,sea:r.sea,RD:r.RD,at:r.at,lat:r.lat,lon:r.lon});store.set('bit_wx_idx',idx);
+  store.set('bit_wx_'+r.k,{H:r.H,sea:r.sea,RD:r.RD,fetch:r.fetch,at:r.at,lat:r.lat,lon:r.lon});store.set('bit_wx_idx',idx);
 }
 function loadOffline(lat,lon){
   let best=null,bd=1e9;store.get('bit_wx_idx',[]).forEach(k=>{const r=store.get('bit_wx_'+k,null);if(!r)return;const d=Math.hypot(r.lat-lat,(r.lon-lon)*Math.cos(lat*Math.PI/180));if(d<bd){bd=d;best=r}});
   return best&&bd<0.05?Object.assign({},best,{offline:true,far:bd>0.01}):null;
 }
+/* göl/baraj: rüzgârın su üstünde aldığı yol (fetch), 8 yön, Copernicus DEM düzlüğünden */
+async function lakeFetch(lat,lon){
+  const steps=[];for(let d=200;d<=8000;d+=400)steps.push(d);
+  const pts=[[lat,lon]];for(let b=0;b<8;b++){const br=b*45*Math.PI/180;steps.forEach(d=>{pts.push([lat+d*Math.cos(br)/111320,lon+d*Math.sin(br)/(111320*Math.cos(lat*Math.PI/180))])})}
+  const el=[];for(let i=0;i<pts.length;i+=100){const ch=pts.slice(i,i+100);const r=await fetch('https://api.open-meteo.com/v1/elevation?latitude='+ch.map(x=>x[0].toFixed(5)).join(',')+'&longitude='+ch.map(x=>x[1].toFixed(5)).join(',')).then(r=>r.json());if(!r||!r.elevation)return null;el.push(...r.elevation)}
+  const e0=el[0];if(e0==null||e0<=0)return null;
+  const out=[];for(let b=0;b<8;b++){let f=0;for(let j=0;j<steps.length;j++){const e=el[1+b*steps.length+j];if(e!=null&&Math.abs(e-e0)<=0.6)f=steps[j];else break}out.push(f)}
+  return out.filter(f=>f>=300).length>=3?out:null;
+}
+function lakeWave(D,o){if(!D||D.sea||!D.fetch||o.ws==null||o.wd==null)return null;const F=D.fetch[Math.round(((o.wd%360)+360)%360/45)%8];if(!F)return 0;const U=o.ws/3.6;return Math.min(0.0016*U*Math.sqrt(F/9.81),0.0248*U*U)}
+function WV(D,o){if(o.wh!=null)return {v:o.wh,e:false};const v=lakeWave(D,o);return v==null?null:{v,e:true}}
+function WVt(D,o){const w=WV(D,o);return w?fWh(w.v)+(w.e?' (tahmini)':''):''}
+function rainTxt(v){return v==null?'':v<0.1?'yok':v<4?'hafif':'kuvvetli'}
 async function getData(lat,lon){
   const k=lat.toFixed(3)+','+lon.toFixed(3);
-  if(cache[k]&&!cache[k].offline&&Date.now()-cache[k].at<30*60e3)return cache[k];
+  if(cache[k]&&!cache[k].offline&&Date.now()-cache[k].at<25*60e3)return cache[k];
   try{return await fetchData(lat,lon,k)}catch(e){const o=loadOffline(lat,lon);if(o){cache[k]=o;return o}throw new Error(navigator.onLine===false?'İnternet bağlantısı yok ve bu konum için kayıtlı tahmin bulunamadı.':'Hava verisi alınamadı.')}
 }
 async function fetchData(lat,lon,k){
-  const f='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&hourly=pressure_msl,wind_speed_10m,wind_direction_10m,temperature_2m,cloud_cover,precipitation&past_days=1&forecast_days=8&timezone=auto&wind_speed_unit=kmh';
-  const m='https://marine-api.open-meteo.com/v1/marine?latitude='+lat+'&longitude='+lon+'&hourly=wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&past_days=1&forecast_days=8&timezone=auto';
+  const f='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&hourly=pressure_msl,wind_speed_10m,wind_direction_10m,temperature_2m,cloud_cover,precipitation,wind_gusts_10m&current=pressure_msl,wind_speed_10m,wind_direction_10m,temperature_2m,cloud_cover,precipitation,wind_gusts_10m&past_days=1&forecast_days=8&timezone=auto&wind_speed_unit=kmh';
+  const m='https://marine-api.open-meteo.com/v1/marine?latitude='+lat+'&longitude='+lon+'&hourly=wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&current=wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&past_days=1&forecast_days=8&timezone=auto';
   const fl='https://flood-api.open-meteo.com/v1/flood?latitude='+lat+'&longitude='+lon+'&daily=river_discharge&past_days=7&forecast_days=7';
   const [fr,mr,flr]=await Promise.all([fetch(f).then(r=>r.json()),fetch(m).then(r=>r.json()).catch(()=>null),fetch(fl).then(r=>r.json()).catch(()=>null)]);
   if(!fr||!fr.hourly)throw new Error('Hava verisi alınamadı');
   const H={};
-  fr.hourly.time.forEach((t,i)=>{H[t]={p:fr.hourly.pressure_msl[i],ws:fr.hourly.wind_speed_10m[i],wd:fr.hourly.wind_direction_10m[i],t:fr.hourly.temperature_2m[i],cc:fr.hourly.cloud_cover[i],pr:fr.hourly.precipitation[i]}});
+  fr.hourly.time.forEach((t,i)=>{H[t]={p:fr.hourly.pressure_msl[i],ws:fr.hourly.wind_speed_10m[i],wd:fr.hourly.wind_direction_10m[i],t:fr.hourly.temperature_2m[i],cc:fr.hourly.cloud_cover[i],pr:fr.hourly.precipitation[i],wg:fr.hourly.wind_gusts_10m?fr.hourly.wind_gusts_10m[i]:null}});
   let sea=false;
   if(mr&&mr.hourly){mr.hourly.time.forEach((t,i)=>{if(!H[t])return;const o=H[t];o.wh=mr.hourly.wave_height[i];o.sst=mr.hourly.sea_surface_temperature[i];o.cv=mr.hourly.ocean_current_velocity[i];o.cd=mr.hourly.ocean_current_direction[i];if(o.sst!=null)sea=true})}
   const RD={};if(flr&&flr.daily&&flr.daily.time)flr.daily.time.forEach((t,i)=>{const v=flr.daily.river_discharge[i];if(v!=null)RD[t]=v});
-  const r={H,sea,RD,at:Date.now(),lat,lon,k};
+  try{const nk=key(new Date()),o=H[nk];if(o){const c=fr.current;if(c){if(c.pressure_msl!=null)o.p=c.pressure_msl;if(c.wind_speed_10m!=null){o.ws=c.wind_speed_10m;o.wd=c.wind_direction_10m}if(c.temperature_2m!=null)o.t=c.temperature_2m;if(c.cloud_cover!=null)o.cc=c.cloud_cover;if(c.precipitation!=null)o.pr=c.precipitation;if(c.wind_gusts_10m!=null)o.wg=c.wind_gusts_10m}
+    const mc=mr&&mr.current;if(mc){if(mc.wave_height!=null)o.wh=mc.wave_height;if(mc.sea_surface_temperature!=null)o.sst=mc.sea_surface_temperature;if(mc.ocean_current_velocity!=null){o.cv=mc.ocean_current_velocity;o.cd=mc.ocean_current_direction}}}}catch(e){}
+  let fetchM=null;if(!sea){try{fetchM=await Promise.race([lakeFetch(lat,lon),new Promise(r=>setTimeout(()=>r(null),6000))])}catch(e){}}
+  const r={H,sea,RD,fetch:fetchM,at:Date.now(),lat,lon,k};
   cache[k]=r;saveOffline(r);return r;
 }
 async function placeName(lat,lon){
@@ -1283,6 +1300,7 @@ async function placeName(lat,lon){
     const a=r.locality||r.city||'',b=r.principalSubdivision||'';return [a,b].filter(Boolean).join(', ')||null}catch(e){return null}
 }
 async function depthAt(lat,lon){
+  try{const r=await fetch('https://rest.emodnet-bathymetry.eu/depth_sample?geom=POINT('+lon.toFixed(5)+'%20'+lat.toFixed(5)+')').then(r=>r.json());const e=r&&(typeof r.avg==='number'?r.avg:r.smoothed);if(typeof e==='number')return Math.round(e*10)/10}catch(e){}
   for(const ds of ['emod2018,gebco2020','gebco2020','etopo1']){
     try{const r=await fetch('https://api.opentopodata.org/v1/'+ds+'?locations='+lat.toFixed(5)+','+lon.toFixed(5)).then(r=>r.json());const e=r&&r.results&&r.results[0]&&r.results[0].elevation;if(typeof e==='number')return e}catch(e){}
     await new Promise(r=>setTimeout(r,1100));
@@ -1330,7 +1348,7 @@ function hourScore(date,D,lat,lon){
   const o=D.H[key(date)]||{},prev=D.H[key(new Date(date.getTime()-3*36e5))]||{};
   let pr=0,prTxt='Basınç verisi yok',dp=null;
   if(o.p!=null&&prev.p!=null){dp=o.p-prev.p;
-    if(dp<=-2){pr=6;prTxt='Hızlı düşüyor ('+fPd(dp)+'/3 sa)'}else if(dp<=-.5){pr=12;prTxt='Yavaş düşüyor ('+fPd(dp)+'/3 sa)'}else if(dp<.5){pr=6;prTxt='Sabit'}else if(dp<2){pr=0;prTxt='Yükseliyor (+'+fPd(dp)+'/3 sa)'}else{pr=-8;prTxt='Hızlı yükseliyor (+'+fmt1(dp)+' hPa/3 sa)'}}
+    if(dp<=-2){pr=6;prTxt='Hızlı düşüyor ('+fPd(dp)+'/3 sa)'}else if(dp<=-.5){pr=12;prTxt='Yavaş düşüyor ('+fPd(dp)+'/3 sa)'}else if(dp<.5){pr=6;prTxt='Sabit'}else if(dp<2){pr=0;prTxt='Yükseliyor (+'+fPd(dp)+'/3 sa)'}else{pr=-8;prTxt='Hızlı yükseliyor (+'+fPd(dp)+'/3 sa)'}}
   const fresh=!D.sea;
   let wnd=0;if(o.ws!=null)wnd=fresh?(o.ws<5?2:o.ws<20?6:o.ws<30?-4:-12):(o.ws<12?6:o.ws<20?3:o.ws<30?-6:-15);
   let wav=0;if(!fresh&&o.wh!=null)wav=o.wh<.2?0:o.wh<1?6:o.wh<1.8?0:o.wh<2.5?-8:-18;
@@ -1365,7 +1383,7 @@ function pressAt(D,date){const o=D.H[key(date)],p=D.H[key(new Date(date.getTime(
 /* --- Bugün --- */
 function renderToday(){
   const el=$('#tab-today'),now=new Date();
-  const head='<div class="row"><div><div class="mute" id="clock">'+nowTxt()+'</div><h1 style="font-size:21px;display:flex;align-items:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(S.name)+'</h1><div class="mute">'+coordTxt(S.lat,S.lon)+'</div></div><div style="display:flex;gap:8px"><button class="btn" id="gpsTop" aria-label="Konumumu bul" style="width:46px;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button class="btn" id="setTop" aria-label="Ayarlar" style="width:46px;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>';
+  const head='<div class="row"><div><div class="mute" id="clock">'+nowTxt()+'</div><h1 style="font-size:21px;display:flex;align-items:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(S.name)+'</h1><div class="mute">'+coordTxt(S.lat,S.lon)+(S.src==='map'?' · haritadan seçildi':'')+'</div></div><div style="display:flex;gap:8px"><button class="btn" id="gpsTop" aria-label="Konumumu bul" style="width:46px;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button class="btn" id="setTop" aria-label="Ayarlar" style="width:46px;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>';
   if(S.loading&&!S.data){el.innerHTML=head+'<div class="load"><div class="spin"></div>Hava ve deniz verileri yükleniyor…</div>';bindTop();return}
   if(!S.data){el.innerHTML=head+'<div class="note">'+esc(S.err||'Veri alınamadı.')+' İnternet bağlantını kontrol edip yeniden dene.</div><button class="btn pri" id="retry" style="width:100%;margin-top:12px">Yeniden dene</button>';bindTop();$('#retry').onclick=()=>loadMain();return}
   const D=S.data,cur=hourScore(new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()),D,S.lat,S.lon),s=solunar(now,S.lat,S.lon);
@@ -1378,7 +1396,7 @@ function renderToday(){
   const sumTxt=(why.length?why.join(', ').replace(/^./,c=>c.toUpperCase())+'. ':'')+'Bugünün en iyi saati '+pad(best)+':00 civarı ('+hours[best]+').';
   const ring='<div class="card" style="text-align:center"><div class="mute" style="text-transform:uppercase;letter-spacing:.04em">Olası aktivite puanı</div><div class="mute" style="margin-top:2px">'+(isNow?'Şimdi · '+pad(S.hSel)+':00':'Seçili saat · <b style="color:#F5B544">'+pad(S.hSel)+':00</b> <button type="button" id="hNow" class="lnk" style="background:none;border:0;color:#4FD1C5;font:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 6px">şimdiye dön</button>')+'</div><div class="ring"><svg width="180" height="180" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="78" fill="none" stroke="#1D3A55" stroke-width="14"/><circle cx="90" cy="90" r="78" fill="none" stroke="'+(sc>=60?col(sc):sc>=40?'#6C8EB0':'#3E5C7A')+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(C*sc/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 90 90)"/></svg><div><span class="big">'+sc+'</span><span class="mute">/ 100</span></div></div><h2 style="font-size:24px;color:'+vcol(sc)+';margin-top:4px">'+verdict(sc)+'</h2><div style="margin-top:8px"><span class="pill">'+moonSvg(s.ill,22)+phaseName(s.ill.phase)+' · %'+Math.round(s.ill.fraction*100)+'</span></div><p class="soft" style="margin:10px 0 0;font-size:14px">'+esc(sumTxt)+'</p></div>';
   const nh=now.getHours();
-  const bars='<div class="card"><div class="row"><h2>Saat saat</h2><span class="mute">← yana kaydır →</span></div><div class="hsc" id="hsc"><div class="hb">'+hours.map((v,h)=>'<button type="button" data-h="'+h+'" class="hc'+(h===nh?' now':'')+(h===S.hSel?' sel':'')+'" aria-label="'+pad(h)+':00, puan '+v+'"><b>'+v+'</b><i style="height:'+Math.round(v*1.05)+'px;background:'+col(v)+'"></i><span>'+pad(h)+'</span></button>').join('')+'</div></div>'+(()=>{const o=sel.o||{},h0=new Date(now.getFullYear(),now.getMonth(),now.getDate(),S.hSel),mid=h0.getTime()+30*60e3,inW=(l,sp)=>l.some(x=>Math.abs(x.t.getTime()-mid)<=sp*60e3+30*60e3),mm=inW(s.major,60)?'Major':inW(s.minor,30)?'Minor':'';return '<div style="margin-top:10px;border:1px solid #F5B544;border-radius:16px;padding:12px 14px"><div class="mute" style="text-transform:uppercase;letter-spacing:.04em;font-size:12px">Seçilen saat</div><div class="row" style="margin-top:4px;align-items:center"><b style="font-size:18px">'+pad(S.hSel)+':00–'+pad((S.hSel+1)%24)+':00'+(mm?' · '+mm:'')+'</b><span class="mm" style="width:46px;height:46px;border-radius:23px;font-size:20px;font-weight:700;background:'+col(sel.score)+';color:'+ink(sel.score)+'">'+sel.score+'</span></div><div class="soft" style="font-size:13px;margin-top:6px;line-height:1.55">'+[o.ws!=null?'Rüzgâr '+dirName(o.wd)+' '+fWs(o.ws):'',o.wh!=null?'Dalga '+fWh(o.wh):'',o.p!=null?'Basınç '+pressAt(D,h0):'',o.sst!=null?'Su '+fTe(o.sst,1):'',o.t!=null?'Hava '+fTe(o.t):''].filter(Boolean).join(' · ')+'</div><div class="mute" style="font-size:12.5px;margin-top:6px">'+verdict(sel.score)+'. Başka bir saate dokun, bu kutu ve üstteki puan o saate göre değişir.</div></div>'})()+'<div class="leg"><span><i style="background:#F5B544"></i>En iyi (80+)</span><span><i style="background:#4FD1C5"></i>İyi (60+)</span><span><i style="background:#2E4D6B"></i>60 altı</span></div></div>';
+  const bars='<div class="card"><div class="row"><h2>Saat saat</h2><span class="mute">← yana kaydır →</span></div><div class="hsc" id="hsc"><div class="hb">'+hours.map((v,h)=>'<button type="button" data-h="'+h+'" class="hc'+(h===nh?' now':'')+(h===S.hSel?' sel':'')+'" aria-label="'+pad(h)+':00, puan '+v+'"><b>'+v+'</b><i style="height:'+Math.round(v*1.05)+'px;background:'+col(v)+'"></i><span>'+pad(h)+'</span></button>').join('')+'</div></div>'+(()=>{const o=sel.o||{},h0=new Date(now.getFullYear(),now.getMonth(),now.getDate(),S.hSel),mid=h0.getTime()+30*60e3,inW=(l,sp)=>l.some(x=>Math.abs(x.t.getTime()-mid)<=sp*60e3+30*60e3),mm=inW(s.major,60)?'Major':inW(s.minor,30)?'Minor':'';return '<div style="margin-top:10px;border:1px solid #F5B544;border-radius:16px;padding:12px 14px"><div class="mute" style="text-transform:uppercase;letter-spacing:.04em;font-size:12px">Seçilen saat</div><div class="row" style="margin-top:4px;align-items:center"><b style="font-size:18px">'+pad(S.hSel)+':00–'+pad((S.hSel+1)%24)+':00'+(mm?' · '+mm:'')+'</b><span class="mm" style="width:46px;height:46px;border-radius:23px;font-size:20px;font-weight:700;background:'+col(sel.score)+';color:'+ink(sel.score)+'">'+sel.score+'</span></div><div class="soft" style="font-size:13px;margin-top:6px;line-height:1.55">'+[o.t!=null?'Sıcaklık '+fTe(o.t):'',o.ws!=null?'Rüzgâr '+dirName(o.wd)+' '+fWs(o.ws):'',WV(D,o)?'Dalga '+WVt(D,o):'',o.pr!=null?'Yağış '+rainTxt(o.pr):'',o.p!=null?'Basınç '+pressAt(D,h0):'',D.sea&&o.sst!=null?'Deniz suyu '+fTe(o.sst,1):''].filter(Boolean).join(' · ')+'</div><div class="mute" style="font-size:12.5px;margin-top:6px">'+verdict(sel.score)+'. Başka bir saate dokun, bu kutu ve üstteki puan o saate göre değişir.</div></div>'})()+'<div class="leg"><span><i style="background:#F5B544"></i>En iyi (80+)</span><span><i style="background:#4FD1C5"></i>İyi (60+)</span><span><i style="background:#2E4D6B"></i>60 altı</span></div></div>';
   const mk=(name,list,i,isMajor)=>{const open=S.open===i;const first=list[0];const sub=list.length?'Günde '+list.length+' kez · dokun, saatleri gör':'Bugün yok';
     const span=isMajor?60:30;const rng=x=>hm(new Date(x.t.getTime()-span*60e3))+'–'+hm(new Date(x.t.getTime()+span*60e3));
     return '<div class="win '+(isMajor?'best':'')+'"><button data-w="'+i+'" aria-expanded="'+open+'"><span><b style="font-size:16px">'+name+'</b><br><span class="mute" style="color:'+(isMajor?'#E9D3A6':'')+'">'+sub+'</span></span><span class="num" style="font-weight:700;font-size:16px;white-space:nowrap;color:'+(isMajor?'#F5B544':'var(--ink)')+'">'+(first?rng(first):'—')+'</span></button>'+(open?'<div class="body">'+moonSvg(s.ill,72)+'<div style="flex:1;display:flex;flex-direction:column;gap:8px"><b>'+phaseName(s.ill.phase)+' · %'+Math.round(s.ill.fraction*100)+'</b>'+list.map((x,j)=>'<div><div class="row" style="font-size:14px"><span class="soft">'+(j+1)+'. '+name+'</span><b class="num">'+rng(x)+'</b></div><div class="mute">Basınç '+pressAt(D,new Date(x.t.getFullYear(),x.t.getMonth(),x.t.getDate(),x.t.getHours()))+'</div></div>').join('')+'</div></div>':'')+'</div>'};
@@ -1388,7 +1406,7 @@ function renderToday(){
   const wins='<div style="margin-top:18px"><h2>Bugünün pencereleri</h2>'+mk('Major',s.major,0,true)+mk('Minor',s.minor,1,false)+pasRow+'</div>';
   const fac='<div class="win" style="margin-top:14px"><button id="facT" aria-expanded="'+!!S.facOpen+'"><span><b style="font-size:16px">Aktivite puanı hesaplaması</b><br><span class="mute">'+pad(S.hSel)+':00 için · puan '+sel.score+(sel.fresh?' · iç su modu':'')+'</span></span><span class="num" style="font-size:20px;color:var(--mute)">'+(S.facOpen?'▴':'▾')+'</span></button>'+(S.facOpen?'<div style="padding:0 16px 16px">'+sel.parts.map(p=>'<div class="fac"><div class="row" style="font-size:14px"><b>'+p[0]+'</b><span class="mute">'+Math.max(0,Math.min(100,p[1]))+' / 100</span></div><div class="tr"><i style="width:'+Math.max(2,Math.min(100,p[1]))+'%;background:'+(p[1]>=80?'#F5B544':'#4FD1C5')+'"></i></div><span class="mute">'+esc(p[2])+'</span></div>').join('')+'</div>':'')+'</div>';
   const o=cur.o;
-  const tiles='<div class="grid2" style="margin-top:14px"><div class="tile"><span>Bulut · hava</span><b>'+(o.cc!=null?'%'+Math.round(o.cc):'—')+(o.t!=null?' · '+fTe(o.t):'')+'</b></div><div class="tile"><span>'+(D.sea?'Deniz suyu':'Su akışı')+'</span><b>'+(D.sea?(o.sst!=null?fTe(o.sst,1):'—'):(cur.parts[4]&&/debi/.test(cur.parts[4][2])?cur.parts[4][2].replace(/^.*?Nehir debisi /,'').replace(/ \(.*\)/,''):'Veri yok'))+'</b></div><div class="tile"><span>Basınç</span><b>'+(o.p!=null?fPr(o.p)+' '+(cur.dp==null?'':cur.dp<=-.5?'↘':cur.dp>=.5?'↗':'→'):'—')+'</b></div><div class="tile"><span>Rüzgâr · dalga</span><b>'+(o.ws!=null?dirName(o.wd)+' '+fWs(o.ws):'—')+(o.wh!=null?' · '+fWh(o.wh):'')+'</b></div></div>';
+  const tiles='<div class="grid2" style="margin-top:14px"><div class="tile"><span>Sıcaklık</span><b>'+(o.t!=null?fTe(o.t):'—')+'</b></div><div class="tile"><span>'+(D.sea?'Deniz suyu':'Su akışı')+'</span><b>'+(D.sea?(o.sst!=null?fTe(o.sst,1):'—'):(cur.parts[4]&&/debi/.test(cur.parts[4][2])?cur.parts[4][2].replace(/^.*?Nehir debisi /,'').replace(/ \(.*\)/,''):'Veri yok'))+'</b></div><div class="tile"><span>Rüzgâr</span><b>'+(o.ws!=null?dirName(o.wd)+' '+fWs(o.ws):'—')+'</b></div><div class="tile"><span>Dalga'+(D.sea?'':' (tahmini)')+'</span><b>'+(()=>{const w=WV(D,o);return w?fWh(w.v):'—'})()+'</b></div><div class="tile"><span>Basınç</span><b>'+(o.p!=null?fPr(o.p)+' '+(cur.dp==null?'':cur.dp<=-.5?'↘':cur.dp>=.5?'↗':'→'):'—')+'</b></div><div class="tile"><span>Bulut · yağış</span><b>'+(o.cc!=null?'%'+Math.round(o.cc):'—')+(o.pr!=null?' · '+rainTxt(o.pr):'')+'</b></div></div>';
   const sunArc=(()=>{const rise=s.rise,set=s.set;if(!rise||!set)return '';const f=Math.max(0,Math.min(1,(now-rise)/(set-rise)));
     const W=318,x0=38,x1=280,y0=130,top=40,P=u=>[x0+(x1-x0)*u,y0-(y0-top)*Math.sin(Math.PI*u)];
     let path='',done='';for(let i=0;i<=60;i++){const a=P(i/60),b=P(f*i/60);path+=(i?'L':'M')+a[0].toFixed(1)+' '+a[1].toFixed(1);done+=(i?'L':'M')+b[0].toFixed(1)+' '+b[1].toFixed(1)}
@@ -1439,16 +1457,19 @@ function renderMap(){
   }
   setTimeout(()=>S.map&&S.map.invalidateSize(),60);
   if(!S.pt&&!S.forLog&&!S.forWeek&&S.map){pickPoint(S.lat,S.lon);return}
-  $('#ctag').textContent=S.pt?coordTxt(S.pt.lat,S.pt.lon):'Bir noktaya dokun';
+  setTag();
   renderPoint();
 }
+const SHSVG='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+function setTag(){const t=$('#ctag');if(!t)return;if(!S.pt){t.textContent='Bir noktaya dokun';return}t.innerHTML='<span>'+coordTxt(S.pt.lat,S.pt.lon)+'</span><button type="button" class="tsh" id="tagShare" aria-label="Konumu paylaş">'+SHSVG+'Paylaş</button>';$('#tagShare').onclick=e=>{e.stopPropagation();sharePoint()}}
 async function pickPoint(lat,lon){
   S.pt={lat,lon};S.ptData=null;S.ptDepth=undefined;S.ptLoading=true;
   if(S.marker)S.marker.setLatLng([lat,lon]);else S.marker=L.marker([lat,lon],{icon:L.divIcon({className:'',html:'<svg width="32" height="40" viewBox="0 0 36 44"><path d="M18 43s15-14 15-26A15 15 0 0 0 3 17c0 12 15 26 15 26z" fill="#F5B544" stroke="#0B1B2B" stroke-width="2"/><circle cx="18" cy="17" r="6" fill="#0B1B2B"/></svg>',iconSize:[32,40],iconAnchor:[16,40]})}).addTo(S.map);
-  $('#ctag').textContent=coordTxt(lat,lon);renderPoint();
+  setTag();renderPoint();
   try{const [d,dep]=await Promise.all([getData(lat,lon),depthAt(lat,lon)]);if(S.pt&&S.pt.lat===lat&&S.pt.lon===lon){S.ptData=d;S.ptDepth=dep}}catch(e){S.ptData=null;S.ptErr=e.message}
   S.ptLoading=false;renderPoint();
-  if(S.forWeek){S.forWeek=false;setWeekLoc(lat,lon,'map');showTab('week');return}
+  if(!S.forLog&&(Math.abs(lat-S.lat)>1e-6||Math.abs(lon-S.lon)>1e-6))setPlace(lat,lon,'map',S.ptData);
+  if(S.forWeek){S.forWeek=false;showTab('week');return}
   if(S.forLog){S.forLog=false;S.log.lat=lat;S.log.lon=lon;S.log.src='map';S.log.msg='Haritada seçtiğin nokta konuma eklendi.';showTab('log')}
 }
 function renderPoint(){
@@ -1464,15 +1485,22 @@ function renderPoint(){
   const dep=S.ptDepth;const land=dep!=null&&dep>0;
   const depTxt=dep===undefined?'…':dep==null?'Alınamadı':dep>0?'Kara ('+Math.round(dep)+' m)':'~'+Math.round(-dep)+' m (tahmini)';
   const mj=s.major.map(m=>hm(m.t)).join(' · ')||'—';
-  el.innerHTML=(land?'<div class="note">Burası karada görünüyor. Denizde ya da kıyıya yakın bir noktaya dokun.</div>':'')+'<div class="card"><div class="row"><div><div class="mute" style="text-transform:uppercase;letter-spacing:.04em">Seçilen nokta</div><h2 class="num" style="font-size:17px">'+coordTxt(S.pt.lat,S.pt.lon)+'</h2></div><div class="badge" style="background:'+col(cur.score)+';color:'+ink(cur.score)+'"><span style="font-size:28px;font-weight:700;line-height:1">'+cur.score+'</span><span style="font-size:11px">/ 100</span></div></div><b style="display:block;margin-top:8px;font-size:18px;color:'+vcol(cur.score)+'">'+verdict(cur.score)+'</b><div class="grid2" style="margin-top:12px"><div class="tile"><span>Rüzgâr</span><b>'+(o.ws!=null?dirName(o.wd)+' '+fWs(o.ws):'—')+'</b></div><div class="tile"><span>Dalga</span><b>'+(o.wh!=null?fWh(o.wh):'—')+'</b></div><div class="tile"><span>Deniz suyu</span><b>'+(o.sst!=null?fTe(o.sst,1):'—')+'</b></div><div class="tile"><span>Basınç</span><b>'+pressAt(D,h0)+'</b></div><div class="tile"><span>Derinlik</span><b>'+depTxt+'</b></div><div class="tile"><span>Akıntı</span><b>'+(o.cv!=null?fmt1(o.cv)+' km/s · '+dirName(o.cd):'—')+'</b></div><div class="tile"><span>Major saatleri</span><b>'+mj+'</b></div><div class="tile"><span>En iyi saat (24 sa)</span><b>'+pad(bi.getHours())+':00 · '+bv+'</b></div></div><div class="grid2" style="margin-top:12px"><button class="btn pri" id="toLog">Av kaydet</button><button class="btn" id="goMe" aria-label="Konumuma git"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Mevcut konumuma git</button></div><div class="grid2" style="margin-top:8px"><a class="btn" id="ptDir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+S.pt.lat.toFixed(5)+','+S.pt.lon.toFixed(5)+'">Yol tarifi al</a><button class="btn" id="ptShare">Konumu paylaş</button></div><button class="btn" id="ptWeek" style="width:100%;margin-top:8px">Bu noktanın 7 günlük tahmini</button></div>';
+  el.innerHTML=(land?'<div class="note">Burası karada görünüyor. Denizde ya da kıyıya yakın bir noktaya dokun.</div>':'')+'<div class="card"><div class="row"><div><div class="mute" style="text-transform:uppercase;letter-spacing:.04em">Seçilen nokta</div><h2 class="num" style="font-size:17px">'+coordTxt(S.pt.lat,S.pt.lon)+'</h2></div><div class="badge" style="background:'+col(cur.score)+';color:'+ink(cur.score)+'"><span style="font-size:28px;font-weight:700;line-height:1">'+cur.score+'</span><span style="font-size:11px">/ 100</span></div></div><b style="display:block;margin-top:8px;font-size:18px;color:'+vcol(cur.score)+'">'+verdict(cur.score)+'</b><div class="grid2" style="margin-top:12px"><div class="tile"><span>Sıcaklık</span><b>'+(o.t!=null?fTe(o.t):'—')+'</b></div><div class="tile"><span>Rüzgâr</span><b>'+(o.ws!=null?dirName(o.wd)+' '+fWs(o.ws):'—')+'</b></div><div class="tile"><span>Dalga'+(D.sea?'':' (tahmini)')+'</span><b>'+(()=>{const w=WV(D,o);return w?fWh(w.v):'—'})()+'</b></div><div class="tile"><span>Yağış</span><b>'+(o.pr!=null?rainTxt(o.pr):'—')+'</b></div>'+(D.sea?'<div class="tile"><span>Deniz suyu</span><b>'+(o.sst!=null?fTe(o.sst,1):'—')+'</b></div>':'')+'<div class="tile"><span>Basınç</span><b>'+pressAt(D,h0)+'</b></div><div class="tile"><span>Derinlik</span><b>'+depTxt+'</b></div>'+(D.sea?'<div class="tile"><span>Akıntı</span><b>'+(o.cv!=null?fmt1(o.cv)+' km/s · '+dirName(o.cd):'—')+'</b></div>':'')+'<div class="tile"><span>Major saatleri</span><b>'+mj+'</b></div><div class="tile"><span>En iyi saat (24 sa)</span><b>'+pad(bi.getHours())+':00 · '+bv+'</b></div></div><div class="grid2" style="margin-top:12px"><button class="btn pri" id="toLog">Av kaydet</button><button class="btn" id="goMe" aria-label="Konumuma git"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Mevcut konumuma git</button></div><div class="grid2" style="margin-top:8px"><a class="btn" id="ptDir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+S.pt.lat.toFixed(5)+','+S.pt.lon.toFixed(5)+'">Yol tarifi al</a><button class="btn" id="ptShare">Konumu paylaş</button></div><button class="btn" id="ptWeek" style="width:100%;margin-top:8px">Bu noktanın 7 günlük tahmini</button></div>';
   $('#toLog').onclick=()=>{S.log.lat=S.pt.lat;S.log.lon=S.pt.lon;S.log.src='map';S.log.msg='Haritada seçtiğin nokta konuma eklendi.';showTab('log')};
-  $('#ptShare').onclick=()=>shareLoc(S.pt.lat,S.pt.lon,'Mera');
+  $('#ptShare').onclick=()=>sharePoint();
   $('#ptWeek').onclick=()=>{setWeekLoc(S.pt.lat,S.pt.lon,'map');showTab('week');window.scrollTo(0,0)};
   $('#goMe').onclick=()=>locate(true);
 }
 
+/* --- tek seçili yer: Bugün ve 7 gün hep aynı yeri gösterir --- */
+async function setPlace(lat,lon,src,data){
+  S.lat=lat;S.lon=lon;S.src=src;S.name='Seçilen nokta';S.wk=null;S.sel=null;S.open=-1;S.hSel=new Date().getHours();
+  if(data){S.data=data;S.loading=false;S.err='';if(S.tab==='today')renderToday();if(S.tab==='week')renderWeek()}else loadMain();
+  const n=await placeName(lat,lon);if(n&&S.lat===lat&&S.lon===lon){S.name=n;if(S.tab==='today')renderToday();if(S.tab==='week')renderWeek()}
+}
 /* --- 7 gün --- */
-async function setWeekLoc(lat,lon,src){
+async function setWeekLoc(lat,lon,src){return setPlace(lat,lon,src||'map')}
+async function setWeekLocOld(lat,lon,src){
   S.wk={lat,lon,src,name:'Seçilen nokta',data:null,loading:true,err:''};S.sel=null;if(S.tab==='week')renderWeek();
   try{S.wk.data=await getData(lat,lon)}catch(e){S.wk.err=e.message||'Veri alınamadı.'}
   S.wk.loading=false;if(S.tab==='week')renderWeek();
@@ -1488,10 +1516,10 @@ async function remAdd(at,text,slot){
 }
 function renderWeek(){
   const el=$('#tab-week'),W=S.wk||{lat:S.lat,lon:S.lon,name:S.name,data:S.data,loading:S.loading,src:S.src};
-  const head='<h1>7 günlük tahmin</h1><div class="card" style="padding:10px 14px;margin-top:10px"><div class="row"><div><b style="display:block;font-size:15px">'+esc(W.name)+'</b><div class="mute" style="font-size:12px">'+coordTxt(W.lat,W.lon)+(S.wk?' · haritadan':'')+'</div></div></div><div class="grid2" style="margin-top:8px"><button class="btn '+(!S.wk?'on':'')+'" id="wGps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Konumum</button><button class="btn '+(S.wk?'on':'')+'" id="wMap">Haritadan seç</button></div></div>';
+  const head='<h1>7 günlük tahmin</h1><div class="card" style="padding:10px 14px;margin-top:10px"><div class="row"><div><b style="display:block;font-size:15px">'+esc(W.name)+'</b><div class="mute" style="font-size:12px">'+coordTxt(W.lat,W.lon)+(S.src==='map'?' · haritadan seçildi':'')+'</div></div></div><div class="grid2" style="margin-top:8px"><button class="btn '+(S.src!=='map'?'on':'')+'" id="wGps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Konumum</button><button class="btn '+(S.src==='map'?'on':'')+'" id="wMap">Haritadan seç</button></div></div>';
   const bindHead=()=>{$('#wGps').onclick=()=>{S.wk=null;S.sel=null;locate(true);renderWeek()};$('#wMap').onclick=()=>{S.forWeek=true;S.forLog=false;showTab('map')}};
   if(!W.data){el.innerHTML=head+(W.loading?'<div class="load"><div class="spin"></div>Yükleniyor…</div>':'<div class="note">'+esc(W.err||'Veri yok.')+'</div>');bindHead();return}
-  const D=W.data,now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const D=W.data,WD=D,now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const days=[],cols=[],fut=[];
   for(let d=0;d<7;d++){
     const day=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+d),s=solunar(day,W.lat,W.lon);let dmax=0;
@@ -1518,13 +1546,13 @@ function renderWeek(){
   const top3=fut.slice().sort((a,b)=>b.sc-a.sc||a.d-b.d||a.k-b.k).slice(0,3);
   const sTxt=c=>DAYS[c.day.getDay()]+' '+c.day.getDate()+' · '+pad(c.k*3)+'–'+pad(c.k*3+3);
   const bestCard=top3.length?'<div class="card" style="background:#3A2C10;border:1px solid #F5B544;padding:10px 14px;margin-top:10px"><div class="mute" style="color:#E9D3A6;font-size:12px;text-transform:uppercase;letter-spacing:.04em">Haftanın en iyi 3 zamanı · dokun</div>'+top3.map((b,j)=>'<button type="button" data-top="'+cols.indexOf(b)+'" style="width:100%;background:none;border:none;border-top:'+(j?'1px solid #5A4520':'none')+';padding:6px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;min-height:40px"><span class="num" style="font-size:14px;font-weight:600">'+sTxt(b)+(b.mm==='M'?' · Major':b.mm==='m'?' · Minor':'')+'</span><span class="num" style="font-size:20px;font-weight:700;color:#F5B544">'+b.sc+'</span></button>').join('')+'</div>':'';
-  let html='<div class="tbl"><div class="lab">'+lab(48,'')+lab(28,'Saat')+lab(48,'<b style="color:var(--ink)">Puan</b>')+lab(28,'Major / Minor')+lab(52,'Rüzgâr '+uW())+lab(32,'Dalga '+uH())+lab(32,'Basınç')+lab(32,'Su '+uT())+'</div><div class="sc" id="wsc"><div class="in2">';
+  let html='<div class="tbl"><div class="lab">'+lab(48,'')+lab(28,'Saat')+lab(48,'<b style="color:var(--ink)">Puan</b>')+lab(28,'Major / Minor')+lab(32,'Sıcaklık '+uT())+lab(52,'Rüzgâr '+uW())+lab(32,'Dalga '+uH()+(WD.sea?'':'*'))+lab(32,'Yağış')+lab(32,'Basınç')+(WD.sea?lab(40,'Deniz suyu '+uT()):'')+'</div><div class="sc" id="wsc"><div class="in2">';
   days.forEach((dy,di)=>{
     html+='<div class="day"><div class="dh">'+dayLabel(dy.day)+' <span class="mm" style="width:auto;padding:0 7px;height:22px;border-radius:11px;background:'+col(dy.dmax)+';color:'+ink(dy.dmax)+'">'+dy.dmax+'</span></div><div class="cols">';
     cols.filter(c=>c.d===di).forEach(c=>{const i=cols.indexOf(c);
-      if(c.none){html+='<div class="col"><div style="height:28px">'+pad(c.k*3)+'</div><div style="height:48px;color:#4A6E8E">–</div><div style="height:28px"></div><div style="height:52px"></div><div style="height:32px"></div><div style="height:32px"></div><div style="height:32px"></div></div>';return}
+      if(c.none){html+='<div class="col"><div style="height:28px">'+pad(c.k*3)+'</div><div style="height:48px;color:#4A6E8E">–</div><div style="height:28px"></div><div style="height:32px"></div><div style="height:52px"></div><div style="height:32px"></div><div style="height:32px"></div><div style="height:32px"></div>'+(WD.sea?'<div style="height:40px"></div>':'')+'</div>';return}
       const o=c.o,mmS=c.mm==='M'?'background:#F5B544;color:#1A1305':c.mm==='m'?'border:1px solid #F5B544;color:#F5B544':'';
-      html+='<div class="col'+(S.sel===i?' csel':'')+'"><div style="height:28px;color:var(--mute)">'+pad(c.k*3)+'</div><div style="height:48px"><button class="cell'+(S.sel===i?' sel':'')+(c.sc>=60?' hi':' lo')+'" data-c="'+i+'" aria-label="'+slotTxt(c)+', puan '+c.sc+'" style="background:'+col(c.sc)+';color:'+ink(c.sc)+'">'+c.sc+'</button></div><div style="height:28px">'+(c.mm?'<span class="mm" style="'+mmS+'">'+c.mm+'</span>':'')+'</div><div style="height:52px;flex-direction:column;gap:2px;font-weight:600;font-size:13px">'+(o.ws!=null?arrow(o.wd)+'<span style="color:'+(o.ws>=25?'#FF9B7A':'var(--ink)')+'">'+fWn(o.ws)+'</span>':'—')+'</div><div style="height:32px;color:'+(o.wh>=1?'#FF9B7A':'')+'">'+(o.wh!=null?fWhn(o.wh):'—')+'</div><div style="height:32px">'+(o.p!=null?fPn(o.p):'—')+'</div><div style="height:32px">'+(o.sst!=null?fTn(o.sst,1):'—')+'</div></div>'});
+      html+='<div class="col'+(S.sel===i?' csel':'')+'"><div style="height:28px;color:var(--mute)">'+pad(c.k*3)+'</div><div style="height:48px"><button class="cell'+(S.sel===i?' sel':'')+(c.sc>=60?' hi':' lo')+'" data-c="'+i+'" aria-label="'+slotTxt(c)+', puan '+c.sc+'" style="background:'+col(c.sc)+';color:'+ink(c.sc)+'">'+c.sc+'</button></div><div style="height:28px">'+(c.mm?'<span class="mm" style="'+mmS+'">'+c.mm+'</span>':'')+'</div><div style="height:32px">'+(o.t!=null?fTn(o.t):'—')+'</div><div style="height:52px;flex-direction:column;gap:2px;font-weight:600;font-size:13px">'+(o.ws!=null?arrow(o.wd)+'<span style="color:'+(o.ws>=25?'#FF9B7A':'var(--ink)')+'">'+fWn(o.ws)+'</span>':'—')+'</div><div style="height:32px;color:'+((WV(WD,o)||{}).v>=1?'#FF9B7A':'')+'">'+(()=>{const w=WV(WD,o);return w?(w.e?'~':'')+fWhn(w.v):'—'})()+'</div><div style="height:32px;font-size:12px">'+(o.pr!=null?rainTxt(o.pr):'—')+'</div><div style="height:32px">'+(o.p!=null?fPn(o.p):'—')+'</div>'+(WD.sea?'<div style="height:40px">'+(o.sst!=null?fTn(o.sst,1):'—')+'</div>':'')+'</div>'});
     html+='</div></div>';
   });
   html+='</div></div></div>';
@@ -1535,10 +1563,10 @@ function renderWeek(){
     const dflt=new Date(Math.max(st.getTime()-36e5,Date.now()+5*60e3)),dtl=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
     const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Balık avı'+(c.mm==='M'?' · Major':c.mm==='m'?' · Minor':'')+' · puan '+c.sc)+'&dates='+[st,en].map(d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+'0000').join('/')+'&details='+encodeURIComponent(W.name+' · '+coordTxt(W.lat,W.lon))+'&location='+encodeURIComponent(W.lat.toFixed(5)+','+W.lon.toFixed(5));
     c.remBtns=past?'':'<div class="grid2" style="margin-top:12px"><button class="btn '+(has?'on':'pri')+'" id="remOpen">'+(has?'Hatırlatıcı kurulu':'Hatırlatıcı ekle')+'</button><a class="btn" target="_blank" rel="noopener" href="'+gcal+'">Takvime ekle</a></div>'+(S.remOpen?'<div class="shp"><label class="f" for="remAt">Bana ne zaman hatırlatılsın?<input id="remAt" class="in" type="datetime-local" value="'+dtl(dflt)+'" min="'+dtl(new Date())+'"></label><div class="mute" style="margin-top:6px">Av zamanı sabit: '+slotTxt(c)+'</div><div class="grid2" style="margin-top:8px"><button class="btn pri" id="remAdd">Kaydet</button><button class="btn" id="remX">Vazgeç</button></div></div>':'');c.st=st;
-    det='<div class="card" id="wdet" style="border:1px solid #F5B544;scroll-margin-bottom:90px"><div class="mute" style="text-transform:uppercase;letter-spacing:.04em">Seçilen saat</div><div class="row" style="margin-top:4px"><b class="num" style="font-size:18px">'+slotTxt(c)+'</b><div class="badge" style="width:52px;height:52px;background:'+col(c.sc)+';color:'+ink(c.sc)+';font-size:20px;font-weight:700">'+c.sc+'</div></div><div class="soft" style="font-size:13px;margin-top:6px">'+(o.ws!=null?'Rüzgâr '+dirName(o.wd)+' '+fWs(o.ws):'')+(o.wh!=null?' · Dalga '+fWh(o.wh):'')+(o.p!=null?' · '+fPr(o.p)+(c.dp!=null?(c.dp<=-.5?' ↘':c.dp>=.5?' ↗':' →'):''):'')+(o.sst!=null?' · Su '+fTe(o.sst,1):'')+(c.mm==='M'?' · Major':c.mm==='m'?' · Minor':'')+'</div><p style="margin:8px 0 0;font-size:14px">'+adv+'</p>'+c.remBtns+'</div>'}
+    det='<div class="card" id="wdet" style="border:1px solid #F5B544;scroll-margin-bottom:90px"><div class="mute" style="text-transform:uppercase;letter-spacing:.04em">Seçilen saat</div><div class="row" style="margin-top:4px"><b class="num" style="font-size:18px">'+slotTxt(c)+'</b><div class="badge" style="width:52px;height:52px;background:'+col(c.sc)+';color:'+ink(c.sc)+';font-size:20px;font-weight:700">'+c.sc+'</div></div><div class="soft" style="font-size:13px;margin-top:6px">'+[o.t!=null?'Sıcaklık '+fTe(o.t):'',o.ws!=null?'Rüzgâr '+dirName(o.wd)+' '+fWs(o.ws):'',WV(WD,o)?'Dalga '+WVt(WD,o):'',o.pr!=null?'Yağış '+rainTxt(o.pr):'',o.p!=null?fPr(o.p)+(c.dp!=null?(c.dp<=-.5?' ↘':c.dp>=.5?' ↗':' →'):''):'',WD.sea&&o.sst!=null?'Deniz suyu '+fTe(o.sst,1):''].filter(Boolean).join(' · ')+(c.mm==='M'?' · Major':c.mm==='m'?' · Minor':'')+'</div><p style="margin:8px 0 0;font-size:14px">'+adv+'</p>'+c.remBtns+'</div>'}
   const upc=REM.list.filter(r=>r.at>Date.now()).sort((a,b)=>a.at-b.at);
   const remList=upc.length?'<div class="card"><h2>Hatırlatıcılarım</h2>'+upc.map(r=>{const d=new Date(r.at);return '<div class="row" style="margin-top:8px;font-size:14px"><span>'+esc(r.text)+'<br><span class="mute">Hatırlatma: '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+hm(d)+'</span></span><button class="btn" data-rdel="'+r.id+'" style="min-height:34px;font-size:13px">Sil</button></div>'}).join('')+'<p class="mute" style="margin:8px 0 0">Bildirim, program açıkken ya da arka planda dururken gelir. Kesin hatırlatma için “Takvime ekle”yi de kullanabilirsin.</p></div>':'';
-  const leg='<div class="leg"><span><span class="mm" style="background:#F5B544;color:#1A1305">M</span>Major</span><span><span class="mm" style="border:1px solid #F5B544;color:#F5B544;box-sizing:border-box">m</span>Minor</span><span>'+arrow(0)+'Rüzgârın estiği yön</span><span><i style="background:#4FD1C5;width:10px;height:10px;border-radius:3px;display:inline-block"></i>60 ve üzeri belirgin</span></div>';
+  const leg='<div class="leg"><span><span class="mm" style="background:#F5B544;color:#1A1305">M</span>Major</span><span><span class="mm" style="border:1px solid #F5B544;color:#F5B544;box-sizing:border-box">m</span>Minor</span><span>'+arrow(0)+'Rüzgârın estiği yön</span><span><i style="background:#4FD1C5;width:10px;height:10px;border-radius:3px;display:inline-block"></i>60 ve üzeri belirgin</span>'+(WD.sea?'':'<span>* Dalga, rüzgâr ve göl genişliğinden tahmini</span>')+'</div>';
   const sc0=$('#wsc')?$('#wsc').scrollLeft:0;
   const offW=D.offline?'<div class="note" style="background:#1D2A3A;border-color:#7CB7FF;color:#D6E8FF">Çevrimdışı mod: son kaydedilen tahmin gösteriliyor ('+new Date(D.at).getDate()+' '+MONTHS[new Date(D.at).getMonth()]+' '+hm(new Date(D.at))+').</div>':'';
   el.innerHTML=head+offW+bestCard+'<div class="row" style="margin-top:16px"><h2>3 saatlik tablo</h2><span class="mute">← yana kaydır →</span></div>'+html+leg+det+remList+infoBtn('infoW');
@@ -1649,8 +1677,50 @@ function renderLog(){
     Object.assign(g,{photo:'',len:'',w:'',bq:'',bother:'',color:'',note:'',other:'',q:'',time:'',msg:fish+' kaydedildi; aşağıdaki kayıtlı avlarda görünüyor.'+pmsg});S.filt='';renderLog();window.scrollTo(0,0)};
 }
 
+async function sharePoint(){
+  if(!S.pt)return;const lat=S.pt.lat,lon=S.pt.lon;let D=S.ptData;
+  if(!D){try{D=await getData(lat,lon)}catch(e){}}
+  if(!D){shareLoc(lat,lon,'Mera');return}
+  const now=new Date(),h0=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()),cur=hourScore(h0,D,lat,lon),o=cur.o||{},s=solunar(now,lat,lon);
+  let bi=h0,bv=-1;for(let h=0;h<24;h++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h),v=hourScore(d,D,lat,lon).score;if(v>bv){bv=v;bi=d}}
+  const mid=bi.getTime()+30*60e3,mmB=s.major.some(x=>Math.abs(x.t.getTime()-mid)<=90*60e3)?'Major':s.minor.some(x=>Math.abs(x.t.getTime()-mid)<=60*60e3)?'Minor':'';
+  let name=S.ptName||'';if(!name){try{name=await Promise.race([placeName(lat,lon),new Promise(r=>setTimeout(()=>r(''),2500))])||''}catch(e){}}name=name||'Mera';
+  const la=lat.toFixed(5),lo=lon.toFixed(5),dir='https://www.google.com/maps/dir/?api=1&destination='+la+','+lo;
+  const place=name.split(',')[0];
+  const text='🎣 '+place+"'da mera · şimdi puan "+cur.score+' ('+verdict(cur.score)+')\n📍 Yol tarifi: '+dir;
+  const W=1080,MH=420,H=MH+1040,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  x.fillStyle='#13283D';x.fillRect(0,0,W,H);
+  try{const z=15,n2=2**z,fx=(lon+180)/360*n2,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n2,tx=Math.floor(fx),ty=Math.floor(fy),sc=2,px=(fx-tx)*256*sc,py=(fy-ty)*256*sc;
+    const jobs=[];for(let dx=-3;dx<=3;dx++)for(let dy=-2;dy<=2;dy++)jobs.push(fetch('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+z+'/'+(ty+dy)+'/'+(tx+dx)).then(r=>r.blob()).then(createImageBitmap).then(b=>[dx,dy,b]).catch(()=>null));
+    const tl=await Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(()=>r([]),5000))]);
+    x.save();x.beginPath();x.rect(0,0,W,MH);x.clip();tl.forEach(t=>{if(t)x.drawImage(t[2],W/2-px+t[0]*256*sc,MH*0.45-py+t[1]*256*sc,256*sc,256*sc)});x.restore();
+    const g=x.createLinearGradient(0,MH*0.4,0,MH);g.addColorStop(0,'rgba(19,40,61,0)');g.addColorStop(1,'#13283D');x.fillStyle=g;x.fillRect(0,0,W,MH);
+    x.fillStyle='#F5B544';x.strokeStyle='#0B1B2B';x.lineWidth=8;x.beginPath();x.arc(W/2,MH*0.45,22,0,7);x.fill();x.stroke()}catch(e){}
+  x.font='700 34px Inter,sans-serif';const bt='🎣 Balık İştah Tahmini',bw=x.measureText(bt).width;x.fillStyle='rgba(11,27,43,.85)';rr(30,28,bw+40,62,18);x.fill();x.fillStyle='#F5B544';x.fillText(bt,50,71);
+  const Y0=MH-30;x.fillStyle='#EAF2F8';x.font='700 62px Inter,sans-serif';let nm=place;while(x.measureText(nm).width>700&&nm.length>4)nm=nm.slice(0,-2);if(nm!==place)nm+='…';x.fillText(nm,48,Y0+40);
+  x.fillStyle='#9FB3C8';x.font='500 36px Inter,sans-serif';x.fillText(coordTxt(lat,lon),48,Y0+96);x.fillText(now.getDate()+' '+MONTHS[now.getMonth()]+' · '+hm(now),48,Y0+146);
+  const cx=W-150,cy=Y0+60;x.lineWidth=26;x.strokeStyle='#264763';x.beginPath();x.arc(cx,cy,92,0,7);x.stroke();x.strokeStyle=col(cur.score);x.lineCap='round';x.beginPath();x.arc(cx,cy,92,-Math.PI/2,-Math.PI/2+2*Math.PI*cur.score/100);x.stroke();x.lineCap='butt';
+  x.fillStyle='#EAF2F8';x.font='700 78px Inter,sans-serif';x.textAlign='center';x.fillText(String(cur.score),cx,cy+27);x.textAlign='left';
+  const wv=WV(D,o),gs=o.wg,gHard=gs!=null&&gs>=35;
+  const tiles=[['Sıcaklık',o.t!=null?fTe(o.t):'—'],['Rüzgâr',o.ws!=null?dirName(o.wd)+' '+fWs(o.ws).replace(' knot',' kn'):'—'],['Ani rüzgâr',gs!=null?fWs(gs).replace(' knot',' kn'):'—',gHard],['Dalga'+(D.sea?'':' (tahmini)'),wv?fWh(wv.v):'—'],[D.sea?'Deniz suyu':'Bulut',D.sea?(o.sst!=null?fTe(o.sst,1):'—'):(o.cc!=null?'%'+Math.round(o.cc):'—')],['Yağış',o.pr!=null?rainTxt(o.pr):'—'],['Basınç',o.p!=null?fPr(o.p).replace(' hPa','').replace(' mmHg',' mmHg')+' '+(cur.dp==null?'':cur.dp<=-.5?'↘':cur.dp>=.5?'↗':'→'):'—'],['Ay evresi',phaseName(s.ill.phase)+' · %'+Math.round(s.ill.fraction*100),0,1]];
+  const gx=48,gy=Y0+210,tw=(W-96-2*24)/3,th=150;let k=0;
+  tiles.forEach(t=>{const c=k%3,r=Math.floor(k/3),w=t[3]?tw*2+24:tw,X=gx+c*(tw+24),Yy=gy+r*(th+24);x.fillStyle='#1A344D';rr(X,Yy,w,th,24);x.fill();if(t[2]){x.strokeStyle='#FF9B7A';x.lineWidth=4;rr(X,Yy,w,th,24);x.stroke()}
+    let tx0=X+26;if(t[3]){const mx=X+70,my=Yy+th/2;x.fillStyle='#2a3440';x.beginPath();x.arc(mx,my,40,0,7);x.fill();x.fillStyle='#E8E2CF';x.beginPath();const f=s.ill.fraction,wax=s.ill.phase<.5;x.arc(mx,my,40,wax?-Math.PI/2:Math.PI/2,wax?Math.PI/2:Math.PI*1.5);x.ellipse(mx,my,Math.abs(1-2*f)*40,40,0,wax?Math.PI/2:-Math.PI/2,wax?-Math.PI/2:Math.PI/2,f<.5);x.fill();tx0=X+136}
+    x.fillStyle='#9FB3C8';x.font='500 32px Inter,sans-serif';x.fillText(t[0],tx0,Yy+54);x.fillStyle=t[2]?'#FFB59A':'#EAF2F8';x.font='700 44px Inter,sans-serif';let v=t[1];while(x.measureText(v).width>w-(tx0-X)-20&&v.length>3)v=v.slice(0,-1);x.fillText(v,tx0,Yy+112);k+=t[3]?2:1});
+  const by=gy+3*(th+24)+6;x.fillStyle='rgba(245,181,68,.08)';rr(48,by,W-96,110,26);x.fill();x.strokeStyle='#F5B544';x.lineWidth=4;rr(48,by,W-96,110,26);x.stroke();
+  x.fillStyle='#EAF2F8';x.font='500 38px Inter,sans-serif';x.fillText('Bugünün en iyi saati ',80,by+68);let bw2=x.measureText('Bugünün en iyi saati ').width;x.font='700 38px Inter,sans-serif';x.fillText(pad(bi.getHours())+':00',80+bw2,by+68);
+  x.textAlign='right';x.fillStyle='#F5B544';x.font='700 44px Inter,sans-serif';x.fillText(String(bv),W-80,by+70);let rx=W-80-x.measureText(String(bv)).width-24;
+  if(mmB){x.font='700 34px Inter,sans-serif';const mw=x.measureText(mmB).width+40;x.fillStyle='#F5B544';rr(rx-mw,by+30,mw,52,26);x.fill();x.fillStyle='#1A1305';x.textAlign='center';x.fillText(mmB,rx-mw/2,by+68)}x.textAlign='left';
+  const usedH=by+150;const cv2=document.createElement('canvas');cv2.width=W;cv2.height=usedH;cv2.getContext('2d').drawImage(cv,0,0);
+  cv2.toBlob(async bl=>{let f=null;try{f=new File([bl],'mera-'+la+'-'+lo+'.jpg',{type:'image/jpeg'})}catch(e){}
+    try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(text);alertNote('Mesaj kopyalandı; WhatsApp ya da mesaja yapıştırıp gönderebilirsin.');return}catch(e){}
+    alertNote(text)},'image/jpeg',.88);
+}
 async function shareLoc(lat,lon,title){
-  const la=lat.toFixed(5),lo=lon.toFixed(5),url='https://maps.google.com/?q='+la+','+lo,text=title+': '+coordTxt(lat,lon)+' ('+la+', '+lo+')';
+  const la=lat.toFixed(5),lo=lon.toFixed(5),url='https://www.google.com/maps/dir/?api=1&destination='+la+','+lo,text=title+': '+coordTxt(lat,lon)+' ('+la+', '+lo+') · Yol tarifi:';
   try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+url);alertNote('Konum kopyalandı; WhatsApp ya da mesaja yapıştırıp gönderebilirsin.');return}catch(e){}
   const d=document.createElement('div');d.className='ok';d.innerHTML='Konumu paylaşmak için bu satırı basılı tutup kopyala:<br><b style="user-select:all;word-break:break-all">'+esc(text+' '+url)+'</b>';
@@ -1833,7 +1903,7 @@ async function loadMain(){
 function locate(manual){
   if(!navigator.geolocation){if(manual)alertNote('Bu tarayıcı konum vermiyor.');return}
   navigator.geolocation.getCurrentPosition(async p=>{
-    S.lat=p.coords.latitude;S.lon=p.coords.longitude;S.src='gps';S.name='Konumun';S.open=-1;
+    S.lat=p.coords.latitude;S.lon=p.coords.longitude;S.src='gps';S.name='Konumun';S.open=-1;S.wk=null;S.sel=null;
     if(S.me)S.me.setLatLng([S.lat,S.lon]);if(S.map)S.map.setView([S.lat,S.lon],12);
     loadMain();const n=await placeName(S.lat,S.lon);if(n){S.name=n;if(S.tab==='today')renderToday()}
   },()=>{if(manual)alertNote('Konum alınamadı. Telefonun konum izni kapalı olabilir; haritadan nokta seçebilirsin.')},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
@@ -1876,7 +1946,7 @@ function openSet(){let d=$('#setv');if(!d){d=document.createElement('div');d.id=
   '<div style="display:flex;align-items:center;gap:10px;padding:18px 16px 4px"><button type="button" class="btn" id="setBack" aria-label="Geri" style="width:42px;padding:0;font-size:22px">‹</button><h1 style="margin:0">Ayarlar</h1></div><p class="mute" style="margin:0 16px 6px">Tema ve ölçü birimleri. Seçimin hemen uygulanır.</p>'+
   '<div class="zc"><div class="st">Tema</div><div class="tg">'+THEMES.map(t=>{const c=k=>t[2].match(new RegExp(k+':([^;]+)'))[1];return '<button type="button" class="tb'+(U.th===t[0]?' on':'')+'" data-th="'+t[0]+'"><span class="dt"><i style="background:'+c('--bg')+'"></i><i style="background:'+c('--card')+'"></i><i style="background:'+c('--amber')+';flex:.45"></i></span>'+t[1]+(U.th===t[0]?' <b style="margin-left:auto;color:var(--amber)">✓</b>':'')+'</button>'}).join('')+'</div></div>'+
   '<div class="zc"><div class="st">Ölçü birimleri</div>'+rowU('Rüzgâr','w',[['kmh','km/s'],['kn','knot'],['ms','m/s'],['bf','bofor']])+rowU('Sıcaklık','t',[['c','°C'],['f','°F']])+rowU('Dalga','h',[['m','metre'],['ft','feet']])+rowU('Basınç','p',[['hpa','hPa'],['mmhg','mmHg']])+rowU('Balık boyu','l',[['cm','cm'],['in','inç']])+
-  '<p class="mute" style="font-size:12px;margin:8px 0 0">İnç seçilirse yasal boy sınırı yine santimle birlikte gösterilir: "en az 25 cm (9,8 inç)".</p></div><p class="mute" style="text-align:center;font-size:12px;margin:14px 0 0">Balık İştah Tahmini · sürüm 30</p>';
+  '<p class="mute" style="font-size:12px;margin:8px 0 0">İnç seçilirse yasal boy sınırı yine santimle birlikte gösterilir: "en az 25 cm (9,8 inç)".</p></div><p class="mute" style="text-align:center;font-size:12px;margin:14px 0 0">Balık İştah Tahmini · sürüm 32</p>';
   d.hidden=false;document.body.style.overflow='hidden';
   d.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{U.th=b.dataset.th;store.set('bit_set',U);applyTheme();openSet()});
   d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{U[b.dataset.k]=b.dataset.v;store.set('bit_set',U);openSet()});
@@ -1886,6 +1956,10 @@ applyTheme();
 loadMain();locate(false);remArm();bkInit();setTimeout(fimgSync,4000);window.addEventListener('online',()=>setTimeout(fimgSync,3000));
 setInterval(()=>{const c=$('#clock');if(c)c.textContent=nowTxt()},20e3);
 setInterval(()=>{if(S.tab==='today'&&S.data)renderToday()},10*60e3);
+async function refreshData(){if(navigator.onLine===false||S.loading)return;try{const d=await fetchData(S.lat,S.lon,S.lat.toFixed(3)+','+S.lon.toFixed(3));S.data=d;if(S.tab==='today')renderToday()}catch(e){}
+  if(S.wk&&S.wk.data&&!S.wk.loading){try{S.wk.data=await fetchData(S.wk.lat,S.wk.lon,S.wk.lat.toFixed(3)+','+S.wk.lon.toFixed(3));if(S.tab==='week')renderWeek()}catch(e){}}}
+setInterval(refreshData,30*60e3);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.data&&Date.now()-S.data.at>=30*60e3)refreshData()});
 }
 </script>
 </body>
