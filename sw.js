@@ -1,6 +1,6 @@
 /* Balık İştah Tahmini — çevrimdışı çalışma dosyası */
-const V='bit-v45';
-const SHELL=['./','index.html','seamarks.json','manifest.json','img/kilic.jpg','img/tranca.jpg'];
+const V='bit-v46';
+const SHELL=['./','index.html','seamarks.json','manifest.json','img/kilic.jpg','img/tranca.jpg','img/karadeniz.jpg'];
 const RT='bit-rt';          // harita karoları ve yazı tipleri
 const RT_MAX=1500;          // en fazla bu kadar karo saklanır
 
