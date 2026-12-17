@@ -1,0 +1,13 @@
+{
+  "name": "Balık İştah Tahmini",
+  "short_name": "Balık İştah",
+  "description": "Balıkların olası aktivitesi, hava, deniz, av günlüğü ve balık kartları",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1B2B",
+  "theme_color": "#0B1B2B"
+}
