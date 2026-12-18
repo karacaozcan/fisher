@@ -1,6 +1,6 @@
 {
-  "name": "Balık İştah Tahmini",
-  "short_name": "Balık İştah",
+  "name": "Bluehook",
+  "short_name": "Bluehook",
   "description": "Balıkların olası aktivitesi, hava, deniz, av günlüğü ve balık kartları",
   "lang": "tr",
   "start_url": "./",
