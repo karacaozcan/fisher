@@ -2138,7 +2138,7 @@ function renderLog(){
   el.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{keep();const c=S.catches.find(x=>x.id===b.dataset.share);if(!c)return;shareFlow(c)});
   el.querySelectorAll('[data-shx]').forEach(b=>b.onclick=()=>{S.shareOpen=null;const y=window.scrollY;renderLog();window.scrollTo(0,y)});
   el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const c=S.catches.find(x=>x.id===b.dataset.go);const withLoc=!!($('#shLoc')&&$('#shLoc').checked)&&!c.priv;shareCatch(c,withLoc)});
-  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.armed){S.catches=S.catches.filter(c=>c.id!==b.dataset.del);saveCatches(false);renderLog()}else{b.dataset.armed=1;b.textContent='Silmek için tekrar dokun';b.style.borderColor='#FF9B7A'}});
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.armed){csDel(b.dataset.del);S.catches=S.catches.filter(c=>c.id!==b.dataset.del);saveCatches(false);renderLog()}else{b.dataset.armed=1;b.textContent='Silmek için tekrar dokun';b.style.borderColor='#FF9B7A'}});
   $('#lf').onsubmit=async e=>{e.preventDefault();keep();
     const Lm=LIMITS[g.sp],lenN=inCm(g.len);
     if(Lm&&Lm.banned&&!confirm(g.sp+' koruma altındadır ve avlanması tamamen yasaktır. Zarar vermeden serbest bırakmanızı rica ederiz.\n\nYine de kaydetmek istiyor musunuz?')){g.msg='';g.err=g.sp+' koruma altındadır; avlanması yasaktır. Serbest bırakmanızı rica ederiz.';renderLog();window.scrollTo(0,0);return}
@@ -2274,8 +2274,36 @@ function saveCatches(isNew){
   const ok=store.set('bit_catches',S.catches);
   IDB.set('kv','catches',JSON.parse(JSON.stringify(S.catches)));
   if(GD.on){GD.pending=true;gdSave();if(isNew)gdFlush()}
+  csKick();
   return ok;
 }
+/* v53 · Sunucu Adım 2: av günlüğü hesaba eşitlenir (users/{uid}/catches). Fotoğraflar Adım 3'te; burada gönderilmez, telefondaki fotoğraf korunur. */
+var CS={busy:false,again:false,t:null};
+function csSort(v){if(Array.isArray(v))return v.map(csSort);if(v&&typeof v==='object'){const o={};Object.keys(v).sort().forEach(k=>{o[k]=csSort(v[k])});return o}return v}
+function csClean(c){const o=JSON.parse(JSON.stringify(c||{}));delete o.photo;delete o.updatedAt;delete o.hasPhotoR;o.hasPhoto=!!(c&&(c.photo||c.hasPhotoR));return csSort(o)}
+function csDel(id){if(!id)return;const d=store.get('bit_cs_del',[])||[];if(!d.includes(id)){d.push(id);store.set('bit_cs_del',d)}}
+function csFromRemote(r){const o=JSON.parse(JSON.stringify(r||{}));delete o.updatedAt;return csSort(o)}
+function csH(o){return JSON.stringify(o)}
+function csMap(uid){return store.get('bit_cs_'+uid,{})||{}}
+function csKick(){if(!store.get('bit_fb',0)||!fbU())return;clearTimeout(CS.t);CS.t=setTimeout(()=>{csSync().catch(e=>console.warn('avlar',e&&e.code))},400)}
+async function csSync(){
+  if(CS.busy){CS.again=true;return}CS.busy=true;
+  try{if(CS.ready)await CS.ready.catch(()=>{});const F=await fbLoad(),u=F.auth.currentUser;if(!u)return;const {Fs}=F.m,uid=u.uid,DEL=new Set(store.get('bit_cs_del',[])||[]);
+    const snap=await Fs.getDocs(Fs.collection(F.db,'users',uid,'catches'));const R={};snap.forEach(d=>{R[d.id]=csFromRemote(d.data())});
+    const map=csMap(uid),L=new Map(S.catches.map(c=>[c.id,c]));let ch=false;
+    for(const id in R){const r=R[id],rh=csH(r),l=L.get(id);
+      if(!l){if(DEL.has(id))continue;const c=Object.assign({},r);c.hasPhotoR=!!c.hasPhoto;delete c.hasPhoto;c.photo='';S.catches.push(fixFish(c));map[id]=rh;ch=true}
+      else{const lh=csH(csClean(l));if(lh!==rh&&map[id]===lh){const ph=l.photo||'';Object.keys(l).forEach(k=>{delete l[k]});Object.assign(l,r);l.hasPhotoR=!!l.hasPhoto;delete l.hasPhoto;l.photo=ph;map[id]=rh;ch=true}else if(lh===rh)map[id]=rh}}
+    for(const id of Object.keys(map)){if(!R[id]&&L.has(id)&&!DEL.has(id)){S.catches=S.catches.filter(c=>c.id!==id);delete map[id];ch=true}}
+    const ops=[];
+    for(const c of S.catches){if(!c||!c.id)continue;const o=csClean(c),h=csH(o);if(map[c.id]!==h||!R[c.id])ops.push(['set',c.id,o,h])}
+    const ids=new Set(S.catches.map(c=>c.id));DEL.forEach(id=>{if(!ids.has(id)&&R[id])ops.push(['del',id])});
+    for(let i=0;i<ops.length;i+=400){const b=Fs.writeBatch(F.db);ops.slice(i,i+400).forEach(([k,id,o])=>{const ref=Fs.doc(F.db,'users',uid,'catches',id);if(k==='del')b.delete(ref);else b.set(ref,Object.assign({},o,{updatedAt:Fs.serverTimestamp()}))});await b.commit();
+      ops.slice(i,i+400).forEach(([k,id,o,h])=>{if(k==='del')delete map[id];else map[id]=h})}
+    store.set('bit_cs_'+uid,map);store.set('bit_cs_del',[]);
+    if(ch){S.catches.sort((a,b)=>(+a.id||0)-(+b.id||0));store.set('bit_catches',S.catches);IDB.set('kv','catches',JSON.parse(JSON.stringify(S.catches)));if(S.tab==='log')renderLog()}
+  }finally{CS.busy=false;if(CS.again){CS.again=false;csKick()}}}
+window.addEventListener('online',()=>csKick());
 const FREN={'Orkinos':'Mavi yüzgeçli orkinos','Gümüş havuz balığı':'Çin sazanı','Tatlısu levreği':'Perch','Tatlısu kefali':'Kasna','Turna':'Tatlı su turnası'};function fixFish(c){if(c&&FREN[c.fish])c.fish=FREN[c.fish];return c}
 function mergeCatches(list){(list||[]).forEach(fixFish);const ids=new Set(S.catches.map(c=>c.id));let n=0;(list||[]).forEach(c=>{if(c&&c.id&&!ids.has(c.id)){S.catches.push(c);ids.add(c.id);n++}});S.catches.sort((a,b)=>(+a.id||0)-(+b.id||0));return n}
 async function bkInit(){
@@ -2482,7 +2510,8 @@ async function fbOnUser0(u){FB.user=u||null;
   try{const {Fs}=FB.m,ref=Fs.doc(FB.db,'users',u.uid),sn=await Fs.getDoc(ref);
     if(!sn.exists()){await Fs.setDoc(ref,{name:u.displayName||FB.pendName||'',photo:u.photoURL||'',age:U.age==='minor'?'minor':'adult',lang:U.lang==='en'?'en':'tr',createdAt:Fs.serverTimestamp(),updatedAt:Fs.serverTimestamp()},{merge:true})}
     else{const p=sn.data()||{};if((p.age==='adult'||p.age==='minor')&&p.age!==U.age){U.age=p.age;store.set('bit_set',U)}const f=fbU()||{};if((p.uname||'')!==(f.uname||'')){f.uname=p.uname||'';store.set('bit_fbu',f)}fbRefresh()}
-  }catch(e){console.warn('profil',e&&e.code)}}
+  }catch(e){console.warn('profil',e&&e.code)}
+  csKick()}
 function fbSync(){const u=FB.user;if(!u||!FB.ready)return;const {Fs}=FB.m;
   Fs.setDoc(Fs.doc(FB.db,'users',u.uid),{age:U.age==='minor'?'minor':'adult',lang:U.lang==='en'?'en':'tr',updatedAt:Fs.serverTimestamp()},{merge:true}).catch(e=>console.warn('profil',e&&e.code))}
 function fbRefresh(){const sv=$('#setv'),av=$('#accv');
@@ -2506,7 +2535,8 @@ function fbDelAsk(){const d=cmSheet('fbDelS','<div style="text-align:center"><di
     try{await fbLoad();const {Au,Fs}=FB.m,u=FB.auth.currentUser;if(!u)throw new Error('no-user');
       const last=Date.parse(u.metadata&&u.metadata.lastSignInTime||0)||0;
       if(FB.reauth||Date.now()-last>4*60e3){if((fbU()||{}).pv==='password'){const pw=window.prompt(T('Güvenlik için şifreni yaz:'));if(!pw){b.disabled=false;b.textContent=T('Hesabımı kalıcı olarak sil');return}await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,pw))}else{const pr=new Au.GoogleAuthProvider();pr.setCustomParameters({login_hint:u.email||''});await Au.reauthenticateWithPopup(u,pr)}}
-      FB.reauth=false;{const k=(unameOf()||'').toLowerCase(),b=Fs.writeBatch(FB.db);if(k)b.delete(Fs.doc(FB.db,'usernames',k));b.delete(Fs.doc(FB.db,'users',u.uid));await b.commit()}await Au.deleteUser(u);
+      FB.reauth=false;{const cs=await Fs.getDocs(Fs.collection(FB.db,'users',u.uid,'catches')),ids=[];cs.forEach(d=>ids.push(d.id));for(let i=0;i<ids.length;i+=400){const b=Fs.writeBatch(FB.db);ids.slice(i,i+400).forEach(id=>b.delete(Fs.doc(FB.db,'users',u.uid,'catches',id)));await b.commit()}store.set('bit_cs_'+u.uid,null)}
+      {const k=(unameOf()||'').toLowerCase(),b=Fs.writeBatch(FB.db);if(k)b.delete(Fs.doc(FB.db,'usernames',k));b.delete(Fs.doc(FB.db,'users',u.uid));await b.commit()}await Au.deleteUser(u);
       store.set('bit_fbu',null);store.set('bit_fb',0);FB.user=null;d.remove();fbRefresh();cmToast(T('Hesabın silindi.'))}
     catch(e){console.warn('silme',e&&e.code);b.disabled=false;b.textContent=T('Hesabımı kalıcı olarak sil');
       const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
@@ -2626,7 +2656,7 @@ function openSet(){U.tpro=proSt().on?'pro':'free';let d=$('#setv');if(!d){d=docu
   '<div class="zc"><div class="st">Tema</div><div class="tg">'+THEMES.map(t=>{const c=k=>t[2].match(new RegExp(k+':([^;]+)'))[1];return '<button type="button" class="tb'+(U.th===t[0]?' on':'')+'" data-th="'+t[0]+'"><span class="dt"><i style="background:'+c('--bg')+'"></i><i style="background:'+c('--card')+'"></i><i style="background:'+c('--amber')+';flex:.45"></i></span><span translate="no">'+(U.lang==='en'?THEME_EN[t[0]]||t[1]:t[1])+'</span>'+(U.th===t[0]?' <b style="margin-left:auto;color:var(--amber)">✓</b>':'')+'</button>'}).join('')+'</div></div>'+
   '<div class="zc"><div class="st">Ölçü birimleri</div>'+rowU('Rüzgâr','w',[['kmh','km/s'],['kn','knot'],['ms','m/s'],['bf','bofor']])+rowU('Sıcaklık','t',[['c','°C'],['f','°F']])+rowU('Dalga','h',[['m','metre'],['ft','feet']])+rowU('Basınç','p',[['hpa','hPa'],['mmhg','mmHg']])+rowU('Balık boyu','l',[['cm','cm'],['in','inç']])+
   '<p class="mute" style="font-size:12px;margin:8px 0 0">İnç seçilirse yasal boy sınırı yine santimle birlikte gösterilir: "en az 25 cm (9,8 inç)".</p></div>'+
-  '<div class="zc"><div class="st">Kişisel av bildirimi</div>'+rowU('Bildirim','pn',[['on','Açık'],['off','Kapalı']])+rowU('Ne kadar önce','pd',[['1','1 gün'],['2','2 gün'],['3','3 gün']])+'<p class="mute" style="font-size:12px;margin:8px 0 0">Bir türden aynı merada ya da yakın meralarda, 3 ayrı günde en az 3 avın varsa, o avlardaki şartlara benzeyen bir gün yaklaşınca haber verir. Bildirim şimdilik uygulama açıkken gelir.</p></div>'+bkUI()+'<div class="zc"><button type="button" class="zr" onclick="fbOpen()" style="width:100%;border:0;background:none;color:inherit;font:inherit;padding:4px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between"><b style="font-size:15px;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="width:18px;height:18px;display:inline-block;background:currentColor;-webkit-mask:url(img/bildirim-kanca.png) center/contain no-repeat;mask:url(img/bildirim-kanca.png) center/contain no-repeat"></span>'+T('Öneri gönder')+'</b><span style="color:#9FB3C8;font-size:18px">›</span></button></div>'+'<p class="mute" style="text-align:center;font-size:12px;margin:14px 0 0">Bluehook · sürüm 52 · DENEME</p>';
+  '<div class="zc"><div class="st">Kişisel av bildirimi</div>'+rowU('Bildirim','pn',[['on','Açık'],['off','Kapalı']])+rowU('Ne kadar önce','pd',[['1','1 gün'],['2','2 gün'],['3','3 gün']])+'<p class="mute" style="font-size:12px;margin:8px 0 0">Bir türden aynı merada ya da yakın meralarda, 3 ayrı günde en az 3 avın varsa, o avlardaki şartlara benzeyen bir gün yaklaşınca haber verir. Bildirim şimdilik uygulama açıkken gelir.</p></div>'+bkUI()+'<div class="zc"><button type="button" class="zr" onclick="fbOpen()" style="width:100%;border:0;background:none;color:inherit;font:inherit;padding:4px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between"><b style="font-size:15px;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="width:18px;height:18px;display:inline-block;background:currentColor;-webkit-mask:url(img/bildirim-kanca.png) center/contain no-repeat;mask:url(img/bildirim-kanca.png) center/contain no-repeat"></span>'+T('Öneri gönder')+'</b><span style="color:#9FB3C8;font-size:18px">›</span></button></div>'+'<p class="mute" style="text-align:center;font-size:12px;margin:14px 0 0">Bluehook · sürüm 53 · DENEME</p>';
   d.hidden=false;document.body.style.overflow='hidden';
   d.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{U.th=b.dataset.th;store.set('bit_set',U);applyTheme();openSet()});
   {const a=$('#accOpen');if(a)a.onclick=openAcc;const g=$('#fbIn');if(g){g.onclick=async()=>{await fbSignIn();const f=fbU();if(f&&!f.uname&&f.pv!=='password')acctGate(null,'uname')};fbLoad().catch(()=>{})}const mo=$('#fbMore');if(mo)mo.onclick=()=>acctGate(null)}bkBind();d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;U[k]=b.dataset.v;store.set('bit_set',U);if(k==='age'||k==='lang')fbSync();
@@ -2675,7 +2705,7 @@ function applyLang(){document.documentElement.lang=U.lang==='en'?'en':'tr';LG.bu
 LGO.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:LG_AT});
 (function(){const c0=window.confirm.bind(window),a0=window.alert.bind(window);window.confirm=m=>c0(T(m));window.alert=m=>a0(T(m))})();
 applyLang();
-loadMain();if(store.get('bit_onb',0)){locate(false);freeEndCheck();if(!U.age)ageGate(()=>acctGate(null,'auto'));else if(!store.get('bit_fb',0))acctGate(null,'auto')}else openOnb();remArm();bkInit();setTimeout(fimgSync,4000);window.addEventListener('online',()=>setTimeout(fimgSync,3000));
+loadMain();if(store.get('bit_onb',0)){locate(false);freeEndCheck();if(!U.age)ageGate(()=>acctGate(null,'auto'));else if(!store.get('bit_fb',0))acctGate(null,'auto')}else openOnb();remArm();CS.ready=bkInit();setTimeout(fimgSync,4000);window.addEventListener('online',()=>setTimeout(fimgSync,3000));
 setInterval(()=>{const c=$('#clock');if(c)c.textContent=nowTxt()},20e3);
 setInterval(()=>{if(S.tab==='today'&&S.data)renderToday()},10*60e3);
 async function refreshData(){if(navigator.onLine===false||S.loading)return;try{const d=await fetchData(S.lat,S.lon,S.lat.toFixed(3)+','+S.lon.toFixed(3));S.data=d;if(S.tab==='today')renderToday()}catch(e){}

@@ -1,5 +1,5 @@
 /* Bluehook — çevrimdışı çalışma dosyası */
-const V='bit-deneme-v52';
+const V='bit-deneme-v53';
 const SHELL=['./','index.html','seamarks.json','manifest.json','img/kilic.jpg','img/tranca.jpg','img/karadeniz.jpg','img/icon-180.png','img/icon-192.png','img/icon-512.png','img/bildirim-logo.png','img/bildirim-kanca.png'];
 const RT='bit-deneme-rt';          // harita karoları ve yazı tipleri
 const RT_MAX=1500;          // en fazla bu kadar karo saklanır
