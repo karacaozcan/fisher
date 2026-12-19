@@ -2300,7 +2300,7 @@ async function csSync(){
     const ids=new Set(S.catches.map(c=>c.id));DEL.forEach(id=>{if(!ids.has(id)&&R[id])ops.push(['del',id])});
     for(let i=0;i<ops.length;i+=400){const b=Fs.writeBatch(F.db);ops.slice(i,i+400).forEach(([k,id,o])=>{const ref=Fs.doc(F.db,'users',uid,'catches',id);if(k==='del')b.delete(ref);else b.set(ref,Object.assign({},o,{updatedAt:Fs.serverTimestamp()}))});await b.commit();
       ops.slice(i,i+400).forEach(([k,id,o,h])=>{if(k==='del')delete map[id];else map[id]=h})}
-    store.set('bit_cs_'+uid,map);store.set('bit_cs_del',[]);
+    store.set('bit_cs_'+uid,map);store.set('bit_cs_del',(store.get('bit_cs_del',[])||[]).filter(x=>!DEL.has(x)));
     if(ch){S.catches.sort((a,b)=>(+a.id||0)-(+b.id||0));store.set('bit_catches',S.catches);IDB.set('kv','catches',JSON.parse(JSON.stringify(S.catches)));if(S.tab==='log')renderLog()}
   }finally{CS.busy=false;if(CS.again){CS.again=false;csKick()}}}
 window.addEventListener('online',()=>csKick());
