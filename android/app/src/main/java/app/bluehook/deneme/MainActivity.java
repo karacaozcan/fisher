@@ -6,6 +6,8 @@ import android.content.ClipData;
 import android.content.Intent;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.util.Log;
+import android.widget.Toast;
 import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -26,7 +28,8 @@ public class MainActivity extends Activity {
   static final String K_TOK = "com.google.android.libraries.identity.googleid.BUNDLE_KEY_ID_TOKEN";
   public class Bridge {
     @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
-    @JavascriptInterface public void share(String text, String b64, String mime, String name) { runOnUiThread(() -> doShare(text, b64, mime, name)); }
+    @JavascriptInterface public void share(String text, String b64, String mime, String name) { Log.i("Bluehook", "share called len=" + (b64 == null ? 0 : b64.length())); runOnUiThread(() -> doShare(text, b64, mime, name)); }
+    @JavascriptInterface public String ver() { return "1.3"; }
     @JavascriptInterface public void exit() { runOnUiThread(MainActivity.this::finish); }
   }
   void js(String code) { runOnUiThread(() -> w.evaluateJavascript(code, null)); }
@@ -65,7 +68,7 @@ public class MainActivity extends Activity {
       } else i.setType("text/plain");
       startActivity(Intent.createChooser(i, null));
       js("window.__bhShared&&window.__bhShared(1)");
-    } catch (Exception e) { js("window.__bhShared&&window.__bhShared(0)"); }
+    } catch (Exception e) { Log.e("Bluehook", "share failed", e); Toast.makeText(this, "Paylaşım açılamadı: " + e.getClass().getSimpleName(), Toast.LENGTH_LONG).show(); js("window.__bhShared&&window.__bhShared(0)"); }
   }
   Uri camUri; WebChromeClient.FileChooserParams camParams;
   void launchCam() {
@@ -87,6 +90,7 @@ public class MainActivity extends Activity {
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
+    WebView.setWebContentsDebuggingEnabled(true);
     w = new WebView(this);
     WebSettings s = w.getSettings();
     s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true);
