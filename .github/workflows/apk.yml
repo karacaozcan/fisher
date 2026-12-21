@@ -1,5 +1,7 @@
 name: Bluehook APK
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,5 +13,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - run: gradle assembleRelease --no-daemon
+      - run: cp app/build/outputs/apk/release/*.apk ../Bluehook-deneme.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Bluehook-deneme-apk, path: android/app/build/outputs/apk/release/*.apk }
+        with: { name: Bluehook-deneme-apk, path: Bluehook-deneme.apk }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-deneme
+          name: Bluehook Deneme APK
+          files: Bluehook-deneme.apk
+          make_latest: true
