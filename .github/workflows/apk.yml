@@ -12,7 +12,13 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
+      - name: Keystore
+        env: { KS: '${{ secrets.BH_KS_B64 }}' }
+        run: echo "$KS" | base64 -d > $RUNNER_TEMP/bh.jks
       - run: gradle assembleRelease --no-daemon
+        env:
+          BH_KS: ${{ runner.temp }}/bh.jks
+          BH_KS_PASS: ${{ secrets.BH_KS_PASS }}
       - run: cp app/build/outputs/apk/release/*.apk ../Bluehook-deneme.apk
       - uses: actions/upload-artifact@v4
         with: { name: Bluehook-deneme-apk, path: Bluehook-deneme.apk }
