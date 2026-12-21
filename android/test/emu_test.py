@@ -11,7 +11,7 @@ print(sh("adb forward tcp:9222 localabstract:webview_devtools_remote_%s"%pid))
 time.sleep(2)
 tabs=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json'))
 print('TABS',[(t.get('url'),t.get('type')) for t in tabs])
-ws=websocket.create_connection([t for t in tabs if t.get('type')=='page'][0]['webSocketDebuggerUrl'],timeout=60)
+ws=websocket.create_connection([t for t in tabs if t.get('type')=='page'][0]['webSocketDebuggerUrl'],timeout=60,suppress_origin=True)
 n=[0]
 def ev(expr,aw=False):
     n[0]+=1;ws.send(json.dumps({'id':n[0],'method':'Runtime.evaluate','params':{'expression':expr,'awaitPromise':aw,'userGesture':True,'returnByValue':True}}))
