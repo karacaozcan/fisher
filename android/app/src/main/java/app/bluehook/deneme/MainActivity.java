@@ -2,7 +2,13 @@ package app.bluehook.deneme;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
+import android.provider.MediaStore;
+import android.util.Base64;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileOutputStream;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
@@ -20,6 +26,8 @@ public class MainActivity extends Activity {
   static final String K_TOK = "com.google.android.libraries.identity.googleid.BUNDLE_KEY_ID_TOKEN";
   public class Bridge {
     @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
+    @JavascriptInterface public void share(String text, String b64, String mime, String name) { runOnUiThread(() -> doShare(text, b64, mime, name)); }
+    @JavascriptInterface public void exit() { runOnUiThread(MainActivity.this::finish); }
   }
   void js(String code) { runOnUiThread(() -> w.evaluateJavascript(code, null)); }
   void fail(String c) { js("window.__bhGoogleErr&&window.__bhGoogleErr(" + JSONObject.quote(c) + ")"); }
@@ -39,6 +47,41 @@ public class MainActivity extends Activity {
         @Override public void onError(GetCredentialException e) { fail(e.getClass().getSimpleName()); }
       });
     } catch (Exception e) { fail("Start:" + e.getClass().getSimpleName()); }
+  }
+  static final String AUTH = "app.bluehook.deneme.files";
+  void doShare(String text, String b64, String mime, String name) {
+    try {
+      Intent i = new Intent(Intent.ACTION_SEND);
+      if (text != null && !text.isEmpty()) i.putExtra(Intent.EXTRA_TEXT, text);
+      if (b64 != null && !b64.isEmpty()) {
+        File d = new File(getCacheDir(), "share"); d.mkdirs();
+        String n = (name == null || name.isEmpty()) ? "bluehook.jpg" : name.replaceAll("[^A-Za-z0-9._-]", "_");
+        File f = new File(d, n);
+        try (FileOutputStream o = new FileOutputStream(f)) { o.write(Base64.decode(b64, Base64.DEFAULT)); }
+        Uri u = FileProvider.getUriForFile(this, AUTH, f);
+        i.setType(mime == null || mime.isEmpty() ? "image/jpeg" : mime);
+        i.putExtra(Intent.EXTRA_STREAM, u); i.setClipData(ClipData.newRawUri("", u));
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+      } else i.setType("text/plain");
+      startActivity(Intent.createChooser(i, null));
+      js("window.__bhShared&&window.__bhShared(1)");
+    } catch (Exception e) { js("window.__bhShared&&window.__bhShared(0)"); }
+  }
+  Uri camUri; WebChromeClient.FileChooserParams camParams;
+  void launchCam() {
+    try {
+      File d = new File(getCacheDir(), "cam"); d.mkdirs();
+      File f = new File(d, "cam_" + System.currentTimeMillis() + ".jpg");
+      camUri = FileProvider.getUriForFile(this, AUTH, f);
+      Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+      i.putExtra(MediaStore.EXTRA_OUTPUT, camUri);
+      i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+      i.setClipData(ClipData.newRawUri("", camUri));
+      startActivityForResult(i, 4);
+    } catch (Exception e) { openChooser(); }
+  }
+  void openChooser() {
+    try { startActivityForResult(camParams.createIntent(), 2); } catch (Exception e) { if (fileCb != null) fileCb.onReceiveValue(null); fileCb = null; }
   }
   WebView w; ValueCallback<Uri[]> fileCb; GeolocationPermissions.Callback geoCb; String geoOrigin;
 
@@ -67,7 +110,13 @@ public class MainActivity extends Activity {
       }
       @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
         if (fileCb != null) fileCb.onReceiveValue(null);
-        fileCb = cb;
+        fileCb = cb; camParams = p;
+        String[] at = p.getAcceptTypes(); boolean img = at == null || at.length == 0 || at[0].isEmpty() || at[0].startsWith("image");
+        if (p.isCaptureEnabled() && img) {
+          if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) launchCam();
+          else requestPermissions(new String[]{Manifest.permission.CAMERA}, 3);
+          return true;
+        }
         try { startActivityForResult(p.createIntent(), 2); } catch (Exception e) { fileCb = null; return false; }
         return true;
       }
@@ -77,10 +126,15 @@ public class MainActivity extends Activity {
   }
   @Override public void onRequestPermissionsResult(int c, String[] p, int[] g) {
     if (c == 1 && geoCb != null) { geoCb.invoke(geoOrigin, g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED, false); geoCb = null; }
+    if (c == 3) { if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) launchCam(); else openChooser(); }
   }
   @Override protected void onActivityResult(int c, int r, Intent d) {
     if (c == 2 && fileCb != null) { fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); fileCb = null; }
+    if (c == 4 && fileCb != null) { fileCb.onReceiveValue(r == RESULT_OK && camUri != null ? new Uri[]{camUri} : null); fileCb = null; }
   }
   @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); w.saveState(o); }
-  @Override public void onBackPressed() { if (w.canGoBack()) w.goBack(); else super.onBackPressed(); }
+  @Override public void onBackPressed() {
+    if (w.canGoBack()) { w.goBack(); return; }
+    w.evaluateJavascript("window.bhBackNative?bhBackNative():0", v -> { if (!"1".equals(v)) finish(); });
+  }
 }
