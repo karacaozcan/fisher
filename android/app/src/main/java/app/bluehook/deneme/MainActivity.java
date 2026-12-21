@@ -6,10 +6,40 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.webkit.*;
+import androidx.credentials.*;
+import androidx.credentials.exceptions.GetCredentialException;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
   static final String HOME = "https://karacaozcan.github.io/fisher/deneme/";
+  static final String WEB_CLIENT = "166179321907-fhk0s09atn4a0mrba5ahp89iq6kbgjvs.apps.googleusercontent.com";
+  static final String T_GID = "com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL";
+  static final String K_TOK = "com.google.android.libraries.identity.googleid.BUNDLE_KEY_ID_TOKEN";
+  public class Bridge {
+    @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
+  }
+  void js(String code) { runOnUiThread(() -> w.evaluateJavascript(code, null)); }
+  void fail(String c) { js("window.__bhGoogleErr&&window.__bhGoogleErr(" + JSONObject.quote(c) + ")"); }
+  void google() {
+    try {
+      CredentialManager cm = CredentialManager.create(this);
+      GetCredentialRequest req = new GetCredentialRequest.Builder().addCredentialOption(new GetSignInWithGoogleOption.Builder(WEB_CLIENT).build()).build();
+      cm.getCredentialAsync(this, req, new CancellationSignal(), getMainExecutor(), new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+        @Override public void onResult(GetCredentialResponse r) {
+          Credential c = r.getCredential();
+          if (c instanceof CustomCredential && T_GID.equals(c.getType())) {
+            String t = c.getData().getString(K_TOK);
+            if (t != null) { js("window.__bhGoogle&&window.__bhGoogle(" + JSONObject.quote(t) + ")"); return; }
+          }
+          fail("NoToken");
+        }
+        @Override public void onError(GetCredentialException e) { fail(e.getClass().getSimpleName()); }
+      });
+    } catch (Exception e) { fail("Start:" + e.getClass().getSimpleName()); }
+  }
   WebView w; ValueCallback<Uri[]> fileCb; GeolocationPermissions.Callback geoCb; String geoOrigin;
 
   @Override protected void onCreate(Bundle b) {
@@ -20,6 +50,7 @@ public class MainActivity extends Activity {
     s.setGeolocationEnabled(true); s.setMediaPlaybackRequiresUserGesture(false);
     s.setSupportMultipleWindows(false);
     CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
+    w.addJavascriptInterface(new Bridge(), "BluehookAndroid");
     w.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl(); String h = u.getHost() == null ? "" : u.getHost();
