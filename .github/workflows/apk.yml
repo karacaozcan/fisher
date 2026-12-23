@@ -15,16 +15,22 @@ jobs:
       - name: Keystore
         env: { KS: '${{ secrets.BH_KS_B64 }}' }
         run: echo "$KS" | base64 -d > $RUNNER_TEMP/bh.jks
-      - run: gradle assembleRelease --no-daemon
+      - run: gradle assembleDenemeRelease assembleBasitRelease assembleProRelease --no-daemon
         env:
           BH_KS: ${{ runner.temp }}/bh.jks
           BH_KS_PASS: ${{ secrets.BH_KS_PASS }}
-      - run: cp app/build/outputs/apk/release/*.apk ../Bluehook-deneme.apk
+      - run: |
+          cp app/build/outputs/apk/deneme/release/*.apk ../Bluehook-deneme.apk
+          cp app/build/outputs/apk/basit/release/*.apk ../Bluehook-basit.apk
+          cp app/build/outputs/apk/pro/release/*.apk ../Bluehook-pro.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Bluehook-deneme-apk, path: Bluehook-deneme.apk }
+        with: { name: Bluehook-deneme-apk, path: 'Bluehook-*.apk' }
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-deneme
           name: Bluehook Deneme APK
-          files: Bluehook-deneme.apk
+          files: |
+            Bluehook-deneme.apk
+            Bluehook-basit.apk
+            Bluehook-pro.apk
           make_latest: true
