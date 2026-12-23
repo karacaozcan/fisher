@@ -29,7 +29,8 @@ public class MainActivity extends Activity {
   public class Bridge {
     @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
     @JavascriptInterface public void share(String text, String b64, String mime, String name) { Log.i("Bluehook", "share called len=" + (b64 == null ? 0 : b64.length())); runOnUiThread(() -> doShare(text, b64, mime, name)); }
-    @JavascriptInterface public String ver() { return "1.3"; }
+    @JavascriptInterface public String ver() { return "1.4"; }
+    @JavascriptInterface public String plan() { return BuildConfig.PLAN; }
     @JavascriptInterface public void exit() { runOnUiThread(MainActivity.this::finish); }
   }
   void js(String code) { runOnUiThread(() -> w.evaluateJavascript(code, null)); }
@@ -51,7 +52,7 @@ public class MainActivity extends Activity {
       });
     } catch (Exception e) { fail("Start:" + e.getClass().getSimpleName()); }
   }
-  static final String AUTH = "app.bluehook.deneme.files";
+  String AUTH() { return getPackageName() + ".files"; }
   void doShare(String text, String b64, String mime, String name) {
     try {
       Intent i = new Intent(Intent.ACTION_SEND);
@@ -61,7 +62,7 @@ public class MainActivity extends Activity {
         String n = (name == null || name.isEmpty()) ? "bluehook.jpg" : name.replaceAll("[^A-Za-z0-9._-]", "_");
         File f = new File(d, n);
         try (FileOutputStream o = new FileOutputStream(f)) { o.write(Base64.decode(b64, Base64.DEFAULT)); }
-        Uri u = FileProvider.getUriForFile(this, AUTH, f);
+        Uri u = FileProvider.getUriForFile(this, AUTH(), f);
         i.setType(mime == null || mime.isEmpty() ? "image/jpeg" : mime);
         i.putExtra(Intent.EXTRA_STREAM, u); i.setClipData(ClipData.newRawUri("", u));
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -75,7 +76,7 @@ public class MainActivity extends Activity {
     try {
       File d = new File(getCacheDir(), "cam"); d.mkdirs();
       File f = new File(d, "cam_" + System.currentTimeMillis() + ".jpg");
-      camUri = FileProvider.getUriForFile(this, AUTH, f);
+      camUri = FileProvider.getUriForFile(this, AUTH(), f);
       Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
       i.putExtra(MediaStore.EXTRA_OUTPUT, camUri);
       i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
