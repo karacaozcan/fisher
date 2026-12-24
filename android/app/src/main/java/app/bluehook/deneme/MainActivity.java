@@ -36,7 +36,7 @@ public class MainActivity extends Activity {
   public class Bridge {
     @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
     @JavascriptInterface public void share(String text, String b64, String mime, String name) { Log.i("Bluehook", "share called len=" + (b64 == null ? 0 : b64.length())); runOnUiThread(() -> doShare(text, b64, mime, name)); }
-    @JavascriptInterface public String ver() { return "1.5"; }
+    @JavascriptInterface public String ver() { return "1.6"; }
     @JavascriptInterface public void notify(String t, String b, String tag) { runOnUiThread(() -> showNote(t, b, tag)); }
     @JavascriptInterface public void askNotify() { runOnUiThread(MainActivity.this::askNote); }
     @JavascriptInterface public String plan() { return BuildConfig.PLAN; }
