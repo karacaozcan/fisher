@@ -21,7 +21,8 @@ jobs:
           BH_KS_PASS: ${{ secrets.BH_KS_PASS }}
       - run: |
           cp app/build/outputs/apk/deneme/release/*.apk ../Bluehook-deneme.apk
-          cp app/build/outputs/apk/basit/release/*.apk ../Bluehook-basit.apk
+          cp app/build/outputs/apk/basit/release/*.apk ../Bluehook.apk
+          cp ../Bluehook.apk ../Bluehook-basit.apk
           cp app/build/outputs/apk/pro/release/*.apk ../Bluehook-pro.apk
       - uses: actions/upload-artifact@v4
         with: { name: Bluehook-deneme-apk, path: 'Bluehook-*.apk' }
@@ -31,6 +32,7 @@ jobs:
           name: Bluehook Deneme APK
           files: |
             Bluehook-deneme.apk
+            Bluehook.apk
             Bluehook-basit.apk
             Bluehook-pro.apk
           make_latest: true
