@@ -2,12 +2,12 @@ plugins { id 'com.android.application' }
 android {
   namespace 'app.bluehook.deneme'
   compileSdk 34
-  defaultConfig { applicationId 'app.bluehook.deneme'; minSdk 24; targetSdk 34; versionCode 6; versionName '1.5-deneme' }
+  defaultConfig { applicationId 'app.bluehook.deneme'; minSdk 24; targetSdk 34; versionCode 7; versionName '1.6-deneme' }
   buildFeatures { buildConfig true }
   flavorDimensions 'plan'
   productFlavors {
     deneme { dimension 'plan'; applicationId 'app.bluehook.deneme'; buildConfigField 'String', 'PLAN', '""'; manifestPlaceholders = [appLabel: 'Bluehook Deneme'] }
-    basit { dimension 'plan'; applicationId 'app.bluehook.basit'; buildConfigField 'String', 'PLAN', '"free"'; manifestPlaceholders = [appLabel: 'Bluehook Basit'] }
+    basit { dimension 'plan'; applicationId 'app.bluehook.basit'; buildConfigField 'String', 'PLAN', '"free"'; manifestPlaceholders = [appLabel: 'Bluehook'] }
     pro { dimension 'plan'; applicationId 'app.bluehook.pro'; buildConfigField 'String', 'PLAN', '"pro"'; manifestPlaceholders = [appLabel: 'Bluehook Pro'] }
   }
   signingConfigs {
