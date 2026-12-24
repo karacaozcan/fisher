@@ -8,6 +8,13 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import android.util.Log;
 import android.widget.Toast;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.graphics.BitmapFactory;
+import android.os.Build;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -29,7 +36,9 @@ public class MainActivity extends Activity {
   public class Bridge {
     @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
     @JavascriptInterface public void share(String text, String b64, String mime, String name) { Log.i("Bluehook", "share called len=" + (b64 == null ? 0 : b64.length())); runOnUiThread(() -> doShare(text, b64, mime, name)); }
-    @JavascriptInterface public String ver() { return "1.4"; }
+    @JavascriptInterface public String ver() { return "1.5"; }
+    @JavascriptInterface public void notify(String t, String b, String tag) { runOnUiThread(() -> showNote(t, b, tag)); }
+    @JavascriptInterface public void askNotify() { runOnUiThread(MainActivity.this::askNote); }
     @JavascriptInterface public String plan() { return BuildConfig.PLAN; }
     @JavascriptInterface public void exit() { runOnUiThread(MainActivity.this::finish); }
   }
@@ -51,6 +60,33 @@ public class MainActivity extends Activity {
         @Override public void onError(GetCredentialException e) { fail(e.getClass().getSimpleName()); }
       });
     } catch (Exception e) { fail("Start:" + e.getClass().getSimpleName()); }
+  }
+  static final String CH = "bh_msgs";
+  void ensureCh() {
+    if (Build.VERSION.SDK_INT >= 26) {
+      NotificationManager nm = getSystemService(NotificationManager.class);
+      if (nm.getNotificationChannel(CH) == null) { NotificationChannel c = new NotificationChannel(CH, "Mesajlar ve bildirimler", NotificationManager.IMPORTANCE_HIGH); c.setDescription("Arkadaş mesajları, arkadaşlık istekleri ve Bluehook bildirimleri"); c.enableLights(true); c.setLightColor(0xFF5E99C9); nm.createNotificationChannel(c); }
+    }
+  }
+  void askNote() {
+    if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED && !getSharedPreferences("bh", MODE_PRIVATE).getBoolean("askedNote", false)) {
+      getSharedPreferences("bh", MODE_PRIVATE).edit().putBoolean("askedNote", true).apply();
+      requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 5);
+    }
+  }
+  void showNote(String t, String b, String tag) {
+    try {
+      ensureCh();
+      if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return;
+      Intent i = new Intent(this, MainActivity.class); i.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+      PendingIntent pi = PendingIntent.getActivity(this, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+      NotificationCompat.Builder nb = new NotificationCompat.Builder(this, CH)
+        .setSmallIcon(R.drawable.ic_stat_hook).setColor(0xFF5E99C9)
+        .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.bh_note_large))
+        .setContentTitle(t).setContentText(b).setStyle(new NotificationCompat.BigTextStyle().bigText(b))
+        .setAutoCancel(true).setContentIntent(pi).setPriority(NotificationCompat.PRIORITY_HIGH).setCategory(NotificationCompat.CATEGORY_MESSAGE);
+      NotificationManagerCompat.from(this).notify(tag == null ? 1 : tag.hashCode(), nb.build());
+    } catch (Exception e) { Log.e("Bluehook", "notify failed", e); }
   }
   String AUTH() { return getPackageName() + ".files"; }
   void doShare(String text, String b64, String mime, String name) {
