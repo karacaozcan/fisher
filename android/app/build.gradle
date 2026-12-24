@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
   namespace 'app.bluehook.deneme'
   compileSdk 34
-  defaultConfig { applicationId 'app.bluehook.deneme'; minSdk 24; targetSdk 34; versionCode 5; versionName '1.4-deneme' }
+  defaultConfig { applicationId 'app.bluehook.deneme'; minSdk 24; targetSdk 34; versionCode 6; versionName '1.5-deneme' }
   buildFeatures { buildConfig true }
   flavorDimensions 'plan'
   productFlavors {
