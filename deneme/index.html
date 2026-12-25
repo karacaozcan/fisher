@@ -3356,7 +3356,7 @@ function cmSync(){for(let i=CM_POSTS.length-1;i>=0;i--)if(CM_POSTS[i].mine||CM_P
 const _renderComm78=renderComm;
 renderComm=function(){_renderComm78();const el=document.getElementById('tab-comm');if(!el)return;
   const box=document.createElement('div');
-  if(KSF.on&&KSF.loaded&&!CM_POSTS.length){box.className='card';box.style.cssText='margin-top:12px;text-align:center;padding:22px 16px';box.innerHTML='<div style="font-size:30px">🎣</div><b style="display:block;margin-top:6px">'+T('Henüz paylaşım yok')+'</b><p class="mute" style="font-size:13.5px;margin:6px 0 0">'+T('İlk avını sen paylaş; arkadaşların ve takipçilerin burada görür.')+'</p>';el.appendChild(box)}
+  if(KSF.on&&KSF.loaded&&!CM_POSTS.length){el.querySelectorAll('p.mute').forEach(q=>{if(q.textContent.trim()===T('Henüz paylaşım yok.'))q.remove()});box.className='card';box.style.cssText='margin-top:12px;text-align:center;padding:22px 16px';box.innerHTML='<div style="font-size:30px">🎣</div><b style="display:block;margin-top:6px">'+T('Henüz paylaşım yok')+'</b><p class="mute" style="font-size:13.5px;margin:6px 0 0">'+T('İlk avını sen paylaş; arkadaşların ve takipçilerin burada görür.')+'</p>';el.appendChild(box)}
 };
 
 /* yayınla */
