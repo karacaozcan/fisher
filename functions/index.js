@@ -1,4 +1,4 @@
-/* Bluehook bildirim sunucusu (v80)
+/* Bluehook bildirim sunucusu (v80, Node 22)
    - Uygulama kapalıyken telefon bildirimi (FCM, yalnız veri mesajı; APK kendi kanalında gösterir)
    - Sosyal: yeni mesaj, arkadaşlık isteği ve kabulü, yeni takipçi, gönderiye beğeni ve yorum, yorumuna cevap
    - Sert hava uyarısı (herkese): bulunduğu yer ve ~30 km içindeki meralar; bir gün önce (yerel 19:00) ve aynı gün (yerel 07:00);
