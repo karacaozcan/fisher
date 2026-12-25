@@ -1,8 +1,8 @@
-plugins { id 'com.android.application' }
+plugins { id 'com.android.application'; id 'com.google.gms.google-services' }
 android {
   namespace 'app.bluehook.deneme'
   compileSdk 34
-  defaultConfig { applicationId 'app.bluehook.deneme'; minSdk 24; targetSdk 34; versionCode 7; versionName '1.6-deneme' }
+  defaultConfig { applicationId 'app.bluehook.deneme'; minSdk 24; targetSdk 34; versionCode 8; versionName '1.7-deneme' }
   buildFeatures { buildConfig true }
   flavorDimensions 'plan'
   productFlavors {
@@ -21,6 +21,8 @@ android {
 }
 dependencies {
   implementation 'androidx.core:core:1.13.1'
+  implementation platform('com.google.firebase:firebase-bom:33.7.0')
+  implementation 'com.google.firebase:firebase-messaging'
   implementation 'androidx.credentials:credentials:1.3.0'
   implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
   implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'

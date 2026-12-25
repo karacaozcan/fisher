@@ -1,0 +1,105 @@
+{
+  "project_info": {
+    "project_number": "166179321907",
+    "project_id": "kanca-62393",
+    "storage_bucket": "kanca-62393.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:166179321907:android:b174ab3060ad23143b8b46",
+        "android_client_info": {
+          "package_name": "app.bluehook.basit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "166179321907-fhk0s09atn4a0mrba5ahp89iq6kbgjvs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpzSQ9tD0DLgUSh4Ow1SskKpk94kMSQ5g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "166179321907-fhk0s09atn4a0mrba5ahp89iq6kbgjvs.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:166179321907:android:4ac3599d4a4dd62f3b8b46",
+        "android_client_info": {
+          "package_name": "app.bluehook.deneme"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "166179321907-1j962o0i1ul200407j7p0t6dahsvguvb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.bluehook.deneme",
+            "certificate_hash": "ffe3e006646007c108a3b4a3c36328be996efe89"
+          }
+        },
+        {
+          "client_id": "166179321907-fhk0s09atn4a0mrba5ahp89iq6kbgjvs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpzSQ9tD0DLgUSh4Ow1SskKpk94kMSQ5g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "166179321907-fhk0s09atn4a0mrba5ahp89iq6kbgjvs.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:166179321907:android:a777ca5d8bf001653b8b46",
+        "android_client_info": {
+          "package_name": "app.bluehook.pro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "166179321907-fhk0s09atn4a0mrba5ahp89iq6kbgjvs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpzSQ9tD0DLgUSh4Ow1SskKpk94kMSQ5g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "166179321907-fhk0s09atn4a0mrba5ahp89iq6kbgjvs.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
