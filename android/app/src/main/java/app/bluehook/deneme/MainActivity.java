@@ -36,7 +36,8 @@ public class MainActivity extends Activity {
   public class Bridge {
     @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
     @JavascriptInterface public void share(String text, String b64, String mime, String name) { Log.i("Bluehook", "share called len=" + (b64 == null ? 0 : b64.length())); runOnUiThread(() -> doShare(text, b64, mime, name)); }
-    @JavascriptInterface public String ver() { return "1.6"; }
+    @JavascriptInterface public String ver() { return "1.7"; }
+    @JavascriptInterface public String fcmToken() { return getSharedPreferences("bh", MODE_PRIVATE).getString("fcm", ""); }
     @JavascriptInterface public void notify(String t, String b, String tag) { runOnUiThread(() -> showNote(t, b, tag)); }
     @JavascriptInterface public void askNotify() { runOnUiThread(MainActivity.this::askNote); }
     @JavascriptInterface public String plan() { return BuildConfig.PLAN; }
@@ -135,14 +136,6 @@ public class MainActivity extends Activity {
     s.setSupportMultipleWindows(false);
     CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
     w.addJavascriptInterface(new Bridge(), "BluehookAndroid");
-    w.setWebViewClient(new WebViewClient() {
-      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-        Uri u = r.getUrl(); String h = u.getHost() == null ? "" : u.getHost();
-        if (h.equals("karacaozcan.github.io") || h.endsWith("firebaseapp.com") || h.endsWith("google.com") && u.getPath() != null && u.getPath().startsWith("/o/oauth2")) return false;
-        try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) {}
-        return true;
-      }
-    });
     w.setWebChromeClient(new WebChromeClient() {
       @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) { cb.invoke(origin, true, false); return; }
@@ -163,6 +156,13 @@ public class MainActivity extends Activity {
       }
     });
     setContentView(w);
+    BhMsgService.channels(this);
+    try { com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken().addOnSuccessListener(t -> { getSharedPreferences("bh", MODE_PRIVATE).edit().putString("fcm", t).apply(); js("window.__bhFcm&&window.__bhFcm(" + JSONObject.quote(t) + ")"); }); } catch (Exception e) { Log.e("Bluehook", "fcm", e); }
+    pendingGo = getIntent() == null ? null : getIntent().getStringExtra("go");
+    w.setWebViewClient(new WebViewClient() {
+      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return MainActivity.this.override(r.getUrl()); }
+      @Override public void onPageFinished(WebView v, String u) { if (pendingGo != null) { String g = pendingGo; pendingGo = null; v.postDelayed(() -> js("window.bhGo&&window.bhGo(" + JSONObject.quote(g) + ")"), 1500); } }
+    });
     if (b != null) w.restoreState(b); else w.loadUrl(HOME);
   }
   @Override public void onRequestPermissionsResult(int c, String[] p, int[] g) {
@@ -173,6 +173,14 @@ public class MainActivity extends Activity {
     if (c == 2 && fileCb != null) { fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); fileCb = null; }
     if (c == 4 && fileCb != null) { fileCb.onReceiveValue(r == RESULT_OK && camUri != null ? new Uri[]{camUri} : null); fileCb = null; }
   }
+  String pendingGo;
+  boolean override(Uri u) {
+    String h = u.getHost() == null ? "" : u.getHost();
+    if (h.equals("karacaozcan.github.io") || h.endsWith("firebaseapp.com") || h.endsWith("google.com") && u.getPath() != null && u.getPath().startsWith("/o/oauth2")) return false;
+    try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) {}
+    return true;
+  }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); String g = i.getStringExtra("go"); if (g != null) js("window.bhGo&&window.bhGo(" + JSONObject.quote(g) + ")"); }
   @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); w.saveState(o); }
   @Override public void onBackPressed() {
     if (w.canGoBack()) { w.goBack(); return; }
