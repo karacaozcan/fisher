@@ -10,7 +10,7 @@ const admin = require('firebase-admin');
 
 admin.initializeApp();
 const db = admin.firestore();
-const REGION = process.env.BH_REGION || 'europe-west1';
+const REGION = process.env.BH_REGION || 'europe-west3';
 setGlobalOptions({ region: REGION, maxInstances: 5, memory: '256MiB' });
 
 /* ---------- metinler ---------- */
