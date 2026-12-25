@@ -1,0 +1,250 @@
+/* Bluehook bildirim sunucusu (v80)
+   - Uygulama kapalıyken telefon bildirimi (FCM, yalnız veri mesajı; APK kendi kanalında gösterir)
+   - Sosyal: yeni mesaj, arkadaşlık isteği ve kabulü, yeni takipçi, gönderiye beğeni ve yorum, yorumuna cevap
+   - Sert hava uyarısı (herkese): bulunduğu yer ve ~30 km içindeki meralar; bir gün önce (yerel 19:00) ve aynı gün (yerel 07:00);
+     birden fazla gün sürecekse süresi yazılır. Keşfet'e/topluluğa hiçbir şey yazılmaz. */
+const { onDocumentCreated, onDocumentUpdated } = require('firebase-functions/v2/firestore');
+const { onSchedule } = require('firebase-functions/v2/scheduler');
+const { setGlobalOptions } = require('firebase-functions/v2');
+const admin = require('firebase-admin');
+
+admin.initializeApp();
+const db = admin.firestore();
+const REGION = process.env.BH_REGION || 'europe-west1';
+setGlobalOptions({ region: REGION, maxInstances: 5, memory: '256MiB' });
+
+/* ---------- metinler ---------- */
+const TX = {
+  tr: {
+    fr: 'Arkadaşlık isteği', frB: n => n + ' seni arkadaş olarak eklemek istiyor',
+    fa: 'Arkadaşlık kabul edildi', faB: n => n + ' arkadaşlık isteğini kabul etti',
+    fo: 'Yeni takipçi', foB: n => n + ' seni takip etmeye başladı',
+    lk: 'Gönderin beğenildi', lkB: n => n + ' gönderini beğendi',
+    cm: 'Gönderine yorum', cmB: (n, x) => n + ': ' + x,
+    rp: 'Yorumuna cevap', rpB: (n, x) => n + ': ' + x,
+    mera: 'Mera paylaştı', photo: 'Fotoğraf gönderdi', someone: 'Bir kullanıcı',
+    wx: 'Sert hava uyarısı', today: 'Bugün', tomorrow: 'Yarın',
+    here: 'bulunduğun bölgede', atMera: m => m + ' merasında',
+    expect: (w, where, what) => w + ' ' + where + ' ' + what + ' bekleniyor',
+    cont: (where, what) => where + ' ' + what + ' bugün de sürüyor',
+    wind: 'rüzgâr', gust: 'hamleler', thunder: 'gök gürültülü sağanak',
+    lasts: (n, a, b) => n + ' gün sürecek (' + a + '–' + b + ')', atLeast: (n, a) => 'en az ' + n + ' gün sürecek (' + a + '’dan itibaren)',
+    until: d => d + ' gününe kadar sürecek',
+    care: 'Denize ve göle çıkmadan önce dikkatli ol.',
+    days: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
+    lv: ['sakin', 'esinti', 'hafif rüzgâr', 'tatlı rüzgâr', 'orta şiddette rüzgâr', 'sert rüzgâr', 'kuvvetli rüzgâr', 'fırtınamsı rüzgâr', 'fırtına', 'kuvvetli fırtına', 'tam fırtına', 'şiddetli fırtına', 'kasırga'],
+    bf: ' bofor'
+  },
+  en: {
+    fr: 'Friend request', frB: n => n + ' wants to add you as a friend',
+    fa: 'Friend request accepted', faB: n => n + ' accepted your friend request',
+    fo: 'New follower', foB: n => n + ' started following you',
+    lk: 'Your post was liked', lkB: n => n + ' liked your post',
+    cm: 'New comment', cmB: (n, x) => n + ': ' + x,
+    rp: 'Reply to your comment', rpB: (n, x) => n + ': ' + x,
+    mera: 'Shared a spot', photo: 'Sent a photo', someone: 'Someone',
+    wx: 'Severe weather warning', today: 'Today', tomorrow: 'Tomorrow',
+    here: 'in your area', atMera: m => 'at ' + m,
+    expect: (w, where, what) => w + ' ' + what + ' expected ' + where,
+    cont: (where, what) => what + ' continues today ' + where,
+    wind: 'wind', gust: 'gusts', thunder: 'thunderstorms',
+    lasts: (n, a, b) => 'lasting ' + n + ' days (' + a + '–' + b + ')', atLeast: (n, a) => 'lasting at least ' + n + ' days (from ' + a + ')',
+    until: d => 'lasting until ' + d,
+    care: 'Take care before going out on the water.',
+    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    lv: ['calm', 'light air', 'light breeze', 'gentle breeze', 'moderate breeze', 'fresh breeze', 'strong breeze', 'near gale', 'gale', 'strong gale', 'storm', 'violent storm', 'hurricane'],
+    bf: ' Bft'
+  }
+};
+const L = lang => TX[lang === 'en' ? 'en' : 'tr'];
+const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+
+/* ---------- yardımcılar ---------- */
+async function tokenOf(uid) {
+  if (!uid) return null;
+  const d = await db.doc('tokens/' + uid).get();
+  return d.exists && d.data().t ? d.data() : null;
+}
+async function blocked(a, b) {
+  if (!a || !b) return false;
+  const [x, y] = await Promise.all([db.doc('blocks/' + a + '_' + b).get(), db.doc('blocks/' + b + '_' + a).get()]);
+  return x.exists || y.exists;
+}
+async function nameOf(uid) {
+  try { const d = await db.doc('pub/' + uid).get(); if (d.exists) { const p = d.data(); return p.uname || p.name || ''; } } catch (e) {}
+  return '';
+}
+/* data-only mesaj: APK (FirebaseMessagingService) bildirimi kendi simgesi ve kanalıyla gösterir */
+async function push(uid, title, body, tag, go) {
+  const tk = await tokenOf(uid);
+  if (!tk) return false;
+  try {
+    await admin.messaging().send({
+      token: tk.t,
+      data: { t: cut(title, 80), b: cut(body, 240), tag: String(tag || 'bh').slice(0, 60), go: String(go || '') },
+      android: { priority: 'high', ttl: 24 * 3600 * 1000 }
+    });
+    return true;
+  } catch (e) {
+    const c = e && (e.code || (e.errorInfo && e.errorInfo.code)) || '';
+    if (/registration-token-not-registered|invalid-registration-token|invalid-argument/.test(c)) {
+      try { await db.doc('tokens/' + uid).update({ t: admin.firestore.FieldValue.delete() }); } catch (x) {}
+    }
+    console.warn('push', uid, c);
+    return false;
+  }
+}
+async function social(to, from, title, body, tag, go) {
+  if (!to || to === from) return;
+  if (await blocked(to, from)) return;
+  await push(to, title, body, tag, go);
+}
+
+/* ---------- sosyal tetikleyiciler ---------- */
+exports.onMsg = onDocumentCreated('msgs/{id}', async ev => {
+  const m = ev.data && ev.data.data(); if (!m) return;
+  const tk = await tokenOf(m.t); const T = L(tk && tk.lang);
+  const who = m.nm || await nameOf(m.f) || T.someone;
+  const body = m.k ? T.mera + (m.x ? ' · ' + m.x : '') : m.p ? T.photo : m.x;
+  await social(m.t, m.f, who, body, 'msg' + m.f, 'msg:' + m.f);
+});
+
+exports.onFreqNew = onDocumentCreated('freq/{id}', async ev => {
+  const r = ev.data && ev.data.data(); if (!r || r.st !== 'p') return;
+  const tk = await tokenOf(r.t); const T = L(tk && tk.lang);
+  await social(r.t, r.f, T.fr, T.frB(r.fn || r.fu || T.someone), 'fr' + ev.params.id, 'fr');
+});
+
+exports.onFreqAcc = onDocumentUpdated('freq/{id}', async ev => {
+  const a = ev.data.before.data(), b = ev.data.after.data();
+  if (!a || !b || a.st === 'a' || b.st !== 'a') return;
+  const tk = await tokenOf(b.f); const T = L(tk && tk.lang);
+  await social(b.f, b.t, T.fa, T.faB(b.tn || b.tu || T.someone), 'fa' + ev.params.id, 'fr');
+});
+
+exports.onFollow = onDocumentCreated('follows/{id}', async ev => {
+  const r = ev.data && ev.data.data(); if (!r) return;
+  const tk = await tokenOf(r.t); const T = L(tk && tk.lang);
+  await social(r.t, r.f, T.fo, T.foB(r.fn || r.fu || T.someone), 'fo' + r.f, 'fol');
+});
+
+async function onLike(col, pid, liker) {
+  const p = await db.doc(col + '/' + pid).get(); if (!p.exists) return;
+  const owner = p.data().uid; if (!owner || owner === liker) return;
+  const tk = await tokenOf(owner); const T = L(tk && tk.lang);
+  await social(owner, liker, T.lk, T.lkB(await nameOf(liker) || T.someone), 'lk' + pid, 'post:' + pid);
+}
+exports.onLikeP = onDocumentCreated('posts/{pid}/likes/{uid}', ev => onLike('posts', ev.params.pid, ev.params.uid));
+exports.onLikeF = onDocumentCreated('fposts/{pid}/likes/{uid}', ev => onLike('fposts', ev.params.pid, ev.params.uid));
+
+async function onCmt(col, pid, cid, c) {
+  if (!c) return;
+  const p = await db.doc(col + '/' + pid).get(); if (!p.exists) return;
+  const owner = p.data().uid, who = c.u || await nameOf(c.uid);
+  const sent = new Set([c.uid]);
+  if (owner && owner !== c.uid) {
+    const tk = await tokenOf(owner); const T = L(tk && tk.lang);
+    await social(owner, c.uid, T.cm, T.cmB(who || T.someone, cut(c.x, 140)), 'cm' + pid, 'post:' + pid);
+    sent.add(owner);
+  }
+  /* yorumuna cevap: bu gönderiye daha önce yorum yazmış herkese (sahibi ve yazan hariç, en çok 20 kişi) */
+  const prev = await db.collection(col + '/' + pid + '/cmts').orderBy('ts', 'desc').limit(60).get();
+  const to = [];
+  prev.forEach(d => { const u = d.data().uid; if (d.id !== cid && u && !sent.has(u) && !to.includes(u)) to.push(u); });
+  for (const u of to.slice(0, 20)) {
+    const tk = await tokenOf(u); const T = L(tk && tk.lang);
+    await social(u, c.uid, T.rp, T.rpB(who || T.someone, cut(c.x, 140)), 'rp' + pid, 'post:' + pid);
+  }
+}
+exports.onCmtP = onDocumentCreated('posts/{pid}/cmts/{cid}', ev => onCmt('posts', ev.params.pid, ev.params.cid, ev.data && ev.data.data()));
+exports.onCmtF = onDocumentCreated('fposts/{pid}/cmts/{cid}', ev => onCmt('fposts', ev.params.pid, ev.params.cid, ev.data && ev.data.data()));
+
+/* ---------- sert hava uyarısı ---------- */
+/* Uygulamadaki bofor tablosuyla aynı eşikler (const BF). Kuvvetli rüzgâr = 39 km/s ve üstü, fırtına = 62 km/s ve üstü. */
+const BF = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118];
+const bft = k => { let b = 0; while (b < 12 && k >= BF[b]) b++; return b; };
+const sevDay = d => d && ((d.ws != null && d.ws >= 39) || (d.wg != null && d.wg >= 62) || (d.wc != null && d.wc >= 95));
+exports.sevDay = sevDay;
+
+function fmtW(k, u, T) {
+  if (u === 'kn') return Math.round(k / 1.852) + ' kn';
+  if (u === 'ms') return (Math.round(k / 3.6 * 10) / 10).toString().replace('.', ',') + ' m/s';
+  if (u === 'bf') return bft(k) + T.bf;
+  return Math.round(k) + (T === TX.en ? ' km/h' : ' km/s');
+}
+
+/* days: [{date:'YYYY-MM-DD', ws, wg, wc}] yerel günler, 0 = bugün. kind: 'same' | 'pre'. Gönderilecek metni ya da null döner. */
+function wxText(days, kind, place, lang, unit, cont) {
+  const T = L(lang);
+  const start = kind === 'same' ? 0 : 1;
+  if (!sevDay(days[start])) return null;
+  if (kind === 'pre' && sevDay(days[0])) return null; /* olay zaten bugün başladı: sabah bildirildi */
+  let n = 0; while (start + n < days.length && sevDay(days[start + n])) n++;
+  const ev = days.slice(start, start + n);
+  const ws = Math.max(...ev.map(d => d.ws || 0)), wg = Math.max(...ev.map(d => d.wg || 0)), th = ev.some(d => d.wc >= 95);
+  const lvl = T.lv[Math.max(6, bft(ws))];
+  const what = th && bft(ws) < 6 ? T.thunder : lvl + (th ? ' + ' + T.thunder : '');
+  const where = place ? T.atMera(place) : T.here;
+  const dn = s => T.days[new Date(s + 'T12:00:00Z').getUTCDay()];
+  let head;
+  if (kind === 'same' && cont) head = T.cont(where, what);
+  else head = T.expect(kind === 'same' ? T.today : T.tomorrow, where, what);
+  head = head.charAt(0).toUpperCase() + head.slice(1);
+  let body = head + ': ' + T.wind + ' ' + fmtW(ws, unit, T) + (wg ? ', ' + T.gust + ' ' + fmtW(wg, unit, T) : '') + '.';
+  if (n >= 2) {
+    const open = start + n >= days.length;
+    const ls = open ? T.atLeast(n, dn(ev[0].date)) : T.lasts(n, dn(ev[0].date), dn(ev[n - 1].date));
+    body += ' ' + ls.charAt(0).toUpperCase() + ls.slice(1) + '.';
+  }
+  body += ' ' + T.care;
+  return { title: T.wx, body, key: days[start].date + '_' + kind };
+}
+exports.wxText = wxText;
+
+async function forecast(points) {
+  const lat = points.map(p => p.lat.toFixed(3)).join(','), lon = points.map(p => p.lon.toFixed(3)).join(',');
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+    '&daily=wind_speed_10m_max,wind_gusts_10m_max,weather_code&forecast_days=4&timezone=auto&wind_speed_unit=kmh';
+  const r = await fetch(url); if (!r.ok) throw new Error('open-meteo ' + r.status);
+  let j = await r.json(); if (!Array.isArray(j)) j = [j];
+  return j.map(x => (x.daily && x.daily.time || []).map((t, i) => ({ date: t, ws: x.daily.wind_speed_10m_max[i], wg: x.daily.wind_gusts_10m_max[i], wc: x.daily.weather_code[i] })));
+}
+
+const km = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r;
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+exports.km = km;
+
+const yd = s => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+async function wxUser(doc, kind) {
+  const u = doc.data();
+  if (!u.t || typeof u.lat !== 'number' || typeof u.lon !== 'number') return;
+  const me = { n: '', lat: u.lat, lon: u.lon };
+  const pts = [me];
+  (Array.isArray(u.mr) ? u.mr : []).forEach(m => {
+    if (m && typeof m.lat === 'number' && typeof m.lon === 'number' && km(me, m) <= 30 && pts.every(p => km(p, m) > 8)) pts.push({ n: cut(m.n, 40), lat: m.lat, lon: m.lon });
+  });
+  const F = await forecast(pts.slice(0, 6));
+  let best = null;
+  F.forEach((days, i) => {
+    const x = wxText(days, kind, pts[i].n, u.lang, u.wu, Object.keys(u.wxs || {}).some(k => k.startsWith(yd(days[0].date))));
+    if (!x) return;
+    const s = Math.max(...days.slice(kind === 'same' ? 0 : 1, 3).map(d => d.ws || 0));
+    if (!best || s > best.s + 5 || (i === 0 && s >= best.s - 5)) best = { ...x, s };
+  });
+  if (!best) return;
+  const sent = u.wxs || {};
+  if (sent[best.key]) return;
+  if (await push(doc.id, best.title, best.body, 'wx' + best.key, 'wx')) {
+    const keep = {}; Object.keys(sent).sort().slice(-6).forEach(k => keep[k] = sent[k]); keep[best.key] = Date.now();
+    await doc.ref.update({ wxs: keep });
+  }
+}
+
+/* Her saat başı: yerel saati 07 olanlara "bugün", 19 olanlara "yarın" kontrolü. u7 / u19 = o yerel saatin UTC karşılığı (uygulama yazar). */
+exports.wxAlerts = onSchedule({ schedule: '3 * * * *', timeZone: 'Etc/UTC', timeoutSeconds: 540 }, async () => {
+  const h = new Date().getUTCHours();
+  for (const [field, kind] of [['u7', 'same'], ['u19', 'pre']]) {
+    const qs = await db.collection('tokens').where(field, '==', h).get();
+    for (const d of qs.docs) { try { await wxUser(d, kind); } catch (e) { console.warn('wx', d.id, e.message); } }
+  }
+});
