@@ -1,9 +1,10 @@
 /* Bluehook bildirim sunucusu (v80, Node 22)
    - Uygulama kapalıyken telefon bildirimi (FCM, yalnız veri mesajı; APK kendi kanalında gösterir)
    - Sosyal: yeni mesaj, arkadaşlık isteği ve kabulü, yeni takipçi, gönderiye beğeni ve yorum, yorumuna cevap
+   - Hikayeler: beğeni, yanıt (Mesajlar'a düşer), 24 saat sonunda silme
    - Sert hava uyarısı (herkese): bulunduğu yer ve ~30 km içindeki meralar; bir gün önce (yerel 19:00) ve aynı gün (yerel 07:00);
      birden fazla gün sürecekse süresi yazılır. Keşfet'e/topluluğa hiçbir şey yazılmaz. */
-const { onDocumentCreated, onDocumentUpdated } = require('firebase-functions/v2/firestore');
+const { onDocumentCreated, onDocumentUpdated, onDocumentDeleted } = require('firebase-functions/v2/firestore');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { setGlobalOptions } = require('firebase-functions/v2');
 const admin = require('firebase-admin');
@@ -22,6 +23,7 @@ const TX = {
     lk: 'Gönderin beğenildi', lkB: n => n + ' gönderini beğendi',
     cm: 'Gönderine yorum', cmB: (n, x) => n + ': ' + x,
     rp: 'Yorumuna cevap', rpB: (n, x) => n + ' yorumuna cevap verdi' + (x ? ': ' + x : ''),
+    sl: 'Hikayen beğenildi', slB: n => n + ' hikayeni beğendi', srB: x => 'hikayene yanıt verdi: ' + x,
     mera: 'Mera paylaştı', photo: 'Fotoğraf gönderdi', someone: 'Bir kullanıcı',
     wx: 'Sert hava uyarısı', today: 'Bugün', tomorrow: 'Yarın',
     here: 'bulunduğun bölgede', atMera: m => m + ' merasında',
@@ -42,6 +44,7 @@ const TX = {
     lk: 'Your post was liked', lkB: n => n + ' liked your post',
     cm: 'New comment', cmB: (n, x) => n + ': ' + x,
     rp: 'Reply to your comment', rpB: (n, x) => n + ' replied to your comment' + (x ? ': ' + x : ''),
+    sl: 'Your story was liked', slB: n => n + ' liked your story', srB: x => 'replied to your story: ' + x,
     mera: 'Shared a spot', photo: 'Sent a photo', someone: 'Someone',
     wx: 'Severe weather warning', today: 'Today', tomorrow: 'Tomorrow',
     here: 'in your area', atMera: m => 'at ' + m,
@@ -102,10 +105,10 @@ async function social(to, from, title, body, tag, go) {
 
 /* ---------- sosyal tetikleyiciler ---------- */
 exports.onMsg = onDocumentCreated('msgs/{id}', async ev => {
-  const m = ev.data && ev.data.data(); if (!m) return;
+  const m = ev.data && ev.data.data(); if (!m || m.q) return; /* q: hikaye sahibi bildirimi kapatmış */
   const tk = await tokenOf(m.t); const T = L(tk && tk.lang);
   const who = m.nm || await nameOf(m.f) || T.someone;
-  const body = m.k ? T.mera + (m.x ? ' · ' + m.x : '') : m.p ? T.photo : m.x;
+  const body = m.k === 'st' ? T.srB(m.x) : m.k ? T.mera + (m.x ? ' · ' + m.x : '') : m.p ? T.photo : m.x;
   await social(m.t, m.f, who, body, 'msg' + m.f, 'msg:' + m.f);
 });
 
@@ -172,6 +175,50 @@ async function onCmt(col, pid, cid, c) {
 }
 exports.onCmtP = onDocumentCreated('posts/{pid}/cmts/{cid}', ev => onCmt('posts', ev.params.pid, ev.params.cid, ev.data && ev.data.data()));
 exports.onCmtF = onDocumentCreated('fposts/{pid}/cmts/{cid}', ev => onCmt('fposts', ev.params.pid, ev.params.cid, ev.data && ev.data.data()));
+
+/* ---------- hikayeler ----------
+   stories/{sid}: {uid, u, ts, ex (24 saat sonra), fr, rd: [görebilenler], rp: yanıt açık, nt: bildirim açık, ph: foto}
+   v/{uid} görenler, l/{uid} beğenenler, r/{id} yanıtlar. Fotoğraf: stories/{uid}/{sid}.jpg */
+const BUCKET = 'kanca-62393.firebasestorage.app';
+
+exports.onStLike = onDocumentCreated('stories/{sid}/l/{uid}', async ev => {
+  const { sid, uid } = ev.params, d = await db.doc('stories/' + sid).get(); if (!d.exists) return;
+  const s = d.data(); if (s.nt === false) return;
+  const tk = await tokenOf(s.uid); const T = L(tk && tk.lang);
+  await social(s.uid, uid, T.sl, T.slB(await nameOf(uid) || T.someone), 'sl' + sid + uid, 'st');
+});
+
+/* yanıt: hikaye sahibinin Mesajlar'ına düşer; telefon bildirimini onMsg gönderir */
+exports.onStReply = onDocumentCreated('stories/{sid}/r/{rid}', async ev => {
+  const { sid, rid } = ev.params, r = ev.data && ev.data.data(); if (!r) return;
+  const d = await db.doc('stories/' + sid).get(), s = d.exists ? d.data() : null;
+  const x = String(r.x || '').trim().slice(0, 1000), f = r.uid, t = s && s.uid;
+  const ok = s && x && f && f !== t && s.rp !== false && s.ex.toMillis() > Date.now() && (s.rd || []).includes(f) && !(await blocked(f, t));
+  if (ok) {
+    const [a, b] = await Promise.all([f, t].map(async u => { const p = await db.doc('pub/' + u).get(); return p.exists ? p.data() : {}; }));
+    const m = { f, t, p: f < t ? f + '_' + t : t + '_' + f, k: 'st', x, sid, si: s.ph || '', ts: r.ts || admin.firestore.FieldValue.serverTimestamp(),
+      fn: a.name || '', fu: a.uname || '', tn: b.name || '', tu: b.uname || '' };
+    if (s.nt === false) m.q = true;
+    await db.doc('msgs/st_' + rid).set(m); /* sabit ad: olay iki kez gelse de tek mesaj */
+  }
+  await ev.data.ref.delete();
+});
+
+/* hikaye silinince (elle ya da süresi dolunca) alt kayıtları ve fotoğrafı da silinir */
+exports.onStDel = onDocumentDeleted({ document: 'stories/{sid}', retry: true }, async ev => {
+  const s = ev.data && ev.data.data();
+  await db.recursiveDelete(db.doc('stories/' + ev.params.sid));
+  if (s && s.uid) await admin.storage().bucket(BUCKET).file('stories/' + s.uid + '/' + ev.params.sid + '.jpg').delete({ ignoreNotFound: true });
+});
+
+/* saatte bir: süresi dolan hikayeler */
+exports.stClean = onSchedule({ schedule: '17 * * * *', timeZone: 'Etc/UTC', timeoutSeconds: 300 }, async () => {
+  for (let i = 0; i < 20; i++) {
+    const q = await db.collection('stories').where('ex', '<=', new Date()).limit(400).get();
+    if (!q.docs.length) return;
+    const b = db.batch(); q.docs.forEach(d => b.delete(d.ref)); await b.commit();
+  }
+});
 
 /* ---------- sert hava uyarısı ---------- */
 /* Uygulamadaki bofor tablosuyla aynı eşikler (const BF). Kuvvetli rüzgâr = 39 km/s ve üstü, fırtına = 62 km/s ve üstü. */

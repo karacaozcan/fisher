@@ -1,0 +1,6 @@
+    // --- Hikayeler (v86) --- Storage > Kurallar: mevcut kuralların içine, son iki "}" işaretinden önce EKLENİR. Mevcut kurallar silinmez.
+    match /stories/{uid}/{file} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true
+        && request.resource.size < 2 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+    }
