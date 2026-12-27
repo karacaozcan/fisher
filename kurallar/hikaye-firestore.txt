@@ -1,0 +1,38 @@
+    // --- Hikayeler (v86) --- Firestore > Kurallar: mevcut kuralların içine, son iki "}" işaretinden önce EKLENİR. Mevcut kurallar silinmez.
+    match /stories/{sid} {
+      function me() { return request.auth.uid; }
+      function st() { return get(/databases/$(database)/documents/stories/$(sid)).data; }
+      function viewer() { return request.auth != null && me() in st().rd && st().ex > request.time; }
+      function setOk(d) { return d.fr is bool && d.rp is bool && d.nt is bool && d.rd is list && d.rd.size() <= 1000; }
+      function who(d) { return d.keys().hasOnly(['n', 'u', 'ts']) && d.n is string && d.n.size() <= 60 && d.u is string && d.u.size() <= 20 && d.ts == request.time; }
+
+      allow read: if request.auth != null && (resource.data.uid == me() || me() in resource.data.rd);
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['uid', 'u', 'ts', 'ex', 'fr', 'rd', 'rp', 'nt', 'ph'])
+        && request.resource.data.uid == me() && request.resource.data.ts == request.time
+        && request.resource.data.u is string && request.resource.data.u.size() <= 20
+        && request.resource.data.ex is timestamp && request.resource.data.ex > request.time
+        && request.resource.data.ex <= request.time + duration.value(25, 'h')
+        && request.resource.data.ph is string && request.resource.data.ph.size() <= 1000
+        && setOk(request.resource.data);
+      allow update: if request.auth != null && resource.data.uid == me()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fr', 'rd', 'rp', 'nt'])
+        && setOk(request.resource.data);
+      allow delete: if request.auth != null && resource.data.uid == me();
+
+      match /v/{u} {
+        allow read: if request.auth != null && st().uid == me();
+        allow create, update: if viewer() && u == me() && who(request.resource.data);
+      }
+      match /l/{u} {
+        allow read: if request.auth != null && st().uid == me();
+        allow create, update: if viewer() && u == me() && who(request.resource.data);
+        allow delete: if request.auth != null && u == me();
+      }
+      match /r/{rid} {
+        allow create: if viewer() && st().rp == true && request.resource.data.uid == me()
+          && request.resource.data.keys().hasOnly(['uid', 'x', 'ts'])
+          && request.resource.data.x is string && request.resource.data.x.size() > 0 && request.resource.data.x.size() <= 1000
+          && request.resource.data.ts == request.time;
+      }
+    }
