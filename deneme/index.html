@@ -1546,7 +1546,7 @@ function renderToday(){
   const el=$('#tab-today'),now=new Date();
   const PINS='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2" aria-hidden="true" style="flex:none"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
   const nm=String(S.name||''),ci=nm.indexOf(','),nmH=ci>0?'<b>'+esc(nm.slice(0,ci))+'</b><span class="mute" style="font-weight:400">'+esc(nm.slice(ci))+'</span>':'<b>'+esc(nm)+'</b>';
-  const head='<div class="row" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1"><h1 style="font-size:18px;display:flex;align-items:center;gap:6px;margin:0;font-weight:500">'+PINS+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+nmH+'</span></h1><div style="display:flex;align-items:center;gap:8px;margin-top:3px"><div class="mute" id="clock" style="font-size:13px">'+nowTxt()+'</div><span class="vtag">v84</span></div></div><div style="display:flex;gap:6px;flex:none"><button type="button" class="btn tib" data-bell aria-label="Bildirimler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="bdg" hidden></span></button><button type="button" class="btn tib" data-msg aria-label="Mesajlar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="bdg" hidden></span></button><button class="btn tib" id="setTop" aria-label="Ayarlar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>';
+  const head='<div class="row" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1"><h1 style="font-size:18px;display:flex;align-items:center;gap:6px;margin:0;font-weight:500">'+PINS+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+nmH+'</span></h1><div style="display:flex;align-items:center;gap:8px;margin-top:3px"><div class="mute" id="clock" style="font-size:13px">'+nowTxt()+'</div><span class="vtag">v85</span></div></div><div style="display:flex;gap:6px;flex:none"><button type="button" class="btn tib" data-bell aria-label="Bildirimler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="bdg" hidden></span></button><button type="button" class="btn tib" data-msg aria-label="Mesajlar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="bdg" hidden></span></button><button class="btn tib" id="setTop" aria-label="Ayarlar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>';
   if(S.loading&&!S.data){el.innerHTML=head+'<div class="load"><div class="spin"></div>Hava ve deniz verileri yükleniyor…</div>';bindTop();return}
   if(!S.data){el.innerHTML=head+'<div class="note">'+esc(S.err||'Veri alınamadı.')+' İnternet bağlantını kontrol edip yeniden dene.</div><button class="btn pri" id="retry" style="width:100%;margin-top:12px">Yeniden dene</button>';bindTop();$('#retry').onclick=()=>loadMain();return}
   const D=S.data,cur=hourScore(new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()),D,S.lat,S.lon),s=solunar(now,S.lat,S.lon);
@@ -3019,7 +3019,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(t.id==='lfFb'){lfSheet();return}const F=lfF(),g=t.dataset.lfx,v=t.dataset.lfv;if(g==='dt'){F.dt='all';F.d1='';F.d2=''}else F[g]=F[g].filter(x=>x!==v);const y=window.scrollY;renderLog();window.scrollTo(0,y)});
 
 /* ---------- yeni sürüm uyarısı ---------- */
-var BH_V=84;
+var BH_V=85;
 async function bhVerCheck(){try{const r=await fetch('sw.js?vc='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/bit-deneme-v(\d+)/);if(!m)return;const v=+m[1];
   let b=document.getElementById('bhUpd');if(v>BH_V){if(b)return;b=document.createElement('button');b.type='button';b.id='bhUpd';b.innerHTML='<span>✨ '+T('Yeni sürüm var')+'</span><b>'+T('Güncelle')+'</b>';document.body.appendChild(b);
     b.onclick=async()=>{b.disabled=true;b.innerHTML='<span>'+T('Güncelleniyor…')+'</span>';try{const g=await navigator.serviceWorker?.getRegistration();if(g)await g.update()}catch(e){}try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('bit-deneme-v')).map(k=>caches.delete(k)))}catch(e){}location.reload()}}
@@ -3234,8 +3234,14 @@ function cmCList(p){const k=cmKey(p),n=Math.max(0,+p.cm||0),out=[];let h=0;for(c
   for(let i=0;i<n;i++)out.push({u:CM_SU[(h+i*3)%CM_SU.length],x:CM_SEED[(h+i*5)%CM_SEED.length],ago:((p.h||1)*(n-i)/(n+1))});
   (store.get('bit_cmts',{})[k]||[]).forEach(c=>out.push({u:c.u,x:c.x,ts:c.ts,me:1}));return out}
 function cmCBtn(p){const k=cmKey(p),n=cmCList(p).length;return '<button type="button" class="cmCb" data-cmc="'+esc(k)+'" aria-expanded="'+CMO.has(k)+'">💬 '+n+(n?'':'')+'</button>'}
+/* v85 · yoruma yanıt: "@kullanıcıadı ..." ile başlayan yorum, o kişinin yorumunun altında girintili görünür (Instagram gibi) */
+function cmThread(L){const G=[],last={};L.forEach(c=>{const x=String(c.x||''),lx=x.toLowerCase();let re='',g=-1;
+    if(x[0]==='@')Object.keys(last).forEach(a=>{const la=a.toLowerCase();if(a.length>re.length&&(lx==='@'+la||lx.startsWith('@'+la+' ')))re=a});
+    const o=Object.assign({},c,{_re:''});if(re){o._re=x.slice(1,1+re.length);g=last[re];G[g].r.push(o)}else{g=G.length;G.push({c:o,r:[]})}
+    if(c.u)last[c.u]=g});
+  return G.flatMap(x=>[x.c].concat(x.r))}
 function cmCBox(p){const k=cmKey(p);if(!CMO.has(k))return '<div class="cmBx" data-cmbx="'+esc(k)+'" hidden></div>';const L=cmCList(p);
-  return '<div class="cmBx" data-cmbx="'+esc(k)+'">'+(L.length?L.map(c=>'<div class="cmC"><b translate="no">'+esc(c.u)+'</b> '+emTxt(c.x)+'<span class="cmT">'+(c.ts?cmAgo((Date.now()-c.ts)/36e5):cmAgo(c.ago))+'</span>'+(p.fs&&c.id&&FR.uid&&(c.uid===FR.uid||p.uid===FR.uid)?'<button type="button" class="cmDel" data-cmdel="'+esc(cmKey(p))+'|'+esc(c.id)+'">'+T('Sil')+'</button>':'')+'</div>').join(''):'<p class="mute" style="font-size:13px;margin:6px 0">'+T('İlk yorumu sen yap.')+'</p>')+
+  return '<div class="cmBx" data-cmbx="'+esc(k)+'">'+(L.length?cmThread(L).map(c=>'<div class="cmC'+(c._re?' cmR':'')+'"><b translate="no">'+esc(c.u)+'</b> '+(c._re?'<span class="cmAt" translate="no">@'+esc(c._re)+'</span> '+emTxt(c.x.slice(c._re.length+1).replace(/^\s+/,'')):emTxt(c.x))+'<span class="cmT">'+(c.ts?cmAgo((Date.now()-c.ts)/36e5):cmAgo(c.ago))+'</span>'+(p.fs&&FR.uid&&c.u&&c.uid!==FR.uid?'<button type="button" class="cmRe" data-cmre="'+esc(k)+'|'+esc(c.u)+'">'+T('Yanıtla')+'</button>':'')+(p.fs&&c.id&&FR.uid&&(c.uid===FR.uid||p.uid===FR.uid)?'<button type="button" class="cmDel" data-cmdel="'+esc(cmKey(p))+'|'+esc(c.id)+'">'+T('Sil')+'</button>':'')+'</div>').join(''):'<p class="mute" style="font-size:13px;margin:6px 0">'+T('İlk yorumu sen yap.')+'</p>')+
     '<div class="cmIr"><button type="button" class="cmEb" data-cme="'+esc(k)+'" aria-label="Emoji">🙂</button><input class="in cmIn" data-cmi="'+esc(k)+'" maxlength="300" placeholder="'+T('Sen de yorum yap…')+'" autocomplete="off"><button type="button" class="btn pri cmGo" data-cms="'+esc(k)+'">'+T('Gönder')+'</button></div><div class="cmEp" data-cmep="'+esc(k)+'" hidden>'+emPanel()+'</div></div>'}
 function cmFind(k){return CM_POSTS.find(p=>cmKey(p)===k)}
 function cmCRefresh(k,keepVal){const p=cmFind(k);if(!p)return;const box=document.querySelector('[data-cmbx="'+CSS.escape(k)+'"]');const btn=document.querySelector('[data-cmc="'+CSS.escape(k)+'"]');
@@ -3418,7 +3424,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function cmKey(p){return p.fs?'f:'+p.id:p.ts?'m'+p.ts:(p.u+'|'+p.fish+'|'+p.len)}
 function cmFind(k){return CM_POSTS.find(p=>cmKey(p)===k)}
 const _cmCList78=cmCList;
-cmCList=function(p){if(!p.fs)return _cmCList78(p);return (KSF.cm[p.id]||[]).map(c=>({u:c.u,x:c.x,ts:c.ts,me:c.uid===FR.uid}))};
+cmCList=function(p){if(!p.fs)return _cmCList78(p);return (KSF.cm[p.id]||[]).map(c=>({id:c.id,uid:c.uid,u:c.u,x:c.x,ts:c.ts,me:c.uid===FR.uid}))};
 function cmCBtn(p){const k=cmKey(p),n=p.fs?(KSF.cm[p.id]?KSF.cm[p.id].length:p.cm):cmCList(p).length;return '<button type="button" class="cmCb" data-cmc="'+esc(k)+'" aria-expanded="'+CMO.has(k)+'">💬 '+n+'</button>'}
 function csCmListen(p){if(!p.fs||KSF.cmUn[p.id]||!FR.on)return;const {Fs}=FB.m;
   KSF.cmUn[p.id]=Fs.onSnapshot(Fs.query(Fs.collection(FB.db,p.col,p.id,'cmts'),Fs.orderBy('ts','asc'),Fs.limit(200)),sn=>{KSF.cm[p.id]=sn.docs.map(d=>{const x=d.data();return {id:d.id,uid:x.uid,u:String(x.u||'').replace(/[^a-z0-9_ ]/gi,'').slice(0,20),x:String(x.x||'').slice(0,300),ts:x.ts&&x.ts.toMillis?x.ts.toMillis():Date.now()}}).filter(c=>!frBlocked(c.uid));cmCRefresh(cmKey(p),true)},e=>console.warn('yorum',e&&e.code))}
@@ -3495,7 +3501,7 @@ window.bhGo=function(g){try{g=String(g||'');
   if(g.startsWith('msg:')){const u=g.slice(4);if(typeof frChat==='function'&&FR.on)frChat(u);else openMsgs();return}
   if(g==='fr'){frOpen();return}
   if(g==='fol'){folOpen('fi');return}
-  if(g.startsWith('post:')){showTab('comm');return}
+  if(g.startsWith('post:')){showTab('comm');cmGoPost(g.slice(5));return}
   if(g==='wx'){showTab('today');setTimeout(()=>{wxNearCheck();openNotif()},600);return}}catch(e){console.warn('bhGo',e)}};
 
 /* v73: Güneş kartında o anki havaya göre hafif hareketli gökyüzü */
@@ -3727,6 +3733,27 @@ const FB={ready:false,user:null,m:null,auth:null,db:null,busy:false};
 let fbP=null;
 function fbLc(){try{if(FB.auth)FB.auth.languageCode=(U&&U.lang==='en')?'en':'tr'}catch(e){}}
 function fbU(){return store.get('bit_fbu',null)}
+/* v85 · Hesaba özel veriler: aynı telefonda hesap değişince avlar, kanca, meralar, ekipman vb. ayrılır.
+   Çıkışta veriler o hesap adına telefonda saklanır, aynı hesapla girince geri gelir; başka hesap kendi verisini görür. */
+const AC_K=['bit_catches','bit_kanca','bit_meras','bit_gear','bit_myposts','bit_story','bit_lkl','bit_lkd','bit_cmts','bit_fol','bit_blocked','bit_cs_del','bit_mrd','bit_frn','bit_rem','bit_reports','bit_gd','bit_ntseen','bit_stseen'];
+if(localStorage.getItem('bit_owner')===null){const f=fbU();store.set('bit_owner',(store.get('bit_fb',0)&&f&&f.uid)||'')}
+function acOwner(){return store.get('bit_owner','')||''}
+async function acStash(uid){const t='@'+(uid||'_');AC_K.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)localStorage.setItem(k+t,v);else localStorage.removeItem(k+t);localStorage.removeItem(k)}catch(e){}});
+  try{const c=await IDB.get('kv','catches');await IDB.set('kv','catches'+t,Array.isArray(c)?c:[]);await IDB.set('kv','catches',[])}catch(e){}}
+function acMergeV(a,b){if(Array.isArray(a)&&Array.isArray(b)){const o=a.slice(),kf=x=>x&&typeof x==='object'?(x.id||JSON.stringify(x)):JSON.stringify(x),seen=new Set(a.map(kf));b.forEach(x=>{const k=kf(x);if(!seen.has(k)){seen.add(k);o.push(x)}});return o}
+  if(a&&b&&typeof a==='object'&&typeof b==='object'){const o=Object.assign({},a);Object.keys(b).forEach(k=>{o[k]=k in a?acMergeV(a[k],b[k]):b[k]});return o}return a}
+async function acLoad(uid){const t='@'+uid;let any=false;AC_K.forEach(k=>{try{const sv=localStorage.getItem(k+t);if(sv===null)return;any=true;const av=localStorage.getItem(k);
+    if(av===null)localStorage.setItem(k,sv);else{let m;try{m=acMergeV(JSON.parse(sv),JSON.parse(av))}catch(e){m=null}if(m!==null&&m!==undefined)localStorage.setItem(k,JSON.stringify(m))}localStorage.removeItem(k+t)}catch(e){}});
+  try{const sc=await IDB.get('kv','catches'+t);if(Array.isArray(sc)){any=true;const a0=await IDB.get('kv','catches'),ac=Array.isArray(a0)?a0:[],ids=new Set(ac.map(c=>c&&c.id));const m=ac.concat(sc.filter(c=>c&&!ids.has(c.id)));m.sort((a,b)=>(+a.id||0)-(+b.id||0));await IDB.set('kv','catches',m);await IDB.set('kv','catches'+t,null)}}catch(e){}
+  return any}
+function acMsg(m){try{sessionStorage.setItem('bh_msg',m)}catch(e){}}
+/* true dönerse sayfa yeniden açılıyor demektir */
+async function acOn(u){const own=acOwner(),to=u?u.uid:'';if(own===to)return false;
+  if(!u){await acStash(own);store.set('bit_owner','');store.set('bit_fbu',null);store.set('bit_fb',0);store.set('bit_accq',0);acMsg('out');location.reload();return true}
+  if(own){await acStash(own)}
+  const had=await acLoad(to);store.set('bit_owner',to);
+  if(own||had){store.set('bit_fb',1);acMsg('in');location.reload();return true}
+  return false}
 function fbLoad(){if(fbP)return fbP;
   fbP=Promise.all(['app','auth','firestore','storage'].map(n=>import(FBU+'firebase-'+n+'.js'))).then(([A,Au,Fs,St])=>{
     const app=A.initializeApp(FBC);FB.m={Au,Fs,St};FB.st=St.getStorage(app);FB.st.maxOperationRetryTime=15000;FB.st.maxUploadRetryTime=60000;FB.auth=Au.getAuth(app);fbLc();FB.db=Fs.getFirestore(app);FB.ready=true;
@@ -3735,7 +3762,7 @@ function fbLoad(){if(fbP)return fbP;
     return FB}).catch(e=>{fbP=null;throw e});
   return fbP}
 function fbOnUser(u){if(u&&FB._ou&&FB._ou.uid===u.uid)return FB._ou.p;const p=fbOnUser0(u);FB._ou=u?{uid:u.uid,p}:null;return p}
-async function fbOnUser0(u){FB.user=u||null;
+async function fbOnUser0(u){if(await acOn(u))return;FB.user=u||null;
   if(!u){if(fbU()){store.set('bit_fbu',null);store.set('bit_fb',0)}fbRefresh();return}
   store.set('bit_fb',1);{const o=fbU()||{};store.set('bit_fbu',{uid:u.uid,name:u.displayName||FB.pendName||'',email:u.email||'',photo:u.photoURL||'',uname:o.uid===u.uid?o.uname||'':'',ver:!!u.emailVerified,pv:(u.providerData&&u.providerData[0]&&u.providerData[0].providerId)||''})}fbRefresh();
   try{const {Fs}=FB.m,ref=Fs.doc(FB.db,'users',u.uid),sn=await Fs.getDoc(ref);
@@ -3763,8 +3790,8 @@ async function fbSignIn(){if(FB.busy)return;FB.busy=true;
     cmToast(T('Hesabın bağlandı.'))}
   catch(e){console.warn('giriş',e&&e.code);cmToast(T('Bağlanılamadı. İnternetini kontrol edip tekrar dene.'))}
   FB.busy=false}
-async function fbSignOut(){{const a=$('#accv');if(a)a.remove()}try{await fbLoad();await FB.m.Au.signOut(FB.auth)}catch(e){}
-  store.set('bit_fbu',null);store.set('bit_fb',0);FB.user=null;fbRefresh();cmToast(T('Hesaptan çıkış yapıldı. Av günlüğün telefonunda duruyor.'))}
+async function fbSignOut(){{const a=$('#accv');if(a)a.remove()}try{await fbLoad();if(FB.auth.currentUser){CS.again=false;await Promise.race([csSync().catch(()=>{}),new Promise(r=>setTimeout(r,6000))])}await FB.m.Au.signOut(FB.auth)}catch(e){}
+  store.set('bit_fbu',null);store.set('bit_fb',0);FB.user=null;fbRefresh();cmToast(T('Hesaptan çıkış yapıldı.'))}
 function fbDelAsk(){const d=cmSheet('fbDelS','<div style="text-align:center"><div style="font-size:34px">⚠️</div><b style="font-size:17px">'+T('Hesabın silinsin mi?')+'</b><p class="mute" style="font-size:13.5px;line-height:1.5;margin:8px 0 0">'+T('Profilin, paylaşımların, kanca bakiyen ve unvanın kalıcı olarak silinir. Bu işlem geri alınamaz.')+'<br><br>'+T('Telefondaki av günlüğün silinmez, uygulamayı hesapsız kullanmaya devam edebilirsin.')+'</p><button type="button" class="btn" id="fbDelGo" style="width:100%;margin-top:14px;min-height:46px;background:#E5533D;color:#fff;border:0">'+T('Hesabımı kalıcı olarak sil')+'</button><button type="button" class="btn" id="fbDelX" style="width:100%;margin-top:8px;min-height:46px">'+T('Vazgeç')+'</button></div>');
   d.querySelector('#fbDelX').onclick=()=>d.remove();
   d.querySelector('#fbDelGo').onclick=async()=>{const b=d.querySelector('#fbDelGo');b.disabled=true;b.textContent=T('Siliniyor…');
@@ -3772,7 +3799,7 @@ function fbDelAsk(){const d=cmSheet('fbDelS','<div style="text-align:center"><di
       const last=Date.parse(u.metadata&&u.metadata.lastSignInTime||0)||0;
       if(FB.reauth||Date.now()-last>4*60e3){if((fbU()||{}).pv==='password'){const pw=window.prompt(T('Güvenlik için şifreni yaz:'));if(!pw){b.disabled=false;b.textContent=T('Hesabımı kalıcı olarak sil');return}await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,pw))}else if(bhNative()){const tok=await bhGoogleTok();await Au.reauthenticateWithCredential(u,Au.GoogleAuthProvider.credential(tok))}else{const pr=new Au.GoogleAuthProvider();pr.setCustomParameters({login_hint:u.email||''});await Au.reauthenticateWithPopup(u,pr)}}
       FB.reauth=false;try{const St=FB.m.St,L=await St.listAll(St.ref(FB.st,'users/'+u.uid+'/catches'));for(const it of L.items)await St.deleteObject(it)}catch(e){if(!(e&&e.code==='storage/object-not-found'))throw e}store.set('bit_cp_'+u.uid,null);await cmDelAllMine(u.uid);{const cs=await Fs.getDocs(Fs.collection(FB.db,'users',u.uid,'catches')),ids=[];cs.forEach(d=>ids.push(d.id));for(let i=0;i<ids.length;i+=400){const b=Fs.writeBatch(FB.db);ids.slice(i,i+400).forEach(id=>b.delete(Fs.doc(FB.db,'users',u.uid,'catches',id)));await b.commit()}store.set('bit_cs_'+u.uid,null)}
-      {const k=(unameOf()||'').toLowerCase(),b=Fs.writeBatch(FB.db);if(k)b.delete(Fs.doc(FB.db,'usernames',k));b.delete(Fs.doc(FB.db,'users',u.uid));await b.commit()}await Au.deleteUser(u);
+      {const k=(unameOf()||'').toLowerCase(),b=Fs.writeBatch(FB.db);if(k)b.delete(Fs.doc(FB.db,'usernames',k));b.delete(Fs.doc(FB.db,'users',u.uid));await b.commit()}store.set('bit_owner','');try{await Au.deleteUser(u)}catch(e){store.set('bit_owner',u.uid);throw e}
       store.set('bit_fbu',null);store.set('bit_fb',0);FB.user=null;d.remove();fbRefresh();cmToast(T('Hesabın silindi.'))}
     catch(e){console.warn('silme',e&&e.code);b.disabled=false;b.textContent=T('Hesabımı kalıcı olarak sil');
       const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
@@ -3892,7 +3919,7 @@ function openSet(){U.tpro=proSt().on?'pro':'free';let d=$('#setv');if(!d){d=docu
   '<div class="zc"><div class="st">Tema</div><div class="tg">'+THEMES.map(t=>{const c=k=>t[2].match(new RegExp(k+':([^;]+)'))[1];return '<button type="button" class="tb'+(U.th===t[0]?' on':'')+'" data-th="'+t[0]+'"><span class="dt"><i style="background:'+c('--bg')+'"></i><i style="background:'+c('--card')+'"></i><i style="background:'+c('--amber')+';flex:.45"></i></span><span translate="no">'+(U.lang==='en'?THEME_EN[t[0]]||t[1]:t[1])+'</span>'+(U.th===t[0]?' <b style="margin-left:auto;color:var(--amber)">✓</b>':'')+'</button>'}).join('')+'</div></div>'+
   '<div class="zc"><div class="st">Ölçü birimleri</div>'+rowU('Rüzgâr','w',[['kmh','km/s'],['kn','knot'],['ms','m/s'],['bf','bofor']])+rowU('Sıcaklık','t',[['c','°C'],['f','°F']])+rowU('Dalga','h',[['m','metre'],['ft','feet']])+rowU('Basınç','p',[['hpa','hPa'],['mmhg','mmHg']])+rowU('Balık boyu','l',[['cm','cm'],['in','inç']])+
   '<p class="mute" style="font-size:12px;margin:8px 0 0">İnç seçilirse yasal boy sınırı yine santimle birlikte gösterilir: "en az 25 cm (9,8 inç)".</p></div>'+
-  '<div class="zc"><div class="st">Kişisel av bildirimi</div>'+rowU('Bildirim','pn',[['on','Açık'],['off','Kapalı']])+rowU('Ne kadar önce','pd',[['1','1 gün'],['2','2 gün'],['3','3 gün']])+rowU('Mera puanı bildirimi'+(isPro()?'':' (Pro)'),'sn',[['on','Açık'],['off','Kapalı']])+'<p class="mute" style="font-size:12px;margin:8px 0 0">'+T('Mera puanı bildirimi (Pro): kayıtlı meralarından birinde puan 80’i geçince ya da Majör saat başlamadan 1 saat önce haber verir.')+'</p>'+'<p class="mute" style="font-size:12px;margin:8px 0 0">Bir türden aynı merada ya da yakın meralarda, 3 ayrı günde en az 3 avın varsa, o avlardaki şartlara benzeyen bir gün yaklaşınca haber verir. Bildirim şimdilik uygulama açıkken gelir.</p></div>'+bkUI()+'<div class="zc"><button type="button" class="zr" onclick="fbOpen()" style="width:100%;border:0;background:none;color:inherit;font:inherit;padding:4px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between"><b style="font-size:15px;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="width:18px;height:18px;display:inline-block;background:currentColor;-webkit-mask:url(img/bildirim-kanca.png) center/contain no-repeat;mask:url(img/bildirim-kanca.png) center/contain no-repeat"></span>'+T('Öneri gönder')+'</b><span style="color:#9FB3C8;font-size:18px">›</span></button></div>'+'<p class="mute" style="text-align:center;font-size:12px;margin:14px 0 0">Bluehook · sürüm 84 · DENEME</p>';
+  '<div class="zc"><div class="st">Kişisel av bildirimi</div>'+rowU('Bildirim','pn',[['on','Açık'],['off','Kapalı']])+rowU('Ne kadar önce','pd',[['1','1 gün'],['2','2 gün'],['3','3 gün']])+rowU('Mera puanı bildirimi'+(isPro()?'':' (Pro)'),'sn',[['on','Açık'],['off','Kapalı']])+'<p class="mute" style="font-size:12px;margin:8px 0 0">'+T('Mera puanı bildirimi (Pro): kayıtlı meralarından birinde puan 80’i geçince ya da Majör saat başlamadan 1 saat önce haber verir.')+'</p>'+'<p class="mute" style="font-size:12px;margin:8px 0 0">Bir türden aynı merada ya da yakın meralarda, 3 ayrı günde en az 3 avın varsa, o avlardaki şartlara benzeyen bir gün yaklaşınca haber verir. Bildirim şimdilik uygulama açıkken gelir.</p></div>'+bkUI()+'<div class="zc"><button type="button" class="zr" onclick="fbOpen()" style="width:100%;border:0;background:none;color:inherit;font:inherit;padding:4px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between"><b style="font-size:15px;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="width:18px;height:18px;display:inline-block;background:currentColor;-webkit-mask:url(img/bildirim-kanca.png) center/contain no-repeat;mask:url(img/bildirim-kanca.png) center/contain no-repeat"></span>'+T('Öneri gönder')+'</b><span style="color:#9FB3C8;font-size:18px">›</span></button></div>'+'<p class="mute" style="text-align:center;font-size:12px;margin:14px 0 0">Bluehook · sürüm 85 · DENEME</p>';
   d.hidden=false;document.body.style.overflow='hidden';
   d.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{U.th=b.dataset.th;store.set('bit_set',U);applyTheme();openSet()});
   {const a=$('#accOpen');if(a)a.onclick=openAcc;const g=$('#fbIn');if(g){g.onclick=async()=>{await fbSignIn();const f=fbU();if(f&&!f.uname&&f.pv!=='password')acctGate(null,'uname')};fbLoad().catch(()=>{})}const mo=$('#fbMore');if(mo)mo.onclick=()=>acctGate(null)}bkBind();d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;U[k]=b.dataset.v;store.set('bit_set',U);if(k==='age'||k==='lang')fbSync();
@@ -3956,6 +3983,9 @@ function applyLang(){document.documentElement.lang=U.lang==='en'?'en':'tr';LG.bu
 LGO.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:LG_AT});
 (function(){const c0=window.confirm.bind(window),a0=window.alert.bind(window);window.confirm=m=>c0(T(m));window.alert=m=>a0(T(m))})();
 applyLang();
+Object.entries({"Hesaptan çıkış yapıldı.": "Signed out.", "Yanıtla": "Reply", "Gönderi bulunamadı. Silinmiş olabilir.": "Post not found. It may have been deleted.", "Hesaptan çıkış yapıldı. Avların hesabında saklı; aynı hesapla girince geri gelir.": "Signed out. Your catches are kept in your account and come back when you sign in again."}).forEach(([a,b])=>{if(!(a in EN_D.PH))EN_D.PH[a]=b});
+{let m=null;try{m=sessionStorage.getItem('bh_msg');sessionStorage.removeItem('bh_msg')}catch(e){}if(m)setTimeout(()=>{try{cmToast(T(m==='out'?'Hesaptan çıkış yapıldı. Avların hesabında saklı; aynı hesapla girince geri gelir.':'Hesabın bağlandı.'))}catch(e){}},900)}
+if(location.hostname==='127.0.0.1')window.__bh={acOn,store,IDB,gear,saveCatches,cmThread,cmCBox,cmGoPost,get CMO(){return CMO},get KSF(){return KSF},get FR(){return FR},get CM(){return CM_POSTS},get S(){return S},get ACC(){return ACC}};
 loadMain();if(store.get('bit_onb',0)){locate(false);freeEndCheck();if(!U.age)ageGate(()=>acctGate(null,'auto'));else if(!store.get('bit_fb',0))acctGate(null,'auto')}else openOnb();remArm();CS.ready=bkInit();setTimeout(fimgSync,4000);window.addEventListener('online',()=>setTimeout(fimgSync,3000));
 setInterval(()=>{const c=$('#clock');if(c)c.textContent=nowTxt()},20e3);
 setInterval(()=>{if(S.tab==='today'&&S.data)renderToday()},10*60e3);
@@ -4126,6 +4156,7 @@ document.head.insertAdjacentHTML('beforeend','<style id="v84css">'+
  '.pcRp{margin-left:auto;width:118px;flex:0 0 118px;justify-content:center;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:16px;padding:9px 12px;font:700 14px Inter,sans-serif;cursor:pointer;color:#fff;background:linear-gradient(160deg,#3F7FA6,#2A5E86);box-shadow:0 2px 6px rgba(30,80,130,.25)}'+
  '.pcBurst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);font-size:76px;opacity:0;pointer-events:none;animation:pcB .8s ease-out}@keyframes pcB{25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}'+
  '.cmDel{border:0;background:none;color:#D64545;font:600 12px Inter,sans-serif;margin-left:8px;cursor:pointer;padding:2px 4px}'+
+ '.cmRe{border:0;background:none;color:var(--mute);font:600 12px Inter,sans-serif;margin-left:8px;cursor:pointer;padding:2px 4px}.cmR{margin-left:26px;padding-left:10px;border-left:2px solid var(--line)}.cmAt{color:var(--teal);font-weight:600}'+
  '.btn.frFo.on,.cmFo.on{background:transparent!important;color:#2A5E86!important;border:1px solid #9FB6CC!important}'+
  '.btn.frFo:not(.on){background:linear-gradient(160deg,#3F7FA6,#2A5E86)!important;color:#fff!important;border:0!important}'+
  '#chv{align-items:center}#chv>*{width:100%;max-width:640px;box-sizing:border-box}'+
@@ -4240,6 +4271,13 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ntg]');if(!b)return;const i=b.dataset.ntg.indexOf('|'),go=b.dataset.ntg.slice(0,i),uid=b.dataset.ntg.slice(i+1);const n=$('#ntv');
   if(go==='fr'){if(n)n.hidden=true;frOpen();return}if(go==='m'){if(n)n.hidden=true;frChat(uid);return}upOpen((window.__foX||{})[uid]||{uid})});
 
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cmre]');if(!b)return;const v=b.dataset.cmre,i=v.lastIndexOf('|'),k=v.slice(0,i),u=v.slice(i+1);
+  const box=document.querySelector('[data-cmbx="'+CSS.escape(k)+'"]');const inp=box&&box.querySelector('.cmIn');if(!inp)return;inp.value='@'+u+' ';inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(x){}});
+/* v85 · bildirime dokununca beğenilen/yorumlanan gönderi açılır */
+function cmGoPost(pid,n){n=n||0;const p=(typeof CM_POSTS!=='undefined'?CM_POSTS:[]).find(x=>x.fs&&x.id===pid);
+  if(!p){if(n<16)setTimeout(()=>cmGoPost(pid,n+1),500);else cmToast(T('Gönderi bulunamadı. Silinmiş olabilir.'));return}
+  const k=cmKey(p);if(!CMO.has(k)){CMO.add(k);try{csCmListen(p)}catch(e){}cmCRefresh(k)}
+  setTimeout(()=>{const b=document.querySelector('[data-cmbx="'+CSS.escape(k)+'"]'),c=b&&(b.closest('.card')||b.parentElement);if(!c)return;c.scrollIntoView({block:'start',behavior:'smooth'});c.style.transition='box-shadow .4s';c.style.boxShadow='0 0 0 2px #2F74A0';setTimeout(()=>{c.style.boxShadow=''},1800)},150)}
 /* kendi hikayen: "Daha fazla" menüsü */
 function stMore(m,close,resume){const d=cmSheet('stMr','<b style="display:block;font-size:16px;margin:0 4px 8px">'+T('Hikayen')+'</b>'+
    '<button type="button" class="cmMi" id="smDel" style="color:#E5533D">🗑 '+T('Hikayeyi sil')+'</button><button type="button" class="cmMi" id="smSave">⬇️ '+T('Fotoğrafı kaydet')+'</button>'+
