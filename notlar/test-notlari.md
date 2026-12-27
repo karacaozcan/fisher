@@ -19,26 +19,27 @@
 | 6 | Engeli kaldır | Ayarlar › Engellenenler'den kalksın | Kalktı | Eski sohbet ancak arkadaş olunca geri geldi |
 
 ### Kararlar ve istekler (Özcan)
-- [ ] Sohbetteki mera kartına dokununca alttan detay penceresi açılsın: ad, konum, gönderen/saat, puan, 24 saat grafiği + en iyi saat, rüzgâr/dalga/su/ay, Haritada göster, Yol tarifi, Meralarıma kaydet. (Taslak gösterildi, son onay bekliyor.)
-- [ ] "Meralarıma kaydet"e basınca kaydeden kişi başlık yazabilsin; gönderenin verdiği ad hazır gelsin.
-- [ ] Paylaşılan mera kartındaki puan, mesajı okuyan kişinin o anki güncel puanı olsun (şu an gönderim anındaki puan sabit: aynı yer 51 ve 54).
-- [ ] Engelde eski sohbet (önceden mesajlaşma varsa) Mesajlar'da kalsın, eski mesajlar okunsun; yazı kutusu yerine "Bu kişiye mesaj gönderemezsin" ya da "Mesaj alamazsın". Mesajlaşma yoksa listede görünmesin.
-- [ ] Engelde iki taraf birbirinin gönderi ve yorumlarını görmesin.
-- [ ] Yorumdaki kişi adı ve "@ad" etiketi tıklanınca profil açılsın.
-- [ ] Profil ⋯ menüsüne "Arkadaşlıktan çıkar" eklensin.
+- [x] Sohbetteki mera kartına dokununca alttan detay penceresi açılsın: ad, konum, gönderen/saat, puan, 24 saat grafiği + en iyi saat, rüzgâr/dalga/su/ay, Haritada göster, Yol tarifi, Meralarıma kaydet. (Taslak gösterildi, son onay bekliyor.) — v87
+- [x] "Meralarıma kaydet"e basınca kaydeden kişi başlık yazabilsin; gönderenin verdiği ad hazır gelsin. — v87
+- [x] Paylaşılan mera kartındaki puan, mesajı okuyan kişinin o anki güncel puanı olsun (şu an gönderim anındaki puan sabit: aynı yer 51 ve 54). — v87
+- [x] Engelde eski sohbet (önceden mesajlaşma varsa) Mesajlar'da kalsın, eski mesajlar okunsun; yazı kutusu yerine "Bu kişiye mesaj gönderemezsin" ya da "Mesaj alamazsın". Mesajlaşma yoksa listede görünmesin. — v87
+- [x] Engelde iki taraf birbirinin gönderi ve yorumlarını görmesin. — v87
+- [x] Yorumdaki kişi adı ve "@ad" etiketi tıklanınca profil açılsın. — v87
+- [x] Profil ⋯ menüsüne "Arkadaşlıktan çıkar" eklensin. — v87
 - [ ] Bildirimden açılışta ilk ekranı atlayıp doğrudan hedef sayfa açılsın (1–2 sn gecikme).
 
 ### Hatalar
-- [ ] ENGELLEYİCİ: Hikaye paylaşma/okuma çalışmıyor. Firebase Storage kuralı `stories/{uid}/...` yazmaya izin vermiyor (`storage/unauthorized`); Firestore kuralı `stories` (+ v/l/r alt koleksiyonları) okumaya izin vermiyor (`permission-denied`). Kod v86'da var, kurallar deploy edilmemiş.
-- [ ] Yetki hatasında "İnternetini kontrol et" denmesin; doğru mesaj çıksın.
-- [ ] Sadece "@ad " içeren yanıt gönderilebiliyor (koda göre); engellensin, "Bir şey yaz" uyarısı çıksın.
+(v87 notu: yoruma yanıtın Bildirimler listesine düşmesi sunucu işi; bildirimden açılış gecikmesi APK işi; Arkadaş bul canlı güncelleme v87'de birlikte denenecek.)
+- [x] ENGELLEYİCİ: Hikaye paylaşma/okuma çalışmıyor. Firebase Storage kuralı `stories/{uid}/...` yazmaya izin vermiyor (`storage/unauthorized`); Firestore kuralı `stories` (+ v/l/r alt koleksiyonları) okumaya izin vermiyor (`permission-denied`). Kod v86'da var, kurallar deploy edilmemiş. — hikaye kuralları Firebase'e eklendi (27 Ara 23:31)
+- [x] Yetki hatasında "İnternetini kontrol et" denmesin; doğru mesaj çıksın. — v87
+- [x] Sadece "@ad " içeren yanıt gönderilebiliyor (koda göre); engellensin, "Bir şey yaz" uyarısı çıksın. — v87
 - [ ] Yoruma yanıt gelince yanıtlanan kişinin uygulama içi Bildirimler listesine satır düşmüyor (telefon bildirimi geliyor).
-- [ ] Engelledikten sonra uygulama kendiliğinden Bildirimler sayfasına geçiyor; Keşfet'te kalmalı.
-- [ ] Engellenen kişinin eski bildirim satırı ("takip etmeye başladı") Bildirimler'de kalıyor.
-- [ ] Mesajlar listesi sadece arkadaşları gösteriyor: arkadaşlık kalkınca geçmiş sohbet kayboluyor, arkadaş olunca geri geliyor.
+- [x] Engelledikten sonra uygulama kendiliğinden Bildirimler sayfasına geçiyor; Keşfet'te kalmalı. — v87
+- [x] Engellenen kişinin eski bildirim satırı ("takip etmeye başladı") Bildirimler'de kalıyor. — v87
+- [x] Mesajlar listesi sadece arkadaşları gösteriyor: arkadaşlık kalkınca geçmiş sohbet kayboluyor, arkadaş olunca geri geliyor. — v87
 - [ ] Arkadaş bul ekranı açıkken istek kabul edilince "İstek gönderildi" canlı olarak değişmiyor. Çıkıp tekrar girince "Mesaj"a dönüyor. Özcan: kabul edilir edilmez, ekrandayken otomatik görünmeli.
-- [ ] Bildirimler'de bildirim varken altta "Şimdilik bildirim yok…" metni de görünüyor.
-- [ ] Bildirimler sayfası canlı güncellenmiyor: yeni takip bildirimi ancak sayfa yenilenince göründü.
+- [x] Bildirimler'de bildirim varken altta "Şimdilik bildirim yok…" metni de görünüyor. — v87
+- [x] Bildirimler sayfası canlı güncellenmiyor: yeni takip bildirimi ancak sayfa yenilenince göründü. — v87
 
 ### Ham test günlüğü
 ## Adım 1 — Takip / arkadaşlık
