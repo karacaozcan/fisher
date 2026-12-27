@@ -18,6 +18,11 @@ Bu dosya, Özcan'ın Claude ile nasıl çalışmak istediğini ve uygulamanın k
 - Aktivite puanı uygulamanın kalbi: güvenilir olması için her türlü test ve araştırmayı sormadan yapabilirsin, sonucu özetle. Formül ve ağırlıklara son kararı Özcan verir; "güncelle" denmeden uygulamaya girmez.
 - Hata istemiyor: bir yeri yaparken başka bir yer bozulmamalı. Hiçbir tutarsızlık istemiyor; benzer tutarsızlıklar taranıp düzeltilir.
 
+## Sohbetler arası ortak kayıt
+- Özcan birden çok sohbette çalışıyor (Claude sohbeti "Balık İştah Tahmini" ve Claude Code); yapılan her şey ikisinde de görülmeli. Ortak yer `main` dalındaki `notlar/` klasörü.
+- İşe başlarken önce GitHub'daki güncel notlar okunur. Karar, test sonucu ve biten iş hemen ilgili nota yazılıp gönderilir.
+- Depo herkese açık: e-posta, şifre, tutar ve özel bağlantı yazılmaz.
+
 ## Uygulamanın kalıcı kuralları
 - Bütünlük ve kurumsallık her yerde: paylaşım kartları, görseller, pencereler, bildirimler ve yeni ekranlar seçilen kurumsal temayla aynı görünmeli.
 - Arayüz kurumsallaştırılırken buton yerleşimi değişmez; alt çubuk Instagram stili kalır. Sekmeler birbiriyle tutarlı olmalı.

@@ -2,8 +2,11 @@
 
 Güncel durum: deneme sürüm 86 (27 Ara 2026). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
+## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
+- **v87 hazır, yayında değil** (github.com/karacaozcan/fisher/pull/3): kapatılan Mesajlar, Bildirimler, Arkadaş bul, Takip listesi ve Ayarlar yeni veri gelince kendiliğinden açılıyordu; düzeltildi, `testler/test_ekran.py` eklendi. v86'daki testte bu hata görülürse yeniden not alma.
+
 ## Sıradaki işler
-1. **Hikayeler (v86'da kodlandı) için yayın adımları**: Firestore ve Storage kurallarına kurallar/hikaye-firestore.txt ve kurallar/hikaye-storage.txt eklenmeli, functions deploy edilmeli; ardından gerçek telefonda test (henüz telefonda denenmedi). Bunlar yapılmadan hikayeler canlı veride çalışmaz. Deploy ve kural değişiklikleri Özcan'ın Claude sohbetinden yapılıyor.
+1. **Karşılıklı test (v86, gerçek telefon)**: Özcan hikaye kurallarının eklendiğini ve functions deploy'un yapıldığını bildirdi (27 Ara). Sırada test: bilgisayarda Chrome'da @Claude test hesabı, telefonda Özcan'ın hesabı. Takip/arkadaşlık; mesaj ve mera; hikaye iki yönlü (beğeni, yanıt, bildirim, ayarlar, bağlantı, gönderi olarak paylaş, sil); yoruma yanıt bildirimi; engelleme. Test Chrome'a bağlı Claude sohbetinden yapılır (bulut oturumu Chrome'a bağlanamıyor); sonuçlar "Toplu güncelleme notları"na yazılır.
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
 3. **Sert hava Pro bildirimi**: 7 gün içindeki sert hava için tarihli telefon bildirimi (olay başına bir kez); Bildirimler'de tarihiyle durur, gün geçince silinir; zil sayısı yalnız yeni uyarıda yanar. Bugün kutusu şu an bugün + 3 gün; Pro'da 7 gün. Sunucu bildirimi de uygulamadaki gibi gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr"); şu an eski cümleyi kullanıyor. Sunucu değişikliği gerekir.
 4. **Elle girilen ekipmanın öğrenilmesi (sunucu işi)**: listede olmayan marka/model/varyant elle girilince sunucuya kaydedilir; küfür filtresinden geçer; aynı model (varyantlarıyla) 4'ten fazla farklı kullanıcı tarafından girilince herkesin öneri listesine eklenir; yazım farkları birleştirilir.
