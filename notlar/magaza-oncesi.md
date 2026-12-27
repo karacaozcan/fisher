@@ -1,0 +1,61 @@
+# Mağaza öncesi notlar
+
+Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca buradan sırayla, adım adım birlikte ilerlenir. Ödeme gerektiren her madde önce Özcan'la konuşulur. (Bazı gizli ayrıntılar bu dosyada yok; Özcan'ın Claude sohbetinde tutuluyor.)
+
+## Google Play kabul şartları (Aralık 2026 araştırması)
+- Kişisel geliştirici hesabında kapalı test: en az 12 kullanıcı, kesintisiz 14 gün; sonra üretime erişim başvurusu. İnceleme 7 güne kadar sürebilir.
+- Yeni uygulama ve güncellemeler API 36 hedeflemeli (deneme APK 34, yükseltilecek).
+- Hesap ve veri silme hem uygulama içinden hem herkese açık bir web sayfasından (uygulama içi var, web sayfası yok).
+- Gizlilik politikası herkese açık web adresinde (şu an sadece uygulama içinde).
+- Veri güvenliği (Data safety) formu.
+- Sadece siteyi saran WebView uygulaması "webview spam" sayılabilir.
+- Her gece 23:00'te Play hazırlık kontrolü yapılıp Özcan'a bildiriliyor (Claude sohbetindeki zamanlanmış görev).
+
+## Yapılacaklar
+1. Ad: marka "Bluehook" (uygulama içi ad da). Mağaza görsellerinde yazı logoyla uyumlu ve tamamen mavi; yazı stili için "yükselen ay" (ay "o" harfinin yerinde, büyük ve yazının üstüne taşar, eğik mavi gravür harfler, suda yansıma) referans. Mağaza sayfasında balıkçılık ve topluluk/sosyal anahtar kelimeleri unutulmasın. Mağaza sayfası ana dili İngilizce, Türkçe ayrıca; diğer diller sonra.
+2. Google Cloud OAuth izin ekranındaki uygulama adı şimdilik "Balık İştah Tahmini"; mağazaya çıkmadan önce "Bluehook" yapılacak (mutlaka hatırlat).
+3. Sunucu kurulmadan mağazaya çıkılmaz. Firebase projesi "Kanca" (kanca-62393, Blaze plan, Firestore ve Storage europe-west3 Frankfurt, GitHub Pages hosting kalıyor). Mağazada Firestore günlük yedeği açılacak. Sunucu adımları deneme klasöründe yapılır, canlıya alma en sonda, hepsi bitince topluca. Sunucu adım sırası: 1 hesap, 2 av günlüğü, 3 fotoğraf deposu, 4 topluluk, 5 yönetici paneli, 6 kanca puanları ve sıralama, 7 arkadaşlar ve mesajlar, 8 bildirimler. Her adımla güvenlik kuralları; eski düzen çalışmaya devam eder; her adım sonunda eski testler yeniden; her madde bitince yapılanlar ve sıralama yeniden kontrol edilir, değişiklik gerekirse önce Özcan'a söylenir.
+4. Hava/basınç verisinin her telefonda doğrudan Open-Meteo'dan mı çekileceği, yoksa sunucunun saat başı çekip dağıtacağı karara bağlanacak.
+5. Open-Meteo ücretsiz sürümü ticari değil; mağazaya çıkmadan hemen önce en küçük ticari plan alınacak (önce Özcan'la). Türkiye'deki doğruluğu Özcan kendi gözlemleriyle test edecek.
+6. BigDataCloud (yer adı servisi) ticari kullanım şartları kontrol edilecek. Esri haritası kaldırıldı (lisans gerekmez).
+7. Harita mağaza sürümünde telefonun kendi Google harita altyapısına (Android, sonra iPhone) taşınacak; yasak bölgeler, katmanlar ve seçilen nokta kutusu orada da aynı çıkmalı. Bugün'deki küçük harita resmi telefonda saklanacak + konum yuvarlanacak.
+8. Çevrimdışı çalışma: internetsiz sıfırdan açılabilsin, uygulama gibi kurulsun (sw.js var).
+9. Gizlilik politikası ve KVKK metni (konum, fotoğraf, Drive). Fotoğraf konumu: paylaşılan fotoğraftan gizli GPS siliniyor; ileride tutulacak veride konum yönetim için lazım; çekim yeri/saatinin sadece yönetimin göreceği şekilde saklanması ve metinde ne yazılacağı tekrar konuşulacak.
+10. Kendi alan adı alınacak; Firebase doğrulama/şifre e-postalarında gönderen adı program adı, metinler Türkçe; alan adı gelince gönderen adresi de ona geçecek (noreply@…).
+11. Sürüm numarasının uygulamada nasıl gösterileceği (ör. "Sürüm 1.0" ya da hiç) mağazaya çıkarken belirlenecek.
+12. Ayarlara yeni diller eklemeyi mağazadan önce hatırlat. Rusça ve zıpkın seçeneği beklemede.
+13. Pro fiyatları (yıllık/aylık/haftalık; şu an örnek fiyatlar) mağazadan önce birlikte kontrol edilecek.
+14. Sohbet asistanı için küçük, ucuz bir yapay zekâ modeli seçilecek; Türkçe kalitesi ve fiyatı denenerek.
+15. Uygulama simgesi: profesyonel simge çalışması; Instagram profilindeki altın şafak aylı logo simgelere de uygulanacak. Bildirim simgesi: üst çubukta tek beyaz kanca; bildirim aşağı çekilince solda deniz mavisi yuvarlak içinde kanca, sağda renkli logo (aysız hali Gemini'den alınacak).
+16. "i" kutusundaki "Puan formülü deneme sürümüdür." cümlesi kaldırılacak.
+17. Tanıtım: mağazaya çıktıktan sonra Instagram (@bluehookapp) üzerinden; "Yakında Google Play'de" yazılmasın.
+
+## Uyarı ve kural gerektiren yerler (uygulamadan önce birlikte bakılacak)
+1. Gizlilik ve KVKK: ilk açılışta aydınlatma metni; anonim av verisiyle öğrenme için ayrı izin (kapatılabilir); sunucu yurtdışındaysa aktarım onayı; gizlilik politikası ve kullanım şartları.
+2. Hesap silme: uygulama içinden ve web bağlantısıyla.
+3. Topluluk: ilk paylaşım/yorum/mesajda kural onayı; "Şikâyet et" ve "Engelle"; mesaj sıklık sınırı.
+4. Fotoğraf: EXIF GPS silinir; paylaşan fotoğrafın kendisine ait olduğunu kabul eder.
+5. Yaş beyanı (topluluk ve mesajlaşma için).
+6. Güvenlik: yüksek dalga/fırtınada "kayalık ve mendirekte dikkat" uyarısı.
+7. Yasal: yasak tür, boy altı ve yasak dönem avlarının paylaşımı engellenir; yasak alanlar haritada.
+8. Yapay zekâ: tanıma ve asistan cevaplarında "Yapay zekâ tahminidir, hata yapabilir" notu ve hatalı cevabı bildirme.
+9. Kanca: sanal puandır, paraya çevrilemez, iade edilmez, hileli kazanılan silinir; kanca paketi satışında Google Play açıklaması.
+10. Abonelik: deneme/yenileme açıklaması ve 2 hatırlatma bildirimi.
+11. İzinler: konum, kamera, galeri, bildirim izinleri nedenini anlatan kısa notla.
+12. Liderlik tablosu: isteyen adını gizleyebilsin.
+
+## Mağaza sonrası planlar
+- Topluluk ülke filtresi: ülke konumdan otomatik (Türkiye'de 7 bölge); konum izni yoksa kullanıcı seçer; herkes başka ülkeye/"Tüm dünya"ya geçebilir.
+- Fotoğraftan balık tanıma (Pro, haftada 5): fotoğraf çekince ya da galeriden yükleyince birkaç tür tahmini, "Atla" seçeneği.
+- Kişisel av bildirimi "Senin günün geliyor" (Pro): o türden benzer koşullarda, farklı günlerde, aynı ya da yakın merada en az 3 av; kaç gün önce bildirileceğini kullanıcı seçer. Ücretsiz kullanıcı koşullar ilk oluştuğunda bir kez kart görür + "Bu bildirimleri her zaman almak için Pro'ya geç".
+- İngilizce: Ayarlar'da "Dil / Language"; ilk açılışta telefonun diliyle.
+- Ana ekran widget'ı (4×2): puan halkası, mera adı, majör/minör saatler, ay evresi, rüzgâr ve dalga.
+- Tanışma ekranı: hedef balıklar (Balıklar'da yıldızlı gelir), av yöntemi, bölge; konum izni son adımda nedeniyle.
+- Pro deneme: ilk 3 gün kartsız (hesaba bağlı, silip kurunca baştan başlamaz), sonra Google Play'in kartlı 4 günü. Ücretten önce 2 bildirim: bir gün önce ("Rastgele! Pro denemen yarın bitiyor. Devam etmek istersen hiçbir şey yapmana gerek yok. İstemezsen aboneliğini buradan kolayca iptal edebilirsin. İptal etsen de ücretsiz sürümü kullanmaya devam edersin.") ve 12 saat kala ("Pro denemenin bitmesine 12 saat kaldı. Devam etmek istemezsen aboneliğini buradan iptal edebilirsin, ücretsiz sürümü kullanmaya devam edersin."), altında aboneliği yönetme bağlantısı.
+- Kaydedilen ve paylaşılan avlardan (anonim, izinle) türlerin hangi şartlarda tutulduğu öğrenilip formül iyileştirilecek.
+- Sohbet asistanı (Pro): yer/balık sorunca puan, saatler, hava ve kendi av kayıtlarıyla karşılaştırma sohbet diliyle; sayıları program hesaplar, yapay zekâ anlatır, tavsiye yok; tüm veriler ve tür dikkate alınır. Haftada 1 soru, fazlası kredi paketiyle.
+- Arkadaşını davet et: sadece davet edene bir soruluk kredi; davet edilen kodu girip hesabını bağlayınca; her Google hesabı için tek ödül.
+- Kanca sistemi: birim "kanca" (olta kancası simgesi). Başarım rozetleri; unvan toplam kazanılan kancaya göre yükselir, hiç düşmez; bakiye kişiye özel, toplulukta sadece unvan ve rozetler görünür. Dengeli kazanım (rozetler tek seferlik, unvan eşikleri katlanarak büyür, beğeni başına 1 kanca günlük sınırla, günlük üst sınır). Taslak: uygulama kamerasıyla av 25 (günde 2), doğrulanmış av 40, galeriden 1 (haftalık limit); topluluk paylaşımı Herkes +10, Sadece arkadaşlar +5 (günde en fazla 2); dış uygulamaya paylaşım 0. Av günlüğünde "Fotoğraf çek" altında "+25", "Galeriden yükle" altında "+1", Kaydet sonrası "Paylaş" (Herkes / Sadece arkadaşlar / Başka uygulamada; konum: konumsuz, sadece bölge, tam konum). Aynı gün çok av paylaşımında kancanın nasıl verileceği karar bekliyor. Kancanın nerelerden kazanıldığını gösteren tablo. Diğer ödül fikirleri sonra.
+- Sahte av önlemi: fotoğraf tarih/saat/konum kontrolü, büyük ödüller uygulama kamerasıyla çekilene, tekrar/internet fotoğrafı tespiti, "Bildir" düğmesi; yapay zekâ sadece büyük ödüllü ya da şikâyet edilen avları inceler. Aylık liderlik tablosunda sadece doğrulanmış avlar; hileli çıkan avın kancası silinir, kullanıcı sıralamadan düşmez.
+- Topluluk yorumlarında ilk yorumda kısa kural uyarısı ve "Tamam" ile kabul.
+- Yönetici paneli (Özcan'a ait): yasak bölge avlarını onaylama, şikâyetler, kullanıcılar, Pro üyelikler, istenen kullanıcıya hediye kanca (bildirimle).

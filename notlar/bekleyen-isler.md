@@ -1,0 +1,53 @@
+# Bekleyen işler ve verilen kararlar
+
+Güncel durum: deneme sürüm 85 (27 Ara 2026). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+
+## Sıradaki işler
+1. **Gerçek fotoğraflı hikayeler** (video altyapısını beklemeden fotoğrafla başlar). Instagram'daki gibi her yönüyle gerçek çalışır:
+   - Paylaşılan hikaye takipçilere/arkadaşlara gider, 24 saatte silinir, "Sadece arkadaşlar" anahtarı var.
+   - İzleyenler görünür. Hikaye sahibi kendi hikayesini açınca altta izleyen/beğenen kişilerin küçük profil resimleri, kalp efekti ve "X kişi beğendi / izledi" sayısı; basınca liste açılır.
+   - Hikayeye yazılan mesaj ve emoji (21 emoji paneli) karşı tarafın Mesajlar'ına "hikayeye yanıt" olarak düşer ve bildirim gider. Şu an mesaj gitmediği hâlde "gönderildi" yazıyor ve örnek hikaye gerçek arkadaş adıyla (bluefisher) görünüyor: yanıltıcı, düzeltilecek.
+   - Hikaye beğenilince "X hikayeni beğendi" bildirimi; bildirime basınca o hikaye açılır.
+   - Silme doğrudan düğmeyle değil "⋯ Daha fazla" menüsünde. Menü: Sil, Kaydet, Gönderi olarak paylaş, Bağlantıyı kopyala, Hikaye ayarları ("Öne çıkanlara ekle" yok).
+   - Hikayede av verileri ve Av raporu yok; "Müzik seç" tek satır, seçilmezse doğal ses; izleyende etiket.
+   - Taslak: ekip/hikaye-begeni-taslak.png. Firestore + Storage kuralları ve Functions gerekir.
+2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
+3. **Sert hava Pro bildirimi**: 7 gün içindeki sert hava için tarihli telefon bildirimi (olay başına bir kez); Bildirimler'de tarihiyle durur, gün geçince silinir; zil sayısı yalnız yeni uyarıda yanar. Bugün kutusu şu an bugün + 3 gün; Pro'da 7 gün. Sunucu bildirimi de uygulamadaki gibi gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr"); şu an eski cümleyi kullanıyor. Sunucu değişikliği gerekir.
+4. **Elle girilen ekipmanın öğrenilmesi (sunucu işi)**: listede olmayan marka/model/varyant elle girilince sunucuya kaydedilir; küfür filtresinden geçer; aynı model (varyantlarıyla) 4'ten fazla farklı kullanıcı tarafından girilince herkesin öneri listesine eklenir; yazım farkları birleştirilir.
+5. Profilde takipçi/takip sayıları. Gönderi "Daha fazla" menüsünde "Gönderi olarak paylaş" ve "Bağlantıyı kopyala".
+6. Hikaye/gönderi bildirimlerinde bildirime basınca ilgili hikayenin açılması (gönderi için v85'te yapıldı).
+
+## Onay bekleyen küçük fikirler
+- Av ekle'de kamış seçilince Av disiplini boşsa kamışın tipi öneri olarak dolabilir.
+- Ekipmanlar'da birimler şimdilik metrik (m, g, mm, kg); ayarlardaki birime göre değişmiyor.
+- Sıcak koyu temalarda kurumsal mavi düğmeler uyumsuz (bilinçli bırakıldı).
+
+## Ekipman kararları (v82–v84, kalıcı)
+- Bölümler: Kamış, Makine, İp, Yem ("-larım" eki yok). Marka/model serbest yazı; yazmaya başlayınca öneri çıkar (dokununca liste açılmaz). Yem listesi hazır gelir, yoksa "Diğer"e elle yazılır.
+- Olta seti (kamış + makine + ip): av eklerken seçilince üçü dolar; set ve ekipman seçimi zorunlu değil; Keşfet'te fotoğraf üstünde değil, av raporunun ayrıntılarında görünür. Av ekle'de set tek satır, yanındaki okla ayrıntı küçük pencerede açılır.
+- Model veritabanı: Shimano (surf/spin/LRF: 71 kamış, 43 makine, 16 ip), Daiwa (46 kamış, 32 makine, 8 ip), Veret (17 surfcasting kamışı). Başka marka toplanmayacak; kullanıcı girişlerinden öğrenilecek.
+- Kamış: Boy cm girilir, "4,20 m" gösterilir; model önerisi boylarıyla çıkar, seçilince boy, atış ağırlığı ve tip (disiplin) otomatik dolar, elle düzeltilebilir. "Atış ağırlığı" aralıkla ("100–225 g"), sadece üst limit verilmişse "en fazla 150 g"; üretici ideal + üst sınır verirse "150 g, en fazla 200 g". Aynı boyda birden fazla atış gramı olan serilerde her varyant ayrı satır ("4,25 m · 150 g"). Aksiyon ve Parça alanları yok.
+- Makine: Makine türü ve Dişli oranı yok; model ve boy (35, 45 gibi) kalır; öneride aynı isimli modellerin boy kısmı farklı renkte.
+- İp: Kullanım, Dayanım ve Uzunluk yok. Kalanlar: Marka, Model, Tip, İp türü, Kalınlık, PE no.
+- Av disiplinleri (tanışma + Av ekle aynı liste, bu sırayla): Surfcasting, Spin, LRF, Jig, Sırtı avı (EN Trolling), Canlı yem (EN Live bait), Yemli dip, Şamandıralı, Sazan avı (EN Carp fishing), Fly fishing (tenkara dahil), Buz avı (EN Ice fishing). Zıpkın, feeder, eging, Kıyıdan/Tekneden yok. Av ekle'de alan boş gelir. Tanışma sorusu: "Tercih ettiğin av disiplinleri nelerdir?"
+
+## Topluluk kararları (kalıcı)
+- Arkadaş ekleme ve takip herkese ücretsiz. Mesaj: ücretsizde günde 20 özel mesaj (yorumlar sayılmaz), sınıra gelince "Pro ile sınırsız mesaj"; Pro'da sınırsız.
+- Keşfet'te görme engeli yok (bulanıklık ve günlük sınır kalktı). "Avını paylaş" ücretsizde günde 3, Pro'da sınırsız.
+- Beğenenler listesi herkese açık (sayıya basınca açılır); fotoğrafa çift dokunuş beğenir. Yorumu sadece gönderi sahibi ve yazan silebilir. Yoruma "Yanıtla" (v85): cevap girintili, bildirim yalnız cevap verilen kişiye.
+- "Takip ediliyor" her yerde çerçeveli; dolu mavi sadece "Takip et".
+- Engelleme: engellenen kişinin gönderi/hikayesi kaybolur, aramada çıkmaz, arkadaşlık/takip ve mesaj listesi silinir.
+
+## Sonra konuşulacaklar
+- Basit ve Pro özellik karşılaştırma tablosu; yukarıdaki topluluk kararları mutlaka tabloya girsin.
+- Balık kartı çizimleri (Gemini, kurumsal çizim): liste kesinleşince komutlarıyla tam çizim listesi, toplu üretim kodla (ücretliyse önce tahmin ve onay); kartlarda en sonda Bluehook filigranı (önce levrek/kefal/minekop ile 3-4 örnek; çizimler fisher/cizim/onayli). Resim kopyalama koruması askıda. Özcan hatırlatılmasını istedi.
+- Logo: ay çıkarıldı (logo 3 uygulandı); Instagram profilindeki altın şafak aylı logo uygulama simgelerine de uygulanacak.
+- Video paylaşımı (tam genişlik dikey, kaydırınca sessiz başlar): Av ekle'de en fazla 30 sn, Cloudflare Stream (ödeme önce konuşulur); müzik için lisanslı kendi kütüphane + doğal ses. Önce taslak ve maliyet onayı.
+- Sunucuda ikinci küfür kontrolü ve tekrar edene kısıtlama.
+- "Av raporum › Senin analizin" şimdilik yapılmayacak; Pro özellik önerilerinin 6–14. maddeleri seçim bekliyor.
+- Yasak bölge sırası: İspanya'nın kalanı (Katalonya, Galiçya, Endülüs, Kanarya, Valensiya; resmi kural doğrulanamadı), sonra Fransa, Hırvatistan, Portekiz, Birleşik Krallık, Norveç. Çizim düzeltmeleri gece 03:00'te yapılır.
+- Balıklar'da ülke filtresi: bulunduğu ülkenin yerel balıkları önce, global balıklar herkese, istenirse tümü.
+- Topluluk sunucusu ile: "Bu hafta yakınında öne çıkan türler", yasak bölge avı onay beklemesi, kanca kazanımı (Herkes +10, Arkadaşlar +5, günde ilk 2); kullanıcı adı ikinci değişim 50 kanca, profil fotoğrafı bir kez ücretsiz sonra kanca bedeli.
+- Uygulama içine kısa animasyon videoları (iğne bağlama, ip birleştirme, takım yapma); gerekirse Balıklar sekmesi "Rehber" olur. Önce birbirine benzemeyen global düğüm listesi istendi.
+- Rusça dil İngilizce tamamlandıktan sonra; zıpkıncılar oltacılar oturduktan sonra.
+- Yeni aktivite puanı modeli kararlar tamamlanınca uygulamaya girer (aktivite-puani.md); gelgit saatleri (+37 dk düzeltme) henüz uygulamada değil.
