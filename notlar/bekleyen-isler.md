@@ -1,21 +1,13 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 85 (27 Ara 2026). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 86 (27 Ara 2026). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Sıradaki işler
-1. **Gerçek fotoğraflı hikayeler** (video altyapısını beklemeden fotoğrafla başlar). Instagram'daki gibi her yönüyle gerçek çalışır:
-   - Paylaşılan hikaye takipçilere/arkadaşlara gider, 24 saatte silinir, "Sadece arkadaşlar" anahtarı var.
-   - İzleyenler görünür. Hikaye sahibi kendi hikayesini açınca altta izleyen/beğenen kişilerin küçük profil resimleri, kalp efekti ve "X kişi beğendi / izledi" sayısı; basınca liste açılır.
-   - Hikayeye yazılan mesaj ve emoji (21 emoji paneli) karşı tarafın Mesajlar'ına "hikayeye yanıt" olarak düşer ve bildirim gider. Şu an mesaj gitmediği hâlde "gönderildi" yazıyor ve örnek hikaye gerçek arkadaş adıyla (bluefisher) görünüyor: yanıltıcı, düzeltilecek.
-   - Hikaye beğenilince "X hikayeni beğendi" bildirimi; bildirime basınca o hikaye açılır.
-   - Silme doğrudan düğmeyle değil "⋯ Daha fazla" menüsünde. Menü: Sil, Kaydet, Gönderi olarak paylaş, Bağlantıyı kopyala, Hikaye ayarları ("Öne çıkanlara ekle" yok).
-   - Hikayede av verileri ve Av raporu yok; "Müzik seç" tek satır, seçilmezse doğal ses; izleyende etiket.
-   - Taslak: ekip/hikaye-begeni-taslak.png. Firestore + Storage kuralları ve Functions gerekir.
+1. **Hikayeler (v86'da kodlandı) için yayın adımları**: Firestore ve Storage kurallarına kurallar/hikaye-firestore.txt ve kurallar/hikaye-storage.txt eklenmeli, functions deploy edilmeli; ardından gerçek telefonda test (henüz telefonda denenmedi). Bunlar yapılmadan hikayeler canlı veride çalışmaz. Deploy ve kural değişiklikleri Özcan'ın Claude sohbetinden yapılıyor.
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
 3. **Sert hava Pro bildirimi**: 7 gün içindeki sert hava için tarihli telefon bildirimi (olay başına bir kez); Bildirimler'de tarihiyle durur, gün geçince silinir; zil sayısı yalnız yeni uyarıda yanar. Bugün kutusu şu an bugün + 3 gün; Pro'da 7 gün. Sunucu bildirimi de uygulamadaki gibi gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr"); şu an eski cümleyi kullanıyor. Sunucu değişikliği gerekir.
 4. **Elle girilen ekipmanın öğrenilmesi (sunucu işi)**: listede olmayan marka/model/varyant elle girilince sunucuya kaydedilir; küfür filtresinden geçer; aynı model (varyantlarıyla) 4'ten fazla farklı kullanıcı tarafından girilince herkesin öneri listesine eklenir; yazım farkları birleştirilir.
 5. Profilde takipçi/takip sayıları. Gönderi "Daha fazla" menüsünde "Gönderi olarak paylaş" ve "Bağlantıyı kopyala".
-6. Hikaye/gönderi bildirimlerinde bildirime basınca ilgili hikayenin açılması (gönderi için v85'te yapıldı).
 
 ## Onay bekleyen küçük fikirler
 - Av ekle'de kamış seçilince Av disiplini boşsa kamışın tipi öneri olarak dolabilir.
