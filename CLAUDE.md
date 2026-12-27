@@ -2,6 +2,16 @@
 
 Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (27 Ara 2026, sürüm 85).
 
+## Notlar (her oturumda okunur)
+Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmasın diye her oturumda otomatik yüklenir. Yeni bir karar, kural ya da yapılacak iş çıkınca ilgili nota hemen ekle ve aynı commit'te gönder; biten işi bekleyen-isler.md'den silip surum-arsivi.md'ye yaz.
+- @notlar/calisma-kurallari.md — Özcan ile çalışma ve uygulamanın kalıcı kuralları
+- @notlar/bekleyen-isler.md — sıradaki işler ve verilen kararlar
+- @notlar/aktivite-puani.md — puan araştırması, kararlar ve açık konular
+- @notlar/magaza-oncesi.md — Google Play öncesi yapılacaklar ve mağaza sonrası planlar
+- @notlar/surum-arsivi.md — hangi sürümde ne yapıldı
+
+Gizli ayrıntılar (e-posta, tutarlar, özel bağlantılar) depoda yok; Özcan'ın Claude sohbetinde duruyor. Firebase deploy ve kural değişiklikleri de oradan (Claude, Chrome ve Cloud Shell ile) yapılıyor; bu oturumda deploy gerekirse Özcan'a söyle.
+
 ## Amaç
 Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uygulaması (PWA + Android APK sarmalayıcı). Türkiye'ye özel değil, globaldir; liste/içerik "Türkiye'de kullanılan" diye süzülmez.
 - Aktivite puanı (0–100) uygulamanın kalbi: hava, rüzgâr, dalga, basınç, ay, güneş, akıntı, su sıcaklığı. Majör = 80+, Minör = 60–79 (aya göre değil, toplam puana göre). Sert havada (dalga > 2 m ya da rüzgâr ≥ 30 km/s) puan en fazla 40.
@@ -37,24 +47,10 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
   - Bildirime (`post:pid`) dokununca Keşfet'te gönderi açılıp vurgulanıyor (`cmGoPost`).
   - Hata düzeltmesi: gerçek gönderilerde yorum "Sil" düğmesi hiç görünmüyordu (`cmCList` id/uid taşımıyordu).
 
-## Kalan işler (öncelik sırasıyla)
-1. **Yanıt bildirimi (sunucu):** `functions/index.js` içindeki `onCmt` şu an gönderiye daha önce yorum yapan herkese "Yorumuna cevap" gönderiyor. Yorum "@kullanıcıadı" ile başlıyorsa sadece o kişiye "X yorumuna cevap verdi" gitmeli. Deploy gerekli.
-2. **Gerçek fotoğraflı hikayeler:** takipçilere/arkadaşlara gider, 24 saatte silinir, izleyen/beğenen listesi, hikayeye yanıt Mesajlar'a düşer + bildirim, "Daha fazla" menüsü (Sil, Kaydet, Gönderi olarak paylaş, Bağlantıyı kopyala, Hikaye ayarları). Firestore + Storage kuralları ve Functions gerekir. Şu an hikayeler yerel/örnek.
-3. **Tanışma ekranında ülke/bölge:** şu an sadece Türkiye bölgeleri. Ülke otomatik bulunsun (konum, yoksa telefon dili/bölgesi), "Ülken X olarak kaydedildi, değiştirmek ister misin?" sorulsun. Önce resim göster.
-4. **Sert hava Pro bildirimi:** 7 gün içindeki sert hava için tarihli telefon bildirimi; sunucu bildirimi de gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr").
-5. **Elle girilen ekipmanın öğrenilmesi (sunucu):** küfür filtresinden geçer; aynı model 4'ten fazla farklı kullanıcı tarafından girilince öneri listesine eklenir.
-6. Profilde takipçi/takip sayıları, Basit–Pro karşılaştırma tablosu, balık kartı çizimleri (Gemini), yeni diller.
-
-## Google Play öncesi eksikler
-- Gizlilik politikası ve hesap silme için herkese açık web sayfaları (şu an sadece uygulama içinde).
+## Google Play öncesi eksikler (özet; ayrıntı notlar/magaza-oncesi.md)
+- Gizlilik politikası ve hesap silme için herkese açık web sayfaları.
 - Kapalı test: en az 12 kişi, kesintisiz 14 gün.
-- APK hedef API 36 olmalı (notlarda 34).
-- Open-Meteo ticari plan (~29 $/ay, alınmadan önce Özcan'la konuşulur).
+- APK hedef API 36.
+- Open-Meteo ticari plan (önce Özcan'la konuşulur).
 - Google OAuth izin ekranındaki ad "Balık İştah Tahmini" → "Bluehook".
 - Veri güvenliği formu; mağaza sürümünde harita Android'in kendi Google haritasına taşınacak.
-
-## Bilinen hatalar / riskler
-- Yanıt bildirimi gereksiz geniş gidiyor (madde 1).
-- Hikayeler örnek: mesaj gitmediği hâlde "gönderildi" yazıyor (madde 2).
-- Ekipmanlarda birimler sabit metrik; ayarlardaki birime göre değişmiyor.
-- Çıkışta oturum süresi dolmuşsa yerel avlar sunucuya gönderilmeden saklanır (veri kaybolmaz, aynı hesapla girince gönderilir).
