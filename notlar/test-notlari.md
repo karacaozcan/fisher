@@ -1,0 +1,99 @@
+# Test notları
+
+Özcan ile Claude sohbetinde yapılan canlı testlerin bulguları. Yeni test bulguları bu dosyaya eklenir. Özcan "düzelt/güncelle" demeden kod değişmez; düzeltilen madde [x] yapılır ve sürümü yazılır.
+
+## v86 karşılıklı test — 27 Ara 2026 (Claude = @claude web, Özcan = @bluefisher telefon)
+
+### Özet liste (adım · beklenen · olan · hata)
+| # | Adım | Beklenen | Olan | Hata mesajı / not |
+|---|---|---|---|---|
+| 1 | Takibi bırak / takip et | Çalışsın, bildirim gitsin | Çalıştı, bildirim geldi | — |
+| 1 | Arkadaşlıktan çıkar | Profil ⋯ menüsünde olsun | Yok | Menüde sadece Şikâyet et, Engelle, Vazgeç |
+| 1 | Arkadaşlık isteği + kabul (engel sonrası) | İstek gelsin, kabul edilsin, bildirim gitsin | Çalıştı | İstek ekranı canlı güncellenmiyor; Bildirimler'de "Şimdilik bildirim yok" da görünüyor |
+| 2 | Mesaj (iki yön) | Anında gelsin, bildirim gitsin | Çalıştı | Bildirimden açılış 1–2 sn gecikmeli |
+| 2 | Mera gönder (iki yön) | Kart gelsin, dokununca mera açılsın | Kart geldi; dokununca bir şey açılmıyor, sadece Yol tarifi çalışıyor | Taslak gösterildi (detay penceresi) |
+| 3 | Özcan hikaye paylaşır | Paylaşılsın | Paylaşılamadı | "Paylaşılamadı. İnternetini kontrol edip tekrar dene." — konsol: storage/unauthorized, stories permission-denied |
+| 4 | Claude hikaye paylaşır + menü | Paylaşılsın | Paylaşılamadı (aynı hata) | 3 ve 4 kurallar yüklenene kadar test edilemez |
+| 5 | Yorum + Yanıtla (iki yön) | Girintili yanıt, sadece yanıtlanana bildirim | Çalıştı, bildirim doğru gönderiyi açtı | Claude'un Bildirimler listesinde "yanıt verdi" yok; tek başına "@ad" yanıtı engellenmiyor; isim/@etiket profile götürmüyor; 3. hesap olmadan "sadece yanıtlanana" ölçülemedi |
+| 6 | Engelle | İki taraf birbirini görmesin | Takip/arkadaşlık kalktı, mesaj listesinden çıktı | Engelleyince Bildirimler'e atlıyor; eski bildirim satırı kalıyor; gönderi ve yorumlar iki tarafta da görünmeye devam ediyor |
+| 6 | Engeli kaldır | Ayarlar › Engellenenler'den kalksın | Kalktı | Eski sohbet ancak arkadaş olunca geri geldi |
+
+### Kararlar ve istekler (Özcan)
+- [ ] Sohbetteki mera kartına dokununca alttan detay penceresi açılsın: ad, konum, gönderen/saat, puan, 24 saat grafiği + en iyi saat, rüzgâr/dalga/su/ay, Haritada göster, Yol tarifi, Meralarıma kaydet. (Taslak gösterildi, son onay bekliyor.)
+- [ ] "Meralarıma kaydet"e basınca kaydeden kişi başlık yazabilsin; gönderenin verdiği ad hazır gelsin.
+- [ ] Paylaşılan mera kartındaki puan, mesajı okuyan kişinin o anki güncel puanı olsun (şu an gönderim anındaki puan sabit: aynı yer 51 ve 54).
+- [ ] Engelde eski sohbet (önceden mesajlaşma varsa) Mesajlar'da kalsın, eski mesajlar okunsun; yazı kutusu yerine "Bu kişiye mesaj gönderemezsin" ya da "Mesaj alamazsın". Mesajlaşma yoksa listede görünmesin.
+- [ ] Engelde iki taraf birbirinin gönderi ve yorumlarını görmesin.
+- [ ] Yorumdaki kişi adı ve "@ad" etiketi tıklanınca profil açılsın.
+- [ ] Profil ⋯ menüsüne "Arkadaşlıktan çıkar" eklensin.
+- [ ] Bildirimden açılışta ilk ekranı atlayıp doğrudan hedef sayfa açılsın (1–2 sn gecikme).
+
+### Hatalar
+- [ ] ENGELLEYİCİ: Hikaye paylaşma/okuma çalışmıyor. Firebase Storage kuralı `stories/{uid}/...` yazmaya izin vermiyor (`storage/unauthorized`); Firestore kuralı `stories` (+ v/l/r alt koleksiyonları) okumaya izin vermiyor (`permission-denied`). Kod v86'da var, kurallar deploy edilmemiş.
+- [ ] Yetki hatasında "İnternetini kontrol et" denmesin; doğru mesaj çıksın.
+- [ ] Sadece "@ad " içeren yanıt gönderilebiliyor (koda göre); engellensin, "Bir şey yaz" uyarısı çıksın.
+- [ ] Yoruma yanıt gelince yanıtlanan kişinin uygulama içi Bildirimler listesine satır düşmüyor (telefon bildirimi geliyor).
+- [ ] Engelledikten sonra uygulama kendiliğinden Bildirimler sayfasına geçiyor; Keşfet'te kalmalı.
+- [ ] Engellenen kişinin eski bildirim satırı ("takip etmeye başladı") Bildirimler'de kalıyor.
+- [ ] Mesajlar listesi sadece arkadaşları gösteriyor: arkadaşlık kalkınca geçmiş sohbet kayboluyor, arkadaş olunca geri geliyor.
+- [ ] Arkadaş bul ekranı açıkken istek kabul edilince "İstek gönderildi" canlı olarak değişmiyor. Çıkıp tekrar girince "Mesaj"a dönüyor. Özcan: kabul edilir edilmez, ekrandayken otomatik görünmeli.
+- [ ] Bildirimler'de bildirim varken altta "Şimdilik bildirim yok…" metni de görünüyor.
+
+### Ham test günlüğü
+## Adım 1 — Takip / arkadaşlık
+- Başlangıç: zaten arkadaş + karşılıklı takip (26 Ara testinden).
+- Takibi bırak: çalıştı ("Geri takip et" çıktı, Takip 0).
+- HATA/EKSİK: Profil ⋯ menüsünde "Arkadaşlıktan çıkar" yok (sadece Şikâyet et, Engelle, Vazgeç). Arkadaşlıktan çıkmanın hiçbir yolu yok. Taslakta vardı.
+- Takip et (profilden): çalıştı, "✓ Takip ediliyor" çerçeveli.
+- Takip bildirimi: Özcan'ın telefonuna geldi (OK).
+## Adım 2 — Mesaj ve mera
+- Gözlem (Özcan): telefon bildirimine basınca ilgili sayfa 1-2 sn sonra açılıyor. Uygulama önce açılıp sonra sayfaya gidiyor; iyileştirilebilir (bildirimden gelince ilk ekranı atlayıp doğrudan hedef sayfayı açmak).
+- Claude → Özcan mesaj gönderildi (23:03). Masaüstünde sohbet artık ortada (v84 düzeltmesi OK).
+- Claude → Özcan mera gönderildi (Muratpaşa, puan 51, "Yol tarifi").
+- Özcan → Claude mesaj geldi ('Mesajın geldi', 23:04), anında göründü (OK).
+- EKSİK (Özcan sordu): sohbetteki mera kartına dokununca hiçbir şey açılmıyor; sadece "Yol tarifi" var. Karta dokununca mera ayrıntısı açılmalı (o yerin puanı, 24 saat, hava/deniz, haritada göster, Meralarıma kaydet), yol tarifi ayrıca kalmalı.
+- Özcan → Claude mera geldi (Muratpaşa, puan 54, 23:06), anında göründü (OK). Bende de karta basınca hiçbir şey açılmıyor — iki tarafta da aynı eksik (doğrulandı).
+- Gözlem: aynı yer (Muratpaşa) iki kartta farklı puan (51 ve 54). Gönderim saatindeki puan olabilir; kartta puanın ne zamana ait olduğu yazmıyor. KARAR (Özcan): paylaşılan mera kartındaki puan, mesajı okuyan kişinin baktığı andaki güncel puan olacak (gönderim anındaki sabit puan değil). Kart ve detay penceresi her açılışta puanı yeniden hesaplamalı.
+- Taslak gösterildi: karta dokununca alttan açılan pencere (ad, konum, gönderen/saat, puan rozeti, 24 saat çubukları + en iyi saat, rüzgâr/dalga/su/ay, Haritada göster, Yol tarifi, Meralarıma kaydet). Onay bekleniyor.
+- İSTEK (Özcan): "Meralarıma kaydet"e basınca kaydeden kişi meraya kendi başlığını yazabilsin (gönderenin adı öneri olarak dolu gelsin, değiştirilebilsin).
+## Adım 3 — Özcan'ın hikayesi
+- HATA (ENGELLEYİCİ): Hikaye paylaşılamıyor, iki tarafta da aynı. Özcan telefonda iki kez denedi: "Paylaşılamadı. İnternetini kontrol edip tekrar dene." Claude web'de "Sadece arkadaşlar" ile denedi, aynı hata.
+  - Konsol: `foto storage/unauthorized` → `hikaye paylaş foto`. Firebase Storage kuralı `stories/{uid}/...` yoluna yazmaya izin vermiyor.
+  - Açılışta: `hikaye permission-denied`, `hikayem permission-denied`. Firestore kuralı `stories` koleksiyonunu okumaya izin vermiyor.
+  - Sonuç: v86 hikaye kodu yayında ama Firestore ve Storage kuralları (stories + alt koleksiyonlar v/l/r) Firebase'e yüklenmemiş. Sorun internet değil.
+  - Ek: Hata mesajı yanıltıcı. Yetki hatasında "İnternetini kontrol et" denmemeli.
+- Adım 3 ve 4 (hikaye beğeni/yanıt/görenler/ayarlar/sil) kurallar yüklenene kadar test edilemiyor.
+## Adım 5 — Yorum ve Yanıtla
+- Claude, Özcan'ın Minekop 57 cm gönderisine yorum yazdı (23:11). Yorum hemen göründü, sayaç 1 oldu (OK). Kendi yorumunda "Sil" var (OK). Kendi yorumunda "Yanıtla" yok (beklenen).
+- Özcan sordu: "Yanıtla"ya basınca kutuya "@claude " geliyor. Hiçbir şey yazmadan gönderirse ne olur? Koda göre içi boş bir yanıt olarak gidiyor ve gönderinin altında herkese görünüyor ("@claude" tek başına). EKSİK: sadece @ad içeren yorum gönderilmemeli, "Bir şey yaz" uyarısı çıkmalı. (Canlı test edilmedi.)
+- Özcan onayladı: yorumda sadece kişinin yazdığı görünür. "Adım 5:" metni test için Claude'un kendi yazdığı yazı.
+- Claude'un yorumu için Özcan'ın telefonuna bildirim geldi (OK).
+- Özcan, Claude'un yorumuna "Yanıtla" ile "@claude teşekkür ederim" yazdı. Yanıt Claude'da hemen, girintili olarak yorumun altında göründü (OK).
+- EKSİK: Claude'un uygulama içi Bildirimler listesinde "bluefisher yorumuna yanıt verdi" satırı yok. Listede sadece 1 gün önceki "arkadaşlık isteğini kabul etti" ve "takip etmeye başladı" var. (Web hesabı olduğu için telefon bildirimi test edilemez; liste de boş.)
+- Claude, Özcan'ın yanıtına "Yanıtla" ile "@bluefisher Rica ederim, rastgele!" yazdı (23:14). Aynı dizide göründü (OK).
+- Claude'un yanıtları ("Rica ederim", "Bildirim testi 2") için Özcan'ın telefonuna bildirim geldi. Basınca doğru gönderinin yorumları açıldı (OK).
+- Not: "Bildirim sadece yanıt verilen kişiye mi gidiyor?" sorusu iki hesapla tam test edilemez. Üçüncü bir hesap gerekiyor (gönderi sahibi ≠ yorumcu ≠ yanıtlayan).
+- Özcan kendi gönderisine etiketsiz genel yorum yazdı ("Çok güzel avdı"). Claude'da hemen, ayrı satır olarak (girintisiz) göründü, sayaç 5 oldu (OK). Etiketsiz yorumu herkes görüyor.
+## Adım 6 — Engelle / engeli kaldır
+- Claude, gönderi ⋯ menüsünden "bluefisher adlı kullanıcıyı engelle" → onay penceresi ("Arkadaşlığınız ve takipleriniz kalkar...") → Engelle. "bluefisher engellendi." bildirimi çıktı (OK).
+- HATA: Engelledikten sonra uygulama kendiliğinden Bildirimler sayfasına geçti (Keşfet'te kalmalıydı).
+- HATA: Bildirimler'de engellenen kişinin eski satırı ("ozcan karaca seni takip etmeye başladı") hâlâ görünüyor; gizlenmeli. ("arkadaşlık isteğini kabul etti" satırı kalktı.)
+- HATA: Engelledikten sonra bluefisher'ın gönderileri Claude'un Keşfet'inde hâlâ görünüyor (yorumları, "+ Takip et", "Yanıtla" dahil). Engellenenin gönderi ve yorumları gizlenmeli. (Sayfa yenilenmeden kontrol edildi.)
+- Takip düğmesi "+ Takip et"e döndü, takip kalktı (OK).
+- Özcan tarafı: Profil'deki arkadaş/takip listelerinde claude artık görünmüyor (OK, takip ve arkadaşlık kalktı).
+- Özcan tarafı: Mesajlar listesinde claude sohbeti artık görünmüyor; mesaj atılamıyor (OK).
+- Soru (Özcan): engellenenler listesi nerede? → Ayarlar › Engellenenler (onay penceresinde de yazıyor).
+- İSTEK (Özcan): Engellense de eski sohbet Mesajlar listesinde kalmalı. Eski mesajlar okunabilmeli, yazma kutusu yerine not çıkmalı. Özcan'ın metni: "Bu kişiye mesaj gönderemezsin" ya da "Mesaj alamazsın" (hangi tarafta hangisi, kodlamada iki tarafa göre ayarlanacak) (Instagram/WhatsApp gibi). Şu an sohbet listeden tamamen kayboluyor (Özcan tarafında, engellenen kişi olarak).
+- HATA: Engellendikten sonra Özcan, kendi gönderisinin altında Claude'un yorumlarını ("Adım 5", yanıtlar) hâlâ görüyor. Claude da Özcan'ın gönderi ve yorumlarını görüyor. Engelde iki tarafın birbirinin gönderi ve yorumlarını görmemesi gerekir.
+  - Netleştirme (Özcan): Sohbet yalnızca daha önce mesajlaşılmışsa Mesajlar'da kalır. Hiç mesaj yoksa listede görünmez. Gönderi ve yorumlar ise engelde iki taraftan da gizlenir.
+- Engeli kaldır: Ayarlar › Engellenenler › "Engeli kaldır" ile tek dokunuşta kalktı, liste "Engellediğin kimse yok." oldu (OK). Onay sorulmadı (kabul edilebilir).
+- HATA: Engel kalktıktan sonra Özcan'ın Mesajlar listesinde claude sohbeti geri gelmedi. Oysa daha önce mesajlaşma vardı (26 Ara 16:19–16:21, 27 Ara 23:03–23:06; 2 mera kartı dahil). Sohbet listesi büyük ihtimalle sadece arkadaşları gösteriyor; arkadaşlık kalkınca geçmiş sohbet kayboluyor.
+- EKSİK (Özcan): Yorumlarda yorum yapanın adı ("claude") ve yanıttaki "@claude" etiketi tıklanınca o kişinin profili açılmıyor. Her ikisi de profile götürmeli.
+## Adım 1 (ertelenen kısım) — Arkadaşlık isteği / kabul
+- Engel kalkınca Özcan "claude"u Arkadaş bul aramasında buldu (OK) ve istek gönderdi (23:22).
+- Claude'un Bildirimler sayfasında istek hemen göründü: üstte satır + "Arkadaşlık istekleri" kartı (Kabul et / Reddet) (OK).
+- GÖRSEL HATA: Aynı sayfada bildirim varken altta "Şimdilik bildirim yok..." yazısı da görünüyor.
+- Kabul et → "Artık arkadaşsınız." (OK). Kabulden sonra istek satırı da listeden tamamen kalktı; "arkadaş oldunuz" kaydı kalmıyor (küçük gözlem).
+- Kabul bildirimi Özcan'ın telefonuna geldi (OK).
+- HATA: Özcan Arkadaş bul ekranındayken kabul geldiği halde ekranda "İstek gönderildi" yazmaya devam etti. Ekran açıkken kendiliğinden "Arkadaşsınız / Mesaj" durumuna geçmeli (canlı güncelleme yok).
+- Arkadaş olunca Özcan'ın Mesajlar listesinde eski sohbet geri geldi (OK). Bu, sohbet listesinin sadece arkadaşları gösterdiğini doğruluyor.
