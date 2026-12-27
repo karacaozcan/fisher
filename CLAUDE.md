@@ -9,6 +9,7 @@ Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmas�
 - @notlar/aktivite-puani.md — puan araştırması, kararlar ve açık konular
 - @notlar/magaza-oncesi.md — Google Play öncesi yapılacaklar ve mağaza sonrası planlar
 - @notlar/surum-arsivi.md — hangi sürümde ne yapıldı
+- @notlar/test-notlari.md — Özcan ile birlikte yapılan canlı testlerin bulguları (Claude sohbetinden); düzeltilmemiş maddeler bekleyen iştir
 
 Gizli ayrıntılar (e-posta, tutarlar, özel bağlantılar) depoda yok; Özcan'ın Claude sohbetinde duruyor. Firebase deploy ve kural değişiklikleri de oradan (Claude, Chrome ve Cloud Shell ile) yapılıyor; bu oturumda deploy gerekirse Özcan'a söyle.
 
