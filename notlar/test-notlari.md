@@ -38,6 +38,7 @@
 - [ ] Mesajlar listesi sadece arkadaşları gösteriyor: arkadaşlık kalkınca geçmiş sohbet kayboluyor, arkadaş olunca geri geliyor.
 - [ ] Arkadaş bul ekranı açıkken istek kabul edilince "İstek gönderildi" canlı olarak değişmiyor. Çıkıp tekrar girince "Mesaj"a dönüyor. Özcan: kabul edilir edilmez, ekrandayken otomatik görünmeli.
 - [ ] Bildirimler'de bildirim varken altta "Şimdilik bildirim yok…" metni de görünüyor.
+- [ ] Bildirimler sayfası canlı güncellenmiyor: yeni takip bildirimi ancak sayfa yenilenince göründü.
 
 ### Ham test günlüğü
 ## Adım 1 — Takip / arkadaşlık
@@ -97,3 +98,5 @@
 - Kabul bildirimi Özcan'ın telefonuna geldi (OK).
 - HATA: Özcan Arkadaş bul ekranındayken kabul geldiği halde ekranda "İstek gönderildi" yazmaya devam etti. Ekran açıkken kendiliğinden "Arkadaşsınız / Mesaj" durumuna geçmeli (canlı güncelleme yok).
 - Arkadaş olunca Özcan'ın Mesajlar listesinde eski sohbet geri geldi (OK). Bu, sohbet listesinin sadece arkadaşları gösterdiğini doğruluyor.
+- Arkadaş bul: çıkıp girince "Mesaj"a dönüyor. Özcan: kabul edilir edilmez ekranda otomatik değişmeli.
+- HATA: Özcan tekrar takip edince "seni takip etmeye başladı" bildirimi Claude'un Bildirimler sayfasında ancak sayfa yenilenince göründü; açık sayfada canlı gelmiyor.
