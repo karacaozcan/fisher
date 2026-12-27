@@ -21,7 +21,7 @@ const TX = {
     fo: 'Yeni takipçi', foB: n => n + ' seni takip etmeye başladı',
     lk: 'Gönderin beğenildi', lkB: n => n + ' gönderini beğendi',
     cm: 'Gönderine yorum', cmB: (n, x) => n + ': ' + x,
-    rp: 'Yorumuna cevap', rpB: (n, x) => n + ': ' + x,
+    rp: 'Yorumuna cevap', rpB: (n, x) => n + ' yorumuna cevap verdi' + (x ? ': ' + x : ''),
     mera: 'Mera paylaştı', photo: 'Fotoğraf gönderdi', someone: 'Bir kullanıcı',
     wx: 'Sert hava uyarısı', today: 'Bugün', tomorrow: 'Yarın',
     here: 'bulunduğun bölgede', atMera: m => m + ' merasında',
@@ -41,7 +41,7 @@ const TX = {
     fo: 'New follower', foB: n => n + ' started following you',
     lk: 'Your post was liked', lkB: n => n + ' liked your post',
     cm: 'New comment', cmB: (n, x) => n + ': ' + x,
-    rp: 'Reply to your comment', rpB: (n, x) => n + ': ' + x,
+    rp: 'Reply to your comment', rpB: (n, x) => n + ' replied to your comment' + (x ? ': ' + x : ''),
     mera: 'Shared a spot', photo: 'Sent a photo', someone: 'Someone',
     wx: 'Severe weather warning', today: 'Today', tomorrow: 'Tomorrow',
     here: 'in your area', atMera: m => 'at ' + m,
@@ -137,23 +137,37 @@ async function onLike(col, pid, liker) {
 exports.onLikeP = onDocumentCreated('posts/{pid}/likes/{uid}', ev => onLike('posts', ev.params.pid, ev.params.uid));
 exports.onLikeF = onDocumentCreated('fposts/{pid}/likes/{uid}', ev => onLike('fposts', ev.params.pid, ev.params.uid));
 
+/* "@kullanıcıadı ..." ile başlayan yorum kime cevap? Uygulamadaki cmThread ile aynı eşleme: gönderiye yorum yazmış adlar içinde
+   en uzun eşleşen (adlarda boşluk olabilir). list: yeniden eskiye [{uid, u}]. Bulunamazsa null. */
+function replyTo(x, list) {
+  x = String(x || ''); if (x[0] !== '@') return null;
+  const lx = x.toLowerCase(); let best = null;
+  for (const c of list) {
+    const u = String(c.u || '').replace(/[^a-z0-9_ ]/gi, '').slice(0, 20), la = '@' + u.toLowerCase();
+    if (!c.uid || !u || (best && u.length <= best.u.length)) continue;
+    if (lx === la || lx.startsWith(la + ' ')) best = { uid: c.uid, u };
+  }
+  return best && { uid: best.uid, text: x.slice(best.u.length + 1).trim() };
+}
+
 async function onCmt(col, pid, cid, c) {
   if (!c) return;
   const p = await db.doc(col + '/' + pid).get(); if (!p.exists) return;
   const owner = p.data().uid, who = c.u || await nameOf(c.uid);
-  const sent = new Set([c.uid]);
-  if (owner && owner !== c.uid) {
+  /* cevap: yalnız cevap verilen kişiye */
+  let re = null;
+  if (String(c.x || '')[0] === '@') {
+    const prev = await db.collection(col + '/' + pid + '/cmts').orderBy('ts', 'desc').limit(200).get();
+    re = replyTo(c.x, prev.docs.filter(d => d.id !== cid).map(d => d.data()));
+  }
+  if (re && re.uid !== c.uid) {
+    const tk = await tokenOf(re.uid); const T = L(tk && tk.lang);
+    await social(re.uid, c.uid, T.rp, T.rpB(who || T.someone, cut(re.text, 140)), 'rp' + pid, 'post:' + pid);
+  }
+  /* gönderi sahibine yorum bildirimi (cevap zaten ona gittiyse ikinci kez gitmez) */
+  if (owner && owner !== c.uid && !(re && re.uid === owner)) {
     const tk = await tokenOf(owner); const T = L(tk && tk.lang);
     await social(owner, c.uid, T.cm, T.cmB(who || T.someone, cut(c.x, 140)), 'cm' + pid, 'post:' + pid);
-    sent.add(owner);
-  }
-  /* yorumuna cevap: bu gönderiye daha önce yorum yazmış herkese (sahibi ve yazan hariç, en çok 20 kişi) */
-  const prev = await db.collection(col + '/' + pid + '/cmts').orderBy('ts', 'desc').limit(60).get();
-  const to = [];
-  prev.forEach(d => { const u = d.data().uid; if (d.id !== cid && u && !sent.has(u) && !to.includes(u)) to.push(u); });
-  for (const u of to.slice(0, 20)) {
-    const tk = await tokenOf(u); const T = L(tk && tk.lang);
-    await social(u, c.uid, T.rp, T.rpB(who || T.someone, cut(c.x, 140)), 'rp' + pid, 'post:' + pid);
   }
 }
 exports.onCmtP = onDocumentCreated('posts/{pid}/cmts/{cid}', ev => onCmt('posts', ev.params.pid, ev.params.cid, ev.data && ev.data.data()));
