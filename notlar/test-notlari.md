@@ -184,5 +184,11 @@
 
 ### Kalan testler (v89)
 - [ ] "Mesaj istekleri" ekranı ve arkadaştan arkadaşa hikaye geçişi (hiç yazışılmamış üçüncü hesap gerekiyor).
-- [ ] Yazı renkleri: telefonda klavye açıkken renk noktaları görünüyor mu (Özcan ekranı açtı, ayrıca doğrulanacak).
+- [x] Yazı renkleri: telefonda klavye açıkken renk satırı görünüyor (v90, Özcan denedi).
 - [ ] Bildirimler › "Tümünü sil"; ikinci hikayede "Hikayene ekle"; Pro sürümde günde 3'ten fazla paylaşım.
+
+## v90 telefon testi (28 Ara, Özcan)
+- [x] Hikayede yazı renkleri klavyenin hemen üstünde.
+- [x] Bluehook Pro'da "3 günlük Pro denemen bitti" ekranı çıkmıyor.
+- [x] Arkadaş bul'da adla arama ("bluehook" yazınca @claude çıkıyor).
+- [ ] Görülen ya da silinen bildirimin telefon çubuğundan kalkması (APK 1.8): sonucu bekleniyor.
