@@ -193,4 +193,4 @@
 - [x] Arkadaş bul'da adla arama ("bluehook" yazınca @claude çıkıyor).
 - [x] Uygulamada görülen bildirim telefon çubuğundan kalkıyor (APK 1.8 kurulu).
 - [ ] Silinen bildirimin ve "Tümünü sil"in çubuktan kaldırması ayrıca denenmedi.
-- [ ] Yazı renkleri APK 1.8 ile bir kez daha bakılacak (ilk deneme 1.7 ile yapılmıştı; klavye ayarı 1.8'de değişti).
+- [x] Yazı renkleri APK 1.8 ile de klavyenin hemen üstünde (Özcan'ın ekran resmi). Klavye açıkken arkadaki hikaye ekranı küçülüyor, alttaki düğmeler renklerin arkasında soluk görünüyor; klavye kapanınca fotoğraf ve yazı yerine dönüyor (tarayıcıda ölçüldü).
