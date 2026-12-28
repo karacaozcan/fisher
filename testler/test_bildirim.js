@@ -67,13 +67,13 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   const tk = (...L) => L.forEach(k => { D['tokens/' + k] = { t: k, lang: 'tr' }; D['pub/' + k] = { uname: k + '_x', name: k.toUpperCase() }; });
   D = {}; sent = []; tk('ali', 'can', 'eng'); D['blocks/eng_ali'] = {};
   await F.onPostNewP({ params: { pid: 'p1' }, data: { data: () => ({ uid: 'ali', u: 'ali_x', ph: 'foto', tg: ['can', 'ali', 'eng', 'can'] }) } });
-  st('gönderide etiket: tek bildirim, engelliye ve kendine yok', JSON.stringify(sent) === JSON.stringify([['can', 'Bir gönderide etiketlendin', 'ali_x seni bir gönderide etiketledi', 'post:p1']]) && D['ntf/tp_p1_can'].t === 'can' && D['ntf/tp_p1_can'].im === 'foto' && !D['ntf/tp_p1_eng']);
+  st('gönderide etiket: tek bildirim, engelliye ve kendine yok', JSON.stringify(sent) === JSON.stringify([['can', 'Bir gönderide etiketlendin', 'ali_x seni bir gönderide etiketledi', 'post:p1']]) && D['ntf/tp_posts_p1_can'].t === 'can' && D['ntf/tp_posts_p1_can'].im === 'foto' && !D['ntf/tp_p1_eng']);
   sent = []; await F.onStNew({ params: { sid: 's1' }, data: { data: () => ({ uid: 'ali', u: 'ali_x', fr: false, rd: ['can'], ph: 'f', tg: ['can', 'eng'] }) } });
   st('hikayede etiket bildirimi', sent.length === 1 && sent[0][3] === 'sto:s1' && D['ntf/ts_s1_can'].fr === false);
   await F.onCmtP({ params: { pid: 'p1', cid: 'y' }, data: { data: () => ({ uid: 'can', u: 'can_x', x: 'Güzel' }) } }).catch(() => {});
   D['posts/p1'] = { uid: 'ali', ph: 'foto' }; D['posts/p1/cmts/a'] = { uid: 'can', u: 'can_x', x: 'selam', ts: 1 };
   await F.onCmtP({ params: { pid: 'p1', cid: 'y2' }, data: { data: () => ({ uid: 'ali', u: 'ali_x', x: '@can_x sağol' }) } });
-  st('yoruma yanıt Bildirimler listesine yazılıyor', D['ntf/rp_y2'] && D['ntf/rp_y2'].t === 'can' && D['ntf/rp_y2'].x === 'sağol' && D['ntf/rp_y2'].pid === 'p1');
+  st('yoruma yanıt Bildirimler listesine yazılıyor', D['ntf/rp_posts_p1_y2'] && D['ntf/rp_posts_p1_y2'].t === 'can' && D['ntf/rp_posts_p1_y2'].x === 'sağol' && D['ntf/rp_posts_p1_y2'].pid === 'p1');
   const msj = async (m, ek) => { D = {}; sent = []; tk('ali', 'can'); Object.assign(D, ek || {}); D['msgs/m'] = { ts: 1, ...m }; await F.onMsg({ data: { data: () => D['msgs/m'] } }); return sent[0] && sent[0][1]; };
   const M0 = { f: 'can', t: 'ali', p: 'ali_can', x: 'selam' };
   st('tanımadığından mesaj: istek bildirimi', await msj(M0) === 'Yeni mesaj isteği');
@@ -86,7 +86,7 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   await F.onFreqAcc({ params: { id: 'ali_can' }, data: { before: { data: () => ({ st: 'p' }) }, after: { data: () => ({ f: 'ali', t: 'can', fu: 'ali_x', tu: 'can_x', st: 'a' }) } } });
   st('arkadaş olunca karşılıklı takip', D['follows/ali_can'] && D['follows/can_ali'] && D['follows/can_ali'].tu === 'ali_x');
   sent = []; await F.onFollow({ params: { id: 'can_ali' }, data: { data: () => D['follows/can_ali'] } }); st('otomatik takip bildirim üretmez, sayılar yazılır', !sent.length && D['pub/ali'].fi === 1 && D['pub/ali'].fo === 1);
-  D['stories/x'] = { uid: 'can', sh: { k: 'p', id: 'p9' } }; D['stories/y'] = { uid: 'can' }; D['ntf/tp_p9_can'] = { pid: 'p9' };
+  D['stories/x'] = { uid: 'can', sh: { k: 'p', id: 'p9' } }; D['stories/y'] = { uid: 'can' }; D['ntf/tp_p9_can'] = { pid: 'p9', col: 'posts' };
   await F.onPostDelP({ params: { pid: 'p9' } }); st('gönderi silinince ondan paylaşılan hikaye de silinir', !D['stories/x'] && D['stories/y'] && !D['ntf/tp_p9_can']);
   D['stories/x'] = { uid: 'can', sh: { k: 's', id: 's9' } }; await F.onStDel({ params: { sid: 's9' }, data: { data: () => ({ uid: 'ali', ex: at(-5) }) } }); const kald = !!D['stories/x'];
   await F.onStDel({ params: { sid: 's9' }, data: { data: () => ({ uid: 'ali', ex: at(36e5) }) } }); st('hikaye elle silinince paylaşılan da silinir, süresi dolunca kalır', kald && !D['stories/x']);
@@ -100,13 +100,33 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   await F.onFreqNew({ params: { id: 'can_ali' }, data: { data: () => fr } }); const var1 = nt('fr_can_ali') && nt('fr_can_ali').t === 'ali'; await F.onFreqDel({ params: { id: 'can_ali' }, data: { data: () => fr } }); st('istek kaydı yazılır, geri alınınca silinir', var1 && !nt('fr_can_ali'));
   await F.onFreqAcc({ params: { id: 'can_ali' }, data: { before: { data: () => fr }, after: { data: () => ({ ...fr, st: 'a' }) } } }); st('kabul kaydı isteği gönderene', nt('fa_can_ali').t === 'can' && nt('fa_can_ali').f === 'ali');
   D = {}; tk('ali', 'can'); await F.onFollow({ params: { id: 'can_ali' }, data: { data: () => ({ f: 'can', t: 'ali', fu: 'can_x' }) } }); st('takip kaydı', nt('fo_can_ali').t === 'ali'); D = {}; tk('ali', 'can'); await F.onFollow({ params: { id: 'can_ali' }, data: { data: () => ({ f: 'can', t: 'ali', a: 1 }) } }); st('otomatik takipte kayıt yok', !nt('fo_can_ali'));
-  D = {}; tk('ali', 'can'); D['posts/p1'] = { uid: 'ali', ph: 'foto' }; await F.onLikeP({ params: { pid: 'p1', uid: 'can' }, data: { data: () => ({}) } }); st('gönderi beğenisi kaydı', nt('lk_p1_can') && nt('lk_p1_can').t === 'ali' && nt('lk_p1_can').pid === 'p1' && nt('lk_p1_can').im === 'foto');
+  D = {}; tk('ali', 'can'); D['posts/p1'] = { uid: 'ali', ph: 'foto' }; await F.onLikeP({ params: { pid: 'p1', uid: 'can' }, data: { data: () => ({}) } }); st('gönderi beğenisi kaydı', nt('lk_posts_p1_can') && nt('lk_posts_p1_can').t === 'ali' && nt('lk_posts_p1_can').pid === 'p1' && nt('lk_posts_p1_can').im === 'foto');
   hik({ nt: false }); await begen(); st('hikaye beğenisi kaydı, telefon bildirimi kapalıyken de', !sent.length && nt('sl_s_can') && nt('sl_s_can').sid === 's');
   hik(); D['ntf/eski'] = { t: 'ali', ts: at(-90 * 864e5) }; await F.stClean(); st('eski kayıtlar kendiliğinden silinmez', D['ntf/eski']);
   /* gönderi düzenleme */
   D = {}; sent = []; tk('ali', 'can', 'cem'); const upd = (a, b) => F.onPostUpdP({ params: { pid: 'p1' }, data: { before: { data: () => ({ uid: 'ali', u: 'ali_x', ph: 'foto', ...a }) }, after: { data: () => ({ uid: 'ali', u: 'ali_x', ph: 'foto', ...b }) } } });
-  await upd({ tg: ['can'] }, { tg: ['can', 'cem'] }); st('düzenlemede yalnız yeni etiketlenene bildirim', sent.length === 1 && sent[0][0] === 'cem' && nt('tp_p1_cem') && !nt('tp_p1_can'));
-  sent = []; await upd({ tg: ['can', 'cem'], lk: 1 }, { tg: ['can', 'cem'], lk: 2 }); st('beğeni sayısı değişince bildirim yok', !sent.length); await upd({ tg: ['can', 'cem'] }, { tg: ['can'] }); st('etiketi kaldırılanın kaydı silinir', !nt('tp_p1_cem') && !sent.length);
+  await upd({ tg: ['can'] }, { tg: ['can', 'cem'] }); st('düzenlemede yalnız yeni etiketlenene bildirim', sent.length === 1 && sent[0][0] === 'cem' && nt('tp_posts_p1_cem') && !nt('tp_posts_p1_can'));
+  sent = []; await upd({ tg: ['can', 'cem'], lk: 1 }, { tg: ['can', 'cem'], lk: 2 }); st('beğeni sayısı değişince bildirim yok', !sent.length); await upd({ tg: ['can', 'cem'] }, { tg: ['can'] }); st('etiketi kaldırılanın kaydı silinir', !nt('tp_posts_p1_cem') && !sent.length);
+  sent = []; for (let i = 0; i < 5; i++) { await upd({ tg: [] }, { tg: ['cem'] }); await upd({ tg: ['cem'] }, { tg: [] }); } st('etiketi kaldırıp eklemek yeniden bildirim göndermez', !sent.length && !nt('tp_posts_p1_cem'));
+  D = {}; sent = []; for (let i = 0; i < 30; i++) { tk('k' + i); await upd({ tg: [] }, { tg: ['k' + i] }); } st('bir gönderiden en çok 20 etiket bildirimi', sent.length === 20);
+  /* başkasının gönderisiyle aynı kimlikte kayıt açıp silmek ona dokunmaz */
+  D = { 'stories/x': { uid: 'can', sh: { k: 'p', id: 'p9' } }, 'ntf/a': { t: 'can', pid: 'p9', col: 'posts' }, 'ntf/b': { t: 'can', pid: 'p9', col: 'fposts' } };
+  await F.onPostDelF({ params: { pid: 'p9' } }); await F.onStDel({ params: { sid: 'p9' }, data: { data: () => ({ uid: 'ali', ex: at(36e5) }) } }); st('aynı kimlikli arkadaş gönderisi ya da hikaye silinince asıl gönderinin kayıtları kalır', D['stories/x'] && D['ntf/a'] && !D['ntf/b']);
   D = { 'ntf/1': { t: 'ali', f: 'can' }, 'ntf/2': { t: 'can', f: 'ali' }, 'ntf/3': { t: 'can', f: 'cem' } }; await F.onUserDel({ params: { uid: 'ali' } }); st('hesap silinince ilgili kayıtlar silinir', !D['ntf/1'] && !D['ntf/2'] && D['ntf/3']);
+  /* yorumda @ ile etiketleme */
+  const mn = async (x, o, col) => { col = col || 'posts'; D = {}; sent = []; tk('sahip', 'can', 'cem', 'ali', 'yab'); D[col + '/p'] = { uid: 'sahip', ph: 'f', ...(o || {}) };
+    for (const [n, u] of [['cemaydin', 'cem'], ['mehmet balik', 'ali'], ['mehmet', 'yab'], ['ozcan', 'sahip'], ['can_x', 'can']]) D['usernames/' + n] = { uid: u };
+    for (const u of ['cem', 'ali', 'sahip']) D['freq/can_' + u] = { st: 'a' }; Object.assign(D, (o || {}).ek || {});
+    const c = D[col + '/p/cmts/y'] = { uid: 'can', u: 'can_x', x, ts: 9 }; await F[col === 'posts' ? 'onCmtP' : 'onCmtF']({ params: { pid: 'p', cid: 'y' }, data: { data: () => c } }); return sent.map(s => s[0] + ':' + s[1]).join('|'); };
+  const B = ':Yorumda senden bahsedildi', C = 'sahip:Gönderine yorum';
+  st('ortada etiket: kişiye ve sahibine', await mn('Eline sağlık @cemaydin, gel') === 'cem' + B + '|' + C && sent[0][3] === 'cmt:p:y' && nt('mn_posts_p_y_cem').cid === 'y');
+  st('aynı kişi iki kez: tek bildirim', await mn('@cemaydin @CemAydin') === 'cem' + B + '|' + C);
+  st('boşluklu ad, en uzun eşleşen', await mn('bak @Mehmet Balik burada') === 'ali' + B + '|' + C);
+  st('arkadaş olmayana, bilinmeyene, kendine, e-postaya gitmez', await mn('@mehmet sen @yokboyle @can_x a@cemaydin') === C);
+  st('sahibi etiketlenince tek bildirim', await mn('sağol @ozcan') === 'sahip' + B);
+  st('engelli kişiye gitmez', await mn('@cemaydin gel', { ek: { 'blocks/cem_can': {} } }) === C && !nt('mn_posts_p_y_cem')); st('gönderi sahibini engelleyene gitmez', await mn('@cemaydin gel', { ek: { 'blocks/cem_sahip': {} } }) === C);
+  st('"Sadece arkadaşlar": yalnız görebilene', await mn('@cemaydin @mehmet balik', { rd: ['can', 'ali', 'sahip'] }, 'fposts') === 'ali' + B + '|' + C);
+  st('yanıtlanan ayrıca etiket bildirimi almaz', await mn('@cemaydin tamam @cemaydin', { ek: { 'posts/p/cmts/e': { uid: 'cem', u: 'cemaydin', x: 'a', ts: 1 } } }) === 'cem:Yorumuna cevap|' + C);
+  st('en çok 5 etiket', (await mn('@a11 @a22 @a33 @a44 @a55 @cemaydin')) === C);
   console.log('SONUC', ok); process.exit(ok ? 0 : 1);
 })();

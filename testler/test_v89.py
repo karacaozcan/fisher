@@ -134,12 +134,35 @@ def bildirim(yeni):
     # istek geri alma
     E("__bh.FR.fi=[];__bh.FR.req=[{id:'me_de',f:'me',t:'de',fn:'Özcan',fu:'bluefisher',tn:'Deniz Akın',tu:'denizakin',st:'p',ts:Date.now()}];__bh.upOpen({uid:'de',n:'Deniz Akın',u:'denizakin'})");W(500);pg.click('#upv [data-frud]');W(250);x=E("document.querySelector('#frUd').innerText");chk('İsteği geri al' in x and 'Vazgeç' in x,'profilde istek düğmesi pencere açıyor');sc('b5_istek');pg.click('#udX');W(100);chk(E("__bh.FR.req.length")==1,'Vazgeç: istek duruyor');pg.click('#upv [data-frud]');W(150);E("__W.length=0");pg.click('#udG');W(300);chk(E("__W.some(w=>w[0]==='del'&&w[1]==='freq/me_de')"),'İsteği geri al siliyor');chk('Arkadaş ekle' in E("(()=>{__bh.upOpen({uid:'de'});return document.querySelector('#upv').innerText})()"),'düğme Arkadaş ekle’ye dönüyor')
     chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
+def etiket(yeni):
+    pg=yeni();E=pg.evaluate;W=pg.wait_for_timeout;sc=lambda n:pg.screenshot(path=f'{EK}/{n}.png')
+    E("(()=>{const F=__bh.FR,n=Date.now();F.acc.push({id:'me_mb',f:'me',t:'mb',tn:'Mehmet Işık',tu:'mehmet balik',st:'a',ts:{toMillis:()=>n}});__bh.KSF.cm.p3=[{id:'c1',uid:'cl',u:'claude',x:'Helal olsun',ts:n-36e5},{id:'c2',uid:'de',u:'denizakin',x:'@claude Konyaaltı tarafı',ts:n-18e5}];__bh.cmtOpen('f:p3')})()");W(400)
+    I='#cmtS .cmIn';G=lambda:E("[...document.querySelectorAll('.cmSg [data-cmp]')].map(b=>b.dataset.cmp)");V=lambda:E(f"document.querySelector('{I}').value")
+    pg.click(I);pg.keyboard.type('Eline sağlık ');chk(G()==[],'@ yokken öneri yok');pg.keyboard.type('@');W(100);x=G();chk({'claude','cemaydin','mehmet balik'}==set(x),f'@ yazınca yalnız arkadaşlar {x}');sc('m1_oneri')
+    r=E("(()=>{const g=document.querySelector('.cmSg').getBoundingClientRect(),i=document.querySelector('#cmtS .cmIr').getBoundingClientRect();return g.bottom<=i.top+1&&g.top>0&&i.bottom<=innerHeight})()");chk(r,'öneri kutunun üstünde, ekranda')
+    pg.keyboard.type('ce');W(100);chk(G()==['cemaydin'],'harfle daralıyor');sc('m2_dar');pg.click('[data-cmp="cemaydin"]');W(100);chk(V()=='Eline sağlık @cemaydin ' and G()==[] and E(f"document.activeElement===document.querySelector('{I}')"),'seçince ad yazılıyor, imleç kutuda');pg.keyboard.type('sen de gel');W(50);chk(G()==[],'seçimden sonra öneri kapanıyor')
+    pg.fill(I,'');pg.keyboard.type('@ışı');W(100);chk(G()==['mehmet balik'],'soyadıyla bulunuyor');pg.click('.cmSg button');E("__W.length=0");pg.click('#cmtS .cmGo');W(200);chk(not E("__W.some(w=>w[1]&&w[1].includes('/cmts/'))") and V()=='@mehmet balik ','yalnız etiket gönderilmiyor')
+    pg.fill(I,'yarın gel');E(f"document.querySelector('{I}').setSelectionRange(5,5)");pg.keyboard.type(' @cl');W(100);chk(G()==['claude'],'yorumun ortasında da öneriyor');pg.click('.cmSg button');chk(V()=='yarın @claude gel','ortaya ekliyor: '+V())
+    pg.fill(I,'a@c');chk(G()==[],'e-posta gibi yazıda öneri yok');pg.fill(I,'')
+    E("(()=>{__bh.KSF.cm.p3.push({id:'c3',uid:'me',u:'bluefisher',x:'Gel @cemaydin, @mehmet balik de <b>gelsin</b> a@claude',ts:Date.now()});document.querySelector('#cmtS .shX').click();__bh.cmtOpen('f:p3')})()");W(300);x=E("[...document.querySelectorAll('[data-cid=c3] .cmAt')].map(a=>a.textContent)");chk(x==['@cemaydin','@mehmet balik'] and '<b>gelsin</b>' in E("document.querySelector('[data-cid=c3]').innerText"),f'etiketler renkli, metin güvenli {x}');sc('m3_gonderi')
+    pg.click('[data-cid=c3] .cmAt');W(500);x=E("[...document.querySelectorAll('body>div')].filter(d=>d.id!=='cmtS'&&d.offsetParent!==null||getComputedStyle(d).position==='fixed'&&!d.hidden).map(d=>d.innerText).join(' ')");chk('Takipçi' in x and '@cemaydin' in x and 'Profil bulunamadı' not in x and not E("!!document.querySelector('#cmtS')"),'etiket profili açıyor');sc('m7_profil');E("document.querySelectorAll('#cmtS,#upv').forEach(n=>n.remove());document.body.style.overflow=''")
+    # yalnız görebilenler ve engellenen
+    E("(()=>{const p=Object.assign(__P('fp','me','bluefisher',{mine:1}),{col:'fposts',fo:true,rd:['me','ce']});__bh.KSF.fr=[p];__bh.csRender();__bh.cmtOpen('f:fp')})()");W(300)
+    if E("!!document.querySelector('#cmtS .cmIn')"):pg.click(I);pg.keyboard.type('@');W(100);chk(G()==['cemaydin'],f'"Sadece arkadaşlar": yalnız görebilenler {G()}')
+    else:chk(False,'arkadaş gönderisi yorumu açılmadı')
+    E("document.querySelector('#cmtS').remove()")
+    # bildirim o yorumu açıyor
+    E("(()=>{const n=Date.now();__bh.KSF.cm.p3=Array.from({length:40},(_,i)=>({id:'k'+i,uid:'cl',u:'claude',x:'yorum '+i,ts:n-(50-i)*6e4}));__bh.FR.nt=[{id:'mn_x',k:'mn',f:'ce',n:'Cem Aydın',u:'cemaydin',ts:n,pid:'p3',col:'posts',cid:'k12',x:'Eline sağlık @bluefisher gel',im:'',sid:''}];__bh.openNotif()})()");W(300);chk('yorumunda senden bahsetti: Eline sağlık @bluefisher gel' in E("document.querySelector('#ntv').innerText"),'Bildirimler satırı');sc('m4_bildirim')
+    OK="(()=>{const c=document.querySelector('#cmtS [data-cid=k12]');if(!c)return 0;const r=c.getBoundingClientRect(),b=c.closest('.cmBx').getBoundingClientRect();return c.classList.contains('cmHi')&&r.top>=b.top&&r.bottom<=b.bottom-50})()"
+    pg.click('[data-ntg="n|mn_x"]');W(900);chk(E(OK),'bildirim o yorumu gösteriyor');sc('m5_yorum');pg.click(I);pg.keyboard.type('@');W(100);chk(E("(()=>{const g=document.querySelector('.cmSg').getBoundingClientRect(),i=document.querySelector('#cmtS .cmIr').getBoundingClientRect();return g.bottom<=i.top+1&&g.top>0})()"),'uzun listede de öneri görünür');sc('m6_uzun');E("document.querySelector('#cmtS').remove()")
+    W(3000);E("window.bhGo('cmt:p3:k12')");W(900);chk(E(OK),'telefon bildirimi de o yorumu açıyor')
+    chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
 def ingilizce(yeni):
     pg=yeni(400,860,'en');E=pg.evaluate;W=pg.wait_for_timeout;sc=lambda n:pg.screenshot(path=f'{EK}/{n}.png');TR=re.compile(r'[ğşıİĞŞ]');g=E(FOTO%'levrek');ad=re.compile(r'Konyaaltı|Cem Aydın|Muratpaşa|Deniz Akın|sağol abi')
     def en(q,m):x=ad.sub('',E(f"document.querySelector('{q}').innerText"));chk(not TR.search(x),f'İngilizce: {m} {[l for l in x.splitlines() if TR.search(l)][:3]}')
     pg.evaluate("g=>{__bh.S.catches.push({id:'k1',fish:'Levrek',len:'61',w:2400,date:'20 Ara 2026',time:'06:10',lat:36.8,lon:30.6,place:'Konyaaltı, Antalya',photo:g,score:80,cx:{p:1,ta:1}});__bh.shareFlow(__bh.S.catches[0])}",g);W(400);en('#shFl','paylaşma');sc('en_paylas');pg.click('[data-v="st"]');pg.click('#shGo');W(300);en('#shSt','hikaye konumu');E("document.querySelector('#shSt').remove()")
     pg.evaluate("g=>__bh.poStart({img:g})",g);W(400);pg.click('#peC');W(200);en('#pocr','kırpma');sc('en_kirp');pg.click('#pcX');E("document.querySelector('#poed').remove();__bh.openNotif()");W(400);en('#ntv','bildirimler');sc('en_bildirim');E("document.querySelector('#ntv').hidden=true;__bh.poOpen(__bh.KSF.pub.find(p=>p.id==='p4'))");W(300);en('#pocp','gönderi düzenleme');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
-B={f.__name__:f for f in (hikaye,gonderi,paylas,bildirim,ingilizce)}
+B={f.__name__:f for f in (hikaye,gonderi,paylas,bildirim,etiket,ingilizce)}
 if len(sys.argv)<2:
     # bölümler birbirinden bağımsız: her biri ayrı süreçte, aynı anda
     import subprocess

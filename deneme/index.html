@@ -3228,7 +3228,7 @@ function cmThread(L){const G=[],last={};L.forEach(c=>{const x=String(c.x||''),lx
     if(c.u)last[c.u]=g});
   return G.flatMap(x=>[x.c].concat(x.r))}
 function cmCBox(p){const k=cmKey(p);if(!CMO.has(k))return '<div class="cmBx" data-cmbx="'+esc(k)+'" hidden></div>';const L=cmCList(p);
-  return '<div class="cmBx" data-cmbx="'+esc(k)+'">'+(L.length?cmThread(L).map(c=>'<div class="cmC'+(c._re?' cmR':'')+'"><b translate="no">'+esc(c.u)+'</b> '+(c._re?'<span class="cmAt" translate="no">@'+esc(c._re)+'</span> '+emTxt(c.x.slice(c._re.length+1).replace(/^\s+/,'')):emTxt(c.x))+'<span class="cmT">'+(c.ts?cmAgo((Date.now()-c.ts)/36e5):cmAgo(c.ago))+'</span>'+(p.fs&&FR.uid&&c.u&&c.uid!==FR.uid?'<button type="button" class="cmRe" data-cmre="'+esc(k)+'|'+esc(c.u)+'">'+T('Yanıtla')+'</button>':'')+(p.fs&&c.id&&FR.uid&&(c.uid===FR.uid||p.uid===FR.uid)?'<button type="button" class="cmDel" data-cmdel="'+esc(cmKey(p))+'|'+esc(c.id)+'">'+T('Sil')+'</button>':'')+'</div>').join(''):'<p class="mute" style="font-size:13px;margin:6px 0">'+T('İlk yorumu sen yap.')+'</p>')+
+  return '<div class="cmBx" data-cmbx="'+esc(k)+'">'+(L.length?cmThread(L).map(c=>'<div class="cmC'+(c._re?' cmR':'')+'"'+(c.id?' data-cid="'+esc(c.id)+'"':'')+'><b translate="no">'+esc(c.u)+'</b> '+(c._re?'<span class="cmAt" translate="no">@'+esc(c._re)+'</span> '+cmMen(c.x.slice(c._re.length+1).replace(/^\s+/,'')):cmMen(c.x))+'<span class="cmT">'+(c.ts?cmAgo((Date.now()-c.ts)/36e5):cmAgo(c.ago))+'</span>'+(p.fs&&FR.uid&&c.u&&c.uid!==FR.uid?'<button type="button" class="cmRe" data-cmre="'+esc(k)+'|'+esc(c.u)+'">'+T('Yanıtla')+'</button>':'')+(p.fs&&c.id&&FR.uid&&(c.uid===FR.uid||p.uid===FR.uid)?'<button type="button" class="cmDel" data-cmdel="'+esc(cmKey(p))+'|'+esc(c.id)+'">'+T('Sil')+'</button>':'')+'</div>').join(''):'<p class="mute" style="font-size:13px;margin:6px 0">'+T('İlk yorumu sen yap.')+'</p>')+
     '<div class="cmIr"><button type="button" class="cmEb" data-cme="'+esc(k)+'" aria-label="Emoji">🙂</button><input class="in cmIn" data-cmi="'+esc(k)+'" maxlength="300" placeholder="'+T('Sen de yorum yap…')+'" autocomplete="off"><button type="button" class="btn pri cmGo" data-cms="'+esc(k)+'">'+T('Gönder')+'</button></div><div class="cmEp" data-cmep="'+esc(k)+'" hidden>'+emPanel()+'</div></div>'}
 function cmFind(k){return CM_POSTS.find(p=>cmKey(p)===k)}
 function cmCRefresh(k,keepVal){const p=cmFind(k);if(!p)return;const box=document.querySelector('[data-cmbx="'+CSS.escape(k)+'"]');const btn=document.querySelector('[data-cmc="'+CSS.escape(k)+'"]');
@@ -3336,7 +3336,7 @@ function csCx(o){const r={};if(o&&typeof o==='object')for(const k of Object.keys
 function csPost(d,col){const x=d.data()||{},ct=x.ts&&x.ts.toMillis?x.ts.toMillis():(+x.ct||Date.now()),u=String(x.u||'balikci').replace(/[^a-z0-9_ ]/gi,'').slice(0,20)||'balikci';let h=0;for(const ch of String(x.uid||''))h=(h*31+ch.charCodeAt(0))%997;
   const p={fs:1,id:d.id,col,uid:String(x.uid||''),mine:x.uid===FR.uid?1:0,ts:ct,h:Math.max(0,(Date.now()-ct)/36e5),u,ini:u.slice(0,2).toUpperCase(),c:CS_COL[h%CS_COL.length],
     fish:esc(String(x.fish||'').slice(0,40)),len:+x.len||0,w:+x.w||0,bait:esc(String(x.bait||'—').slice(0,40)),reg:esc(String(x.reg||'Bölge').slice(0,60)),rg:esc(String(x.rg||'').slice(0,40)),km:0,
-    loc:['yok','bolge','tam'].includes(x.loc)?x.loc:'yok',lat:x.loc==='tam'&&isFinite(+x.lat)?+x.lat:null,lon:x.loc==='tam'&&isFinite(+x.lon)?+x.lon:null,fr:true,fo:col==='fposts',
+    loc:['yok','bolge','tam'].includes(x.loc)?x.loc:'yok',lat:x.loc==='tam'&&isFinite(+x.lat)?+x.lat:null,lon:x.loc==='tam'&&isFinite(+x.lon)?+x.lon:null,fr:true,fo:col==='fposts',rd:col==='fposts'&&Array.isArray(x.rd)?x.rd.map(String):null,
     lk:Math.max(0,+x.lk||0),cm:Math.max(0,+x.cm||0),sc:typeof x.sc==='number'?x.sc:'—',cd:+x.cd||null,cx:csCx(x.cx),cid:String(x.cid||'').slice(0,40),photo:csUrl(x.ph),bg:['#2F6E8E','#123A52'],fc:'#B9C8D3',note:String(x.note||'').slice(0,300),pbg:bgCl(x.bg),tg:Array.isArray(x.tg)?x.tg.slice(0,10).map(String):[],tu:Array.isArray(x.tu)?x.tu.slice(0,10).map(u=>String(u).replace(/[^a-z0-9_ ]/gi,'').slice(0,20)):[]};
   if(x.k==='m')Object.assign(p,{mera:1,mn:String(x.mn||'').slice(0,60),isM:!!x.isM,note:String(x.note||'').slice(0,300),card:csUrl(x.card)});return p}
 function csRender(){if(S.tab!=='comm')return;const a=document.activeElement;if(a&&a.classList&&a.classList.contains('cmIn')&&a.value){KSF.pend=true;return}const y=window.scrollY;renderComm();window.scrollTo(0,y)}
@@ -4403,14 +4403,15 @@ function chGate(uid){const d=document.getElementById('chv');if(!d||!uid)return;c
 
 /* yorum: sadece "@ad" yazıp gönderilmez */
 {const _cs=cmCSend;cmCSend=async function(k){const box=document.querySelector('[data-cmbx="'+CSS.escape(k)+'"]'),i=box&&box.querySelector('.cmIn'),x=i?(i.value||'').trim():'';
-  if(/^@[a-z0-9_]{1,20}$/i.test(x)){cmToast(T('Bir şey yaz.'));try{i.focus()}catch(e){}return}return _cs.apply(this,arguments)}}
+  if(/^@[a-z0-9_]{1,20}$/i.test(x)||frFriends().some(f=>f.u&&x.toLowerCase()==='@'+f.u.toLowerCase())){cmToast(T('Bir şey yaz.'));try{i.focus()}catch(e){}return}return _cs.apply(this,arguments)}}
 
 /* yorumdaki ada ve @etikete dokununca profil açılır */
 async function cmUidOf(u){u=String(u||'').toLowerCase();if(!u)return '';for(const id in KSF.cm){const c=(KSF.cm[id]||[]).find(x=>String(x.u||'').toLowerCase()===u&&x.uid);if(c)return c.uid}
+  const ar=frFriends().find(f=>String(f.u||'').toLowerCase()===u);if(ar)return ar.uid;
   const N=frNames();for(const k in N){if(String((N[k]||{}).u||'').toLowerCase()===u)return k}
   try{const {Fs}=FB.m,g=await Fs.getDoc(Fs.doc(FB.db,'usernames',u));if(g.exists())return g.data().uid||''}catch(e){}return ''}
 document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('.cmC > b,.cmC .cmAt');if(!t||!FR.on)return;const u=t.textContent.replace(/^@/,'').trim();if(!u)return;
-  const uid=await cmUidOf(u);if(uid)upOpen(Object.assign({uid,u},(window.__foX||{})[uid]||{},frNames()[uid]||{}));else cmToast(T('Profil bulunamadı.'))});
+  const uid=await cmUidOf(u);if(uid){const x=document.querySelector('#cmtS .shX');if(x)x.click();/* profil yorum penceresinin altında kalmasın */upOpen(Object.assign({uid,u},(window.__foX||{})[uid]||{},frNames()[uid]||{}))}else cmToast(T('Profil bulunamadı.'))});
 
 /* engel: gönderi ve yorumlar iki taraftan da gizlenir; engel değişince Keşfet yenilenir */
 {const _cl=cmCList;cmCList=function(p){const L=_cl.apply(this,arguments);return p&&p.fs?L.filter(c=>!c.uid||!frBlocked(c.uid)):L}}
@@ -4712,7 +4713,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* yorumlar alttan açılan pencerede */
 function cmtOpen(k){const p=cmFind(k);if(!p||p.pv)return;if(p.fs)csCmListen(p);CMO.add(k);const d=bhSheet('cmtS',shHead(T('Yorumlar'))+cmCBox(p),2580);const x=d.querySelector('.shX');x.onclick=()=>{d.remove();CMO.delete(k)};d.onclick=e=>{if(e.target===d){d.remove();CMO.delete(k)}}}
 cmCRefresh=function(k,keep){const p=cmFind(k);if(!p)return;kpCnt(p);const box=document.querySelector('#cmtS [data-cmbx="'+CSS.escape(k)+'"]');if(!box)return;const i=box.querySelector('.cmIn'),v=keep&&i?i.value:'',f=i&&document.activeElement===i,y=box.scrollTop,end=box.scrollHeight-y-box.clientHeight<60;CMO.add(k);
-  const t=document.createElement('div');t.innerHTML=cmCBox(p);const n=t.firstChild;box.replaceWith(n);n.scrollTop=end?n.scrollHeight:y;const j=n.querySelector('.cmIn');if(j&&v)j.value=v;if(j&&f)j.focus()};
+  const t=document.createElement('div');t.innerHTML=cmCBox(p);const n=t.firstChild;box.replaceWith(n);n.scrollTop=end?n.scrollHeight:y;const j=n.querySelector('.cmIn');if(j&&v)j.value=v;if(j&&f){j.focus();if(v)menUp(j)}cmMark()};
 
 /* tek gönderi ekranı: profilden, bildirimden ve paylaşmadan önce önizleme */
 function pvOpen(p,pre){let d=$('#pvv');if(d)d.remove();d=document.createElement('div');d.id='pvv';d.style.cssText='position:fixed;inset:0;z-index:'+(pre?2560:2070)+';background:var(--bg);color:var(--ink);display:flex;flex-direction:column';
@@ -4723,8 +4724,8 @@ cmGoPost=async function(pid,o,n){n=n||0;o=o&&typeof o==='object'?o:{};let p=(KSF
   if(!p&&n<(KSF.loaded?1:12)){setTimeout(()=>cmGoPost(pid,o,n+1),400);return}
   const k=p&&cmKey(p);if(p){if(S.tab!=='comm')showTab('comm');if(!$('#kpB [data-kp="'+CSS.escape(k)+'"]'))renderComm();kpGo(k);KP.cur=k;const c=$('#kpB [data-kp="'+CSS.escape(k)+'"] .kpC');if(c){c.style.transition='box-shadow .4s';c.style.boxShadow='0 0 0 2px #2F74A0';setTimeout(()=>{c.style.boxShadow=''},1800)}}
   else{p=FR.on?XPO[pid]||await pcGet(pid,o.col):null;if(!p){cmToast(T('Gönderi bulunamadı. Silinmiş olabilir.'));return}pvOpen(p)}
-  if(o.cm)cmtOpen(cmKey(p))};
-{const _g=window.bhGo;window.bhGo=function(g){g=String(g||'');try{if(g.startsWith('cmt:')){showTab('comm');cmGoPost(g.slice(4),{cm:1});return}if(g.startsWith('sto:')){stOpenId(g.slice(4));return}}catch(e){console.warn('bhGo',e)}return _g(g)}}
+  if(o.cm){CMH={id:o.cid||'',t:Date.now()+3e3};cmtOpen(cmKey(p));cmMark()}};
+{const _g=window.bhGo;window.bhGo=function(g){g=String(g||'');try{if(g.startsWith('cmt:')){showTab('comm');const a=g.slice(4).split(':');cmGoPost(a[0],{cm:1,cid:a[1]});return}if(g.startsWith('sto:')){stOpenId(g.slice(4));return}}catch(e){console.warn('bhGo',e)}return _g(g)}}
 
 /* ---------- mesajlar: herkese yazılabilir, tanımadığından gelen istek olur ---------- */
 FR.acp=store.get('bit_acp',[]);FR.dl=store.get('bit_dl',{});FR.nt=[];FR.foOk=false;
@@ -4788,7 +4789,7 @@ function v88Listen(){const me=FR.uid,{Fs}=FB.m,db=FB.db;
 {const _s=frStart;frStart=async function(){const was=FR.on&&FR.uid===frMe();await _s.apply(this,arguments);if(!was&&FR.on)v88Listen()}}
 {const _s=frStop;frStop=function(){_s.apply(this,arguments);FR.acp=store.get('bit_acp',[]);FR.dl=store.get('bit_dl',{});FR.nt=[];FR.foOk=false;AFO.clear();pubSig='';Object.keys(XPO).forEach(k=>delete XPO[k])}}
 /* listede adı bilinmeyenler: ad sonradan gelir, liste kendini tazeler */
-function ntGo(id){const n=FR.nt.find(x=>x.id===id);if(!n)return;if(n.k==='ts'){stOpenId(n.sid);return}cmGoPost(n.pid,{cm:n.k==='cm'||n.k==='rp',col:n.col})}
+function ntGo(id){const n=FR.nt.find(x=>x.id===id);if(!n)return;if(n.k==='ts'){stOpenId(n.sid);return}cmGoPost(n.pid,{cm:n.k==='cm'||n.k==='rp'||n.k==='mn',col:n.col,cid:n.cid})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-adn]');if(!b)return;const n=$('#ntv');adNote(FR.nt.find(x=>x.id===b.dataset.adn));if(n&&$('#sted'))n.hidden=true});
 {const _t=topIcons;topIcons=function(){_t.apply(this,arguments);if(!FR.on)return;const sn=store.get('bit_ntfs',0),n=ntList().filter(x=>x.k!=='ms'&&x.k!=='fr'&&ntNew(x,sn)).length;if(n)document.querySelectorAll('[data-bell]').forEach(b=>{const g=b.querySelector('.bdg');if(g){const c=g.hidden?0:+g.textContent||0;g.hidden=false;g.textContent=c+n}})}}
 
@@ -4906,7 +4907,7 @@ function ntList(){if(!FR.on)return [];const me=FR.uid,now=Date.now(),wk=7*864e5,
   const rd=store.get('bit_mrd',{});chIn().forEach(m=>{const id='ms_'+m.f+'_'+me,o=M.get(id);if(m.ms<=(rd[m.f]||0)&&!o||o&&o.ts>=m.ms)return;const N=frNames()[m.f]||frFriends().find(f=>f.uid===m.f)||{};frNm(m.f);M.set(id,{sv:o&&o.sv,id,k:'ms',ts:m.ms,f:m.f,n:N.n||(o&&o.n),u:N.u||(o&&o.u),s:m.k==='st',x:m.k==='st'?m.x:'',im:m.k==='st'?stUrl(m.si):''})});
   return [...M.values()].filter(n=>NTT[n.k]&&!(D[n.id]>=n.ts)&&!frBlocked(n.f)&&(n.k!=='fr'||isFrU(n.f))).sort((a,b)=>b.ts-a.ts)}
 const ntX=n=>{const x=emPlain(n.x||'');return x?': '+(x.length>80?x.slice(0,79)+'…':x):''};
-const NTT={tp:()=>T('seni bir gönderide etiketledi'),ts:()=>T('seni hikayesinde etiketledi'),rp:n=>T('yorumuna yanıt verdi')+ntX(n),cm:n=>T('gönderine yorum yaptı')+ntX(n),lk:()=>T('gönderini beğendi'),fo:()=>T('seni takip etmeye başladı'),fr:()=>T('sana arkadaşlık isteği gönderdi'),fa:()=>T('arkadaşlık isteğini kabul etti'),sl:()=>T('hikayeni beğendi'),ms:n=>n.s?T('hikayene yanıt verdi')+ntX(n):chReq(n.f)?T('sana mesaj göndermek istiyor'):T('sana mesaj gönderdi')};
+const NTT={tp:()=>T('seni bir gönderide etiketledi'),ts:()=>T('seni hikayesinde etiketledi'),rp:n=>T('yorumuna yanıt verdi')+ntX(n),cm:n=>T('gönderine yorum yaptı')+ntX(n),mn:n=>T('yorumunda senden bahsetti')+ntX(n),lk:()=>T('gönderini beğendi'),fo:()=>T('seni takip etmeye başladı'),fr:()=>T('sana arkadaşlık isteği gönderdi'),fa:()=>T('arkadaşlık isteğini kabul etti'),sl:()=>T('hikayeni beğendi'),ms:n=>n.s?T('hikayene yanıt verdi')+ntX(n):chReq(n.f)?T('sana mesaj göndermek istiyor'):T('sana mesaj gönderdi')};
 /* mesaj sohbette okunduysa satırı da okunmuş sayılır */
 function ntNew(n,base){if(n.ts<=base)return false;if(n.k!=='ms')return true;const r=store.get('bit_mrd',{})[n.f]||0,l=Math.max(0,...chIn(n.f).map(m=>m.ms));return !(l&&l<=r)}
 let NTB=0,NTS=[];
@@ -4957,6 +4958,24 @@ Object.entries({"Yeni hikaye ekle":"Add new story","Serbest":"Free","Kaydet":"Sa
  "İsteği geri al":"Withdraw request","Yeni":"New","Daha önce":"Earlier","Tümünü sil":"Delete all","Tüm bildirimler silinsin mi?":"Delete all notifications?","Bu işlem geri alınamaz.":"This can't be undone.","Şimdilik bildirim yok.":"No notifications yet.","gönderini beğendi":"liked your post","sana arkadaşlık isteği gönderdi":"sent you a friend request","Bir kullanıcı":"A user","Sil":"Delete","Devam":"Continue"}).forEach(([a,b])=>{if(!(a in EN_D.PH))EN_D.PH[a]=b});
 try{LG.re=null}catch(e){}
 
+/* yorumda @: yazarken arkadaş önerisi, gönderilince etiket mavi-yeşil ve dokununca profil. Bildirimi sunucu gönderir (onCmt) */
+let CMH=null;
+function cmMark(){if(!CMH||!CMH.id||Date.now()>CMH.t)return;const c=document.querySelector('#cmtS [data-cid="'+CSS.escape(CMH.id)+'"]');if(!c)return;c.classList.add('cmHi');c.scrollIntoView({block:'center'});setTimeout(()=>c.classList.remove('cmHi'),2500)}
+function cmMen(x){x=String(x||'');if(!x.includes('@'))return emTxt(x);const N=frFriends().map(f=>f.u).filter(u=>u&&u.includes(' ')).sort((a,b)=>b.length-a.length).map(u=>u.replace(/[^a-z0-9_ ]/gi,''));
+  const R=new RegExp('(^|[^a-z0-9_@.])@('+N.map(u=>u+'(?![a-z0-9_])|').join('')+'[a-z0-9_]{3,20}(?![a-z0-9_]))','gi');let o='',i=0,m;
+  while((m=R.exec(x))){const a=m.index+m[1].length;o+=emTxt(x.slice(i,a))+'<span class="cmAt" translate="no">@'+esc(m[2])+'</span>';i=a+1+m[2].length;R.lastIndex=i}return o+emTxt(x.slice(i))}
+function menUp(i){const bx=i.closest('.cmBx');if(!bx)return;const old=bx.querySelector('.cmSg'),p=cmFind(i.dataset.cmi),c=i.selectionStart==null?i.value.length:i.selectionStart,m=p&&p.fs&&FR.on&&/(?:^|[^a-z0-9_@.])@([^@]{0,20})$/i.exec(i.value.slice(0,c));let L=[];
+  if(m){const l=s=>String(s||'').toLocaleLowerCase('tr'),q=m[1].toLowerCase(),qn=l(m[1]);
+    if(!(i._pk&&m[1].startsWith(i._pk+' ')))L=frFriends().filter(f=>f.u&&(!p.rd||p.rd.includes(f.uid))&&(f.u.toLowerCase().startsWith(q)||l(f.n).startsWith(qn)||l(f.n).split(/\s+/).some(w=>w.startsWith(qn)))).slice(0,30)}
+  if(!L.length){if(old)old.remove();return}
+  const d=old||document.createElement('div');d.className='cmSg';d.innerHTML=L.map(f=>'<button type="button" data-cmp="'+esc(f.u)+'">'+frAv(f.n,f.u,38)+'<span translate="no"><b>'+esc(f.n||f.u)+'</b><small class="mute">@'+esc(f.u)+'</small></span></button>').join('');d.scrollTop=0;if(!old)bx.insertBefore(d,bx.querySelector('.cmIr'))}
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('cmIn'))menUp(t)});
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.cmSg'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cmp]');if(!b)return;const bx=b.closest('.cmBx'),i=bx.querySelector('.cmIn'),c=i.selectionStart==null?i.value.length:i.selectionStart,a=i.value.slice(0,c).lastIndexOf('@');if(a<0)return;
+  const h=i.value.slice(0,a)+'@'+b.dataset.cmp+' ',v=h+i.value.slice(c).replace(/^ /,'');if(v.length>300)return;i.value=v;i._pk=b.dataset.cmp;bx.querySelector('.cmSg').remove();i.focus();i.setSelectionRange(h.length,h.length)});
+{const _cs=cmCSend;cmCSend=async function(k){const g=document.querySelector('[data-cmbx="'+CSS.escape(k)+'"] .cmSg');if(g)g.remove();return _cs.apply(this,arguments)}}
+Object.entries({"yorumunda senden bahsetti":"mentioned you in a comment"}).forEach(([a,b])=>{if(!(a in EN_D.PH))EN_D.PH[a]=b});
+document.head.insertAdjacentHTML('beforeend','<style>.cmSg{position:sticky;bottom:52px;z-index:1;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 -4px 18px rgba(10,30,60,.12);margin:8px 0 0;max-height:198px;overflow:auto;flex:none}.cmSg button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.cmSg button+button{border-top:1px solid var(--line)}.cmSg b{display:block;font-size:15px}.cmC{transition:background .5s}.cmHi{background:rgba(47,116,160,.2);border-radius:8px}</style>');
 if(location.hostname==='127.0.0.1'&&window.__bh)Object.assign(window.__bh,{stEdit,poStart,poEdit,poForm,poFake,pvOpen,cmtOpen,stView,stGroups,upOpen,rqAcc,rqDel,rqOpen,chReq,chTxt,frAuto,pubData,csRender,KP,ntList,catchBan,BANS,poOpen,poCrop,shPrev,csKanca,kncOk,shareFlow:c=>shareFlow(c),stShare:()=>stShare(),XPO,stFlat,adNote,ovCl,frUnread,renderComm,showTab,cmGoPost,stPublish,frChat:(u,k)=>frChat(u,k),frConvs:a=>frConvs(a),chGate:u=>chGate(u),openNotif:()=>openNotif(),frUserMenu:x=>frUserMenu(x),cmCSend:k=>cmCSend(k),cmCList:p=>cmCList(p),mrNow,bhErrMsg});
 
 }

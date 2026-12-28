@@ -5,13 +5,12 @@ Güncel durum: deneme sürüm 88 yayında; sürüm 89 hazır, yayın onayı bekl
 ## v89 yayın sırası (Özcan "yayınla" deyince)
 1. **Önce Firestore kuralları** (`kurallar/firestore.txt`). Uygulama önce çıkarsa av paylaşımı ve gönderi düzenleme reddedilir (`cid` alanı eski kuralda yok).
 2. **Firestore dizini**: `ntf` koleksiyonu, `t` artan + `ts` azalan (`kurallar/firestore.indexes.json`). Dizin yokken Bildirimler yine çalışır, ama 500'den çok kaydı olan kişide en yeniler eksik kalabilir.
-3. **Functions deploy**: yeni işlevler `onFreqDel`, `onPostUpdP`, `onPostUpdF`, `onUserDel`; değişenler `onMsg`, `onFreqNew`, `onFreqAcc`, `onFollow`, `onLikeP`, `onLikeF`, `onStLike`, `stClean`.
+3. **Functions deploy**: yeni işlevler `onFreqDel`, `onPostUpdP`, `onPostUpdF`, `onUserDel`; değişenler `onCmtP`, `onCmtF`, `onPostNewP`, `onPostNewF`, `onPostDelP`, `onPostDelF`, `onStNew`, `onStDel`, `onMsg`, `onFreqNew`, `onFreqAcc`, `onFollow`, `onLikeP`, `onLikeF`, `onStLike`, `stClean`.
 4. Dal `main`'e alınır; deneme sitesi kendiliğinden güncellenir.
 5. Karşılıklı canlı test.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
-- **Yorumda @ ile etiketleme**: taslak gösterildi (28 Ara), onay bekliyor. Onaysız kodlanmaz.
 - Kalan: bildirimden açılış gecikmesi (APK), hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 
 ## Sıradaki işler

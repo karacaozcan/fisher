@@ -27,6 +27,7 @@ const TX = {
     cm: 'Gönderine yorum', cmB: (n, x) => n + ': ' + x,
     rp: 'Yorumuna cevap', rpB: (n, x) => n + ' yorumuna cevap verdi' + (x ? ': ' + x : ''),
     sl: 'Hikayen beğenildi', slB: n => n + ' hikayeni beğendi', srB: x => 'hikayene yanıt verdi: ' + x,
+    mn: 'Yorumda senden bahsedildi', mnB: (n, x) => n + ' yorumunda senden bahsetti: ' + x,
     tp: 'Bir gönderide etiketlendin', tpB: n => n + ' seni bir gönderide etiketledi',
     ts: 'Bir hikayede etiketlendin', tsB: n => n + ' seni hikayesinde etiketledi',
     rq: 'Yeni mesaj isteği', rqB: n => n + ' sana mesaj göndermek istiyor',
@@ -51,6 +52,7 @@ const TX = {
     cm: 'New comment', cmB: (n, x) => n + ': ' + x,
     rp: 'Reply to your comment', rpB: (n, x) => n + ' replied to your comment' + (x ? ': ' + x : ''),
     sl: 'Your story was liked', slB: n => n + ' liked your story', srB: x => 'replied to your story: ' + x,
+    mn: 'You were mentioned', mnB: (n, x) => n + ' mentioned you in a comment: ' + x,
     tp: 'You were tagged in a post', tpB: n => n + ' tagged you in a post',
     ts: 'You were tagged in a story', tsB: n => n + ' tagged you in their story',
     rq: 'New message request', rqB: n => n + ' wants to send you a message',
@@ -191,7 +193,7 @@ exports.onFollow = onDocumentCreated('follows/{id}', async ev => {
 async function onLike(col, pid, liker) {
   const p = await db.doc(col + '/' + pid).get(); if (!p.exists) return;
   const owner = p.data().uid; if (!owner || owner === liker) return;
-  await note('lk_' + pid + '_' + liker, owner, liker, 'lk', { pid, col, im: p.data().ph || p.data().card || '' });
+  await note('lk_' + col + '_' + pid + '_' + liker, owner, liker, 'lk', { pid, col, im: p.data().ph || p.data().card || '' });
   const tk = await tokenOf(owner); const T = L(tk && tk.lang);
   await social(owner, liker, T.lk, T.lkB(await nameOf(liker) || T.someone), 'lk' + pid, 'post:' + pid);
 }
@@ -211,6 +213,21 @@ function replyTo(x, list) {
   return best && { uid: best.uid, text: x.slice(best.u.length + 1).trim() };
 }
 
+/* yorumdaki @kullanıcıadı'lar (adlarda boşluk olabilir, en uzun eşleşen): yalnız yazanın arkadaşı sayılır, en çok 5 kişi */
+async function mentions(x, from) {
+  const out = [], R = /(^|[^a-z0-9_@.])@([a-z0-9_]+(?: [a-z0-9_]+){0,5})/gi; let m, n = 0;
+  while ((m = R.exec(String(x || ''))) && n++ < 5) {
+    const w = m[2].toLowerCase().split(' '); R.lastIndex = m.index + m[1].length + 1 + w[0].length;
+    for (let i = w.length; i > 0; i--) {
+      const u = w.slice(0, i).join(' '); if (u.length < 3 || u.length > 20) continue;
+      const d = await db.doc('usernames/' + u).get(), uid = d.exists && d.data().uid; if (!uid) continue;
+      if (uid !== from && !out.includes(uid) && await areFr(uid, from)) out.push(uid);
+      break;
+    }
+  }
+  return out;
+}
+
 async function onCmt(col, pid, cid, c) {
   if (!c) return;
   const p = await db.doc(col + '/' + pid).get(); if (!p.exists) return;
@@ -224,27 +241,45 @@ async function onCmt(col, pid, cid, c) {
   if (re && re.uid !== c.uid) {
     const tk = await tokenOf(re.uid); const T = L(tk && tk.lang);
     await social(re.uid, c.uid, T.rp, T.rpB(who || T.someone, cut(re.text, 140)), 'rp' + pid, 'cmt:' + pid);
-    await note('rp_' + cid, re.uid, c.uid, 'rp', { pid, col, x: cut(re.text, 140), im: p.data().ph || '' });
+    await note('rp_' + col + '_' + pid + '_' + cid, re.uid, c.uid, 'rp', { pid, col, cid, x: cut(re.text, 140), im: p.data().ph || '' });
   }
-  /* gönderi sahibine yorum bildirimi (cevap zaten ona gittiyse ikinci kez gitmez) */
-  if (owner && owner !== c.uid && !(re && re.uid === owner)) {
+  /* yorumda etiketlenen arkadaşlara: bir yorumda kişiye tek bildirim; "Sadece arkadaşlar" gönderisini göremeyene ve gönderi sahibiyle engelli olana gitmez */
+  const men = [], rd = p.data().rd;
+  for (const u of await mentions(c.x, c.uid)) {
+    if ((re && re.uid === u) || (col === 'fposts' && u !== owner && !(Array.isArray(rd) && rd.includes(u))) || (u !== owner && await blocked(u, owner))) continue;
+    men.push(u);
+    const tk = await tokenOf(u); const T = L(tk && tk.lang);
+    await social(u, c.uid, T.mn, T.mnB(who || T.someone, cut(c.x, 140)), 'mn' + pid, 'cmt:' + pid + ':' + cid);
+    await note('mn_' + col + '_' + pid + '_' + cid + '_' + u, u, c.uid, 'mn', { pid, col, cid, x: cut(c.x, 140), im: p.data().ph || '' });
+  }
+  /* gönderi sahibine yorum bildirimi (cevap ya da etiket zaten ona gittiyse ikinci kez gitmez) */
+  if (owner && owner !== c.uid && !(re && re.uid === owner) && !men.includes(owner)) {
     const tk = await tokenOf(owner); const T = L(tk && tk.lang);
     await social(owner, c.uid, T.cm, T.cmB(who || T.someone, cut(c.x, 140)), 'cm' + pid, 'cmt:' + pid);
-    await note('cm_' + cid, owner, c.uid, 'cm', { pid, col, x: cut(c.x, 140), im: p.data().ph || '' });
+    await note('cm_' + col + '_' + pid + '_' + cid, owner, c.uid, 'cm', { pid, col, cid, x: cut(c.x, 140), im: p.data().ph || '' });
   }
 }
 exports.onCmtP = onDocumentCreated('posts/{pid}/cmts/{cid}', ev => onCmt('posts', ev.params.pid, ev.params.cid, ev.data && ev.data.data()));
 exports.onCmtF = onDocumentCreated('fposts/{pid}/cmts/{cid}', ev => onCmt('fposts', ev.params.pid, ev.params.cid, ev.data && ev.data.data()));
 
 /* ---------- etiketler (v88) ---------- */
+/* gönderide aynı kişiye bir kez, bir gönderiden en çok 20 kişiye etiket bildirimi gider: etiketi kaldırıp yeniden eklemek bildirim yağdıramaz.
+   Kayıt tagd koleksiyonunda; uygulama okuyamaz ve yazamaz (kurallarda yok, yani kapalı). */
+async function firstTag(col, pid, uid) {
+  const n = (await db.collection('tagd').where('pid', '==', pid).where('col', '==', col).count().get()).data().count;
+  if (n >= 20) return false;
+  try { await db.doc('tagd/' + col + '_' + pid + '_' + uid).create({ col, pid, t: uid }); return true; }
+  catch (e) { if (e.code === 6) return false; throw e; }
+}
 async function tagNote(k, id, d, extra) {
   const go = k === 'tp' ? 'post:' + id : 'sto:' + id;
   for (const uid of [...new Set(Array.isArray(d.tg) ? d.tg : [])].slice(0, 10)) {
     if (typeof uid !== 'string' || uid === d.uid) continue;
     /* "Sadece arkadaşlar" ve hikaye: içeriği göremeyene bildirim gitmez */
     if (Array.isArray(d.rd) && !d.rd.includes(uid)) continue;
+    if (k === 'tp' && !(await firstTag(extra.col, id, uid))) continue;
     const tk = await tokenOf(uid); const T = L(tk && tk.lang), n = d.u || await nameOf(d.uid) || T.someone;
-    await note(k + '_' + id + '_' + uid, uid, d.uid, k, extra);
+    await note(k + '_' + (extra.col ? extra.col + '_' : '') + id + '_' + uid, uid, d.uid, k, extra);
     await social(uid, d.uid, T[k], T[k + 'B'](n), k + id, go);
   }
 }
@@ -258,7 +293,7 @@ exports.onStNew = onDocumentCreated('stories/{sid}', async ev => {
 async function onPostUpd(col, pid, ev) {
   const T0 = d => [...new Set(d && Array.isArray(d.tg) ? d.tg : [])].filter(u => typeof u === 'string' && u);
   const d = ev.data.after.data(), a = T0(ev.data.before.data()), b = T0(d); if (!d) return;
-  await Promise.all(a.filter(u => !b.includes(u)).map(u => db.doc('ntf/tp_' + pid + '_' + u).delete()));
+  await Promise.all(a.filter(u => !b.includes(u)).map(u => dropAll(db.collection('ntf').where('pid', '==', pid).where('col', '==', col).where('t', '==', u).where('k', '==', 'tp'))));
   const add = b.filter(u => !a.includes(u));
   if (add.length) await tagNote('tp', pid, { ...d, tg: add }, { pid, col, im: d.ph || '' });
 }
@@ -271,15 +306,19 @@ async function dropAll(q) {
   }
 }
 /* asıl gönderi ya da hikaye silinince: ondan paylaşılan hikayeler ve bildirim kayıtları da silinir */
-async function dropShared(id, field) {
-  for (const q of [db.collection('stories').where('sh.id', '==', id), db.collection('ntf').where(field, '==', id)]) await dropAll(q);
+/* kimlikleri kullanıcı seçebildiği için yalnız silinen kaydın koleksiyonuna ait satırlar silinir (aynı kimlikli başka kayıt etkilenmesin) */
+const dropStories = (k, id) => dropAll(db.collection('stories').where('sh.id', '==', id).where('sh.k', '==', k));
+async function onPostDel(col, pid) {
+  if (col === 'posts') await dropStories('p', pid); /* "Sadece arkadaşlar" gönderisi hikayeye eklenemez */
+  for (const c of ['ntf', 'tagd']) await dropAll(db.collection(c).where('pid', '==', pid).where('col', '==', col));
 }
 /* hesap silinince: kendi listesi ve başkalarının listesindeki satırları da silinir (kayıtlar artık kendiliğinden silinmiyor) */
 exports.onUserDel = onDocumentDeleted('users/{uid}', async ev => {
   for (const k of ['t', 'f']) await dropAll(db.collection('ntf').where(k, '==', ev.params.uid));
+  await dropAll(db.collection('tagd').where('t', '==', ev.params.uid));
 });
-exports.onPostDelP = onDocumentDeleted('posts/{pid}', ev => dropShared(ev.params.pid, 'pid'));
-exports.onPostDelF = onDocumentDeleted('fposts/{pid}', ev => dropShared(ev.params.pid, 'pid'));
+exports.onPostDelP = onDocumentDeleted('posts/{pid}', ev => onPostDel('posts', ev.params.pid));
+exports.onPostDelF = onDocumentDeleted('fposts/{pid}', ev => onPostDel('fposts', ev.params.pid));
 
 /* ---------- hikayeler ----------
    stories/{sid}: {uid, u, ts, ex (24 saat sonra), fr, rd: [görebilenler], rp: yanıt açık, nt: bildirim açık, ph: foto}
@@ -316,7 +355,7 @@ exports.onStDel = onDocumentDeleted({ document: 'stories/{sid}', retry: true }, 
   const s = ev.data && ev.data.data();
   await db.recursiveDelete(db.doc('stories/' + ev.params.sid));
   /* süresi dolmadan silindiyse: bu hikayeden "Hikayene ekle" ile paylaşılanlar da kalkar */
-  if (s && s.ex && s.ex.toMillis() > Date.now()) await dropShared(ev.params.sid, 'sid');
+  if (s && s.ex && s.ex.toMillis() > Date.now()) { await dropStories('s', ev.params.sid); await dropAll(db.collection('ntf').where('sid', '==', ev.params.sid)); }
   if (s && s.uid) await admin.storage().bucket(BUCKET).file('stories/' + s.uid + '/' + ev.params.sid + '.jpg').delete({ ignoreNotFound: true });
 });
 
