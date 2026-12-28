@@ -26,6 +26,7 @@ import android.webkit.*;
 import androidx.credentials.*;
 import androidx.credentials.exceptions.GetCredentialException;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
@@ -36,9 +37,11 @@ public class MainActivity extends Activity {
   public class Bridge {
     @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
     @JavascriptInterface public void share(String text, String b64, String mime, String name) { Log.i("Bluehook", "share called len=" + (b64 == null ? 0 : b64.length())); runOnUiThread(() -> doShare(text, b64, mime, name)); }
-    @JavascriptInterface public String ver() { return "1.7"; }
+    @JavascriptInterface public String ver() { return "1.8"; }
     @JavascriptInterface public String fcmToken() { return getSharedPreferences("bh", MODE_PRIVATE).getString("fcm", ""); }
     @JavascriptInterface public void notify(String t, String b, String tag) { runOnUiThread(() -> showNote(t, b, tag)); }
+    /* uygulamada görülen ya da silinen bildirimler çubuktan kalkar: etiket listesi (JSON), "*" hepsi */
+    @JavascriptInterface public void clearNotes(String tags) { runOnUiThread(() -> clearNote(tags)); }
     @JavascriptInterface public void askNotify() { runOnUiThread(MainActivity.this::askNote); }
     @JavascriptInterface public String plan() { return BuildConfig.PLAN; }
     @JavascriptInterface public void exit() { runOnUiThread(MainActivity.this::finish); }
@@ -88,6 +91,13 @@ public class MainActivity extends Activity {
         .setAutoCancel(true).setContentIntent(pi).setPriority(NotificationCompat.PRIORITY_HIGH).setCategory(NotificationCompat.CATEGORY_MESSAGE);
       NotificationManagerCompat.from(this).notify(tag == null ? 1 : tag.hashCode(), nb.build());
     } catch (Exception e) { Log.e("Bluehook", "notify failed", e); }
+  }
+  void clearNote(String tags) {
+    try {
+      NotificationManagerCompat nm = NotificationManagerCompat.from(this);
+      JSONArray a = new JSONArray(tags);
+      for (int i = 0; i < a.length(); i++) { String t = a.getString(i); if ("*".equals(t)) nm.cancelAll(); else nm.cancel(t.hashCode()); }
+    } catch (Exception e) { Log.e("Bluehook", "clear failed", e); }
   }
   String AUTH() { return getPackageName() + ".files"; }
   void doShare(String text, String b64, String mime, String name) {

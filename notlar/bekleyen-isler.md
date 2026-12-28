@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 89 yayında (28 Ara 2026); sırada karşılıklı canlı test var. Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 89 yayında (28 Ara 2026). Sürüm 90 kodlandı, `claude/zealous-bohr-z0dr2s` dalında; Özcan'ın "yayınla" onayı bekleniyor. Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
@@ -15,6 +15,9 @@ Güncel durum: deneme sürüm 89 yayında (28 Ara 2026); sırada karşılıklı 
 - Taslağı henüz gösterilmemiş görünümler (yazı renkleri, Ayarlar'daki e-posta anahtarı) kodlanmadan önce Özcan'a resimle gösterilir.
 - Bildirimin telefon çubuğundan kalkması yeni APK ister; kodu hazırlanır, APK ayrıca kurulur.
 - Yasal sınırların ülkeye göre çıkması bu sürümde yok (veri hazırlanıyor).
+- **Durum (28 Ara):** hepsi kodlandı ve testlerden geçti. Onay bekleyen iki görünüm henüz kodlanmadı: yazı renkleri satırı ve Ayarlar'daki "E-posta adresimle bulunabileyim" anahtarı (`prefs.em`; başlangıçta açık mı kapalı mı Özcan karar verecek). Anahtar gelene kadar e-postayla arama kimseyi bulmaz.
+- **Yayın sırası:** 1) `kurallar/firestore.txt` (`pub.nk` yalnız sunucu, `prefs.em`), 2) `functions/` (yeni `findMail`; `onPub`, `onPubUpd`, `stClean`, `onUserDel` değişti), 3) `stClean` bir kez çalışsın (saat başı :17; eski profillerin ad araması dolar), 4) uygulama `main`'e, 5) APK 1.8 (`apk.yml` elle çalıştırılır, telefona kurulur). Yeni dizin gerekmez.
+- `findMail` uygulamadan çağrılabilmeli: Cloud Run'da herkese açık çağrı izni olmalı (`firebase deploy` kendisi verir). Giriş ve doğrulanmış e-posta şartını işlev kendisi denetler.
 - Firestore kuralı, dizin ya da sunucu işlevi değişirse yayın sırası burada yazılır; konsol işini Claude sohbeti yapar.
 
 ## Sıradaki işler

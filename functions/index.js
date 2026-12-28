@@ -5,10 +5,12 @@
    - v88: etiket bildirimi, Bildirimler listesi kayıtları (ntf), mesaj isteği, arkadaş olunca karşılıklı takip, takipçi sayıları,
      asıl içerik silinince "Hikayene ekle" ile paylaşılanların silinmesi
    - v89: Bildirimler listesine düşen her şey ntf kaydıdır ve kullanıcı silene kadar kalır; gönderi düzenlenince yalnız yeni etiketlenene bildirim
+   - v90: ada göre arama için kelime başları (pub.nk), tam e-postayla arama (findMail; adres hiçbir yere yazılmaz, yanıtta dönmez)
    - Sert hava uyarısı (herkese): bulunduğu yer ve ~30 km içindeki meralar; bir gün önce (yerel 19:00) ve aynı gün (yerel 07:00);
      birden fazla gün sürecekse süresi yazılır. Keşfet'e/topluluğa hiçbir şey yazılmaz. */
 const { onDocumentCreated, onDocumentUpdated, onDocumentDeleted } = require('firebase-functions/v2/firestore');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
+const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { setGlobalOptions } = require('firebase-functions/v2');
 const admin = require('firebase-admin');
 
@@ -177,8 +179,43 @@ async function cntFo(uid) {
   const C = db.collection('follows'), [a, b] = await Promise.all([C.where('t', '==', uid).count().get(), C.where('f', '==', uid).count().get()]);
   await db.doc('pub/' + uid).update({ fi: a.data().count, fo: b.data().count }).catch(() => {});
 }
-exports.onPub = onDocumentCreated('pub/{uid}', ev => cntFo(ev.params.uid));
-exports.onPubUpd = onDocumentUpdated('pub/{uid}', async ev => { const d = ev.data.after.data(); if (d && d.fi == null) await cntFo(ev.params.uid); });
+/* ada göre arama: adın kelimelerinin 2-12 harflik başları (uygulamadaki unameNorm/nmW ile aynı sadeleştirme) */
+const nkNorm = x => String(x || '').replace(/[İIı]/g, 'i').replace(/[Şş]/g, 's').replace(/[Ğğ]/g, 'g').replace(/[Üü]/g, 'u').replace(/[Öö]/g, 'o').replace(/[Çç]/g, 'c')
+  .toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+const nkOf = name => { const o = new Set(); for (const w of nkNorm(name).split(/[^\p{L}\p{N}]+/u)) for (let i = 2; i <= Math.min(12, w.length); i++) o.add(w.slice(0, i)); return [...o].slice(0, 60); };
+exports.nkOf = nkOf;
+/* değişmediyse yazılmaz; yoksa kendi yazdığı kayıt işlevi yeniden tetikler */
+async function setNk(uid, d) { const nk = nkOf(d && d.name); if (d && JSON.stringify(d.nk || null) !== JSON.stringify(nk)) await db.doc('pub/' + uid).update({ nk }).catch(e => { if (e && e.code !== 5) throw e; }); }
+exports.onPub = onDocumentCreated('pub/{uid}', ev => Promise.all([cntFo(ev.params.uid), setNk(ev.params.uid, ev.data && ev.data.data())]));
+exports.onPubUpd = onDocumentUpdated('pub/{uid}', async ev => { const d = ev.data.after.data(); if (!d) return; await setNk(ev.params.uid, d); if (d.fi == null) await cntFo(ev.params.uid); });
+/* v90'dan önceki profiller bir kez doldurulur (stClean içinden) */
+async function nkFill() {
+  const m = await db.doc('srv/nk').get(); if (m.exists) return;
+  const q = await db.collection('pub').get();
+  for (const d of q.docs) await setNk(d.id, d.data());
+  await db.doc('srv/nk').set({ n: q.docs.length, ts: admin.firestore.FieldValue.serverTimestamp() });
+}
+
+/* tam e-posta ile kişi bulma. Yalnız "e-posta adresimle bulunabileyim" (prefs.em) açık ve e-postası doğrulanmış kişi döner.
+   Bulunamadı, kapalı ve engelli aynı yanıtı verir; adres ne yazılır, ne loglanır, ne döner. Günde en çok 20 deneme (mailq, yalnız sunucu). */
+const MAIL_N = 20;
+exports.findMail = onCall({ cors: ['https://karacaozcan.github.io'] }, async rq => {
+  const me = rq.auth && rq.auth.uid; if (!me) throw new HttpsError('unauthenticated', 'giriş');
+  if (!rq.auth.token || !rq.auth.token.email_verified) throw new HttpsError('failed-precondition', 'doğrulama');
+  const e = String(rq.data && rq.data.e || '').trim().toLowerCase();
+  if (e.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) throw new HttpsError('invalid-argument', 'adres');
+  const day = new Date().toISOString().slice(0, 10), ref = db.doc('mailq/' + me);
+  await db.runTransaction(async t => {
+    const s = await t.get(ref), q = s.exists ? s.data() : {}, n = q.d === day ? q.n : 0;
+    if (n >= MAIL_N) throw new HttpsError('resource-exhausted', 'günlük sınır');
+    t.set(ref, { d: day, n: n + 1 });
+  });
+  const u = await admin.auth().getUserByEmail(e).catch(x => { if (x && x.code === 'auth/user-not-found') return null; throw new HttpsError('internal', 'arama'); });
+  if (!u || u.uid === me || !u.emailVerified || u.disabled) return { r: null };
+  const [pr, a, b, pb] = await Promise.all(['prefs/' + u.uid, 'blocks/' + me + '_' + u.uid, 'blocks/' + u.uid + '_' + me, 'pub/' + u.uid].map(k => db.doc(k).get()));
+  if (!pr.exists || pr.data().em !== true || a.exists || b.exists || !pb.exists) return { r: null };
+  return { r: { uid: u.uid, u: pb.data().uname || '', n: pb.data().name || '' } };
+});
 exports.onFollowDel = onDocumentDeleted('follows/{id}', async ev => { const r = ev.data && ev.data.data(); if (r) await Promise.all([cntFo(r.f), cntFo(r.t)]); });
 
 exports.onFollow = onDocumentCreated('follows/{id}', async ev => {
@@ -316,6 +353,7 @@ async function onPostDel(col, pid) {
 exports.onUserDel = onDocumentDeleted('users/{uid}', async ev => {
   for (const k of ['t', 'f']) await dropAll(db.collection('ntf').where(k, '==', ev.params.uid));
   await dropAll(db.collection('tagd').where('t', '==', ev.params.uid));
+  await db.doc('mailq/' + ev.params.uid).delete();
 });
 exports.onPostDelP = onDocumentDeleted('posts/{pid}', ev => onPostDel('posts', ev.params.pid));
 exports.onPostDelF = onDocumentDeleted('fposts/{pid}', ev => onPostDel('fposts', ev.params.pid));
@@ -361,6 +399,7 @@ exports.onStDel = onDocumentDeleted({ document: 'stories/{sid}', retry: true }, 
 
 /* saatte bir: süresi dolan hikayeler */
 exports.stClean = onSchedule({ schedule: '17 * * * *', timeZone: 'Etc/UTC', timeoutSeconds: 300 }, async () => {
+  await nkFill().catch(e => console.error('nk', e && e.code));
   for (let i = 0; i < 20; i++) {
     const q = await db.collection('stories').where('ex', '<=', new Date()).limit(400).get();
     if (!q.docs.length) return;

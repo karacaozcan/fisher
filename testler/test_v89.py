@@ -36,18 +36,18 @@ def hikaye(yeni):
     # bütün ekranda sürükleme
     pg.click('#seA');W(150);pg.fill('#etT','Rastgele');pg.click('#etG');W(150);X=E(KUTU('#sted .sgX'));q=E(KUTU('#sted .ovt'));chk(X['y']>40,f"uzun ekranda üstte boşluk var ({round(X['y'])} px)")
     pg.mouse.move(q['cx'],q['cy']);pg.mouse.down();pg.mouse.move(q['cx'],300,steps=4);pg.mouse.move(q['cx'],30,steps=4);y=E(KUTU('#sted .ovt'))['cy'];chk(abs(y-30)<4,f'yazı en üste kadar geliyor {round(y)}');sc('h3_ust');pg.mouse.up();W(200)
-    y=E(KUTU('#sted .ovt'));chk(y['y']>=67,f"bırakınca adın altına oturuyor {round(y['y'])}");py=E("document.querySelector('#sted')._o.ov[0].py")
+    y=E(KUTU('#sted .ovt'));chk(-1<=y['y']<=12,f"v90: bırakılan yerde, en üstte kalıyor {round(y['y'])}");py=E("document.querySelector('#sted')._o.ov[0].py")
     pg.mouse.move(y['cx'],y['cy']);pg.mouse.down();pg.mouse.move(y['cx'],500,steps=4);pg.mouse.move(y['cx'],890,steps=4);z=E(KUTU('#sted .ovt'))['cy'];chk(abs(z-890)<4,f'yazı en alta kadar geliyor {round(z)}');pg.mouse.up();W(150);z=E(KUTU('#sted .ovt'));chk(z['b']<=915-73,f"bırakınca mesaj kutusunun üstüne oturuyor {round(z['b'])}")
     pg.mouse.move(z['cx'],z['cy']);pg.mouse.down();pg.mouse.move(z['cx'],400,steps=4);pg.mouse.move(z['cx'],20,steps=4);pg.mouse.up();W(150);k=E(KUTU('#sted .ovt'))
     o=E("document.querySelector('#sted')._o.ov");E("document.querySelector('#sted').remove()")
-    # izleyen: aynı telefonda aynı yer, kısa telefonda üst yazının altında kalmaz
+    # izleyen: aynı telefonda aynı yer, üstte ad satırının hizasına da gelebilir (v90)
     IZ="o=>{const s=__bh.ST.inn[0];s.ov=__bh.ovCl(o);__bh.ST.view=__bh.stGroups();__bh.stView(__bh.stGroups().findIndex(g=>g.uid==='cl'))}"
     pg.evaluate(IZ,o);W(300);v=E(KUTU('#stv .ovt'));chk(abs(v['cy']-k['cy'])<2 and abs(v['cx']-k['cx'])<2,f"izleyen aynı yerde görüyor {round(v['cy'])}/{round(k['cy'])}");sc('h4_izle');pg.click('#stX')
     for (w,h) in [(360,640),(320,568),(412,915)]:
         pg.set_viewport_size({'width':w,'height':h});W(100)
         for py in (-.3,1.4):
-            pg.evaluate(IZ,[{'t':'t','x':'Uzun bir yazı','px':.5,'py':py,'s':1,'r':0,'c':'#FFFFFF','z':False}]);W(250);r=E("(()=>{const n=document.querySelector('#stv .ovt').getBoundingClientRect(),a=document.querySelector('#stX').parentNode.getBoundingClientRect(),i=document.querySelector('#stv .stF').getBoundingClientRect();return [n.top-a.bottom,i.top-n.bottom]})()")
-            chk(r[0]>=0 and r[1]>=0,f'{w}x{h} py={py}: ad ve mesaj kutusu yazıyı örtmüyor {[round(x) for x in r]}');E("document.querySelector('#stX').click()")
+            pg.evaluate(IZ,[{'t':'t','x':'Uzun bir yazı','px':.5,'py':py,'s':1,'r':0,'c':'#FFFFFF','z':False}]);W(250);r=E("(()=>{const n=document.querySelector('#stv .ovt').getBoundingClientRect(),a=document.querySelector('#stX').parentNode.getBoundingClientRect(),i=document.querySelector('#stv .stF').getBoundingClientRect();return [n.top,i.top-n.bottom]})()")
+            chk(r[0]>=-1 and r[1]>=0,f'{w}x{h} py={py}: yazı ekranda, mesaj kutusu örtmüyor {[round(x) for x in r]}');E("document.querySelector('#stX').click()")
     pg.set_viewport_size({'width':412,'height':915});W(100)
     # etiket balonu
     L=[{'t':'m','x':'tarik','u':'ta','px':.5,'py':.5,'s':1.1,'r':0,'c':'#FFFFFF','z':False}]

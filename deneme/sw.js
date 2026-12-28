@@ -1,6 +1,6 @@
 /* Bluehook — çevrimdışı çalışma dosyası */
-const V='bit-deneme-v89';
-const SHELL=['./','index.html','seamarks.json','manifest.json','img/kilic.jpg','img/tranca.jpg','img/karadeniz.jpg','img/icon-180.png','img/icon-192.png','img/icon-512.png','img/bildirim-logo.png','img/bildirim-kanca.png','img/levrek-l.jpg','img/kefal.jpg','img/minekop.jpg'];
+const V='bit-deneme-v90';
+const SHELL=['./','index.html','seamarks.json','manifest.json','img/kilic.jpg','img/tranca.jpg','img/karadeniz.jpg','img/icon-180.png','img/icon-192.png','img/icon-512.png','img/bildirim-logo.png','img/bildirim-kanca.png','img/levrek-l.jpg','img/kefal.jpg','img/minekop.jpg','img/akya.jpg','img/alabalik.jpg','img/albakor.jpg','img/aynali-sazan.jpg','img/bakalyaro.jpg','img/barakuda.jpg','img/barbun.jpg','img/cin-sazani.jpg','img/cinekop.jpg','img/cipura.jpg','img/cizgili-lahoz.jpg','img/dil-baligi.jpg','img/eskina.jpg','img/fangri.jpg','img/firat-turnasi.jpg','img/gokkusagi-alabaligi.jpg','img/kuzu.jpg','img/granyoz.jpg'];
 const RT='bit-deneme-rt';          // harita karoları ve yazı tipleri
 const RT_MAX=1500;          // en fazla bu kadar karo saklanır
 

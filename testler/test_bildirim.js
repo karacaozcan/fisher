@@ -1,10 +1,11 @@
 // Yorum/yanıt ve hikaye bildirimi testi (sunucu, sahte Firebase ile): node testler/test_bildirim.js
 const Module = require('module'), path = require('path');
-let D = {}, sent = [];
+let D = {}, sent = [], MAIL = {};
 const snap = k => ({ id: k.split('/').pop(), exists: k in D, data: () => D[k] });
 const db = {
   doc: k => ({ path: k, get: async () => snap(k), set: async v => { D[k] = v; }, delete: async () => { delete D[k]; },
     create: async v => { if (k in D) throw { code: 6 }; D[k] = v; }, update: async v => { if (!(k in D)) throw { code: 5 }; Object.assign(D[k], v); } }),
+  runTransaction: async f => f({ get: r => r.get(), set: (r, v) => { D[r.path] = v; } }),
   recursiveDelete: async r => { Object.keys(D).forEach(a => { if (a.startsWith(r.path + '/')) delete D[a]; }); },
   collection: (k, W = []) => { let n = 1e9; const al = (x, f) => f.split('.').reduce((o, i) => o && o[i], x); const q = {
     orderBy: () => q, where: (f, o, v) => db.collection(k, [...W, o === '<=' ? x => al(x, f) && +(al(x, f).toMillis ? al(x, f).toMillis() : al(x, f)) <= +v : x => al(x, f) === v]), limit: x => { n = x; return q; },
@@ -17,8 +18,9 @@ const trig = (_, f) => f;
 const fake = {
   'firebase-functions/v2/firestore': { onDocumentCreated: trig, onDocumentUpdated: trig, onDocumentDeleted: trig },
   'firebase-functions/v2/scheduler': { onSchedule: trig },
+  'firebase-functions/v2/https': { onCall: (o, f) => f, HttpsError: class extends Error { constructor(c, m) { super(m); this.code = c; } } },
   'firebase-functions/v2': { setGlobalOptions() {} },
-  'firebase-admin': { initializeApp() {}, storage: () => ({ bucket: () => ({ file: () => ({ delete: async () => {} }) }) }), firestore: Object.assign(() => db, { FieldValue: { serverTimestamp: () => Date.now(), delete: () => null } }), messaging: () => ({ send: async m => { sent.push([m.token, m.data.t, m.data.b, m.data.go]); } }) }
+  'firebase-admin': { initializeApp() {}, auth: () => ({ getUserByEmail: async e => { const u = MAIL[e]; if (!u) throw { code: 'auth/user-not-found' }; return u; } }), storage: () => ({ bucket: () => ({ file: () => ({ delete: async () => {} }) }) }), firestore: Object.assign(() => db, { FieldValue: { serverTimestamp: () => Date.now(), delete: () => null } }), messaging: () => ({ send: async m => { sent.push([m.token, m.data.t, m.data.b, m.data.go]); } }) }
 };
 const load = Module._load;
 Module._load = function (r) { return fake[r] || load.apply(this, arguments); };
@@ -128,5 +130,22 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   st('"Sadece arkadaşlar": yalnız görebilene', await mn('@cemaydin @mehmet balik', { rd: ['can', 'ali', 'sahip'] }, 'fposts') === 'ali' + B + '|' + C);
   st('yanıtlanan ayrıca etiket bildirimi almaz', await mn('@cemaydin tamam @cemaydin', { ek: { 'posts/p/cmts/e': { uid: 'cem', u: 'cemaydin', x: 'a', ts: 1 } } }) === 'cem:Yorumuna cevap|' + C);
   st('en çok 5 etiket', (await mn('@a11 @a22 @a33 @a44 @a55 @cemaydin')) === C);
+  /* v90: ada göre arama ve tam e-postayla bulma */
+  st('ad kelimelerinin başları', JSON.stringify(F.nkOf('Çağrı Şen')) === JSON.stringify(['ca', 'cag', 'cagr', 'cagri', 'se', 'sen']) && !F.nkOf('').length && F.nkOf('a '.repeat(9) + 'abcdefghijklmnop').length === 11);
+  D = { 'pub/ali': { name: 'İsmail', fi: 0 } }; const pu = () => ({ params: { uid: 'ali' }, data: { after: { data: () => D['pub/ali'] }, data: () => D['pub/ali'] } });
+  await F.onPubUpd(pu()); st('profil yazılınca nk dolar', D['pub/ali'].nk.includes('ismail'));
+  const kn = D['pub/ali'].nk; await F.onPubUpd(pu()); st('değişmediyse yeniden yazılmaz', D['pub/ali'].nk === kn);
+  D = { 'pub/ali': { name: 'Ali', fi: 0 }, 'pub/can': { name: 'Can', fi: 0 } }; await F.stClean(); st('eski profiller bir kez dolar', D['pub/ali'].nk.length === 2 && D['pub/can'].nk.length === 2 && D['srv/nk'].n === 2);
+  delete D['pub/ali'].nk; await F.stClean(); st('ikinci kez taramaz', !D['pub/ali'].nk);
+  const fm = (e, a) => F.findMail({ auth: a === undefined ? { uid: 'can', token: { email_verified: true } } : a, data: { e } }).then(x => x.r, x => x.code), say = x => JSON.stringify(x);
+  MAIL = { 'ali@ornek.com': { uid: 'ali', emailVerified: true }, 'cem@ornek.com': { uid: 'cem', emailVerified: false }, 'can@ornek.com': { uid: 'can', emailVerified: true } };
+  const kur = o => { D = { 'pub/ali': { name: 'Ali', uname: 'ali_surf' }, 'pub/cem': { name: 'Cem', uname: 'cem' }, 'prefs/ali': { em: true }, 'prefs/cem': { em: true }, ...(o || {}) }; };
+  kur(); st('tam adres: izin veren kişi bulunur, adres dönmez', say(await fm(' Ali@Ornek.com ')) === say({ uid: 'ali', u: 'ali_surf', n: 'Ali' }) && !say(D).includes('ornek'));
+  kur({ 'prefs/ali': {} }); st('izin yoksa bulunmaz', await fm('ali@ornek.com') === null); kur({ 'prefs/ali': { em: 1 } }); st('izin yalnız açıkça açıksa', await fm('ali@ornek.com') === null);
+  kur({ 'blocks/ali_can': {} }); st('engelleyen bulunmaz', await fm('ali@ornek.com') === null); kur({ 'blocks/can_ali': {} }); st('engellenen bulunmaz', await fm('ali@ornek.com') === null);
+  kur(); st('doğrulanmamış adres, bilinmeyen ve kendisi aynı yanıt', await fm('cem@ornek.com') === null && await fm('yok@ornek.com') === null && await fm('can@ornek.com') === null);
+  st('yarım adres, girişsiz ve doğrulanmamış arayan reddedilir', await fm('ali@orn') === 'invalid-argument' && await fm('ali@ornek.com', null) === 'unauthenticated' && await fm('ali@ornek.com', { uid: 'can', token: {} }) === 'failed-precondition');
+  kur(); for (let i = 0; i < 20; i++) await fm('yok@ornek.com'); st('günde 20 deneme', await fm('ali@ornek.com') === 'resource-exhausted' && D['mailq/can'].n === 20); D['mailq/can'].d = '2000-01-01'; st('ertesi gün açılır', (await fm('ali@ornek.com')).uid === 'ali');
+  await F.onUserDel({ params: { uid: 'can' } }); st('hesap silinince sayaç silinir', !D['mailq/can']);
   console.log('SONUC', ok); process.exit(ok ? 0 : 1);
 })();
