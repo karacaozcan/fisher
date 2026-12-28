@@ -209,10 +209,17 @@ async function setAv(uid, d) {
     if (r.ok) { buf = Buffer.from(await r.arrayBuffer()); if (!/^image\/(jpeg|png|webp)/.test(type) || !buf.length || buf.length > 1048576) buf = null; }
     else if (r.status !== 404 && r.status !== 403 && r.status !== 410) throw new Error('foto ' + r.status); /* geçici hata: eskisi kalır, sonraki açılışta yeniden denenir */
   }
-  if (!buf) { if (cur) { await ref.update({ ph: admin.firestore.FieldValue.delete() }).catch(e => { if (e && e.code !== 5) throw e; }); await avDrop(uid); } return; }
+  /* önce dosya, sonra adres silinir: yarıda kalırsa yeniden denemede yapılacak iş görünür kalır */
+  if (!buf) { await avDrop(uid); if (cur) await ref.update({ ph: admin.firestore.FieldValue.delete() }).catch(e => { if (e && e.code !== 5) throw e; }); return; }
   const tok = crypto.createHash('sha256').update('t' + src).digest('hex').slice(0, 32);
   await admin.storage().bucket(BUCKET).file(name).save(buf, { resumable: false, metadata: { contentType: type, cacheControl: 'private, max-age=3600', metadata: { firebaseStorageDownloadTokens: tok } } });
-  const ok = await ref.update({ ph: 'https://firebasestorage.googleapis.com/v0/b/' + BUCKET + '/o/' + encodeURIComponent(name) + '?alt=media&token=' + tok }).then(() => 1, e => { if (e && e.code !== 5) throw e; return 0; });
+  /* indirirken yaş değişmiş olabilir: yayınlarken yeniden bakılır */
+  const ok = await db.runTransaction(async t => {
+    const [a, p] = [await t.get(db.doc('users/' + uid)), await t.get(ref)]; if (!p.exists) return false;
+    const y = a.exists && a.data().age === 'adult';
+    t.update(ref, { ph: y ? 'https://firebasestorage.googleapis.com/v0/b/' + BUCKET + '/o/' + encodeURIComponent(name) + '?alt=media&token=' + tok : admin.firestore.FieldValue.delete() });
+    return y;
+  });
   await avDrop(uid, ok ? name : '');
 }
 const av = (uid, d) => setAv(uid, d).catch(e => console.error('foto', uid, e && (e.code || e.message)));
@@ -225,7 +232,7 @@ async function avFill() {
   await db.doc('srv/av').set({ n: q.docs.length, ts: admin.firestore.FieldValue.serverTimestamp() });
 }
 /* yaş kaydı oluşunca ya da değişince fotoğraf da açılır ya da silinir */
-const avAge = async uid => { const p = await db.doc('pub/' + uid).get(); if (p.exists) await setAv(uid, p.data()); };
+const avAge = async uid => { const p = await db.doc('pub/' + uid).get(); if (p.exists) await setAv(uid, p.data()); else await avDrop(uid); };
 exports.onUserNew = onDocumentCreated({ document: 'users/{uid}', retry: true }, ev => avAge(ev.params.uid));
 exports.onUserUpd = onDocumentUpdated({ document: 'users/{uid}', retry: true }, async ev => { const a = ev.data.before.data(), b = ev.data.after.data(); if (a && b && a.age !== b.age) await avAge(ev.params.uid); });
 exports.onPub = onDocumentCreated('pub/{uid}', ev => { const d = ev.data && ev.data.data(); return Promise.all([cntFo(ev.params.uid), setNk(ev.params.uid, d), av(ev.params.uid, d)]); });
