@@ -11,6 +11,9 @@ Güncel durum: deneme sürüm 88 (28 Ara 2026). Yayındaki sürümü söylemeden
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
 3. **Sert hava Pro bildirimi**: 7 gün içindeki sert hava için tarihli telefon bildirimi (olay başına bir kez); Bildirimler'de tarihiyle durur, gün geçince silinir; zil sayısı yalnız yeni uyarıda yanar. Bugün kutusu şu an bugün + 3 gün; Pro'da 7 gün. Sunucu bildirimi de uygulamadaki gibi gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr"); şu an eski cümleyi kullanıyor. Sunucu değişikliği gerekir.
 4. **Elle girilen ekipmanın öğrenilmesi (sunucu işi)**: listede olmayan marka/model/varyant elle girilince sunucuya kaydedilir; küfür filtresinden geçer; aynı model (varyantlarıyla) 4'ten fazla farklı kullanıcı tarafından girilince herkesin öneri listesine eklenir; yazım farkları birleştirilir.
+5. **Kural denetiminin kalanı** (28 Ara; yeni Firestore kuralları yayında). Özcan "güncelle" deyince:
+   - Uygulama yorum yazarken ve silerken gönderideki `lc` alanına yorumun kimliğini de yazar (silme ile sayı düşürme tek işlemde). Herkes yeni sürüme geçince kurallardaki "GEÇİŞ" satırı silinir.
+   - Günlük mesaj ve paylaşım sayımı sunucuda yapılır, sonucu `quota/{uid}` kaydına yazılır (`mu` mesaj, `su` paylaşım; kural hazır). Önce sunucunun Pro üyeliği nasıl doğrulayacağı kararlaştırılır.
 
 ## Kod uzantıları
 Kurulum ve kontrol listesi: uzantilar.md.

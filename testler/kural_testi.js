@@ -1,12 +1,15 @@
+// KURAL=dosya ile başka bir kural dosyası (ör. taslak) denenir; verilmezse kurallar/firestore.txt.
 // Firestore kuralları testi (benzetici ister): firebase emulators:exec --only firestore "node testler/kural_testi.js"
 const { initializeTestEnvironment: I, assertSucceeds: E, assertFails: H } = require('@firebase/rules-unit-testing');
-const { doc, setDoc, getDoc, updateDoc, deleteDoc, addDoc, collection, serverTimestamp: ST, Timestamp, getDocs, query, where, writeBatch, increment } = require('firebase/firestore');
+const { doc, setDoc, getDoc, updateDoc, deleteDoc, addDoc, collection, serverTimestamp: ST, Timestamp, getDocs, query, where, writeBatch, increment, orderBy, documentId, startAt, limit } = require('firebase/firestore');
 let ok = true; const chk = async (ad, p) => { try { await p; console.log('✅ ' + ad); } catch (e) { ok = false; console.log('❌ ' + ad + ' ' + String(e.message).slice(0, 160)); } };
 (async () => {
-  const t = await I({ projectId: 'kural-testi', firestore: { rules: require('fs').readFileSync(require('path').join(__dirname, '..', 'kurallar', 'firestore.txt'), 'utf8'), host: '127.0.0.1', port: 8080 } });
+  const KR = require('fs').readFileSync(process.env.KURAL || require('path').join(__dirname, '..', 'kurallar', 'firestore.txt'), 'utf8');
+  const t = await I({ projectId: 'kural-testi', firestore: { rules: KR, host: '127.0.0.1', port: 8080 } });
   await t.clearFirestore(); const D = u => t.authenticatedContext(u, { email_verified: true }).firestore();
   await t.withSecurityRulesDisabled(async c => { const d = c.firestore(), s = (p, v) => setDoc(doc(d, p), v);
     for (const u of ['a', 'b', 'c', 'e']) await s('users/' + u, { age: 'adult' }); await s('users/k', { age: 'minor' });
+    for (const u of ['a', 'b', 'c', 'e']) await s('usernames/' + u, { uid: u });
     await s('blocks/a_e', { f: 'a', t: 'e' }); await s('follows/b_a', { f: 'b', t: 'a' });
     await s('posts/p', { uid: 'a', tg: ['b'], lk: 0, cm: 0 }); await s('ntf/n', { t: 'b', f: 'a' });
     await s('stories/s', { uid: 'a', tg: ['b'], fr: false, rd: ['b', 'c'], rp: true, ex: Timestamp.fromMillis(Date.now() + 1e7) }); await s('stories/z', { uid: 'a', tg: ['b'], fr: true, rd: ['b'] }); });
@@ -29,5 +32,67 @@ let ok = true; const chk = async (ad, p) => { try { await p; console.log('✅ ' 
   await chk('etiketli kişi gönderiyi ekler', E(setDoc(doc(D('b'), 'stories/h2'), H1('b', { sh: { k: 'p', id: 'p', uid: 'a', u: 'a' } })))); await chk('etiketsiz kişi ekleyemez', H(setDoc(doc(D('c'), 'stories/h3'), H1('c', { sh: { k: 'p', id: 'p', uid: 'a', u: 'a' } }))));
   await chk('etiketli kişi hikayeyi ekler', E(setDoc(doc(D('b'), 'stories/h4'), H1('b', { sh: { k: 's', id: 's', uid: 'a', u: 'a', ov: [], bg: '' } })))); await chk('"Sadece arkadaşlar" hikayesi eklenemez', H(setDoc(doc(D('b'), 'stories/h5'), H1('b', { sh: { k: 's', id: 'z', uid: 'a', u: 'a' } }))));
   await chk('hikaye yanıtı', E(addDoc(collection(D('b'), 'stories/s/r'), { uid: 'b', x: 'güzel', ts: ST() }))); await chk('eski biçim hikaye', E(setDoc(doc(D('a'), 'stories/h6'), H1('a'))));
+
+  /* --- 28 Ara denetimi: her açık için önce uygulamanın akışı (✓ kalmalı), sonra açığın kendisi (kapalı olmalı) --- */
+  const W = async (u, f) => { const d = D(u), b = writeBatch(d); f(b, d); return b.commit(); };
+  const srv = f => t.withSecurityRulesDisabled(c => f(c.firestore()));
+  const FQ = (f, t2, o) => ({ f, t: t2, fn: 'Ad', fu: f, tn: 'Ad', tu: t2, st: 'p', ts: ST(), ...o });
+  await srv(async d => { for (const u of ['y1', 'y2', 'y3']) await setDoc(doc(d, 'users/' + u), { age: 'adult' }); await setDoc(doc(d, 'usernames/reis kaptan'), { uid: 'y3' }); });
+
+  console.log('— 1. başkasının adıyla görünme');
+  await chk('adsız kullanıcı gönderi paylaşır', E(setDoc(doc(D('y1'), 'posts/n1'), G({ uid: 'y1', u: '' }))));
+  await chk('büyük harfli ve boşluklu ad geçer', E(setDoc(doc(D('y3'), 'posts/n2'), G({ uid: 'y3', u: 'Reis Kaptan' }))));
+  await chk('kendi adıyla istek', E(setDoc(doc(D('a'), 'freq/a_c'), FQ('a', 'c')))); await chk('kendi adıyla hikaye görüldü', E(setDoc(doc(D('b'), 'stories/s/v/b'), { n: 'B', u: 'b', ts: ST() })));
+  await chk('başkasının adıyla gönderi yok', H(setDoc(doc(D('c'), 'posts/n3'), G({ uid: 'c', u: 'a' })))); await chk('başkasının adıyla arkadaş gönderisi yok', H(setDoc(doc(D('c'), 'fposts/n3'), G({ uid: 'c', u: 'a', rd: ['c'] }))));
+  await chk('kimseye ait olmayan adla gönderi yok', H(setDoc(doc(D('c'), 'posts/n4'), G({ uid: 'c', u: 'yokboyle' }))));
+  await chk('başkasının adıyla yorum yok', H(setDoc(doc(D('c'), 'posts/p/cmts/n1'), { uid: 'c', u: 'a', x: 'merhaba', ts: ST() })));
+  await chk('başkasının adıyla hikaye yok', H(setDoc(doc(D('c'), 'stories/n1'), H1('c', { u: 'a' })))); await chk('başkasının adıyla hikaye beğenisi yok', H(setDoc(doc(D('b'), 'stories/s/l/b'), { n: 'A', u: 'a', ts: ST() })));
+  await chk('başkasının adıyla profil yok', H(setDoc(doc(D('c'), 'pub/c'), { ...P, uname: 'a' }))); await chk('başkasının adıyla istek yok', H(setDoc(doc(D('c'), 'freq/c_b'), FQ('c', 'b', { fu: 'a' }))));
+  await chk('başkasının adıyla takip yok', H(setDoc(doc(D('c'), 'follows/c_b'), { f: 'c', t: 'b', fn: '', fu: 'a', tn: '', tu: 'b', ts: ST() })));
+
+  console.log('— 2. günlük sınır (quota kaydını sunucu yazar)');
+  await srv(d => setDoc(doc(d, 'quota/y1'), { mu: Timestamp.fromMillis(Date.now() + 36e5), su: Timestamp.fromMillis(Date.now() + 36e5) }));
+  await srv(d => setDoc(doc(d, 'quota/y2'), { mu: Timestamp.fromMillis(Date.now() - 36e5) }));
+  await chk('sınır dolunca mesaj yok', H(addDoc(M('y1'), m('y1', 'b')))); await chk('sınır dolunca gönderi yok', H(setDoc(doc(D('y1'), 'posts/q1'), G({ uid: 'y1', u: '' }))));
+  await chk('süre geçince mesaj açılır', E(addDoc(M('y2'), m('y2', 'b')))); await chk('mesaj sınırı gönderiyi kapatmaz', E(setDoc(doc(D('y2'), 'posts/q2'), G({ uid: 'y2', u: '' }))));
+  await chk('sınır kaydını kendisi silemez', H(deleteDoc(doc(D('y1'), 'quota/y1')))); await chk('sınır kaydını kendisi yazamaz', H(setDoc(doc(D('y1'), 'quota/y1'), {})));
+
+  console.log('— 3. gönderi tarihi ve boyutu');
+  await chk('dolu av gönderisi', E(setDoc(doc(D('a'), 'posts/t1'), G({ fish: 'Levrek', len: 45.5, w: 1200, bait: 'Kalamar', reg: 'Konyaaltı civarı', rg: 'akdeniz', loc: 'tam', lat: 36.8, lon: 30.6, sc: 72, cd: Date.now(), cx: { t: '14:30', w: 12.5, gr: 'Kamış' }, ph: 'https://x/' + 'y'.repeat(300) }))));
+  await chk('mera gönderisi', E(setDoc(doc(D('a'), 'posts/t2'), { uid: 'a', u: 'a', n: 'A', ts: ST(), ct: 1, lk: 0, cm: 0, k: 'm', mn: 'Koy', isM: true, note: '', loc: 'tam', sc: 60, lat: 36.8, lon: 30.6, card: 'https://x/y' })));
+  const il = Timestamp.fromMillis(Date.now() + 864e5 * 365);
+  await chk('ileri tarihli gönderi yok', H(setDoc(doc(D('a'), 'posts/t3'), G({ ts: il })))); await chk('ileri tarihli mesaj yok', H(addDoc(M('a'), m('a', 'b', { ts: il })))); await chk('ileri tarihli yorum yok', H(setDoc(doc(D('c'), 'posts/p/cmts/t1'), { uid: 'c', u: 'c', x: 'a', ts: il })));
+  for (const [k, n] of [['fish', 41], ['bait', 41], ['reg', 61], ['n', 61], ['ph', 1001], ['mn', 61]]) await chk('aşırı uzun ' + k + ' yok', H(setDoc(doc(D('a'), 'posts/t4' + k), G({ [k]: 'x'.repeat(n) }))));
+  await chk('aşırı uzun etiket yok', H(setDoc(doc(D('a'), 'posts/t5'), G({ tg: ['b'], tu: ['x'.repeat(5000)] })))); await chk('sayı yerine yazı yok', H(setDoc(doc(D('a'), 'posts/t6'), G({ len: 'x' })))); await chk('aşırı uzun mera adı yok', H(addDoc(M('a'), m('a', 'b', { k: 'mera', nm: 'x'.repeat(5000) }))));
+
+  console.log('— 4. yorum sayısı');
+  const C = u => ({ uid: u, u, x: 'güzel', ts: ST() }), yaz = (u, id, o) => W(u, (b, d) => { b.set(doc(d, 'posts/p/cmts/' + id), C(u)); b.update(doc(d, 'posts/p'), { cm: increment(1), ...o }); });
+  await chk('v88: yorum yazılır', E(yaz('c', 'k1', {}))); await chk('v88: yorum silinir', E(deleteDoc(doc(D('c'), 'posts/p/cmts/k1')))); await chk('v88: silince sayı düşer', E(updateDoc(doc(D('c'), 'posts/p'), { cm: increment(-1) })));
+  await chk('sayı birden fazla artmaz', H(updateDoc(doc(D('c'), 'posts/p'), { cm: increment(5) }))); await chk('lc ile yorumsuz sayı artmaz', H(updateDoc(doc(D('c'), 'posts/p'), { cm: increment(1), lc: 'yok' })));
+  /* GEÇİŞ satırı silinmiş hali: uygulama lc yazmaya başladıktan sonraki kural */
+  const KS = KR.split('\n').filter(l => !l.includes('// GEÇİŞ')).join('\n');
+  if (KS === KR) { ok = false; console.log('❌ GEÇİŞ satırı bulunamadı'); }
+  else {
+    const t2 = await I({ projectId: 'kural-testi-kesin', firestore: { rules: KS, host: '127.0.0.1', port: 8080 } }); await t2.clearFirestore();
+    await t2.withSecurityRulesDisabled(async c => { const d = c.firestore(); await setDoc(doc(d, 'posts/p'), { uid: 'a', lk: 0, cm: 0 }); for (const u of ['a', 'c']) { await setDoc(doc(d, 'users/' + u), { age: 'adult' }); await setDoc(doc(d, 'usernames/' + u), { uid: u }); } });
+    const d2 = t2.authenticatedContext('c').firestore(), pp = doc(d2, 'posts/p'), B = f => { const b = writeBatch(d2); f(b); return b.commit(); };
+    await chk('kesin: yorumsuz sayı artmaz', H(updateDoc(pp, { cm: increment(1) }))); await chk('kesin: uydurma yorum kimliği yok', H(updateDoc(pp, { cm: increment(1), lc: 'yok' })));
+    await chk('kesin: yorumla sayı artar', E(B(b => { b.set(doc(d2, 'posts/p/cmts/k'), C('c')); b.update(pp, { cm: increment(1), lc: 'k' }); })));
+    await chk('kesin: aynı yorum iki kez sayılmaz', H(updateDoc(pp, { cm: increment(1), lc: 'k' }))); await chk('kesin: silmeden sayı düşmez', H(updateDoc(pp, { cm: increment(-1), lc: 'k' })));
+    await chk('kesin: silince sayı düşer', E(B(b => { b.delete(doc(d2, 'posts/p/cmts/k')); b.update(pp, { cm: increment(-1), lc: 'k' }); }))); await t2.cleanup();
+  }
+
+  console.log('— 5. kullanıcı adları');
+  const ara = (d, n) => getDocs(query(collection(d, 'usernames'), orderBy(documentId()), startAt('a'), ...(n ? [limit(n)] : []))), YOK = t.unauthenticatedContext().firestore();
+  await chk('girişsiz tek ad sorulur', E(getDoc(doc(YOK, 'usernames/a')))); await chk('girişli arama', E(ara(D('a'), 10)));
+  await chk('girişsiz liste yok', H(ara(YOK, 10))); await chk('sınırsız liste yok', H(ara(D('a'), 0)));
+  const ad = (u, yeni, eski) => W(u, (b, d) => { if (eski) b.delete(doc(d, 'usernames/' + eski)); b.set(doc(d, 'usernames/' + yeni.toLowerCase()), { uid: u }); b.set(doc(d, 'users/' + u), { uname: yeni, updatedAt: ST() }, { merge: true }); });
+  await chk('yeni hesap kaydı', E(setDoc(doc(D('z1'), 'users/z1'), { name: '', photo: '', age: 'adult', lang: 'tr', createdAt: ST(), updatedAt: ST() }, { merge: true })));
+  await chk('ilk ad alınır', E(ad('z1', 'Olta Bir'))); await chk('ad değişir, eskisi bırakılır', E(ad('z1', 'oltaiki', 'olta bir')));
+  await chk('yalnız harf büyüklüğü değişir', E(setDoc(doc(D('z1'), 'users/z1'), { uname: 'OltaIki', updatedAt: ST() }, { merge: true }))); await chk('dil/yaş kaydı', E(setDoc(doc(D('z1'), 'users/z1'), { age: 'adult', lang: 'en', updatedAt: ST() }, { merge: true })));
+  await chk('eskisini bırakmadan ikinci ad yok', H(ad('z1', 'oltauc'))); await chk('profile yazmadan ad ayrılmaz', H(setDoc(doc(D('z1'), 'usernames/oltadort'), { uid: 'z1' })));
+  await chk('adı boşaltıp yenisi alınamaz', H(setDoc(doc(D('z1'), 'users/z1'), { uname: '' }, { merge: true }))); await chk('adı bırakmadan hesap kaydı silinmez', H(deleteDoc(doc(D('z1'), 'users/z1'))));
+  await chk('hesap silme', E(W('z1', (b, d) => { b.delete(doc(d, 'usernames/oltaiki')); b.delete(doc(d, 'users/z1')); }))); await chk('adsız hesap silme', E(deleteDoc(doc(D('y2'), 'users/y2'))));
+
   await t.cleanup(); console.log('SONUC', ok); process.exit(ok ? 0 : 1);
 })();

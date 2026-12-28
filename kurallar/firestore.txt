@@ -1,9 +1,29 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Yazılan kullanıcı adı gerçekten yazan kişinin mi? (adı olmayan boş gönderir)
+    function myName(u) {
+      return u is string && u.size() <= 20 && (u == ''
+        || get(/databases/$(database)/documents/usernames/$(u.lower())).data.uid == request.auth.uid);
+    }
+    // Eski kullanıcı adı bırakıldı mı? (aynı işlemde siliniyor ya da zaten bu kişinin değil)
+    function freed(n) {
+      return n == '' || !existsAfter(/databases/$(database)/documents/usernames/$(n))
+        || getAfter(/databases/$(database)/documents/usernames/$(n)).data.uid != request.auth.uid;
+    }
+    // Günlük sınır: quota/{uid} kaydını yalnız sunucu yazar (mu: mesaj, su: paylaşım bu ana kadar kapalı). Kayıt yoksa sınır yok.
+    function dayOpen(k) {
+      return !exists(/databases/$(database)/documents/quota/$(request.auth.uid))
+        || get(/databases/$(database)/documents/quota/$(request.auth.uid)).data.get(k, request.time) <= request.time;
+    }
+    function optStr(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+    function optNum(d, k) { return !(k in d) || d[k] == null || d[k] is number; }
     match /users/{uid} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow delete: if request.auth != null && request.auth.uid == uid && freed(resource.data.get('uname', '').lower());
       allow create, update: if request.auth != null && request.auth.uid == uid
+        && (resource == null || resource.data.get('uname', '').lower() == request.resource.data.get('uname', '').lower()
+            || freed(resource.data.get('uname', '').lower()))
         && request.resource.data.keys().hasOnly(['name', 'photo', 'age', 'lang', 'uname', 'createdAt', 'updatedAt'])
         && request.resource.data.age in ['adult', 'minor']
         && (!('uname' in request.resource.data) || request.resource.data.uname == ''
@@ -17,8 +37,10 @@ service cloud.firestore {
       }
     }
     match /usernames/{name} {
-      allow read: if true;
+      allow get: if true; // kayıt olurken "bu ad boş mu" sorusu için
+      allow list: if request.auth != null && request.query.limit <= 20;
       allow create: if request.auth != null
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.uname.lower() == name
         && name.size() >= 3 && name.size() <= 20
         && name.matches('^[a-z0-9_]+( [a-z0-9_]+)*$')
         && request.resource.data.keys().hasOnly(['uid'])
@@ -43,7 +65,7 @@ service cloud.firestore {
       // fi, fo (takipçi ve takip sayısı) yalnız sunucu yazar
       function okPub(d) {
         return d.keys().hasOnly(['uname', 'name', 'ts', 'k', 'ds', 'st', 'fi', 'fo'])
-          && d.uname is string && d.uname.size() <= 20
+          && myName(d.uname)
           && d.name is string && d.name.size() <= 60
           && (!('k' in d) || d.k is number)
           && (!('ds' in d) || (d.ds is list && d.ds.size() <= 12))
@@ -57,6 +79,8 @@ service cloud.firestore {
         && id == request.resource.data.f + '_' + request.resource.data.t
         && request.resource.data.st == 'p'
         && request.resource.data.keys().hasOnly(['f', 't', 'fn', 'fu', 'tn', 'tu', 'st', 'ts'])
+        && myName(request.resource.data.get('fu', '')) && optStr(request.resource.data, 'fn', 60)
+        && optStr(request.resource.data, 'tn', 60) && optStr(request.resource.data, 'tu', 20)
         && !isBlk(request.resource.data.f, request.resource.data.t);
       allow update: if request.auth != null && resource.data.t == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st', 'ts'])
@@ -71,6 +95,9 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['f', 't', 'p', 'x', 'ts', 'k', 'nm', 'lat', 'lon', 'sc'])
         && request.resource.data.x is string && request.resource.data.x.size() <= 1000
         && (!('k' in request.resource.data) || request.resource.data.k == 'mera')
+        && request.resource.data.ts == request.time && optStr(request.resource.data, 'p', 300) && optStr(request.resource.data, 'nm', 200)
+        && optNum(request.resource.data, 'lat') && optNum(request.resource.data, 'lon') && optNum(request.resource.data, 'sc')
+        && dayOpen('mu')
         && !isBlk(request.auth.uid, request.resource.data.t)
         && isAdult(request.auth.uid) && isAdult(request.resource.data.t);
       allow delete: if request.auth != null && resource.data.f == request.auth.uid;
@@ -81,6 +108,8 @@ service cloud.firestore {
         && request.resource.data.t != request.auth.uid
         && id == request.resource.data.f + '_' + request.resource.data.t
         && request.resource.data.keys().hasOnly(['f', 't', 'fn', 'fu', 'tn', 'tu', 'ts', 'a'])
+        && myName(request.resource.data.get('fu', '')) && optStr(request.resource.data, 'fn', 60)
+        && optStr(request.resource.data, 'tn', 60) && optStr(request.resource.data, 'tu', 20)
         && !isBlk(request.resource.data.f, request.resource.data.t);
       allow delete: if request.auth != null && (resource.data.f == request.auth.uid || resource.data.t == request.auth.uid);
     }
@@ -115,17 +144,29 @@ service cloud.firestore {
       return d.uid == request.auth.uid
         && d.keys().hasOnly(['uid', 'u', 'n', 'ts', 'ct', 'k', 'fish', 'len', 'w', 'bait', 'reg', 'rg', 'loc', 'lat', 'lon', 'sc', 'cd', 'cx', 'ph', 'lk', 'cm', 'rd', 'mn', 'isM', 'note', 'card', 'bg', 'tg', 'tu'])
         && d.lk == 0 && d.cm == 0 && d.k in ['c', 'm']
+        && myName(d.u) && d.ts == request.time && dayOpen('su')
+        && optStr(d, 'n', 60) && optStr(d, 'fish', 40) && optStr(d, 'bait', 40) && optStr(d, 'reg', 60) && optStr(d, 'rg', 60)
+        && optStr(d, 'loc', 10) && optStr(d, 'mn', 60) && optStr(d, 'ph', 1000) && optStr(d, 'card', 1000)
+        && optNum(d, 'ct') && optNum(d, 'len') && optNum(d, 'w') && optNum(d, 'lat') && optNum(d, 'lon') && optNum(d, 'sc') && optNum(d, 'cd')
+        && (!('cx' in d) || (d.cx is map && d.cx.size() <= 30)) && (!('isM' in d) || d.isM is bool)
         && (!('note' in d) || (d.note is string && d.note.size() <= 300))
         && (!('bg' in d) || (d.bg is string && d.bg.size() <= 10))
-        && (!('tg' in d) || (d.tg is list && d.tg.size() <= 10 && d.tu is list && d.tu.size() == d.tg.size()));
+        && (!('tg' in d) || (d.tg is list && d.tg.size() <= 10 && d.tu is list && d.tu.size() == d.tg.size()
+            && d.tg.join('').size() <= 1300 && d.tu.join('').size() <= 200));
     }
     function cntOk(col, pid) {
       let a = request.resource.data;
       let b = resource.data;
       let lp = /databases/$(database)/documents/$(col)/$(pid)/likes/$(request.auth.uid);
+      let cp = /databases/$(database)/documents/$(col)/$(pid)/cmts/$(a.get('lc', '-'));
       return (a.diff(b).affectedKeys().hasOnly(['lk'])
               && ((a.lk == b.lk + 1 && existsAfter(lp) && !exists(lp)) || (a.lk == b.lk - 1 && !existsAfter(lp) && exists(lp))))
-          || (a.diff(b).affectedKeys().hasOnly(['cm']) && (a.cm == b.cm + 1 || a.cm == b.cm - 1) && a.cm >= 0);
+          // lc: aynı işlemde yazılan ya da silinen yorumun kimliği; sayı ancak gerçek yorumla değişir
+          || (a.diff(b).affectedKeys().hasOnly(['cm', 'lc']) && a.lc is string && a.cm >= 0
+              && ((a.cm == b.cm + 1 && !exists(cp) && existsAfter(cp) && getAfter(cp).data.uid == request.auth.uid)
+                  || (a.cm == b.cm - 1 && exists(cp) && !existsAfter(cp))))
+          || (a.diff(b).affectedKeys().hasOnly(['cm']) && (a.cm == b.cm + 1 || a.cm == b.cm - 1) && a.cm >= 0) // GEÇİŞ: v88 ve öncesi için; uygulama lc yazmaya başlayınca bu satır silinir
+          ;
     }
     match /posts/{pid} {
       allow read: if request.auth != null;
@@ -141,6 +182,7 @@ service cloud.firestore {
         allow read: if request.auth != null;
         allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
           && request.resource.data.keys().hasOnly(['uid', 'u', 'x', 'ts'])
+          && myName(request.resource.data.get('u', '')) && request.resource.data.ts == request.time
           && request.resource.data.x is string && request.resource.data.x.size() <= 300
           && !isBlk(get(/databases/$(database)/documents/posts/$(pid)).data.uid, request.auth.uid);
         allow delete: if request.auth != null && (resource.data.uid == request.auth.uid
@@ -166,6 +208,7 @@ service cloud.firestore {
         allow read: if request.auth != null && frRd(pid);
         allow create: if request.auth != null && frRd(pid) && request.resource.data.uid == request.auth.uid
           && request.resource.data.keys().hasOnly(['uid', 'u', 'x', 'ts'])
+          && myName(request.resource.data.get('u', '')) && request.resource.data.ts == request.time
           && request.resource.data.x is string && request.resource.data.x.size() <= 300;
         allow delete: if request.auth != null && (resource.data.uid == request.auth.uid
           || get(/databases/$(database)/documents/fposts/$(pid)).data.uid == request.auth.uid);
@@ -189,7 +232,7 @@ service cloud.firestore {
       function st() { return get(/databases/$(database)/documents/stories/$(sid)).data; }
       function viewer() { return request.auth != null && me() in st().rd && st().ex > request.time; }
       function setOk(d) { return d.fr is bool && d.rp is bool && d.nt is bool && d.rd is list && d.rd.size() <= 1000; }
-      function who(d) { return d.keys().hasOnly(['n', 'u', 'ts']) && d.n is string && d.n.size() <= 60 && d.u is string && d.u.size() <= 20 && d.ts == request.time; }
+      function who(d) { return d.keys().hasOnly(['n', 'u', 'ts']) && d.n is string && d.n.size() <= 60 && myName(d.u) && d.ts == request.time; }
       // ov: yazı/konum/etiket katmanları, bg: arka fon, tg: etiketlenenler, sh: "Hikayene ekle" ile paylaşılan asıl içerik
       function layOk(d) {
         return (!('ov' in d) || (d.ov is list && d.ov.size() <= 20))
@@ -208,7 +251,7 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly(['uid', 'u', 'ts', 'ex', 'fr', 'rd', 'rp', 'nt', 'ph', 'ov', 'bg', 'tg', 'sh'])
         && request.resource.data.uid == me() && request.resource.data.ts == request.time
-        && request.resource.data.u is string && request.resource.data.u.size() <= 20
+        && myName(request.resource.data.u)
         && request.resource.data.ex is timestamp && request.resource.data.ex > request.time
         && request.resource.data.ex <= request.time + duration.value(25, 'h')
         && request.resource.data.ph is string && request.resource.data.ph.size() <= 1000
@@ -228,7 +271,7 @@ service cloud.firestore {
         allow delete: if request.auth != null && u == me();
       }
       match /r/{rid} {
-        allow create: if viewer() && st().rp == true && isAdult(me()) && request.resource.data.uid == me()
+        allow create: if viewer() && st().rp == true && isAdult(me()) && dayOpen('mu') && request.resource.data.uid == me()
           && request.resource.data.keys().hasOnly(['uid', 'x', 'ts'])
           && request.resource.data.x is string && request.resource.data.x.size() > 0 && request.resource.data.x.size() <= 1000
           && request.resource.data.ts == request.time;
