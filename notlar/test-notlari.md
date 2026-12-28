@@ -151,3 +151,29 @@
 ### Kalan testler
 - [ ] "Mesaj istekleri" ekranı ve arkadaştan arkadaşa hikaye geçişi: hiç yazışılmamış üçüncü bir hesap gerekiyor.
 - [ ] Profil sekmeleri ve takipçi sayıları.
+
+## v89 karşılıklı test (28 Ara, 13:50'den itibaren)
+@claude (bilgisayar) ve @bluefisher (telefon). Özcan "güncelle" demeden kodlanmaz.
+
+### Çalışanlar (canlı denendi)
+- Arkadaşlık isteği gönderme, "İsteği geri al" (karşıda iz kalmıyor), yeniden gönderme, kabul; kabul edince iki ekran da anında güncelleniyor, karşılıklı takip kendiliğinden başlıyor.
+- Gönderi beğenisi bildirimi; Bildirimler'de "Yeni" / "Daha önce" ayrımı, mavi zemin ve nokta.
+- Yorumda @ önerisi (cümle ortasında da), tek "yorumunda senden bahsetti" bildirimi, dokununca o yorumun açılması, gönderince kutunun boşalması (iki yönde de).
+- Bildirimi sola kaydırıp silme.
+- Gönderiyi düzenle: açıklama ve etiket değişiyor, yalnız yeni etiketlenene bildirim gidiyor, beğeni/yorum ve sıra değişmiyor.
+- Yayında hikaye varken "+" ile ikinci hikaye ekleme; yazıyı fotoğrafın dışına ve altlara sürükleme.
+
+- Hikaye: yazı, etiket, konum ve arka fon karşı tarafta yerinde görünüyor; hikaye etiketi bildirimi; etikete dokununca balon çıkıyor ve süre duruyor; telefonda balondan profile gidip geri tuşuyla dönünce hikaye sürüyor.
+- Kayıtlı avlar › Paylaş: "Hikayende paylaş" ve konumlu/konumsuz sorusu çıkıyor.
+
+### Yapılacaklar
+- [ ] KARAR: Uygulama içinde görülen ya da açılan bildirim telefonun bildirim çubuğundan da kalkmalı; bütün bildirim türleri için (yorum, etiket, beğeni, takip, arkadaşlık, mesaj, hikaye, hava uyarısı). Uygulama içinde silinen ve "Tümünü sil" denen bildirimler de çubuktan kalkar; mesajda o sohbet açılınca kalkar. (Bildirimler `tag` ile gönderiliyor; Android tarafında etikete göre silen bir köprü işlevi gerekir, yani yeni APK. Web tarafında `getNotifications` ile kapatılır.)
+- [ ] Kabul edilen arkadaşlık isteği Bildirimler'de okunmamış "sana arkadaşlık isteği gönderdi" olarak kalıyor. Kabul edilince okunmuş sayılsın, yazısı "arkadaş oldunuz" olsun.
+- [ ] Takipçiler/Takip listesinde "Mesaj yaz" düğmesinin yazısı iki satıra bölünüyor; tek satır olsun.
+- [ ] Arkadaş bul'da ad ve e-postayla arama: bekleyen-isler.md.
+- [ ] KARAR: Hikaye düzenlemede yazı, konum ve kişi etiketi ekranın en üstüne de konabilsin; şu an üstten 68px (`.ovPr`), bazı durumda 98px (`.ovPr.fr`) aşağıda durduruluyor ve yazı geri iniyor. Üst sınır kalksın, bırakılan yerde kalsın. İzlerken üstteki ad satırıyla çakışırsa yazı yine paylaşanın koyduğu yerde görünür; ad satırı okunur kalmalı ve dokunuşu çalışmalı. Paylaşan ve izleyen aynı yerde görmeli.
+- [ ] KARAR: Hikaye paylaşırken "Sadece arkadaşlar" anahtarı her yeni hikayede kapalı başlar; isteyen o hikaye için açar, son seçim hatırlanmaz (şu an `stEdit` başlangıcı `stSet().fr` değerinden alıyor). Hikaye ayarlarındaki aynı ayar da buna göre kaldırılır ya da uyarlanır.
+- [ ] Keşfet'te aşağıdayken alttaki Keşfet düğmesine basınca akış en üste dönsün (28 Ara web'de denendi, dönmüyor).
+- [ ] KARAR: Hikaye ve gönderideki yazıda renk seçimi Instagram'daki gibi olsun: yazı yazarken renk noktaları klavyenin hemen üstünde hep görünür, yana kaydırınca daha çok renk çıkar, seçilen renk yazıya anında uygulanır. (Yazı ekranında `edTx` şu an altta 7 renk var, `.etC`; Özcan telefonda görmedi, klavye açılınca altında kalıyor olabilir: APK'da klavye boşluğu ayarı yok. Önce telefonda doğrulanacak; taslak gösterilecek.)
+- [ ] HATA: Hikayede kendi etiketine dokunup balondan profile gidince geri tuşu hikayeye değil Bugün sekmesine dönüyor (web'de görüldü). Başkasının etiketindeki gibi hikaye kaldığı yerden sürmeli.
+- [ ] ONAYLANDI (taslak 28 Ara): Ortadaki "Av ekle" ile av kaydedilince paylaşım sorusu kendiliğinden açılsın: mevcut `shareFlow` penceresinin aynısı; başlık "Avını paylaşalım mı?", altında "Minekop · 57 cm günlüğüne kaydedildi." (tür · boy; boy yoksa yalnız tür), seçenekler aynı, en altta "Vazgeç" yerine "Şimdi değil" (kapatır, av günlükte kalır). Kanca sayısı yalnız kazandıracaksa görünür. Yasak bölge kuralı aynen geçerli. Var olan avı düzenleyip kaydedince çıkmaz. Kayıtlı avlar › Paylaş'tan açılınca eski başlık ve "Vazgeç" kalır. TR ve EN.
