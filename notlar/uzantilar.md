@@ -18,7 +18,7 @@
 
 ### Kurulum notları (28 Ara)
 - Kalıcı (depoda, `.claude/skills`): Firebase, Grill me (`grill-me`, `grilling`), Agent Browser skill'i.
-- Kalıcı değil (yalnız o bulut makinesinde): Security Guidance, Karpathy, RTK ve `agent-browser` programı. [x] olsa da yeni oturumda kontrol edilir, yoksa yeniden kurulur.
+- Otomatik (28 Ara): bulutta "fisher" ortamının kurulum betiği RTK 1.4.0, Agent Browser 0.45.1, Security Guidance ve Karpathy'yi her yeni makinede kurar; kurulamayanı atlar. Yeni oturum "fisher" ortamı seçilerek açılmalı ("Default" ortamında betik yok). İlk yeni oturumda çalıştığı kontrol edilecek; eksik varsa elle kurulur.
 - RTK: hazır sürüm (`rtk-x86_64-unknown-linux-musl.tar.gz`) checksum'ı doğrulanıp kuruldu; veri gönderimi kapalı (`rtk telemetry disable`). Filtresiz çıktı: `rtk bypass <komut>`.
 - Agent Browser: `agent-browser install` gerekmez; `AGENT_BROWSER_EXECUTABLE_PATH=/opt/pw-browsers/chromium` ve `--args "--no-sandbox"` ile çalışır. Deneme sitesinde denendi (v88 açıldı); karacaozcan.github.io bulut ağında izinli (28 Ara).
 - `kurallar/firestore.txt` denetimi yapıldı (28 Ara); düzeltilen kurallar aynı gün yayına alındı ve `testler/kural_testi.js` genişletildi. Bulguların ayrıntısı Özcan'ın sohbetinde.
