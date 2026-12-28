@@ -6,7 +6,7 @@ const snap = k => ({ id: k.split('/').pop(), exists: k in D, data: () => D[k] })
 const db = {
   doc: k => ({ path: k, get: async () => snap(k), set: async v => { D[k] = v; }, delete: async () => { delete D[k]; },
     create: async v => { if (k in D) throw { code: 6 }; D[k] = v; }, update: async v => { if (!(k in D)) throw { code: 5 }; Object.assign(D[k], v); } }),
-  runTransaction: async f => f({ get: r => r.get(), set: (r, v) => { D[r.path] = v; } }),
+  runTransaction: async f => f({ get: r => r.get(), set: (r, v) => { D[r.path] = v; }, update: (r, v) => { Object.assign(D[r.path], v); } }),
   recursiveDelete: async r => { Object.keys(D).forEach(a => { if (a.startsWith(r.path + '/')) delete D[a]; }); },
   collection: (k, W = []) => { let n = 1e9; const al = (x, f) => f.split('.').reduce((o, i) => o && o[i], x); const q = {
     orderBy: () => q, where: (f, o, v) => db.collection(k, [...W, o === '<' ? x => al(x, f) < v : o === '<=' ? x => al(x, f) && +(al(x, f).toMillis ? al(x, f).toMillis() : al(x, f)) <= +v : x => al(x, f) === v]), limit: x => { n = x; return q; },
@@ -151,6 +151,9 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   await yas('minor', 'adult'); st('18 yaş üstü seçilince fotoğraf gelir', var_()); await yas('adult', 'minor'); st('18 yaş altı seçilince fotoğraf silinir', !D['pub/ali'].ph && !fk().includes('avatars/ali/'));
   await F.onPub({ params: { uid: 'ali' }, data: { data: () => D['pub/ali'] } }); await pu2({ ts: 1 }, { ...D['pub/ali'], ts: 9 }); st('18 yaş altında yayınlanmaz', !D['pub/ali'].ph && !fk().includes('avatars/ali/'));
   delete D['users/ali']; await pu2({ ts: 1 }, { ...D['pub/ali'], ts: 10 }); st('yaşı bilinmeyende yayınlanmaz', !D['pub/ali'].ph); D['users/ali'] = { age: 'adult' }; await F.onUserNew({ params: { uid: 'ali' } }); st('yaş kaydı profilden sonra gelirse fotoğraf dolar', var_());
+  FILES['avatars/ali/kalan.jpg'] = 1; D['pub/ali'].ph = null; await yas('adult', 'minor'); st('silme yarıda kaldıysa yeniden denemede dosya silinir', !fk().includes('avatars/ali/'));
+  D['users/ali'] = { age: 'adult' }; const f0 = FR; FR = () => { D['users/ali'] = { age: 'minor' }; return f0(); }; await F.onPub({ params: { uid: 'ali' }, data: { data: () => D['pub/ali'] } }); FR = f0; st('indirirken yaş değişirse yayınlanmaz', !D['pub/ali'].ph && !fk().includes('avatars/ali/'));
+  const p0 = D['pub/ali']; delete D['pub/ali']; FILES['avatars/ali/kalan.jpg'] = 1; await yas('adult', 'minor'); st('profil yokken de dosya silinir', !fk().includes('avatars/ali/')); D['pub/ali'] = p0;
   delete D['pub/can']; await pu2({ ts: 1 }, { ts: 2 }).catch(() => {}); USR.can = gu(G + 'yeni'); await F.onPub({ params: { uid: 'can' }, data: { data: () => ({ name: 'Can', nk: ['ca', 'can'] }) } }); st('profil yoksa dosya bırakılmaz', !fk().includes('avatars/can/')); USR = {}; FILES = {};
   /* v90: ada göre arama ve tam e-postayla bulma */
   st('ad kelimelerinin başları', JSON.stringify(F.nkOf('Çağrı Şen')) === JSON.stringify(['ca', 'cag', 'cagr', 'cagri', 'se', 'sen']) && !F.nkOf('').length && F.nkOf('a '.repeat(9) + 'abcdefghijklmnop').length === 11);
