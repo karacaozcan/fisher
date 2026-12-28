@@ -197,8 +197,9 @@ const avSrc = u => { const g = u && (u.providerData || []).find(p => p.providerI
   return /\/s\d+-c\//.test(s) ? s.replace(/\/s\d+-c\//, '/s192-c/') : s.replace(/=[\w-]*$/, '') + '=s192-c'; };
 exports.avSrc = avSrc;
 async function setAv(uid, d) {
-  const u = await admin.auth().getUser(uid).catch(e => { if (e && e.code === 'auth/user-not-found') return null; throw e; });
-  const src = avSrc(u), cur = d && d.ph || '', ref = db.doc('pub/' + uid);
+  const [u, us] = await Promise.all([admin.auth().getUser(uid).catch(e => { if (e && e.code === 'auth/user-not-found') return null; throw e; }), db.doc('users/' + uid).get()]);
+  /* 18 yaş altının (ve yaşı bilinmeyenin) fotoğrafı yayınlanmaz, varsa silinir */
+  const src = us.exists && us.data().age === 'adult' ? avSrc(u) : '', cur = d && d.ph || '', ref = db.doc('pub/' + uid);
   const h = src ? crypto.createHash('sha256').update(src).digest('hex') : '', name = 'avatars/' + uid + '/' + h.slice(0, 16) + '.jpg';
   if (h && cur.includes(encodeURIComponent(name))) return;
   let buf = null, type = '';
@@ -223,6 +224,10 @@ async function avFill() {
   for (const d of q.docs) await av(d.id, d.data());
   await db.doc('srv/av').set({ n: q.docs.length, ts: admin.firestore.FieldValue.serverTimestamp() });
 }
+/* yaş kaydı oluşunca ya da değişince fotoğraf da açılır ya da silinir */
+const avAge = async uid => { const p = await db.doc('pub/' + uid).get(); if (p.exists) await setAv(uid, p.data()); };
+exports.onUserNew = onDocumentCreated({ document: 'users/{uid}', retry: true }, ev => avAge(ev.params.uid));
+exports.onUserUpd = onDocumentUpdated({ document: 'users/{uid}', retry: true }, async ev => { const a = ev.data.before.data(), b = ev.data.after.data(); if (a && b && a.age !== b.age) await avAge(ev.params.uid); });
 exports.onPub = onDocumentCreated('pub/{uid}', ev => { const d = ev.data && ev.data.data(); return Promise.all([cntFo(ev.params.uid), setNk(ev.params.uid, d), av(ev.params.uid, d)]); });
 exports.onPubUpd = onDocumentUpdated('pub/{uid}', async ev => { const d = ev.data.after.data(), o = ev.data.before && ev.data.before.data(); if (!d) return; await setNk(ev.params.uid, d); if (d.fi == null) await cntFo(ev.params.uid);
   /* uygulama her açılışta ts yazar; sunucunun kendi yazdıkları ts'yi değiştirmez */

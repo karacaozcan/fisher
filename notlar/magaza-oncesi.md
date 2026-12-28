@@ -21,7 +21,7 @@ Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca b
 7. Harita mağaza sürümünde telefonun kendi Google harita altyapısına (Android, sonra iPhone) taşınacak; yasak bölgeler, katmanlar ve seçilen nokta kutusu orada da aynı çıkmalı. Bugün'deki küçük harita resmi telefonda saklanacak + konum yuvarlanacak.
 8. Çevrimdışı çalışma: internetsiz sıfırdan açılabilsin, uygulama gibi kurulsun (sw.js var).
 9. Gizlilik politikası ve KVKK metni (konum, fotoğraf, Drive). Fotoğraf konumu: paylaşılan fotoğraftan gizli GPS siliniyor; ileride tutulacak veride konum yönetim için lazım; çekim yeri/saatinin sadece yönetimin göreceği şekilde saklanması ve metinde ne yazılacağı tekrar konuşulacak.
-    - v91: Google hesabındaki profil fotoğrafının küçük kopyası sunucuda tutulur ve bütün kullanıcılara görünür. Gizlilik politikasına ve Veri güvenliği formuna yazılacak; 18 yaş altında da görünüp görünmeyeceği Özcan'a sorulacak.
+    - v91: Google hesabındaki profil fotoğrafının küçük kopyası sunucuda tutulur ve bütün kullanıcılara görünür; 18 yaş altında yayınlanmaz. Gizlilik politikasına ve Veri güvenliği formuna yazılacak.
 10. Kendi alan adı alınacak; Firebase doğrulama/şifre e-postalarında gönderen adı program adı, metinler Türkçe; alan adı gelince gönderen adresi de ona geçecek (noreply@…).
 11. Sürüm numarasının uygulamada nasıl gösterileceği (ör. "Sürüm 1.0" ya da hiç) mağazaya çıkarken belirlenecek.
 12. Ayarlara yeni diller eklemeyi mağazadan önce hatırlat. Rusça ve zıpkın seçeneği beklemede.

@@ -22,7 +22,8 @@ Güncel durum: deneme sürüm 90 yayında (28 Ara 2026); kurallar ve sunucu işl
 
 ## Sürüm 91 (28 Ara): kodlandı, YAYIN ONAYI BEKLİYOR
 - Kapsam: test-notlari.md › "Yapılacaklar (v90 sonrası)" 7 maddenin hepsi ve yazı ekranında geri tuşu hatası.
-- **Yayın sırası:** 1) `kurallar/firestore.txt` (`prefs.rd`, `prefs.rb`; `pub.ph` yalnız sunucu yazar), 2) `functions/` (`onPub`, `onPubUpd`, `onUserDel`, `stClean` değişti; yeni işlev yok), 3) `stClean` bir kez çalışsın (saat başı :17; var olan hesapların fotoğrafı dolar, bitince `srv/av` kaydı oluşur), 4) uygulama `main`'e. Storage kuralı, dizin ve APK gerekmez.
+- **Yayın sırası:** 1) `kurallar/firestore.txt` (`prefs.rd`, `prefs.rb`; `pub.ph` yalnız sunucu yazar), 2) `functions/` (`onPub`, `onPubUpd`, `onUserDel`, `stClean` değişti; yeni: `onUserNew`, `onUserUpd`), 3) `stClean` bir kez çalışsın (saat başı :17; var olan hesapların fotoğrafı dolar, bitince `srv/av` kaydı oluşur), 4) uygulama `main`'e. Storage kuralı, dizin ve APK gerekmez.
+- KARAR (28 Ara, Özcan): 18 yaş altının profil fotoğrafı yayınlanmaz, harfler kalır; yaş değişince sunucu fotoğrafı açar ya da siler.
 - Kontrol: Storage'da `avatars/{uid}/` altında kişi başına tek dosya, `pub/{uid}.ph` dolu. Storage kurallarında `avatars` için izin olmamalı; dosyayı yalnız sunucu yazar, resim adresindeki anahtarla okunur.
 
 ## Sıradaki işler
