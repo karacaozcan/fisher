@@ -194,3 +194,7 @@
 - [x] Uygulamada görülen bildirim telefon çubuğundan kalkıyor (APK 1.8 kurulu).
 - [ ] Silinen bildirimin ve "Tümünü sil"in çubuktan kaldırması ayrıca denenmedi.
 - [x] Yazı renkleri APK 1.8 ile de klavyenin hemen üstünde (Özcan'ın ekran resmi). Klavye açıkken arkadaki hikaye ekranı küçülüyor, alttaki düğmeler renklerin arkasında soluk görünüyor; klavye kapanınca fotoğraf ve yazı yerine dönüyor (tarayıcıda ölçüldü).
+
+### Yapılacaklar (v90 sonrası; Özcan "güncelle" deyince)
+- [ ] Hikaye ve gönderide yazı yazarken (`edTx`) arkadaki düzenleme düğmeleri ("Sadece arkadaşlar", "Paylaş", ✕, sağdaki işaretler) hiç görünmesin; şu an klavye açılınca renk satırının, "Vazgeç" ve "Bitti"nin arkasında soluk görünüyorlar. Yazı ekranı kapanınca geri gelsinler.
+- [ ] Ayarlar › Yedekleme: "Dosyadan geri yükle" düğmesinin yazısı telefonda iki satıra bölünüyor ve sola yaslı; yanındaki "Dosyaya yedekle" gibi ortalı ve düzgün dursun (TR ve EN).
