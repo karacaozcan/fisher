@@ -11,6 +11,7 @@
 - [x] (28 Ara) **Security Guidance (Anthropic, resmî)**: Claude Code içinde `/plugin install security-guidance@claude-plugins-official`, sonra `/reload-plugins`. Kontrol: `claude plugin list`. "Marketplace not found" derse önce `/plugin marketplace add anthropics/claude-plugins-official`.
 - [x] (28 Ara) **RTK (rtk-ai/rtk)**: uzun komut çıktılarını kısaltıp kotadan tasarruf eder. `cargo install --git https://github.com/rtk-ai/rtk` ya da depodaki sürümler, sonra `rtk init -g`, Claude Code yeniden başlatılır. Kontrol: `rtk gain` tasarruf tablosu göstermeli; "command not found" derse yanlış RTK (Rust Type Kit) kurulmuştur, kaldır. Her komutun önüne geçtiği için kurmadan Özcan'a haber ver; test çıktısında eksik bir şey görünürse komutu RTK'siz tekrarla.
 - [x] (28 Ara) **Agent Browser (Vercel)**: deneme sitesini kendi açıp kontrol eder. `npm i -g agent-browser && agent-browser install`, sonra `npx skills add vercel-labs/agent-browser --agent claude-code`. Kontrol: `agent-browser --version`.
+  - Kural: yalnız test hesabıyla çalışır; Özcan'ın kendi hesabıyla giriş yapılmaz.
 - [x] (28 Ara) **Karpathy kuralları (multica-ai/andrej-karpathy-skills)**: düşün, sade tut, yalnız gereken yere dokun, hedefi belirle. Topluluk işi, Karpathy'nin resmî paketi değil. `claude plugin marketplace add multica-ai/andrej-karpathy-skills`, `claude plugin install andrej-karpathy-skills@karpathy-skills`. Kontrol: `claude plugin list`.
 - [x] (28 Ara) **Grill me (Matt Pocock)**: yalnız iki skill: `npx skills@latest add mattpocock/skills --skill=grill-me --skill=grilling`. Paketin geri kalanı kurulmaz. Kontrol: `.claude/skills` içinde ikisi. `grill-me` yalnız elle çağrılır; kendiliğinden soru için `grilling` kullanılır.
   - Kural: yeni ve büyük bir özelliğe başlamadan önce Özcan söylemeden `grilling` ile soru sor (sade dille, teker teker). Küçük düzeltmelerde sorma.
@@ -30,4 +31,4 @@
 - [ ] GitHub eklentisi (yalnız `fisher` deposuna yetki), Semgrep (ücreti önce kontrol edilir).
 
 ## Kurulmayacak (Özcan ile konuşuldu)
-- Superpowers, Everything Claude Code, UI UX Pro Max, Ponytail, Caveman, Frontend Design, Find Skills, Matt Pocock paketinin geri kalanı, "Agency Agents" ve benzeri toplu paketler, Playwright eklentisi. Bilinmeyen kaynaktan skill kurulmaz.
+- Superpowers, Everything Claude Code, UI UX Pro Max, Ponytail, Caveman, Frontend Design, Find Skills, Matt Pocock paketinin geri kalanı, "Agency Agents" ve benzeri toplu paketler, Playwright eklentisi, Headroom, Context Mode. Bilinmeyen kaynaktan skill kurulmaz.

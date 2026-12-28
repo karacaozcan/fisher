@@ -36,6 +36,8 @@ Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca b
 3. Topluluk: ilk paylaşım/yorum/mesajda kural onayı; "Şikâyet et" ve "Engelle"; mesaj sıklık sınırı.
 4. Fotoğraf: EXIF GPS silinir; paylaşan fotoğrafın kendisine ait olduğunu kabul eder.
 5. Yaş beyanı (topluluk ve mesajlaşma için).
+   - Karar (28 Ara): şimdilik kişi yaş seçimini kendisi değiştirebilir; bu kural değiştirilmez.
+   - Yaş doğrulama 10 Ekim 2026 tarihli yönetmeliğe uygun olacak (Türkiye'de e-Devlet yaş doğrulama belirteci). Ayrıntılar henüz kararlaştırılmadı, şimdi kodlanmaz.
 6. Güvenlik: yüksek dalga/fırtınada "kayalık ve mendirekte dikkat" uyarısı.
 7. Yasal: yasak tür, boy altı ve yasak dönem avlarının paylaşımı engellenir; yasak alanlar haritada.
 8. Yapay zekâ: tanıma ve asistan cevaplarında "Yapay zekâ tahminidir, hata yapabilir" notu ve hatalı cevabı bildirme.
