@@ -21,9 +21,9 @@ Güncel durum: deneme sürüm 90 yayında (28 Ara 2026); kurallar ve sunucu işl
 - Firestore kuralı, dizin ya da sunucu işlevi değişirse yayın sırası burada yazılır; konsol işini Claude sohbeti yapar.
 
 ## Sürüm 91 (28 Ara): kodlandı, YAYIN ONAYI BEKLİYOR
-- Kapsam: test-notlari.md › "Yapılacaklar (v90 sonrası)", 6 madde. 7. madde (profil fotoğrafını herkes görsün) taslak olarak gösterildi; onaylanmadan kodlanmaz.
-- **Yayın sırası:** 1) `kurallar/firestore.txt` (`prefs.rd` dokunulan bildirimler, `prefs.rb` geçiş anı; başka değişiklik yok), 2) uygulama `main`'e. Dizin, Storage kuralı, sunucu işlevi ve APK gerekmez. Kural önce yayınlanmazsa okundu bilgisi yalnız o telefonda kalır.
-- 7. madde onaylanırsa ayrıca gerekecek: Firestore `pub` kuralında fotoğraf alanı, Storage'da profil fotoğrafı kuralı, hesap silinince fotoğrafı silen sunucu işlevi; sıra kodlanınca buraya yazılır.
+- Kapsam: test-notlari.md › "Yapılacaklar (v90 sonrası)" 7 maddenin hepsi ve yazı ekranında geri tuşu hatası.
+- **Yayın sırası:** 1) `kurallar/firestore.txt` (`prefs.rd`, `prefs.rb`; `pub.ph` yalnız sunucu yazar), 2) `functions/` (`onPub`, `onPubUpd`, `onUserDel`, `stClean` değişti; yeni işlev yok), 3) `stClean` bir kez çalışsın (saat başı :17; var olan hesapların fotoğrafı dolar, bitince `srv/av` kaydı oluşur), 4) uygulama `main`'e. Storage kuralı, dizin ve APK gerekmez.
+- Kontrol: Storage'da `avatars/{uid}/` altında kişi başına tek dosya, `pub/{uid}.ph` dolu. Storage kurallarında `avatars` için izin olmamalı; dosyayı yalnız sunucu yazar, resim adresindeki anahtarla okunur.
 
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.

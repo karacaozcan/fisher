@@ -6,6 +6,7 @@
      asıl içerik silinince "Hikayene ekle" ile paylaşılanların silinmesi
    - v89: Bildirimler listesine düşen her şey ntf kaydıdır ve kullanıcı silene kadar kalır; gönderi düzenlenince yalnız yeni etiketlenene bildirim
    - v90: ada göre arama için kelime başları (pub.nk), tam e-postayla arama (findMail; adres hiçbir yere yazılmaz, yanıtta dönmez)
+   - v91: profil fotoğrafının küçük kopyası (pub.ph, avatars/{uid}/), yalnız Google hesabındaki fotoğraftan
    - Sert hava uyarısı (herkese): bulunduğu yer ve ~30 km içindeki meralar; bir gün önce (yerel 19:00) ve aynı gün (yerel 07:00);
      birden fazla gün sürecekse süresi yazılır. Keşfet'e/topluluğa hiçbir şey yazılmaz. */
 const { onDocumentCreated, onDocumentUpdated, onDocumentDeleted } = require('firebase-functions/v2/firestore');
@@ -13,6 +14,7 @@ const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { setGlobalOptions } = require('firebase-functions/v2');
 const admin = require('firebase-admin');
+const crypto = require('crypto');
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -186,8 +188,45 @@ const nkOf = name => { const o = new Set(); for (const w of nkNorm(name).split(/
 exports.nkOf = nkOf;
 /* değişmediyse yazılmaz; yoksa kendi yazdığı kayıt işlevi yeniden tetikler */
 async function setNk(uid, d) { const nk = nkOf(d && d.name); if (d && JSON.stringify(d.nk || null) !== JSON.stringify(nk)) await db.doc('pub/' + uid).update({ nk }).catch(e => { if (e && e.code !== 5) throw e; }); }
-exports.onPub = onDocumentCreated('pub/{uid}', ev => Promise.all([cntFo(ev.params.uid), setNk(ev.params.uid, ev.data && ev.data.data())]));
-exports.onPubUpd = onDocumentUpdated('pub/{uid}', async ev => { const d = ev.data.after.data(); if (!d) return; await setNk(ev.params.uid, d); if (d.fi == null) await cntFo(ev.params.uid); });
+/* profil fotoğrafı: Google hesabındaki fotoğrafın 192 px kopyası. Kaynak hesabın kendi Google kaydıdır; uygulamadan yazılan adres kullanılmaz.
+   Dosya adı kaynağa bağlıdır: fotoğraf değişince yeni ad yazılır, eskisi silinir. */
+const BUCKET = 'kanca-62393.firebasestorage.app';
+const avDrop = async (uid, keep) => { const [L] = await admin.storage().bucket(BUCKET).getFiles({ prefix: 'avatars/' + uid + '/' }); await Promise.all(L.filter(f => f.name !== keep).map(f => f.delete({ ignoreNotFound: true }))); };
+const avSrc = u => { const g = u && (u.providerData || []).find(p => p.providerId === 'google.com'), s = String(g && g.photoURL || '');
+  if (!/^https:\/\/lh\d+\.googleusercontent\.com\/[\w\-./=]+$/.test(s)) return '';
+  return /\/s\d+-c\//.test(s) ? s.replace(/\/s\d+-c\//, '/s192-c/') : s.replace(/=[\w-]*$/, '') + '=s192-c'; };
+exports.avSrc = avSrc;
+async function setAv(uid, d) {
+  const u = await admin.auth().getUser(uid).catch(e => { if (e && e.code === 'auth/user-not-found') return null; throw e; });
+  const src = avSrc(u), cur = d && d.ph || '', ref = db.doc('pub/' + uid);
+  const h = src ? crypto.createHash('sha256').update(src).digest('hex') : '', name = 'avatars/' + uid + '/' + h.slice(0, 16) + '.jpg';
+  if (h && cur.includes(encodeURIComponent(name))) return;
+  let buf = null, type = '';
+  if (src) {
+    const r = await fetch(src, { signal: AbortSignal.timeout(15e3) });
+    type = String(r.headers.get('content-type') || '');
+    if (r.ok) { buf = Buffer.from(await r.arrayBuffer()); if (!/^image\/(jpeg|png|webp)/.test(type) || !buf.length || buf.length > 1048576) buf = null; }
+    else if (r.status !== 404 && r.status !== 403 && r.status !== 410) throw new Error('foto ' + r.status); /* geçici hata: eskisi kalır, sonraki açılışta yeniden denenir */
+  }
+  if (!buf) { if (cur) { await ref.update({ ph: admin.firestore.FieldValue.delete() }).catch(e => { if (e && e.code !== 5) throw e; }); await avDrop(uid); } return; }
+  const tok = crypto.createHash('sha256').update('t' + src).digest('hex').slice(0, 32);
+  await admin.storage().bucket(BUCKET).file(name).save(buf, { resumable: false, metadata: { contentType: type, cacheControl: 'private, max-age=3600', metadata: { firebaseStorageDownloadTokens: tok } } });
+  const ok = await ref.update({ ph: 'https://firebasestorage.googleapis.com/v0/b/' + BUCKET + '/o/' + encodeURIComponent(name) + '?alt=media&token=' + tok }).then(() => 1, e => { if (e && e.code !== 5) throw e; return 0; });
+  await avDrop(uid, ok ? name : '');
+}
+const av = (uid, d) => setAv(uid, d).catch(e => console.error('foto', uid, e && (e.code || e.message)));
+const tms = d => d && d.ts && d.ts.toMillis ? d.ts.toMillis() : d && d.ts || 0;
+/* v91'den önceki profiller bir kez doldurulur (stClean içinden) */
+async function avFill() {
+  const m = await db.doc('srv/av').get(); if (m.exists) return;
+  const q = await db.collection('pub').get();
+  for (const d of q.docs) await av(d.id, d.data());
+  await db.doc('srv/av').set({ n: q.docs.length, ts: admin.firestore.FieldValue.serverTimestamp() });
+}
+exports.onPub = onDocumentCreated('pub/{uid}', ev => { const d = ev.data && ev.data.data(); return Promise.all([cntFo(ev.params.uid), setNk(ev.params.uid, d), av(ev.params.uid, d)]); });
+exports.onPubUpd = onDocumentUpdated('pub/{uid}', async ev => { const d = ev.data.after.data(), o = ev.data.before && ev.data.before.data(); if (!d) return; await setNk(ev.params.uid, d); if (d.fi == null) await cntFo(ev.params.uid);
+  /* uygulama her açılışta ts yazar; sunucunun kendi yazdıkları ts'yi değiştirmez */
+  if (tms(d) !== tms(o)) await av(ev.params.uid, d); });
 /* v90'dan önceki profiller bir kez doldurulur (stClean içinden) */
 async function nkFill() {
   const m = await db.doc('srv/nk').get(); if (m.exists) return;
@@ -353,6 +392,8 @@ async function onPostDel(col, pid) {
 exports.onUserDel = onDocumentDeleted('users/{uid}', async ev => {
   for (const k of ['t', 'f']) await dropAll(db.collection('ntf').where(k, '==', ev.params.uid));
   await dropAll(db.collection('tagd').where('t', '==', ev.params.uid));
+  await db.doc('pub/' + ev.params.uid).update({ ph: admin.firestore.FieldValue.delete() }).catch(() => {});
+  await avDrop(ev.params.uid);
 });
 exports.onPostDelP = onDocumentDeleted('posts/{pid}', ev => onPostDel('posts', ev.params.pid));
 exports.onPostDelF = onDocumentDeleted('fposts/{pid}', ev => onPostDel('fposts', ev.params.pid));
@@ -360,7 +401,6 @@ exports.onPostDelF = onDocumentDeleted('fposts/{pid}', ev => onPostDel('fposts',
 /* ---------- hikayeler ----------
    stories/{sid}: {uid, u, ts, ex (24 saat sonra), fr, rd: [görebilenler], rp: yanıt açık, nt: bildirim açık, ph: foto}
    v/{uid} görenler, l/{uid} beğenenler, r/{id} yanıtlar. Fotoğraf: stories/{uid}/{sid}.jpg */
-const BUCKET = 'kanca-62393.firebasestorage.app';
 
 exports.onStLike = onDocumentCreated('stories/{sid}/l/{uid}', async ev => {
   const { sid, uid } = ev.params, d = await db.doc('stories/' + sid).get(); if (!d.exists) return;
@@ -399,6 +439,7 @@ exports.onStDel = onDocumentDeleted({ document: 'stories/{sid}', retry: true }, 
 /* saatte bir: süresi dolan hikayeler */
 exports.stClean = onSchedule({ schedule: '17 * * * *', timeZone: 'Etc/UTC', timeoutSeconds: 300 }, async () => {
   await nkFill().catch(e => console.error('nk', e && e.code));
+  await avFill().catch(e => console.error('foto', e && e.code));
   /* e-posta arama sayacı hesap kaydı silinince değil, günü geçince silinir; yoksa kayıt silinip sınır sıfırlanabilirdi */
   await dropAll(db.collection('mailq').where('d', '<', new Date().toISOString().slice(0, 10))).catch(e => console.error('mailq', e && e.code));
   for (let i = 0; i < 20; i++) {

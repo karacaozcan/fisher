@@ -58,13 +58,13 @@ service cloud.firestore {
     match /pub/{uid} {
       allow read: if request.auth != null;
       allow create: if request.auth != null && request.auth.uid == uid && okPub(request.resource.data)
-        && !request.resource.data.keys().hasAny(['fi', 'fo', 'nk']);
+        && !request.resource.data.keys().hasAny(['fi', 'fo', 'nk', 'ph']);
       allow update: if request.auth != null && request.auth.uid == uid && okPub(request.resource.data)
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['fi', 'fo', 'nk']);
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['fi', 'fo', 'nk', 'ph']);
       allow delete: if request.auth != null && request.auth.uid == uid;
-      // fi, fo (takipçi ve takip sayısı) ve nk (ada göre arama) yalnız sunucu yazar
+      // fi, fo (takipçi ve takip sayısı), nk (ada göre arama) ve ph (profil fotoğrafı) yalnız sunucu yazar
       function okPub(d) {
-        return d.keys().hasOnly(['uname', 'name', 'ts', 'k', 'ds', 'st', 'fi', 'fo', 'nk'])
+        return d.keys().hasOnly(['uname', 'name', 'ts', 'k', 'ds', 'st', 'fi', 'fo', 'nk', 'ph'])
           && myName(d.uname)
           && d.name is string && d.name.size() <= 60
           && (!('k' in d) || d.k is number)

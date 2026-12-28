@@ -108,8 +108,9 @@ let ok = true; const chk = async (ad, p) => { try { await p; console.log('✅ ' 
   await chk('hesap silme', E(W('z1', (b, d) => { b.delete(doc(d, 'usernames/oltaiki')); b.delete(doc(d, 'users/z1')); }))); await chk('adsız hesap silme', E(deleteDoc(doc(D('y2'), 'users/y2'))));
 
   /* v90 */
+  await chk('fotoğraf adresi oluştururken yazılamaz', H(setDoc(doc(D('y2'), 'pub/y2'), { ...P, uname: '', ph: 'https://x.y/z.jpg' }))); await chk('fotoğraf adresi istemciden yazılamaz', H(setDoc(doc(D('a'), 'pub/a'), { ...P, ph: 'https://x.y/z.jpg' }, { merge: true })));
   await chk('nk oluştururken yazılamaz', H(setDoc(doc(D('y2'), 'pub/y2'), { ...P, uname: '', nk: ['ab'] }))); await chk('nk istemciden yazılamaz', H(setDoc(doc(D('a'), 'pub/a'), { ...P, nk: ['ab'] }, { merge: true })));
-  await t.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'pub/a'), { nk: ['al', 'ali'] })); await chk('nk varken profil güncellenir', E(setDoc(doc(D('a'), 'pub/a'), { ...P, k: 12 }, { merge: true })));
+  await t.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'pub/a'), { nk: ['al', 'ali'], ph: 'https://x.y/z.jpg' })); await chk('nk ve fotoğraf varken profil güncellenir', E(setDoc(doc(D('a'), 'pub/a'), { ...P, k: 12 }, { merge: true })));
   await chk('ada göre arama', E(getDocs(query(collection(D('b'), 'pub'), where('nk', 'array-contains', 'al'), limit(50))))); await chk('girişsiz ada göre arama yok', H(getDocs(query(collection(YOK, 'pub'), where('nk', 'array-contains', 'al'), limit(50)))));
   await chk('e-posta izni kaydı', E(setDoc(doc(D('a'), 'prefs/a'), { em: true, ts: ST() }, { merge: true }))); await chk('e-posta izni açık/kapalı olmalı', H(setDoc(doc(D('a'), 'prefs/a'), { em: 'x' }, { merge: true }))); await chk('başkasının izni yazılamaz ve okunamaz', H(setDoc(doc(D('b'), 'prefs/a'), { em: false }, { merge: true }))); await chk('izin okunamaz', H(getDoc(doc(D('b'), 'prefs/a'))));
   await chk('deneme sayacı kapalı', H(setDoc(doc(D('a'), 'mailq/a'), { d: '', n: 0 }))); await chk('sayaç okunamaz', H(getDoc(doc(D('a'), 'mailq/a')))); await chk('sunucu kaydı kapalı', H(setDoc(doc(D('a'), 'srv/nk'), { n: 1 })));

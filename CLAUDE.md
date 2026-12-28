@@ -65,6 +65,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 
 - **v91 (28 Ara, kodlandı, yayın onayı bekliyor):** kod `deneme/index.html` sonundaki "v91" bloğunda; küçükler yerinde.
   - Bildirimlerde "görüldü" (`bit_ntfs`, `bit_ntseen`, `prefs.ns`; zil ve telefon çubuğu) ile "okundu" (`bit_ntrb`/`prefs.rb` geçiş anı, `bit_ntrd`/`prefs.rd` dokunulan kayıtlar, `bit_ntry` yerel satırlar) ayrıdır; Yeni / Daha önce ayrımı `ntUn` ile yapılır.
+  - Profil fotoğrafı: `pub.ph` (yalnız sunucu; `setAv`, Google hesabındaki fotoğrafın 192 px kopyası, Storage `avatars/{uid}/`). Uygulamada kişi yuvarlağı `frAv(ad, kullanıcı, boy, uid)` ile çizilir; uid verilmezse fotoğraf çıkmaz. Telefonda `bit_av` (bir saatlik saklama).
 
 ## Google Play öncesi eksikler (özet; ayrıntı notlar/magaza-oncesi.md)
 - Gizlilik politikası ve hesap silme için herkese açık web sayfaları.
