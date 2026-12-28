@@ -55,7 +55,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
   - v88 kodu `deneme/index.html` sonundaki "v88" bloğunda. Blok içindeki işlevler sonradan yeniden atanıyor; testte `window.__bh` üzerinden çağrılmalı, sayfadaki genel ad eski işlevi verir.
   - Firestore alanları: hikaye `ov` (katmanlar), `bg`, `tg`, `sh` (Hikayene ekle); gönderi `note`, `bg`, `tg`, `tu`; `prefs` `acp`, `dl` (mesaj istekleri); `pub` `k`, `ds`, `st`, `fi`, `fo`; `ntf` (Bildirimler kayıtları, yalnız sunucu yazar).
 
-- **v89 (28 Ara, yayın onayı bekliyor):** v88 test düzeltmeleri. Kod `deneme/index.html` sonundaki "v89" bloğunda; küçükler yerinde.
+- **v89 (28 Ara, deneme sitesinde):** v88 test düzeltmeleri. Kod `deneme/index.html` sonundaki "v89" bloğunda; küçükler yerinde.
   - Alanlar: gönderi `cid` (avın günlükteki kimliği); av kaydı `kn` (kanca kazandırdı/paylaşıldı); `prefs` `ns` (Bildirimler'in son okunduğu an); `ntf` türleri `tp ts rp cm mn lk sl fo fa fr ms` (`mn` yorumda etiket, `cid` yorumun kimliği); telefonda `bit_ntdl` (silinen satırlar); `tagd` (etiket bildirimi gönderilenler, yalnız sunucu).
   - Hikaye katmanlarında `py` 9:16 alanın dışına taşabilir (-0,6–1,6); `ovSafe` izlerken güvenli alana oturtur.
 

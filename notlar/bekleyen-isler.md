@@ -1,14 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 88 yayında; sürüm 89 için Özcan yayın onayı verdi (28 Ara 2026), sunucu adımları (aşağıda 1–3) bekleniyor. Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
-
-## v89 yayın sırası (onay verildi, 28 Ara)
-Kurallar, dizin ve sunucu kodu `main` dalında; Claude sohbeti 1–3'ü oradan yayınlar. Uygulama `claude/zealous-bohr-z0dr2s` dalında bekliyor: 1–3 bitmeden `main`'e alınmaz. Biten adımın yanına "bitti" yazılır.
-1. **Önce Firestore kuralları** (`kurallar/firestore.txt`). Uygulama önce çıkarsa av paylaşımı ve gönderi düzenleme reddedilir (`cid` alanı eski kuralda yok).
-2. **Firestore dizini**: `ntf` koleksiyonu, `t` artan + `ts` azalan (`kurallar/firestore.indexes.json`). Dizin yokken Bildirimler yine çalışır, ama 500'den çok kaydı olan kişide en yeniler eksik kalabilir.
-3. **Functions deploy**: yeni işlevler `onFreqDel`, `onPostUpdP`, `onPostUpdF`, `onUserDel`; değişenler `onCmtP`, `onCmtF`, `onPostNewP`, `onPostNewF`, `onPostDelP`, `onPostDelF`, `onStNew`, `onStDel`, `onMsg`, `onFreqNew`, `onFreqAcc`, `onFollow`, `onLikeP`, `onLikeF`, `onStLike`, `stClean`.
-4. Dal `main`'e alınır; deneme sitesi kendiliğinden güncellenir.
-5. Karşılıklı canlı test.
+Güncel durum: deneme sürüm 89 yayında (28 Ara 2026); sırada karşılıklı canlı test var. Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
