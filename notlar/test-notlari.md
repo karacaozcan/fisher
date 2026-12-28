@@ -111,3 +111,8 @@
 - Konsol: hata yok (hikaye permission-denied uyarıları kalktı) ✓
 - Firebase: Firestore ve Storage kurallarında hikaye blokları duruyor ✓
 - Gözlem: Claude'un hikaye ilerleme çubuğu 2 parça gösteriyor; tek hikaye paylaşılmıştı. Sabah kontrol edilecek (eski/boş bir kayıt olabilir).
+
+## 28 Ara sabah: v87 karşılıklı test (Özcan + Claude)
+- Hikaye: paylaşma, görme, görenler listesi, beğeni, yanıt, bildirimler (uygulama kapalıyken de), ayarlar, bağlantı, "Gönderi olarak paylaş", silme ✓
+- Arkadaş bul: çıkarma, istek, kabul, ekranın kendiliğinden değişmesi, kabul bildirimi ✓
+- v88'e alınanlar: kendi hikaye bitince arkadaşa geçiş, "Gönderildi: ad" yazısı, sohbette hikaye bağlantısı, arkadaşta "Takip et" görünmesi, dikey fotoğrafın kırpılması, yoruma yanıtın Bildirimler listesi ✓

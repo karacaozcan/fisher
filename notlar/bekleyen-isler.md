@@ -1,17 +1,19 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 87 (27 Ara 2026 gece). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 88 (28 Ara 2026). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
-- **v87 yayında** (27 Ara, Claude sohbetinden yüklendi; PR #3 içeriği dahil, PR #3 kapatılabilir): kapatılan ekranlar kendiliğinden açılmıyor + karşılıklı test düzeltmeleri. Ayrıntı ve kalan maddeler: notlar/test-notlari.md. Testler: `testler/test_ekran.py`, `testler/test_v87.py`.
-- Kalan (test-notlari.md): yoruma yanıtın uygulama içi Bildirimler listesine düşmesi (sunucu: bildirim kaydı yazılmalı), bildirimden açılış gecikmesi (APK), Arkadaş bul kabulde canlı güncelleme (v87'de birlikte denenecek).
+- **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
+- Kalan: bildirimden açılış gecikmesi (APK), hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 
 ## Sıradaki işler
-1. **Karşılıklı test**: v86 testi 27 Ara yapıldı, bulgular notlar/test-notlari.md. Hikaye kuralları aslında yüklenmemişti; 27 Ara 23:31 Firestore ve Storage'a eklendi. Sırada: v87 üzerinde hikaye adımları (beğeni, yanıt, görenler, ayarlar, bağlantı, gönderi olarak paylaş, sil) ve kalan maddeler tek tek.
+1. **Karşılıklı test (v88)**: yeni hikaye düzenleme, gönderi, etiket ve Hikayene ekle, Keşfet kaydırma, mesaj isteği (takip ve arkadaşlık yokken beğeni + mesaj), profil sekmeleri. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
 3. **Sert hava Pro bildirimi**: 7 gün içindeki sert hava için tarihli telefon bildirimi (olay başına bir kez); Bildirimler'de tarihiyle durur, gün geçince silinir; zil sayısı yalnız yeni uyarıda yanar. Bugün kutusu şu an bugün + 3 gün; Pro'da 7 gün. Sunucu bildirimi de uygulamadaki gibi gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr"); şu an eski cümleyi kullanıyor. Sunucu değişikliği gerekir.
 4. **Elle girilen ekipmanın öğrenilmesi (sunucu işi)**: listede olmayan marka/model/varyant elle girilince sunucuya kaydedilir; küfür filtresinden geçer; aynı model (varyantlarıyla) 4'ten fazla farklı kullanıcı tarafından girilince herkesin öneri listesine eklenir; yazım farkları birleştirilir.
-5. Profilde takipçi/takip sayıları. Gönderi "Daha fazla" menüsünde "Gönderi olarak paylaş" ve "Bağlantıyı kopyala".
+
+## Kod uzantıları
+Kurulum ve kontrol listesi: uzantilar.md.
 
 ## Onay bekleyen küçük fikirler
 - Av ekle'de kamış seçilince Av disiplini boşsa kamışın tipi öneri olarak dolabilir.
