@@ -220,7 +220,7 @@
 ## v91 telefon testi (28 Ara, Özcan)
 - [x] Profil fotoğrafı görünüyor.
 - [ ] Yaş 18 altı yapılınca fotoğraf başkalarında kalkıyor (çalıştı), geri alınınca geliyor (ilk denemede gelmedi, ikincide geldi; aşağıdaki 1. hata). Düzeltilince yeniden denenecek.
-- [ ] Hikayede yazı yazarken arkadaki düğmeler gizli; geri tuşu yalnız yazı ekranını kapatıyor.
+- [x] Hikayede yazı yazarken arkadaki düğmeler gizli; geri tuşu yalnız yazı ekranını kapatıyor.
 - [ ] Bildirimler'de dokunulmayan satır çıkıp girince de "Yeni" altında kalıyor.
 - [ ] Sohbette üstteki ada dokununca profil açılıyor, geri tuşu sohbete dönüyor.
 - [ ] Kabul edilen mesaj isteği listeden kalkıyor.
