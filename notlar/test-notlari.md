@@ -216,3 +216,13 @@
 ### v91 kodlanırken görülenler
 - [x] HATA: Hikaye ve gönderide yazı ekranı açıkken telefonun geri tuşu yalnız yazı ekranını değil, arkadaki bütün düzenlemeyi kapatıyor; hazırlanan hikaye gidiyor (v90'da da var). Neden: `edTx` klavyeye sığarken `inset` değişiyor, `bhTopOv` onu en üstteki pencere saymıyor. — v91
 - [ ] İngilizcede Ayarlar'da "Mera puanı bildirimi (Pro)" satırı yarım çevrilmiş ("Spots puanı bildirimi (Pro)"). (Özcan 28 Ara: sonra yapılacak.)
+
+## v91 telefon testi (28 Ara, Özcan)
+- [x] Profil fotoğrafı görünüyor.
+- [ ] Yaş 18 altı yapılınca fotoğraf başkalarında kalkıyor, geri alınınca geliyor.
+- [ ] Hikayede yazı yazarken arkadaki düğmeler gizli; geri tuşu yalnız yazı ekranını kapatıyor.
+- [ ] Bildirimler'de dokunulmayan satır çıkıp girince de "Yeni" altında kalıyor.
+- [ ] Sohbette üstteki ada dokununca profil açılıyor, geri tuşu sohbete dönüyor.
+- [ ] Kabul edilen mesaj isteği listeden kalkıyor.
+- [ ] E-postayla arama: anahtar sonradan açılınca sayfa yenilenmeden bulunuyor.
+- [ ] "Dosyadan geri yükle" tek satır ve ortalı.
