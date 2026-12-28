@@ -59,3 +59,6 @@ Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca b
 - Sahte av önlemi: fotoğraf tarih/saat/konum kontrolü, büyük ödüller uygulama kamerasıyla çekilene, tekrar/internet fotoğrafı tespiti, "Bildir" düğmesi; yapay zekâ sadece büyük ödüllü ya da şikâyet edilen avları inceler. Aylık liderlik tablosunda sadece doğrulanmış avlar; hileli çıkan avın kancası silinir, kullanıcı sıralamadan düşmez.
 - Topluluk yorumlarında ilk yorumda kısa kural uyarısı ve "Tamam" ile kabul.
 - Yönetici paneli (Özcan'a ait): yasak bölge avlarını onaylama, şikâyetler, kullanıcılar, Pro üyelikler, istenen kullanıcıya hediye kanca (bildirimle).
+
+## Avukata sorulacak (28 Ara)
+- Instagram'a benzeyen özellikler (hikaye, istek, kaydırmalı akış) telif ya da marka sorunu çıkarır mı? Bizim kural: Instagram'ın logosu, simgeleri ve "Reels" gibi adları kullanılmaz.
