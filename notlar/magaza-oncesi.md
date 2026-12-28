@@ -29,6 +29,7 @@ Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca b
 15. Uygulama simgesi: profesyonel simge çalışması; Instagram profilindeki altın şafak aylı logo simgelere de uygulanacak. Bildirim simgesi: üst çubukta tek beyaz kanca; bildirim aşağı çekilince solda deniz mavisi yuvarlak içinde kanca, sağda renkli logo (aysız hali Gemini'den alınacak).
 16. "i" kutusundaki "Puan formülü deneme sürümüdür." cümlesi kaldırılacak.
 17. Tanıtım: mağazaya çıktıktan sonra Instagram (@bluehookapp) üzerinden; "Yakında Google Play'de" yazılmasın.
+18. Telefon değişince hiçbir şey kaybolmasın: meralar, ekipmanlar (olta setleri dahil) ve kanca da hesaba kaydedilecek (şu an yalnız telefonda duruyor, Drive yedeğinde de yok). Google Drive yedeği telefon uygulamasında (APK) hiç denenmedi; WebView'de izin penceresi açılmayabilir, denenip gerekirse düzeltilecek. Hepsi birlikte kontrol edilecek.
 
 ## Kanca puanları ve unvanlar: son derleme (28 Ara kararı)
 Mağazaya çıkmadan önce EN SON yapılacak: aşağıdakilerin hepsi Özcan'la birlikte baştan sona yeniden gözden geçirilir. Son sayılar onun onayıyla konur; o zamana kadar değiştirilmez.
