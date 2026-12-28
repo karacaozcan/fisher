@@ -119,19 +119,35 @@
 
 ## v88 karşılıklı test — 28 Ara 2026 (Claude = @claude web, Özcan = @bluefisher telefon)
 
-Özcan "güncelle" demeden kodlanmaz. Taslaklar sohbette gösterildi; görünüm aşağıda tarif edildi.
+Özcan "güncelle" demeden kodlanmaz. ONAYLANDI yazanların taslağı sohbette gösterildi ve onaylandı; görünüm burada tarif edildi. Yeni ekranlar uygulamanın bugünkü ekranlarının üstüne kurulur, onaylanmayan yerler değişmez.
 
-### Çalışanlar
-- Hikayede etiketleme: "seni hikayesinde etiketledi" bildirimi geldi, dokununca hikaye açıldı; yazı, konum, @etiket ve arka fon doğru göründü.
+### Çalışanlar (canlı denendi)
+- Hikaye: etiket bildirimi, bildirimden açılış, yazı/konum/etiket/arka fon görünümü, herkese açık paylaşma, "Hikayene ekle" (hikayeden ve gönderiden), karta dokununca asıl hikayenin açılması, iki hikayenin sırayla oynaması, kendi hikayesi bitince arkadaşınkine geçiş.
+- Gönderi: fotoğraftan ve günlükten paylaşma, yazı, açıklama, bölge, av bilgisi, etiket, etiket bildirimi.
+- Arkadaş ve takip yokken beğenme ve mesaj atma. Arkadaş bul › Gönderilen istekler › "Geri al".
+- 28 Ara 12:09'da yayına alınan yeni Firestore kurallarıyla bunların hepsi çalıştı.
 
-### Yapılacaklar
-- [ ] HATA: Hikaye düzenlemede yazı sadece fotoğrafın içinde gezdirilebiliyor, boş fona taşınamıyor. Yazı, konum, kişi etiketi, yani eklenen her şey bütün ekranda gezdirilebilsin. (Neden: `stEdit` içindeki `move`, `py` değerini 9:16 alanın .17–.84 aralığına sınırlıyor. Paylaşan ve izleyen aynı yerde görmeli; izlerken üstteki adın ve alttaki mesaj kutusunun altında kalmamalı.)
-- [ ] Hikaye düzenleme düğmeleri (ONAYLANDI): yanlarındaki Yazı/Konum/Etiketle/Arka fon yazıları kalkar, sadece işaretler kalır (`.seT span` gizli; ekran okuyucu için aria-label kalsın). `.seT i` ve `.seX`: zemin rgba(8,18,30,.72), 1px rgba(255,255,255,.45) çerçeve, `.seT i` için hafif gölge.
-- [ ] Hikayede kişi etiketine dokununca (ONAYLANDI): doğrudan profil açılmaz; etiketin üstünde beyaz, oklu küçük balon çıkar (kullanıcı adı ve ›). Balona dokununca profil açılır. Profilden geri gelince (telefonun geri tuşu dahil) hikaye kaldığı yerden sürer. Balon ya da profil açıkken süre durur; boşa dokununca balon kapanır.
-- [ ] EKSİK: Gönderi yorumunda @ yazınca kişi önerilmiyor. KARAR (Özcan): @ yazınca arkadaşları çıksın, harf yazdıkça liste daralsın, kişi seçilsin; yorum gönderilince o kişiye "yorumunda senden bahsetti" bildirimi gitsin (şu an sadece yanıtlanana gidiyor; sunucu işi). (Claude ekledi: yorumun ortasında da çalışsın; bildirime dokununca o yorum açılsın; aynı yorumda kişiye tek bildirim gitsin; engellenen çıkmasın; "Sadece arkadaşlar" gönderisinde yalnız görebilenler önerilsin. Kodlamadan önce Özcan'a taslak gösterilir.)
+### Yapılacaklar: hikaye
+- [ ] HATA: Hikaye düzenlemede yazı, konum ve kişi etiketi yalnız fotoğrafın içinde gezdirilebiliyor; eklenen her şey bütün ekranda gezdirilebilsin. (Neden: `stEdit` içindeki `move`, `py` değerini 9:16 alanın .17–.84 aralığına sınırlıyor. Paylaşan ve izleyen aynı yerde görmeli; izlerken üstteki adın ve alttaki mesaj kutusunun altında kalmamalı.)
+- [ ] ONAYLANDI: Düzenleme düğmelerinin yanındaki yazılar kalkar, sadece işaretler kalır (`.seT span` gizli, aria-label kalsın). `.seT i` ve `.seX`: zemin rgba(8,18,30,.72), 1px rgba(255,255,255,.45) çerçeve, `.seT i` için hafif gölge.
+- [ ] ONAYLANDI: Hikayede kişi etiketine dokununca önce etiketin üstünde beyaz, oklu küçük balon çıkar (kullanıcı adı ve ›); balona dokununca profil açılır. Profilden geri gelince (telefonun geri tuşu dahil) hikaye kaldığı yerden sürer. Balon ya da profil açıkken süre durur; boşa dokununca balon kapanır.
+- [ ] ONAYLANDI: Yayında hikaye varken ikinci hikaye eklenebilsin. "Hikayen" halkasının sağ altında mavi, beyaz çerçeveli küçük "+" (24px): "+" yeni hikaye (`stShare`), halka mevcut hikayeleri açar. (Şu an `[data-stme]` hikaye varsa hep izleme açıyor.)
+
+### Yapılacaklar: gönderi ve paylaşma
+- [ ] HATA, ONAYLANDI: "Kırp" çalışmıyor (`#peC` sadece oran satırını gizleyip gösteriyor). Kırp'a basınca başlık "Kırp", solda "Vazgeç", sağda "Bitti"; fotoğraf üstünde 3x3 ızgaralı, köşelerinden çekilen çerçeve, dışı kararır; altta Asıl hali / Serbest / Kare / Dikey / Yatay. Oranlar yalnız kırparken görünür. Bitti uygular, Vazgeç eski haline döndürür.
+- [ ] ONAYLANDI: Kendi gönderisinin üç nokta menüsüne "Gönderiyi düzenle" (Sil'in üstünde). Yeni gönderi ekranının aynısı, başlık "Düzenle", "Vazgeç", altta "Önizleme" ve "Kaydet": açıklama, etiket, konum, av bilgisi değişir; fotoğraf ve "Kimler görsün?" değişmez. Beğeni ve yorumlar kalır; yalnız yeni etiketlenene bildirim gider. (Firestore kuralı da güncellenmeli: sahibi yalnız bu alanları değiştirebilsin.)
+- [ ] ONAYLANDI: "Avını nerede paylaşalım?" listesi: "Keşfet'te paylaş" (alt yazı "Kimlerin göreceğini sonraki ekranda seçersin"), "Hikayende paylaş" (alt yazı yalnız "24 saat görünür"), "Başka uygulamada". "Herkes" ve "Sadece arkadaşlar" buradan kalkar; yalnız Yeni gönderi › "Kimler görsün?"de sorulur, varsayılan Herkes. Keşfet yolunda ayrı konum penceresi de kalkar; konum Yeni gönderi'de seçilir. KARAR: Kanca işareti ve sayısı yalnız kanca kazandıran seçeneklerde görünür (ör. "+10"); kazandırmayanlarda "kanca yok" gibi bir yazı hiçbir ekranda olmaz, tekrar paylaşım uyarısı dahil. O an kanca kazandırmayacaksa (günlük kanca hakkı dolmuş ya da av daha önce paylaşılmış) sayı da görünmez. (Kanca: Herkes +10, Sadece arkadaşlar +5, değişmedi. Yasak bölgede kayıtlı av konumlu paylaşılamaz kuralı burada da geçerli.)
+- [ ] ONAYLANDI: "Hikayende paylaş": avın konumu kayıtlıysa "Hikayende görünsün mü?" diye sorulur: Konumsuz / Sadece bölge (tam konum yok; yasak bölge avında yalnız Konumsuz). Sonra normal hikaye düzenleme ekranı avın fotoğrafıyla açılır; bölge seçildiyse konum etiketi hazır gelir. Yazı, etiket, arka fon ikisinde de çalışır. Fotoğrafı olmayan avda önce fotoğraf seçtirilir. Boy, kilo, av raporu hikayede görünmez.
+- [ ] ONAYLANDI: Keşfet'te daha önce paylaşılmış av yeniden paylaşılırsa "Bu avı daha önce paylaştın" uyarısı: "Önceki gönderiyi aç", "Yine de paylaş", "Vazgeç". Engellemez. Tekrar paylaşım kanca kazandırmaz (gönderi silinip yeniden paylaşılsa da; her av bir kez). Gönderi silindiyse uyarı çıkmaz. Hikayede uyarı yok. (Gönderi şu an hangi avdan geldiğini saklamıyor; av kimliği saklanmalı, `okPost` kuralına da eklenmeli.)
+- [ ] KARAR: Kanca kazandıran günlük paylaşım sayısı 2'den 3'e çıkar (ücretsiz günlük paylaşım hakkıyla aynı; Pro'da paylaşım sınırsız kalır ama yine günde ilk 3'ü kazandırır). "günün ilk 2 paylaşımı" ve "Bugünkü 2 kanca kazandıran paylaşımını kullandın." yazıları (TR ve EN), kanca tablosu ve varsa sunucudaki sınır birlikte değişmeli. Başka türden günlük sınırlar (ör. av kaydı) değişmez.
+- [ ] MAĞAZA ÖNCESİ: Kanca puanları, günlük sınırlar, kanca bedelleri, unvanlar ve eşikleri Özcan'la birlikte baştan sona yeniden derlenecek.
+- [ ] KARAR: Yorumda @ yazınca arkadaşları çıksın, harf yazdıkça daralsın, seçilsin; gönderilince o kişiye "yorumunda senden bahsetti" bildirimi gitsin (sunucu; şu an yalnız yanıtlanana gidiyor). Yorumun ortasında da çalışsın; bildirime dokununca o yorum açılsın; bir yorumda kişiye tek bildirim; engellenen çıkmasın; "Sadece arkadaşlar" gönderisinde yalnız görebilenler önerilsin. Kodlamadan önce taslak gösterilir.
+- [ ] HATA: Yorum gönderilince yazı kutuda kalıyor (web'de görüldü), iki kez gönderilebilir.
+
+### Yapılacaklar: bildirimler ve arkadaşlık
+- [ ] ONAYLANDI: Bildirimler ekranı: gelen her şey listelenir, okunanlar da kullanıcı silene kadar kalır. Okunmamışlar üstte "Yeni" başlığında açık mavi zemin ve sağda mavi noktayla; okunanlar "Daha önce" başlığında. Sola kaydırınca kırmızı "Sil" (çöp kutusu). Sağ üstte "Tümünü sil", onay sorar. (Şu an takip/arkadaş kabulü 7 günde, mesaj okununca, hikaye beğenisi hikaye bitince kayboluyor, etiket/yorum kaydını sunucu 30 günde siliyor; gönderi beğenisi listeye hiç düşmüyor. Hepsi `ntf` kaydı olmalı, 30 gün temizliği kalkmalı.)
+- [ ] ONAYLANDI: Profildeki "Arkadaşlık isteği gönderildi" düğmesine (şu an ölü) ve arama sonucundaki "İstek gönderildi"ye dokununca alttan pencere: "İsteği geri al" / "Vazgeç".
 
 ### Kalan testler
-- [ ] Herkese açık hikayede etiketleyip "Hikayene ekle"yi denemek ("Sadece arkadaşlar" hikayesinde çıkmaması doğru).
-- [ ] Mesaj isteği: takip ve arkadaşlık kaldırılır, Claude Keşfet'te paylaşır, Özcan beğeni ve mesaj dener.
-- [ ] Gönderi paylaşma akışı, gönderide etiket, profil sekmeleri, takipçi sayıları.
-- [ ] Arkadaştan arkadaşa hikaye geçişi (üçüncü hesap gerekiyor).
+- [ ] "Mesaj istekleri" ekranı ve arkadaştan arkadaşa hikaye geçişi: hiç yazışılmamış üçüncü bir hesap gerekiyor.
+- [ ] Profil sekmeleri ve takipçi sayıları.

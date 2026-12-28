@@ -30,6 +30,22 @@ Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca b
 16. "i" kutusundaki "Puan formülü deneme sürümüdür." cümlesi kaldırılacak.
 17. Tanıtım: mağazaya çıktıktan sonra Instagram (@bluehookapp) üzerinden; "Yakında Google Play'de" yazılmasın.
 
+## Kanca puanları ve unvanlar: son derleme (28 Ara kararı)
+Mağazaya çıkmadan önce EN SON yapılacak: aşağıdakilerin hepsi Özcan'la birlikte baştan sona yeniden gözden geçirilir. Son sayılar onun onayıyla konur; o zamana kadar değiştirilmez.
+
+**Kazanım (şimdiki):** uygulama kamerasıyla av +25 (günde 2), doğrulanmış av +40, galeriden av +1 (haftalık sınırlı), Keşfet'te Herkes +10, Sadece arkadaşlar +5, beğeni +1 (günde aynı kişiden 1, günlük üst sınır). Hikaye ve başka uygulamada paylaşma kanca kazandırmaz.
+
+**28 Ara kararları:**
+- Kanca kazandıran günlük paylaşım 2'den 3'e çıkar.
+- Aynı av ikinci kez paylaşılınca kanca kazandırmaz.
+- Kanca işareti yalnız kanca kazandıran seçenekte görünür; "kanca yok" yazılmaz.
+
+**Unvanlar (şimdiki eşikler, toplam kazanılan kanca):** Çaylak 0, Acemi Oltacı 100, Oltacı 250, Kıyı Avcısı 500, Usta Oltacı 1.000, Trofeci 2.000, Kaptan 4.000, Reis 8.000, Deniz Kurdu 15.000, Efsane 30.000. Kanca harcanınca unvan düşmez.
+
+**Harcama:** kullanıcı adını ikinci kez değiştirme 50 kanca; profil fotoğrafı bir kez ücretsiz, sonrası kancayla (bedel belirlenmedi); asistana soru (bedel belirlenmedi).
+
+**Derlemede karara bağlanacaklar:** aynı gün çok av paylaşılınca kancanın nasıl verileceği; rozet listesi ve ödülleri (Hesabım'daki rozetler şimdilik örnek); günlük ve haftalık üst sınırlar; bedeller; kancanın diğer kullanım yerleri; unvan adlarının diğer dillerdeki karşılıkları; hile önlemleri (sahte av maddesiyle birlikte).
+
 ## Uyarı ve kural gerektiren yerler (uygulamadan önce birlikte bakılacak)
 1. Gizlilik ve KVKK: ilk açılışta aydınlatma metni; anonim av verisiyle öğrenme için ayrı izin (kapatılabilir); sunucu yurtdışındaysa aktarım onayı; gizlilik politikası ve kullanım şartları.
 2. Hesap silme: uygulama içinden ve web bağlantısıyla.
