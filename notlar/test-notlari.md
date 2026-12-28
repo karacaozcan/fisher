@@ -116,3 +116,22 @@
 - Hikaye: paylaşma, görme, görenler listesi, beğeni, yanıt, bildirimler (uygulama kapalıyken de), ayarlar, bağlantı, "Gönderi olarak paylaş", silme ✓
 - Arkadaş bul: çıkarma, istek, kabul, ekranın kendiliğinden değişmesi, kabul bildirimi ✓
 - v88'e alınanlar: kendi hikaye bitince arkadaşa geçiş, "Gönderildi: ad" yazısı, sohbette hikaye bağlantısı, arkadaşta "Takip et" görünmesi, dikey fotoğrafın kırpılması, yoruma yanıtın Bildirimler listesi ✓
+
+## v88 karşılıklı test — 28 Ara 2026 (Claude = @claude web, Özcan = @bluefisher telefon)
+
+Özcan "güncelle" demeden kodlanmaz. Taslaklar sohbette gösterildi; görünüm aşağıda tarif edildi.
+
+### Çalışanlar
+- Hikayede etiketleme: "seni hikayesinde etiketledi" bildirimi geldi, dokununca hikaye açıldı; yazı, konum, @etiket ve arka fon doğru göründü.
+
+### Yapılacaklar
+- [ ] HATA: Hikaye düzenlemede yazı sadece fotoğrafın içinde gezdirilebiliyor, boş fona taşınamıyor. Yazı, konum, kişi etiketi, yani eklenen her şey bütün ekranda gezdirilebilsin. (Neden: `stEdit` içindeki `move`, `py` değerini 9:16 alanın .17–.84 aralığına sınırlıyor. Paylaşan ve izleyen aynı yerde görmeli; izlerken üstteki adın ve alttaki mesaj kutusunun altında kalmamalı.)
+- [ ] Hikaye düzenleme düğmeleri (ONAYLANDI): yanlarındaki Yazı/Konum/Etiketle/Arka fon yazıları kalkar, sadece işaretler kalır (`.seT span` gizli; ekran okuyucu için aria-label kalsın). `.seT i` ve `.seX`: zemin rgba(8,18,30,.72), 1px rgba(255,255,255,.45) çerçeve, `.seT i` için hafif gölge.
+- [ ] Hikayede kişi etiketine dokununca (ONAYLANDI): doğrudan profil açılmaz; etiketin üstünde beyaz, oklu küçük balon çıkar (kullanıcı adı ve ›). Balona dokununca profil açılır. Profilden geri gelince (telefonun geri tuşu dahil) hikaye kaldığı yerden sürer. Balon ya da profil açıkken süre durur; boşa dokununca balon kapanır.
+- [ ] EKSİK: Gönderi yorumunda @ yazınca kişi önerilmiyor. KARAR (Özcan): @ yazınca arkadaşları çıksın, harf yazdıkça liste daralsın, kişi seçilsin; yorum gönderilince o kişiye "yorumunda senden bahsetti" bildirimi gitsin (şu an sadece yanıtlanana gidiyor; sunucu işi). (Claude ekledi: yorumun ortasında da çalışsın; bildirime dokununca o yorum açılsın; aynı yorumda kişiye tek bildirim gitsin; engellenen çıkmasın; "Sadece arkadaşlar" gönderisinde yalnız görebilenler önerilsin. Kodlamadan önce Özcan'a taslak gösterilir.)
+
+### Kalan testler
+- [ ] Herkese açık hikayede etiketleyip "Hikayene ekle"yi denemek ("Sadece arkadaşlar" hikayesinde çıkmaması doğru).
+- [ ] Mesaj isteği: takip ve arkadaşlık kaldırılır, Claude Keşfet'te paylaşır, Özcan beğeni ve mesaj dener.
+- [ ] Gönderi paylaşma akışı, gönderide etiket, profil sekmeleri, takipçi sayıları.
+- [ ] Arkadaştan arkadaşa hikaye geçişi (üçüncü hesap gerekiyor).
