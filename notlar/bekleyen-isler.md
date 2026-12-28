@@ -20,6 +20,12 @@ Güncel durum: deneme sürüm 90 yayında (28 Ara 2026); kurallar ve sunucu işl
 - `findMail` uygulamadan çağrılabilmeli: Cloud Run'da herkese açık çağrı izni olmalı (`firebase deploy` kendisi verir). Giriş ve doğrulanmış e-posta şartını işlev kendisi denetler.
 - Firestore kuralı, dizin ya da sunucu işlevi değişirse yayın sırası burada yazılır; konsol işini Claude sohbeti yapar.
 
+## Sürüm 91 (28 Ara): kodlandı, YAYIN ONAYI BEKLİYOR
+- Kapsam: test-notlari.md › "Yapılacaklar (v90 sonrası)" 7 maddenin hepsi ve yazı ekranında geri tuşu hatası.
+- **Yayın sırası:** 1) `kurallar/firestore.txt` (`prefs.rd`, `prefs.rb`; `pub.ph` yalnız sunucu yazar), 2) `functions/` (`onPub`, `onPubUpd`, `onUserDel`, `stClean` değişti; yeni: `onUserNew`, `onUserUpd`), 3) `stClean` bir kez çalışsın (saat başı :17; var olan hesapların fotoğrafı dolar, bitince `srv/av` kaydı oluşur), 4) uygulama `main`'e. Storage kuralı, dizin ve APK gerekmez.
+- KARAR (28 Ara, Özcan): 18 yaş altının profil fotoğrafı yayınlanmaz, harfler kalır; yaş değişince sunucu fotoğrafı açar ya da siler.
+- Kontrol: Storage'da `avatars/{uid}/` altında kişi başına tek dosya, `pub/{uid}.ph` dolu. Storage kurallarında `avatars` için izin olmamalı; dosyayı yalnız sunucu yazar, resim adresindeki anahtarla okunur.
+
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
