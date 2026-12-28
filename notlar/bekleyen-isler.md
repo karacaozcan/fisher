@@ -6,6 +6,16 @@ Güncel durum: deneme sürüm 89 yayında (28 Ara 2026); sırada karşılıklı 
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
 - Kalan: bildirimden açılış gecikmesi (APK), hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 
+## Sürüm 90 kapsamı (Özcan 28 Ara'da "yeni versiyona geçelim" dedi: kodlanır, yayın için ayrıca "yayınla" onayı beklenir)
+1. test-notlari.md › "v89 karşılıklı test" › Yapılacaklar'ın hepsi.
+2. Aşağıdaki "v89 testinde" kararı: Arkadaş bul'da görünen ad ve tam e-posta ile arama.
+3. Balık kartları: Çinekop Latince adı, Barakuda derinliği, hiçbir kartta fotoğraf kaynağı yazmaması.
+4. Yeni balık kartı resimleri: `cizim/onayli/` içindekiler `deneme/img/` altına konur ve `local:img/...` ile bağlanır (Levrek, Kefal, Minekop gibi). Hepsi 1000x667, sola bakar, aynı lacivert fon; kesmeden, renk değiştirmeden. Eşleşme: akya=Akya, alabalik=Alabalık (doğal), albakor=Albakor, aynali-sazan=Aynalı sazan, bakalyaro=Bakalyaro, barakuda=Barakuda, barbun=Barbun, cin-sazani=Çin sazanı, cinekop=Çinekop, cipura=Çipura, cizgili-lahoz=Çizgili lahoz - Plaka gridası, dil-baligi=Dil balığı, eskina=Eşkina, fangri=Fangri, firat-turnasi=Fırat turnası, gokkusagi-alabaligi=Gökkuşağı alabalığı, kuzu=Kuzu balığı. Klasörde granyoz.jpg varsa Granyöz. Dil balığının ağzı üstte, gözleri altta görünür: doğru, çevrilmez.
+- Taslağı henüz gösterilmemiş görünümler (yazı renkleri, Ayarlar'daki e-posta anahtarı) kodlanmadan önce Özcan'a resimle gösterilir.
+- Bildirimin telefon çubuğundan kalkması yeni APK ister; kodu hazırlanır, APK ayrıca kurulur.
+- Yasal sınırların ülkeye göre çıkması bu sürümde yok (veri hazırlanıyor).
+- Firestore kuralı, dizin ya da sunucu işlevi değişirse yayın sırası burada yazılır; konsol işini Claude sohbeti yapar.
+
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
