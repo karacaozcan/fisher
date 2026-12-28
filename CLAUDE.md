@@ -59,7 +59,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
   - Alanlar: gönderi `cid` (avın günlükteki kimliği); av kaydı `kn` (kanca kazandırdı/paylaşıldı); `prefs` `ns` (Bildirimler'in son okunduğu an); `ntf` türleri `tp ts rp cm mn lk sl fo fa fr ms` (`mn` yorumda etiket, `cid` yorumun kimliği); telefonda `bit_ntdl` (silinen satırlar); `tagd` (etiket bildirimi gönderilenler, yalnız sunucu).
   - Hikaye katmanlarında `py` 9:16 alanın dışına taşabilir (-0,6–1,6); `ovSafe` izlerken güvenli alana oturtur.
 
-- **v90 (28 Ara, yayın onayı bekliyor):** kod `deneme/index.html` sonundaki "v90" bloğunda; küçükler yerinde.
+- **v90 (28 Ara, deneme sitesinde):** kod `deneme/index.html` sonundaki "v90" bloğunda; küçükler yerinde.
   - Alanlar: `pub.nk` (ada göre arama için kelime başları, yalnız sunucu yazar; `nkOf` ile uygulamadaki `nmW` aynı kalmalı); `prefs.em` (e-posta adresimle bulunabileyim); `mailq` (günlük e-posta arama sayacı) ve `srv` yalnız sunucu.
   - `bhClear(etiketler)` telefon çubuğundaki bildirimi kaldırır; etiketler `functions/index.js` ve `bhNotify` ile aynı olmalı (`ntTags`).
 

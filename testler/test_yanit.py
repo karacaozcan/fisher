@@ -20,7 +20,7 @@ with sync_playwright() as p:
     print(r)
     chk(r==['1','3>ali','2','4>veli','5>ali','7>mehmet balik','6'],'yanıtlar doğru yorumun altına diziliyor')
     E("showTab('comm')");pg.wait_for_timeout(800)
-    res=E("""(async()=>{const F=__bh.FR;F.on=true;F.uid='me';const P=__bh.CM;__bh.KSF.on=true;__bh.KSF.pub=[Object.assign({},P[0],{fs:true,col:'posts',id:'p1',uid:'other',lk:2,cm:3,ts:Date.now()-3600e3})];
+    res=E("""(async()=>{const F=__bh.FR;F.on=true;F.uid='me';__bh.FB.user={uid:'me'};const P=__bh.CM;__bh.KSF.on=true;__bh.KSF.pub=[Object.assign({},P[0],{fs:true,col:'posts',id:'p1',uid:'other',lk:2,cm:3,ts:Date.now()-3600e3})];
       __bh.KSF.cm['p1']=[{id:'a',uid:'u1',u:'ali_surf',x:'Helal olsun, çok güzel!',ts:Date.now()-50*60e3},{id:'b',uid:'me',u:'ozcan',x:'@ali_surf sağol kardeşim 🙏',ts:Date.now()-40*60e3},{id:'c',uid:'u2',u:'deniz',x:'Hangi yemle aldın?',ts:Date.now()-20*60e3}];
       __bh.KSF.cmUn['p1']=()=>{};__bh.renderComm();window.scrollTo(0,0);__bh.cmGoPost('p1',{cm:1});await new Promise(r=>setTimeout(r,900));
       const bx=document.querySelector('[data-cmbx="f:p1"]');const c0=document.querySelector('[data-kp="f:p1"] .kpC');const o={txt:bx?bx.innerText:'YOK',ind:bx?bx.querySelectorAll('.cmR').length:0,sc:c0.style.boxShadow?1:0,fr:__bh.FR.uid,pos:document.querySelectorAll('.card').length};
