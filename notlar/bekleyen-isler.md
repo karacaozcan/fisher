@@ -55,7 +55,7 @@ Kurulum ve kontrol listesi: uzantilar.md.
 - Çinekop kartı: Latince adın yanındaki "(yavru lüfer)" açıklaması kalkacak, yalnız "Pomatomus saltatrix" yazacak (TR ve EN).
 - Barakuda kartı, Derinlik satırı: "2–40 m" yerine "1–80 m" yazılacak (TR ve EN).
 - KARAR (28 Ara, Özcan): Balık kartlarının hiçbirinde fotoğraf kaynağı yazmayacak (TR ve EN).
-- Balık kartı resimleri (Gemini çizimleri): hepsi sola bakar, hepsinde aynı kurumsal lacivert fon. Onaylanan yeni çizimler: Akya, Alabalık (doğal), Albakor, Aynalı sazan, Bakalyaro, Barakuda, Barbun, Çin sazanı, Çinekop, Çipura, Çizgili lahoz, Dil balığı, Eşkina, Fangri, Fırat turnası, Kuzu balığı. Dosyalar Claude sohbetinde toplanıyor, topluca eklenecek.
+- Balık kartı resimleri (Gemini çizimleri): hepsi sola bakar, hepsinde aynı kurumsal lacivert fon. Onaylanan yeni çizimler: Akya, Alabalık (doğal), Albakor, Aynalı sazan, Bakalyaro, Barakuda, Barbun, Çin sazanı, Çinekop, Çipura, Çizgili lahoz, Dil balığı, Eşkina, Fangri, Fırat turnası, Gökkuşağı alabalığı, Kuzu balığı. Dosyalar Claude sohbetinde toplanıyor, topluca eklenecek.
 - Balıklar'da ülke filtresi: bulunduğu ülkenin yerel balıkları önce, global balıklar herkese, istenirse tümü.
 - Topluluk sunucusu ile: "Bu hafta yakınında öne çıkan türler", yasak bölge avı onay beklemesi, kanca kazanımı (Herkes +10, Arkadaşlar +5, günde ilk 2); kullanıcı adı ikinci değişim 50 kanca, profil fotoğrafı bir kez ücretsiz sonra kanca bedeli.
 - Uygulama içine kısa animasyon videoları (iğne bağlama, ip birleştirme, takım yapma); gerekirse Balıklar sekmesi "Rehber" olur. Önce birbirine benzemeyen global düğüm listesi istendi.
