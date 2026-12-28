@@ -182,7 +182,7 @@ async function cntFo(uid) {
 /* ada göre arama: adın kelimelerinin 2-12 harflik başları (uygulamadaki unameNorm/nmW ile aynı sadeleştirme) */
 const nkNorm = x => String(x || '').replace(/[İIı]/g, 'i').replace(/[Şş]/g, 's').replace(/[Ğğ]/g, 'g').replace(/[Üü]/g, 'u').replace(/[Öö]/g, 'o').replace(/[Çç]/g, 'c')
   .toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-const nkOf = name => { const o = new Set(); for (const w of nkNorm(name).split(/[^\p{L}\p{N}]+/u)) for (let i = 2; i <= Math.min(12, w.length); i++) o.add(w.slice(0, i)); return [...o].slice(0, 60); };
+const nkOf = name => { const o = new Set(); for (const w of nkNorm(name).split(/[^\p{L}\p{N}]+/u)) { const c = Array.from(w); for (let i = 2; i <= Math.min(12, c.length); i++) o.add(c.slice(0, i).join('')); } return [...o].slice(0, 60); };
 exports.nkOf = nkOf;
 /* değişmediyse yazılmaz; yoksa kendi yazdığı kayıt işlevi yeniden tetikler */
 async function setNk(uid, d) { const nk = nkOf(d && d.name); if (d && JSON.stringify(d.nk || null) !== JSON.stringify(nk)) await db.doc('pub/' + uid).update({ nk }).catch(e => { if (e && e.code !== 5) throw e; }); }
@@ -192,7 +192,7 @@ exports.onPubUpd = onDocumentUpdated('pub/{uid}', async ev => { const d = ev.dat
 async function nkFill() {
   const m = await db.doc('srv/nk').get(); if (m.exists) return;
   const q = await db.collection('pub').get();
-  for (const d of q.docs) await setNk(d.id, d.data());
+  for (const d of q.docs) await setNk(d.id, d.data()).catch(e => console.error('nk', d.id, e && e.code)); // bozuk bir kayıt diğerlerini durdurmaz
   await db.doc('srv/nk').set({ n: q.docs.length, ts: admin.firestore.FieldValue.serverTimestamp() });
 }
 

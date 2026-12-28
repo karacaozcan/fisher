@@ -3052,7 +3052,7 @@ const nmW=x=>unameNorm(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean),MAILR=/^[^\s@
 async function frSearch(q0){const q1=String(q0||'').trim().replace(/^@/,'');if(q1.includes('@'))return MAILR.test(q1)?frMail(q1.toLowerCase()):[];
   const q=unameNorm(q1).trim();if(q.length<2)return [];const {Fs}=FB.m,db=FB.db,W=nmW(q1),w=W.slice().sort((a,b)=>b.length-a.length)[0]||'',L=[],add=(uid,u,n)=>{if(uid!==FR.uid&&u&&!L.some(x=>x.uid===uid))L.push({uid,u,n:n||''})};
   const [A,B]=await Promise.all([Fs.getDocs(Fs.query(Fs.collection(db,'usernames'),Fs.orderBy(Fs.documentId()),Fs.startAt(q),Fs.endAt(q+'\uf8ff'),Fs.limit(10))),
-    w.length<2?{docs:[]}:Fs.getDocs(Fs.query(Fs.collection(db,'pub'),Fs.where('nk','array-contains',w.slice(0,12)),Fs.limit(50))).catch(e=>{console.warn('ara-ad',e&&e.code);return {docs:[]}})]);
+    w.length<2?{docs:[]}:Fs.getDocs(Fs.query(Fs.collection(db,'pub'),Fs.where('nk','array-contains',Array.from(w).slice(0,12).join('')),Fs.limit(50))).catch(e=>{console.warn('ara-ad',e&&e.code);return {docs:[]}})]);
   const N=await Promise.all(A.docs.map(d=>Fs.getDoc(Fs.doc(db,'pub',d.data().uid)).then(p=>p.exists()?p.data().name:'').catch(()=>'')));A.docs.forEach((d,i)=>add(d.data().uid,d.id,N[i]));
   B.docs.forEach(d=>{const x=d.data(),n=nmW(x.name);if(W.every(z=>n.some(y=>y.startsWith(z))))add(d.id,String(x.uname||''),x.name)});return L.slice(0,20)}
 /* tam e-posta: arama sunucuda (findMail). Adres hiçbir yerde görünmez; kişi izin vermediyse "bulunamadı" ile aynı yanıt gelir */

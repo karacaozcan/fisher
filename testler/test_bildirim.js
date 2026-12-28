@@ -132,11 +132,13 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   st('en çok 5 etiket', (await mn('@a11 @a22 @a33 @a44 @a55 @cemaydin')) === C);
   /* v90: ada göre arama ve tam e-postayla bulma */
   st('ad kelimelerinin başları', JSON.stringify(F.nkOf('Çağrı Şen')) === JSON.stringify(['ca', 'cag', 'cagr', 'cagri', 'se', 'sen']) && !F.nkOf('').length && F.nkOf('a '.repeat(9) + 'abcdefghijklmnop').length === 11);
+  st('iki parçalı harfler bölünmez', F.nkOf('𠀀𠀁𠀂 𝟘𝟙').every(x => x.isWellFormed()) && F.nkOf('𠀀𠀁𠀂').length === 2);
   D = { 'pub/ali': { name: 'İsmail', fi: 0 } }; const pu = () => ({ params: { uid: 'ali' }, data: { after: { data: () => D['pub/ali'] }, data: () => D['pub/ali'] } });
   await F.onPubUpd(pu()); st('profil yazılınca nk dolar', D['pub/ali'].nk.includes('ismail'));
   const kn = D['pub/ali'].nk; await F.onPubUpd(pu()); st('değişmediyse yeniden yazılmaz', D['pub/ali'].nk === kn);
   D = { 'pub/ali': { name: 'Ali', fi: 0 }, 'pub/can': { name: 'Can', fi: 0 } }; await F.stClean(); st('eski profiller bir kez dolar', D['pub/ali'].nk.length === 2 && D['pub/can'].nk.length === 2 && D['srv/nk'].n === 2);
-  delete D['pub/ali'].nk; await F.stClean(); st('ikinci kez taramaz', !D['pub/ali'].nk);
+  D = { 'pub/ali': { get name() { throw { code: 3 }; } }, 'pub/can': { name: 'Can', fi: 0 } }; await F.stClean(); st('bozuk kayıt diğerlerini durdurmaz', D['pub/can'].nk && D['srv/nk']); D['pub/ali'] = { name: 'Ali' };
+  await F.stClean(); st('ikinci kez taramaz', !D['pub/ali'].nk);
   const fm = (e, a) => F.findMail({ auth: a === undefined ? { uid: 'can', token: { email_verified: true } } : a, data: { e } }).then(x => x.r, x => x.code), say = x => JSON.stringify(x);
   MAIL = { 'ali@ornek.com': { uid: 'ali', emailVerified: true }, 'cem@ornek.com': { uid: 'cem', emailVerified: false }, 'can@ornek.com': { uid: 'can', emailVerified: true } };
   const kur = o => { D = { 'pub/ali': { name: 'Ali', uname: 'ali_surf' }, 'pub/cem': { name: 'Cem', uname: 'cem' }, 'prefs/ali': { em: true }, 'prefs/cem': { em: true }, ...(o || {}) }; };
