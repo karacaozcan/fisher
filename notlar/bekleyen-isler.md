@@ -1,13 +1,21 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 88 (28 Ara 2026). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 88 yayında; sürüm 89 hazır, yayın onayı bekliyor (28 Ara 2026). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+
+## v89 yayın sırası (Özcan "yayınla" deyince)
+1. **Önce Firestore kuralları** (`kurallar/firestore.txt`). Uygulama önce çıkarsa av paylaşımı ve gönderi düzenleme reddedilir (`cid` alanı eski kuralda yok).
+2. **Firestore dizini**: `ntf` koleksiyonu, `t` artan + `ts` azalan (`kurallar/firestore.indexes.json`). Dizin yokken Bildirimler yine çalışır, ama 500'den çok kaydı olan kişide en yeniler eksik kalabilir.
+3. **Functions deploy**: yeni işlevler `onFreqDel`, `onPostUpdP`, `onPostUpdF`, `onUserDel`; değişenler `onMsg`, `onFreqNew`, `onFreqAcc`, `onFollow`, `onLikeP`, `onLikeF`, `onStLike`, `stClean`.
+4. Dal `main`'e alınır; deneme sitesi kendiliğinden güncellenir.
+5. Karşılıklı canlı test.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
+- **Yorumda @ ile etiketleme**: taslak gösterildi (28 Ara), onay bekliyor. Onaysız kodlanmaz.
 - Kalan: bildirimden açılış gecikmesi (APK), hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 
 ## Sıradaki işler
-1. **Karşılıklı test (v88)**: yeni hikaye düzenleme, gönderi, etiket ve Hikayene ekle, Keşfet kaydırma, mesaj isteği (takip ve arkadaşlık yokken beğeni + mesaj), profil sekmeleri. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.
+1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
 3. **Sert hava Pro bildirimi**: 7 gün içindeki sert hava için tarihli telefon bildirimi (olay başına bir kez); Bildirimler'de tarihiyle durur, gün geçince silinir; zil sayısı yalnız yeni uyarıda yanar. Bugün kutusu şu an bugün + 3 gün; Pro'da 7 gün. Sunucu bildirimi de uygulamadaki gibi gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr"); şu an eski cümleyi kullanıyor. Sunucu değişikliği gerekir.
 4. **Elle girilen ekipmanın öğrenilmesi (sunucu işi)**: listede olmayan marka/model/varyant elle girilince sunucuya kaydedilir; küfür filtresinden geçer; aynı model (varyantlarıyla) 4'ten fazla farklı kullanıcı tarafından girilince herkesin öneri listesine eklenir; yazım farkları birleştirilir.

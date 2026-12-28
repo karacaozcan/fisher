@@ -121,16 +121,17 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['f', 't', 'tn', 'tu', 'ts']);
       allow delete: if request.auth != null && resource.data.f == request.auth.uid;
     }
-    // acp: kabul edilen mesaj istekleri, dl: silinen istekler {uid: ms}
+    // acp: kabul edilen mesaj istekleri, dl: silinen istekler {uid: ms}, ns: Bildirimler'in en son okunduğu an (ms)
     match /prefs/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['blk', 'ts', 'acp', 'dl'])
+        && request.resource.data.keys().hasOnly(['blk', 'ts', 'acp', 'dl', 'ns'])
+        && optNum(request.resource.data, 'ns')
         && (!('blk' in request.resource.data) || (request.resource.data.blk is list && request.resource.data.blk.size() <= 500))
         && (!('acp' in request.resource.data) || (request.resource.data.acp is list && request.resource.data.acp.size() <= 1000))
         && (!('dl' in request.resource.data) || (request.resource.data.dl is map && request.resource.data.dl.size() <= 300));
     }
-    // v88: Bildirimler listesi kayıtları (etiket, yorum, yoruma yanıt); yalnız sunucu yazar
+    // Bildirimler listesi kayıtları; yalnız sunucu yazar, kişi kendininkini siler
     match /ntf/{id} {
       allow read, delete: if request.auth != null && resource.data.t == request.auth.uid;
     }
@@ -142,9 +143,14 @@ service cloud.firestore {
     }
     function okPost(d) {
       return d.uid == request.auth.uid
-        && d.keys().hasOnly(['uid', 'u', 'n', 'ts', 'ct', 'k', 'fish', 'len', 'w', 'bait', 'reg', 'rg', 'loc', 'lat', 'lon', 'sc', 'cd', 'cx', 'ph', 'lk', 'cm', 'rd', 'mn', 'isM', 'note', 'card', 'bg', 'tg', 'tu'])
+        && d.keys().hasOnly(['uid', 'u', 'n', 'ts', 'ct', 'k', 'fish', 'len', 'w', 'bait', 'reg', 'rg', 'loc', 'lat', 'lon', 'sc', 'cd', 'cx', 'ph', 'lk', 'cm', 'rd', 'mn', 'isM', 'note', 'card', 'bg', 'tg', 'tu', 'cid'])
         && d.lk == 0 && d.cm == 0 && d.k in ['c', 'm']
         && myName(d.u) && d.ts == request.time && dayOpen('su')
+        && postOk(d);
+    }
+    // cid: paylaşılan avın günlükteki kimliği
+    function postOk(d) {
+      return optStr(d, 'cid', 40)
         && optStr(d, 'n', 60) && optStr(d, 'fish', 40) && optStr(d, 'bait', 40) && optStr(d, 'reg', 60) && optStr(d, 'rg', 60)
         && optStr(d, 'loc', 10) && optStr(d, 'mn', 60) && optStr(d, 'ph', 1000) && optStr(d, 'card', 1000)
         && optNum(d, 'ct') && optNum(d, 'len') && optNum(d, 'w') && optNum(d, 'lat') && optNum(d, 'lon') && optNum(d, 'sc') && optNum(d, 'cd')
@@ -153,6 +159,12 @@ service cloud.firestore {
         && (!('bg' in d) || (d.bg is string && d.bg.size() <= 10))
         && (!('tg' in d) || (d.tg is list && d.tg.size() <= 10 && d.tu is list && d.tu.size() == d.tg.size()
             && d.tg.join('').size() <= 1300 && d.tu.join('').size() <= 200));
+    }
+    // v89: sahibi yayındaki gönderinin yalnız açıklama, etiket, konum ve av bilgisini değiştirebilir (fotoğraf ve görünürlük değişmez)
+    function edOk() {
+      return resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['note', 'tg', 'tu', 'loc', 'reg', 'rg', 'lat', 'lon', 'fish', 'len', 'w', 'bait', 'sc', 'cd', 'cx', 'cid'])
+        && postOk(request.resource.data);
     }
     function cntOk(col, pid) {
       let a = request.resource.data;
@@ -171,7 +183,7 @@ service cloud.firestore {
     match /posts/{pid} {
       allow read: if request.auth != null;
       allow create: if request.auth != null && okPost(request.resource.data);
-      allow update: if request.auth != null && cntOk('posts', pid);
+      allow update: if request.auth != null && (cntOk('posts', pid) || edOk());
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
       match /likes/{uid} {
         allow read: if request.auth != null;
@@ -197,7 +209,7 @@ service cloud.firestore {
       allow create: if request.auth != null && okPost(request.resource.data)
         && request.resource.data.rd is list && request.resource.data.rd.size() <= 60
         && request.auth.uid in request.resource.data.rd;
-      allow update: if request.auth != null && request.auth.uid in resource.data.rd && cntOk('fposts', pid);
+      allow update: if request.auth != null && request.auth.uid in resource.data.rd && (cntOk('fposts', pid) || edOk());
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
       match /likes/{uid} {
         allow read: if request.auth != null && frRd(pid);

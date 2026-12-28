@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 28 Ara 2026, sürüm 88).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 28 Ara 2026, sürüm 89).
 
 ## Notlar (her oturumda okunur)
 Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmasın diye her oturumda otomatik yüklenir. Yeni bir karar, kural ya da yapılacak iş çıkınca ilgili nota hemen ekle ve aynı commit'te gönder; biten işi bekleyen-isler.md'den silip surum-arsivi.md'ye yaz.
@@ -26,7 +26,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - `deneme/sw.js` — çevrimdışı önbellek (`const V='bit-deneme-vNN'`).
 - `functions/index.js` — Firebase Cloud Functions (telefon bildirimleri: beğeni, yorum, takip, mesaj, sert hava). Firebase projesi `kanca-62393`, bölge europe-west3.
 - `android/` — APK sarmalayıcı (Bluehook / Bluehook Pro / Deneme). Release: `apk-deneme`.
-- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
+- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_v89.py` (hikaye katmanları, kırpma, gönderi düzenleme, paylaşma, Bildirimler; sahte sunucuyu test_v88'den alır), `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
 - `kurallar/firestore.txt` — konsoldaki Firestore kurallarının tam kopyası; kural değişince ikisi birlikte güncellenir. `hikaye-storage.txt` Storage kuralının hikaye bölümü.
 - `etiket.sh` her sürüme `deneme-vNN` etiketi koyar.
 - Testlerde sayfa 127.0.0.1'den açılır; bu durumda `window.__bh` test kancası açılır (canlıda yok).
@@ -54,6 +54,10 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - **v86–v88 (27–28 Ara):** gerçek hikayeler, karşılıklı test düzeltmeleri, hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, kişi profili. Ayrıntı notlar/surum-arsivi.md.
   - v88 kodu `deneme/index.html` sonundaki "v88" bloğunda. Blok içindeki işlevler sonradan yeniden atanıyor; testte `window.__bh` üzerinden çağrılmalı, sayfadaki genel ad eski işlevi verir.
   - Firestore alanları: hikaye `ov` (katmanlar), `bg`, `tg`, `sh` (Hikayene ekle); gönderi `note`, `bg`, `tg`, `tu`; `prefs` `acp`, `dl` (mesaj istekleri); `pub` `k`, `ds`, `st`, `fi`, `fo`; `ntf` (Bildirimler kayıtları, yalnız sunucu yazar).
+
+- **v89 (28 Ara, yayın onayı bekliyor):** v88 test düzeltmeleri. Kod `deneme/index.html` sonundaki "v89" bloğunda; küçükler yerinde.
+  - Alanlar: gönderi `cid` (avın günlükteki kimliği); av kaydı `kn` (kanca kazandırdı/paylaşıldı); `prefs` `ns` (Bildirimler'in son okunduğu an); `ntf` türleri `tp ts rp cm lk sl fo fa fr ms`; telefonda `bit_ntdl` (silinen satırlar).
+  - Hikaye katmanlarında `py` 9:16 alanın dışına taşabilir (-0,6–1,6); `ovSafe` izlerken güvenli alana oturtur.
 
 ## Google Play öncesi eksikler (özet; ayrıntı notlar/magaza-oncesi.md)
 - Gizlilik politikası ve hesap silme için herkese açık web sayfaları.

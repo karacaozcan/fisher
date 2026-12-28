@@ -101,7 +101,7 @@ with sync_playwright() as p:
     E("__W.length=0");pg.click('#seG');W(600);w=E("__W.find(w=>w[0]==='set'&&w[1].startsWith('stories/'))")
     chk(w and w[2]['bg']=='mavi' and w[2]['tg']==['cl'] and len(w[2]['ov'])==2 and not E("!!document.querySelector('#sted')"),'hikaye katmanlarıyla paylaşılıyor')
     # --- gönderi
-    pg.evaluate("g=>__bh.poStart({img:g})",DIK);W(500);sc('po1');pg.click('[data-rt="k"]');W(100);r=E("(()=>{const r=document.querySelector('#peW').getBoundingClientRect();return r.width/r.height})()");chk(abs(r-1)<.01,'Kare kırpma')
+    pg.evaluate("g=>__bh.poStart({img:g})",DIK);W(500);sc('po1');pg.click('#peC');W(150);pg.click('[data-rt="k"]');pg.click('#pcG');W(150);r=E("(()=>{const r=document.querySelector('#peW').getBoundingClientRect();return r.width/r.height})()");chk(abs(r-1)<.01,'Kare kırpma')
     pg.click('#peA');W(150);pg.fill('#etT','Sabahın ilk atışı');pg.click('#etG');W(150);sc('po2');pg.click('#peN');W(400)
     d=E("(()=>{const i=document.querySelector('#pocp .poN img');return [i.naturalWidth,i.naturalHeight]})()");chk(d[0]==d[1],f'kırpılmış fotoğraf {d}')
     chk(all(x in E("document.querySelector('#pocp').innerText") for x in ['Yeni gönderi','Kişileri etiketle','Konum ekle','Av bilgisi','Kimler görsün?','Önizleme','Paylaş']),'Yeni gönderi ekranı tam')

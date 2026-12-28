@@ -1,7 +1,7 @@
 // KURAL=dosya ile başka bir kural dosyası (ör. taslak) denenir; verilmezse kurallar/firestore.txt.
 // Firestore kuralları testi (benzetici ister): firebase emulators:exec --only firestore "node testler/kural_testi.js"
 const { initializeTestEnvironment: I, assertSucceeds: E, assertFails: H } = require('@firebase/rules-unit-testing');
-const { doc, setDoc, getDoc, updateDoc, deleteDoc, addDoc, collection, serverTimestamp: ST, Timestamp, getDocs, query, where, writeBatch, increment, orderBy, documentId, startAt, limit } = require('firebase/firestore');
+const { doc, setDoc, getDoc, updateDoc, deleteDoc, addDoc, collection, serverTimestamp: ST, Timestamp, getDocs, query, where, writeBatch, increment, orderBy, documentId, startAt, limit, deleteField } = require('firebase/firestore');
 let ok = true; const chk = async (ad, p) => { try { await p; console.log('✅ ' + ad); } catch (e) { ok = false; console.log('❌ ' + ad + ' ' + String(e.message).slice(0, 160)); } };
 (async () => {
   const KR = require('fs').readFileSync(process.env.KURAL || require('path').join(__dirname, '..', 'kurallar', 'firestore.txt'), 'utf8');
@@ -81,6 +81,18 @@ let ok = true; const chk = async (ad, p) => { try { await p; console.log('✅ ' 
     await chk('kesin: aynı yorum iki kez sayılmaz', H(updateDoc(pp, { cm: increment(1), lc: 'k' }))); await chk('kesin: silmeden sayı düşmez', H(updateDoc(pp, { cm: increment(-1), lc: 'k' })));
     await chk('kesin: silince sayı düşer', E(B(b => { b.delete(doc(d2, 'posts/p/cmts/k')); b.update(pp, { cm: increment(-1), lc: 'k' }); }))); await t2.cleanup();
   }
+
+  console.log('— v89. gönderi düzenleme, av kimliği, bildirim okundu bilgisi');
+  await srv(async d => { await setDoc(doc(d, 'posts/ed'), { uid: 'a', u: 'a', lk: 5, cm: 2, k: 'c', ph: 'x', loc: 'tam', lat: 1, lon: 2, reg: 'Bölge', rg: 'ege', fish: 'Levrek', note: 'eski' }); await setDoc(doc(d, 'fposts/ed'), { uid: 'a', u: 'a', lk: 0, cm: 0, k: 'c', ph: 'x', rd: ['a', 'b'] }); await setDoc(doc(d, 'ntf/n9'), { t: 'b', f: 'a', ts: 5 }); });
+  const ed = (u, o, c) => updateDoc(doc(D(u), (c || 'posts') + '/ed'), o);
+  await chk('av kimliğiyle gönderi', E(setDoc(doc(D('a'), 'posts/ci'), G({ cid: '1766900000000' })))); await chk('aşırı uzun av kimliği yok', H(setDoc(doc(D('a'), 'posts/ci2'), G({ cid: 'x'.repeat(41) }))));
+  await chk('sahibi açıklama ve etiketi değiştirir', E(ed('a', { note: 'yeni', tg: ['b'], tu: ['b'] }))); await chk('etiketler boşaltılabilir', E(ed('a', { note: '', tg: [], tu: [] })));
+  await chk('sahibi konum ve av bilgisini değiştirir', E(ed('a', { loc: 'yok', reg: 'Bölge', rg: deleteField(), lat: deleteField(), lon: deleteField(), fish: 'Çipura', len: 32, w: 0, bait: '—', sc: null, cd: null, cx: {}, cid: 'k3' }))); await chk('arkadaş gönderisi de düzenlenir', E(ed('a', { note: 'yeni' }, 'fposts')));
+  await chk('başkası düzenleyemez', H(ed('b', { note: 'x' }))); await chk('okuyan arkadaş düzenleyemez', H(ed('b', { note: 'x' }, 'fposts')));
+  for (const [k, v] of [['ph', 'y'], ['card', 'y'], ['bg', 'mavi'], ['ts', ST()], ['uid', 'b'], ['u', 'b'], ['lk', 900], ['cm', 900], ['k', 'm']]) await chk('düzenlemede ' + k + ' değişmez', H(ed('a', { note: 'z', [k]: v })));
+  await chk('düzenlemede görünürlük değişmez', H(ed('a', { rd: ['a', 'b', 'c'] }, 'fposts'))); await chk('düzenlemede uzun açıklama yok', H(ed('a', { note: 'x'.repeat(301) }))); await chk('düzenlemede uzun tür yok', H(ed('a', { fish: 'x'.repeat(41) })));
+  await chk('bildirimler sıralı okunur', E(getDocs(query(collection(D('b'), 'ntf'), where('t', '==', 'b'), orderBy('ts', 'desc'), limit(200))))); await chk('kendi bildirimini siler', E(deleteDoc(doc(D('b'), 'ntf/n9')))); await chk('başkasınınkini silemez', H(deleteDoc(doc(D('c'), 'ntf/n'))));
+  await chk('okundu bilgisi', E(setDoc(doc(D('a'), 'prefs/a'), { ns: Date.now(), ts: ST() }, { merge: true }))); await chk('okundu bilgisi sayı olmalı', H(setDoc(doc(D('a'), 'prefs/a'), { ns: 'x' }, { merge: true })));
 
   console.log('— 5. kullanıcı adları');
   const ara = (d, n) => getDocs(query(collection(d, 'usernames'), orderBy(documentId()), startAt('a'), ...(n ? [limit(n)] : []))), YOK = t.unauthenticatedContext().firestore();
