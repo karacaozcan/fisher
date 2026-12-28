@@ -149,8 +149,8 @@
 - [x] ONAYLANDI: Profildeki "Arkadaşlık isteği gönderildi" düğmesine (şu an ölü) ve arama sonucundaki "İstek gönderildi"ye dokununca alttan pencere: "İsteği geri al" / "Vazgeç". — v89
 
 ### Kalan testler
-- [ ] "Mesaj istekleri" ekranı ve arkadaştan arkadaşa hikaye geçişi: hiç yazışılmamış üçüncü bir hesap gerekiyor.
-- [ ] Profil sekmeleri ve takipçi sayıları.
+- [x] "Mesaj istekleri" ekranı ve arkadaştan arkadaşa hikaye geçişi: v90'da @asopran ile denendi, çalışıyor.
+- [x] Profil sekmeleri ve takipçi sayıları (v90, web).
 
 ## v89 karşılıklı test (28 Ara, 13:50'den itibaren)
 @claude (bilgisayar) ve @bluefisher (telefon). Özcan "güncelle" demeden kodlanmaz.
@@ -183,18 +183,29 @@
 - [x] ONAYLANDI (taslak 28 Ara): Profil resmine (`.pfa`) dokununca yayında hikaye varsa hikaye açılır, kapanınca Profil'e dönülür. Hikaye varken resmin etrafında boşluklu halka: mavi, "Sadece arkadaşlar" hikayesinde yeşil; görülmüşse Keşfet'teki gibi soluk. Hikaye yoksa halka yok. Başkasının profilinde de aynı; hikayeyi görme hakkı yoksa halka görünmez. — v90
 
 ### Kalan testler (v89)
-- [ ] "Mesaj istekleri" ekranı ve arkadaştan arkadaşa hikaye geçişi (hiç yazışılmamış üçüncü hesap gerekiyor).
+- [x] "Mesaj istekleri" ekranı ve arkadaştan arkadaşa hikaye geçişi (v90, üçüncü hesap @asopran).
 - [x] Yazı renkleri: telefonda klavye açıkken renk satırı görünüyor (v90, Özcan denedi).
-- [ ] Bildirimler › "Tümünü sil"; ikinci hikayede "Hikayene ekle"; Pro sürümde günde 3'ten fazla paylaşım.
+- [x] Bildirimler › "Tümünü sil"; Pro sürümde günde 3'ten fazla paylaşım (v90).
+- [ ] İkinci hikayede "Hikayene ekle".
 
 ## v90 telefon testi (28 Ara, Özcan)
 - [x] Hikayede yazı renkleri klavyenin hemen üstünde.
 - [x] Bluehook Pro'da "3 günlük Pro denemen bitti" ekranı çıkmıyor.
 - [x] Arkadaş bul'da adla arama ("bluehook" yazınca @claude çıkıyor).
 - [x] Uygulamada görülen bildirim telefon çubuğundan kalkıyor (APK 1.8 kurulu).
-- [ ] Silinen bildirimin ve "Tümünü sil"in çubuktan kaldırması ayrıca denenmedi.
+- [x] Tek bildirim silme ve "Tümünü sil" çalışıyor.
+- [x] Av kaydedince "Avını paylaşalım mı?" ve "Hikayende de paylaş" (kapalı geliyor); gönderi ve hikaye karşıya doğru gidiyor, etiket bildirimi geliyor.
+- [x] Mesaj isteği: arkadaş olmayanın mesajı isteklere düşüyor, kabul edilince sonraki mesaj doğrudan sohbete geliyor.
+- [x] Arkadaştan arkadaşa hikaye geçişi (@asopran bitince @bluefisher).
+- [x] E-postayla arama: anahtar kapalıyken bulunmuyor, açınca bulunuyor (aşağıdaki MAILC hatası dışında).
+- [x] Bluehook Pro'da üst üste 6 paylaşım, sınır çıkmadı.
+- [x] Profil: Gönderiler / Avları / Setleri sekmeleri, gönderi, takipçi ve takip sayıları.
 - [x] Yazı renkleri APK 1.8 ile de klavyenin hemen üstünde (Özcan'ın ekran resmi). Klavye açıkken arkadaki hikaye ekranı küçülüyor, alttaki düğmeler renklerin arkasında soluk görünüyor; klavye kapanınca fotoğraf ve yazı yerine dönüyor (tarayıcıda ölçüldü).
 
 ### Yapılacaklar (v90 sonrası; Özcan "güncelle" deyince)
 - [ ] Hikaye ve gönderide yazı yazarken (`edTx`) arkadaki düzenleme düğmeleri ("Sadece arkadaşlar", "Paylaş", ✕, sağdaki işaretler) hiç görünmesin; şu an klavye açılınca renk satırının, "Vazgeç" ve "Bitti"nin arkasında soluk görünüyorlar. Yazı ekranı kapanınca geri gelsinler.
 - [ ] Ayarlar › Yedekleme: "Dosyadan geri yükle" düğmesinin yazısı telefonda iki satıra bölünüyor ve sola yaslı; yanındaki "Dosyaya yedekle" gibi ortalı ve düzgün dursun (TR ve EN).
+- [ ] KARAR: Bildirimler'de okunmuş sayılma dokununca olsun. Dokunulmayan bildirim sayfadan çıkıp girince de "Yeni" altında, mavi noktalı kalır (şu an sayfayı açmak hepsini okunmuş sayıyor). Zildeki sayı ve telefon çubuğu ise sayfa açılınca yine temizlenir. Yani "görüldü" ve "okundu" ayrı tutulmalı.
+- [ ] Sohbet ekranında üstteki kişi adına ve resmine dokununca o kişinin profili açılsın; geri tuşu sohbete dönsün. (Web'de de denendi, açılmıyor.)
+- [ ] HATA: Mesaj isteği kabul edilip sohbetten geri dönülünce "Mesaj istekleri" listesinde satır hâlâ duruyor (eski liste). Kabulden sonra kalkmalı; başka istek yoksa geri doğrudan Mesajlar'a dönmeli.
+- [ ] HATA: E-postayla aramada boş sonuç da `MAILC`'de saklanıyor; kişi ayarı sonradan açsa bile arayan sayfayı yenileyene kadar "Kimse bulunamadı" görüyor. Boş yanıt saklanmasın.
