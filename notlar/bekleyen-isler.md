@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 90 yayında (28 Ara 2026); kurallar ve sunucu işlevleri uygulamadan önce yayınlandı. APK 1.8 Özcan'ın telefonunda kurulu. Sırada: v90 karşılıklı testinin kalanı (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 91 yayında (28 Ara 2026); kurallar ve sunucu işlevleri uygulamadan önce yayınlandı (28 işlev, `srv/av` n=3). APK 1.8 Özcan'ın telefonunda kurulu. Sırada: v91 karşılıklı testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
@@ -20,11 +20,9 @@ Güncel durum: deneme sürüm 90 yayında (28 Ara 2026); kurallar ve sunucu işl
 - `findMail` uygulamadan çağrılabilmeli: Cloud Run'da herkese açık çağrı izni olmalı (`firebase deploy` kendisi verir). Giriş ve doğrulanmış e-posta şartını işlev kendisi denetler.
 - Firestore kuralı, dizin ya da sunucu işlevi değişirse yayın sırası burada yazılır; konsol işini Claude sohbeti yapar.
 
-## Sürüm 91 (28 Ara): kodlandı, YAYIN ONAYI BEKLİYOR
-- Kapsam: test-notlari.md › "Yapılacaklar (v90 sonrası)" 7 maddenin hepsi ve yazı ekranında geri tuşu hatası.
-- **Yayın sırası:** 1) `kurallar/firestore.txt` (`prefs.rd`, `prefs.rb`; `pub.ph` yalnız sunucu yazar), 2) `functions/` (`onPub`, `onPubUpd`, `onUserDel`, `stClean` değişti; yeni: `onUserNew`, `onUserUpd`), 3) `stClean` bir kez çalışsın (saat başı :17; var olan hesapların fotoğrafı dolar, bitince `srv/av` kaydı oluşur), 4) uygulama `main`'e. Storage kuralı, dizin ve APK gerekmez.
+## Sürüm 91 (28 Ara): yayında
 - KARAR (28 Ara, Özcan): 18 yaş altının profil fotoğrafı yayınlanmaz, harfler kalır; yaş değişince sunucu fotoğrafı açar ya da siler.
-- Kontrol: Storage'da `avatars/{uid}/` altında kişi başına tek dosya, `pub/{uid}.ph` dolu. Storage kurallarında `avatars` için izin olmamalı; dosyayı yalnız sunucu yazar, resim adresindeki anahtarla okunur.
+- Storage kurallarında `avatars` için izin olmamalı; dosyayı yalnız sunucu yazar, resim adresindeki anahtarla okunur.
 
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.

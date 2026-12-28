@@ -211,7 +211,7 @@
 - [x] HATA: E-postayla aramada boş sonuç da `MAILC`'de saklanıyor; kişi ayarı sonradan açsa bile arayan sayfayı yenileyene kadar "Kimse bulunamadı" görüyor. Boş yanıt saklanmasın. — v91
 - [x] KARAR (28 Ara): Profil fotoğrafını herkes görsün; fotoğrafı olan kişide harfli yuvarlak yerine fotoğraf çıksın (profil, Keşfet, yorumlar, mesajlar, Arkadaş bul, Bildirimler, hikaye üst satırı). Fotoğrafı olmayan ya da yüklenemeyen kişide harfler kalır. Şu an kişinin fotoğrafı yalnız kendi telefonunda görünüyor; herkesin okuyabildiği `pub` kaydında fotoğraf alanı yok, Firestore/Storage kuralı da gerekir. Küçük boyutlu kopya kullanılsın; fotoğraf değişince ya da silinince eski kopya kalmasın; engellenen kişide görünmesin; "Şikâyet et" profil fotoğrafını da kapsasın. — v91 (taslak 28 Ara'da onaylandı; tek kaynak Google hesabının fotoğrafı, yorumların soluna 32px yuvarlak geldi)
 
-(v91 notu: [x] maddeler kodlandı ve otomatik testlerden geçti, yayınlanmadı; Özcan ile canlı denenecek.)
+(v91 notu: [x] maddeler v91 ile yayında ve otomatik testlerden geçti; Özcan ile canlı denenecek.)
 
 ### v91 kodlanırken görülenler
 - [x] HATA: Hikaye ve gönderide yazı ekranı açıkken telefonun geri tuşu yalnız yazı ekranını değil, arkadaki bütün düzenlemeyi kapatıyor; hazırlanan hikaye gidiyor (v90'da da var). Neden: `edTx` klavyeye sığarken `inset` değişiyor, `bhTopOv` onu en üstteki pencere saymıyor. — v91

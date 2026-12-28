@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 28 Ara 2026, sürüm 90).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 28 Ara 2026, sürüm 91).
 
 ## Notlar (her oturumda okunur)
 Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmasın diye her oturumda otomatik yüklenir. Yeni bir karar, kural ya da yapılacak iş çıkınca ilgili nota hemen ekle ve aynı commit'te gönder; biten işi bekleyen-isler.md'den silip surum-arsivi.md'ye yaz.
@@ -63,7 +63,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
   - Alanlar: `pub.nk` (ada göre arama için kelime başları, yalnız sunucu yazar; `nkOf` ile uygulamadaki `nmW` aynı kalmalı); `prefs.em` (e-posta adresimle bulunabileyim); `mailq` (günlük e-posta arama sayacı) ve `srv` yalnız sunucu.
   - `bhClear(etiketler)` telefon çubuğundaki bildirimi kaldırır; etiketler `functions/index.js` ve `bhNotify` ile aynı olmalı (`ntTags`).
 
-- **v91 (28 Ara, kodlandı, yayın onayı bekliyor):** kod `deneme/index.html` sonundaki "v91" bloğunda; küçükler yerinde.
+- **v91 (28 Ara, deneme sitesinde):** kod `deneme/index.html` sonundaki "v91" bloğunda; küçükler yerinde.
   - Bildirimlerde "görüldü" (`bit_ntfs`, `bit_ntseen`, `prefs.ns`; zil ve telefon çubuğu) ile "okundu" (`bit_ntrb`/`prefs.rb` geçiş anı, `bit_ntrd`/`prefs.rd` dokunulan kayıtlar, `bit_ntry` yerel satırlar) ayrıdır; Yeni / Daha önce ayrımı `ntUn` ile yapılır.
   - Profil fotoğrafı: `pub.ph` (yalnız sunucu; `setAv`, Google hesabındaki fotoğrafın 192 px kopyası, Storage `avatars/{uid}/`). Uygulamada kişi yuvarlağı `frAv(ad, kullanıcı, boy, uid)` ile çizilir; uid verilmezse fotoğraf çıkmaz. Telefonda `bit_av` (bir saatlik saklama).
 
