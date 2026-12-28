@@ -101,3 +101,13 @@
 - Arkadaş olunca Özcan'ın Mesajlar listesinde eski sohbet geri geldi (OK). Bu, sohbet listesinin sadece arkadaşları gösterdiğini doğruluyor.
 - Arkadaş bul: çıkıp girince "Mesaj"a dönüyor. Özcan: kabul edilir edilmez ekranda otomatik değişmeli.
 - HATA: Özcan tekrar takip edince "seni takip etmeye başladı" bildirimi Claude'un Bildirimler sayfasında ancak sayfa yenilenince göründü; açık sayfada canlı gelmiyor.
+
+## 28 Ara 03:00 gece kontrolü (v87, kod değişmedi)
+- Deneme sitesi: sürüm 87 (sw.js bit-deneme-v87, Ayarlar "sürüm 87 · DENEME") ✓
+- Otomatik testler (main üzerinde): test.py, test_ekran.py, test_yanit.py, test_hesap.py, test_v87.py — hepsi geçti ✓
+- Chrome, @claude: Keşfet açılıyor, bluefisher'ın hikayesi halkada görünüyor (izlenmedi; sabahki teste bırakıldı). Claude'un kendi hikayesi açılıyor: 1 izleyen, 0 beğeni, "Sadece arkadaşlar" etiketi ✓
+- Mesajlar: ozcan karaca sohbeti listede. Mera kartına dokununca pencere açılıyor (canlı puan 59, 24 saat grafiği, rüzgâr/dalga/su/ay). "Haritada göster" Harita'da aynı noktayı 59 puanla seçiyor ✓
+- Bildirimler ve Ayarlar açılıyor; "Şimdilik bildirim yok" yazısı bildirimle birlikte çıkmıyor ✓
+- Konsol: hata yok (hikaye permission-denied uyarıları kalktı) ✓
+- Firebase: Firestore ve Storage kurallarında hikaye blokları duruyor ✓
+- Gözlem: Claude'un hikaye ilerleme çubuğu 2 parça gösteriyor; tek hikaye paylaşılmıştı. Sabah kontrol edilecek (eski/boş bir kayıt olabilir).
