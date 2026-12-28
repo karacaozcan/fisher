@@ -125,7 +125,10 @@ service cloud.firestore {
     match /prefs/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['blk', 'ts', 'acp', 'dl', 'ns', 'em'])
+        && request.resource.data.keys().hasOnly(['blk', 'ts', 'acp', 'dl', 'ns', 'em', 'rd', 'rb'])
+        // v91: rd dokunulan bildirimler {kimlik: ms}, rb bu andan eskiler okunmuş (ms)
+        && (!('rd' in request.resource.data) || (request.resource.data.rd is map && request.resource.data.rd.size() <= 400))
+        && optNum(request.resource.data, 'rb')
         // em: e-posta adresimle bulunabileyim
         && (!('em' in request.resource.data) || request.resource.data.em is bool)
         && optNum(request.resource.data, 'ns')

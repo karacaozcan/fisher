@@ -123,8 +123,8 @@ def bildirim(yeni):
     E("__bh.FR.nt[0].x='';window.__ntBusy=1;__bh.openNotif();window.__ntBusy=0");chk(E("document.querySelector('[data-k=\"fo_x\"]').classList.contains('op')"),'yeni veri gelince açık satır kapanmıyor')
     E("__W.length=0");pg.click('[data-ntdl="fo_x"]');W(300);chk('takip etmeye' not in t() and E("__W.some(w=>w[0]==='del'&&w[1]==='ntf/fo_x')"),'satır ve sunucudaki kaydı siliniyor');chk('gönderini beğendi' in t().split('Daha önce')[0],'silince Yeni başlığı korunuyor')
     r=E(KUTU('[data-k="cm_1"] .ntR'));pg.mouse.move(r['cx'],r['cy']);pg.mouse.down();pg.mouse.move(r['cx']-30,r['cy'],steps=3);pg.mouse.up();W(300);chk(not E("!!document.querySelector('.ntW.op')"),'az kaydırınca geri kapanıyor');W(300)
-    # yeniden açınca hepsi okunmuş
-    pg.click('#ntv [data-x]');W(200);chk(E("[...document.querySelectorAll('[data-bell] .bdg')].every(b=>b.hidden)"),'zil sayısı sıfırlanıyor');E("document.querySelector('[data-bell]').click()");W(300);chk('Yeni' not in t() and 'gönderini beğendi' in t(),'yeniden açınca hepsi Daha önce altında, silinmiyor')
+    # v91: sayfayı açmak okundu saymaz, zil sayısı yine sıfırlanır
+    pg.click('#ntv [data-x]');W(200);chk(E("[...document.querySelectorAll('[data-bell] .bdg')].every(b=>b.hidden)"),'zil sayısı sıfırlanıyor');E("document.querySelector('[data-bell]').click()");W(300);chk('gönderini beğendi' in t().split('Daha önce')[0],'yeniden açınca dokunulmayan Yeni altında kalıyor')
     pg.click('[data-ntg="n|lk_p4_cl"]');W(700);chk(E("document.querySelector('#ntv').hidden") and not E("!!document.querySelector('#cmtS')"),'beğeni bildirimi gönderiyi açıyor')
     # sunucu kaydı yokken son hareketler
     E("__bh.FR.fi=[{id:'zz_me',f:'zz',t:'me',fn:'Zeki',fu:'zeki',ts:{toMillis:()=>Date.now()-6e4}}];__bh.FR.inM=[{id:'q',f:'cl',t:'me',x:'selam',ms:Date.now()-3e4}];document.querySelector('[data-bell]').click()");W(300);x=t().split('Daha önce')[0];chk('Zeki' in x and 'sana mesaj gönderdi' in x and E("document.querySelectorAll('[data-k=\"ms_cl_me\"]').length")==1,'sunucu kaydı olmayan yeni takipçi ve mesaj da listede, tek satır')

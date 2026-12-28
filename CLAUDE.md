@@ -26,7 +26,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - `deneme/sw.js` — çevrimdışı önbellek (`const V='bit-deneme-vNN'`).
 - `functions/index.js` — Firebase Cloud Functions (telefon bildirimleri: beğeni, yorum, takip, mesaj, sert hava). Firebase projesi `kanca-62393`, bölge europe-west3.
 - `android/` — APK sarmalayıcı (Bluehook / Bluehook Pro / Deneme). Release: `apk-deneme`.
-- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_v89.py` (hikaye katmanları, kırpma, gönderi düzenleme, paylaşma, Bildirimler; sahte sunucuyu test_v88'den alır), `test_v90.py`, `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
+- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_v89.py` (hikaye katmanları, kırpma, gönderi düzenleme, paylaşma, Bildirimler; sahte sunucuyu test_v88'den alır), `test_v90.py`, `test_v91.py`, `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
 - `kurallar/firestore.txt` — konsoldaki Firestore kurallarının tam kopyası; kural değişince ikisi birlikte güncellenir. `hikaye-storage.txt` Storage kuralının hikaye bölümü.
 - `etiket.sh` her sürüme `deneme-vNN` etiketi koyar.
 - Testlerde sayfa 127.0.0.1'den açılır; bu durumda `window.__bh` test kancası açılır (canlıda yok).
@@ -62,6 +62,9 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - **v90 (28 Ara, deneme sitesinde):** kod `deneme/index.html` sonundaki "v90" bloğunda; küçükler yerinde.
   - Alanlar: `pub.nk` (ada göre arama için kelime başları, yalnız sunucu yazar; `nkOf` ile uygulamadaki `nmW` aynı kalmalı); `prefs.em` (e-posta adresimle bulunabileyim); `mailq` (günlük e-posta arama sayacı) ve `srv` yalnız sunucu.
   - `bhClear(etiketler)` telefon çubuğundaki bildirimi kaldırır; etiketler `functions/index.js` ve `bhNotify` ile aynı olmalı (`ntTags`).
+
+- **v91 (28 Ara, kodlandı, yayın onayı bekliyor):** kod `deneme/index.html` sonundaki "v91" bloğunda; küçükler yerinde.
+  - Bildirimlerde "görüldü" (`bit_ntfs`, `bit_ntseen`, `prefs.ns`; zil ve telefon çubuğu) ile "okundu" (`bit_ntrb`/`prefs.rb` geçiş anı, `bit_ntrd`/`prefs.rd` dokunulan kayıtlar, `bit_ntry` yerel satırlar) ayrıdır; Yeni / Daha önce ayrımı `ntUn` ile yapılır.
 
 ## Google Play öncesi eksikler (özet; ayrıntı notlar/magaza-oncesi.md)
 - Gizlilik politikası ve hesap silme için herkese açık web sayfaları.
