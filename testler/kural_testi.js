@@ -1,0 +1,33 @@
+// Firestore kuralları testi (benzetici ister): firebase emulators:exec --only firestore "node testler/kural_testi.js"
+const { initializeTestEnvironment: I, assertSucceeds: E, assertFails: H } = require('@firebase/rules-unit-testing');
+const { doc, setDoc, getDoc, updateDoc, deleteDoc, addDoc, collection, serverTimestamp: ST, Timestamp, getDocs, query, where, writeBatch, increment } = require('firebase/firestore');
+let ok = true; const chk = async (ad, p) => { try { await p; console.log('✅ ' + ad); } catch (e) { ok = false; console.log('❌ ' + ad + ' ' + String(e.message).slice(0, 160)); } };
+(async () => {
+  const t = await I({ projectId: 'kural-testi', firestore: { rules: require('fs').readFileSync(require('path').join(__dirname, '..', 'kurallar', 'firestore.txt'), 'utf8'), host: '127.0.0.1', port: 8080 } });
+  await t.clearFirestore(); const D = u => t.authenticatedContext(u, { email_verified: true }).firestore();
+  await t.withSecurityRulesDisabled(async c => { const d = c.firestore(), s = (p, v) => setDoc(doc(d, p), v);
+    for (const u of ['a', 'b', 'c', 'e']) await s('users/' + u, { age: 'adult' }); await s('users/k', { age: 'minor' });
+    await s('blocks/a_e', { f: 'a', t: 'e' }); await s('follows/b_a', { f: 'b', t: 'a' });
+    await s('posts/p', { uid: 'a', tg: ['b'], lk: 0, cm: 0 }); await s('ntf/n', { t: 'b', f: 'a' });
+    await s('stories/s', { uid: 'a', tg: ['b'], fr: false, rd: ['b', 'c'], rp: true, ex: Timestamp.fromMillis(Date.now() + 1e7) }); await s('stories/z', { uid: 'a', tg: ['b'], fr: true, rd: ['b'] }); });
+  const m = (f, t2, o) => ({ f, t: t2, p: 'x', x: 'selam', ts: ST(), ...o }), M = u => collection(D(u), 'msgs');
+  await chk('arkadaş olmayana mesaj', E(addDoc(M('a'), m('a', 'b')))); await chk('mera mesajı', E(addDoc(M('a'), m('a', 'b', { x: '', k: 'mera', nm: 'Koy', lat: 1, lon: 2, sc: 5 }))));
+  await chk('engelliye mesaj yok', H(addDoc(M('e'), m('e', 'a')))); await chk('engelleyen de yazamaz', H(addDoc(M('a'), m('a', 'e'))));
+  await chk('18 yaş altı gönderemez', H(addDoc(M('k'), m('k', 'a')))); await chk('18 yaş altına gönderilemez', H(addDoc(M('a'), m('a', 'k'))));
+  await chk('başkası adına mesaj yok', H(addDoc(M('a'), m('b', 'c')))); await chk('sahte hikaye yanıtı yok', H(addDoc(M('a'), m('a', 'b', { k: 'st' }))));
+  await chk('istek tercihleri', E(setDoc(doc(D('a'), 'prefs/a'), { acp: ['b'], ts: ST() }, { merge: true }))); await chk('silinen istek', E(setDoc(doc(D('a'), 'prefs/a'), { dl: { b: 5 }, ts: ST() }, { merge: true }))); await chk('başkasının tercihleri okunmaz', H(getDoc(doc(D('b'), 'prefs/a'))));
+  const P = { uname: 'a', name: 'A', k: 10, ds: ['surf'], st: [{ n: 'Set', r: '', m: '', i: '', l: '' }], ts: ST() };
+  await chk('açık profil', E(setDoc(doc(D('a'), 'pub/a'), P, { merge: true }))); await chk('takipçi sayısını kendisi yazamaz', H(setDoc(doc(D('a'), 'pub/a'), { ...P, fi: 999 }, { merge: true })));
+  await t.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'pub/a'), { fi: 3, fo: 2 })); await chk('sayı varken profil güncellenir', E(setDoc(doc(D('a'), 'pub/a'), { ...P, k: 11 }, { merge: true })));
+  await chk('otomatik takip', E(setDoc(doc(D('a'), 'follows/a_c'), { f: 'a', t: 'c', fn: '', fu: '', tn: '', tu: '', ts: ST(), a: 1 })));
+  await chk('kendi bildirim kaydını okur', E(getDocs(query(collection(D('b'), 'ntf'), where('t', '==', 'b'))))); await chk('başkasınınkini okuyamaz', H(getDoc(doc(D('c'), 'ntf/n')))); await chk('kayıt uyduramaz', H(setDoc(doc(D('a'), 'ntf/x'), { t: 'b' })));
+  const G = o => ({ uid: 'a', u: 'a', n: 'A', ts: ST(), ct: 1, lk: 0, cm: 0, k: 'c', fish: '', len: 0, w: 0, bait: '—', reg: 'Bölge', loc: 'yok', sc: null, cd: null, cx: {}, ph: 'x', ...o });
+  await chk('etiketli gönderi', E(setDoc(doc(D('a'), 'posts/y'), G({ note: 'selam', bg: 'mavi', tg: ['b'], tu: ['b'] })))); await chk('uzun açıklama yok', H(setDoc(doc(D('a'), 'posts/y2'), G({ note: 'x'.repeat(301) })))); await chk('arkadaş gönderisi', E(setDoc(doc(D('a'), 'fposts/y'), G({ rd: ['a', 'b'] })))); await chk('profilde özel gönderiler', E(getDocs(query(collection(D('b'), 'fposts'), where('rd', 'array-contains', 'b'), where('uid', '==', 'a')))));
+  const bt = writeBatch(D('c')); bt.set(doc(D('c'), 'posts/p/likes/c'), { ts: ST() }); bt.update(doc(D('c'), 'posts/p'), { lk: increment(1) }); await chk('takipsiz beğeni', E(bt.commit()));
+  const H1 = (u, o) => ({ uid: u, u, ts: ST(), ex: Timestamp.fromMillis(Date.now() + 864e5), fr: false, rd: [], rp: true, nt: true, ph: 'x', ...o });
+  await chk('düzenlenmiş hikaye', E(setDoc(doc(D('b'), 'stories/h1'), H1('b', { ov: [{ t: 't', x: 'a' }], bg: 'mavi', tg: ['a'] }))));
+  await chk('etiketli kişi gönderiyi ekler', E(setDoc(doc(D('b'), 'stories/h2'), H1('b', { sh: { k: 'p', id: 'p', uid: 'a', u: 'a' } })))); await chk('etiketsiz kişi ekleyemez', H(setDoc(doc(D('c'), 'stories/h3'), H1('c', { sh: { k: 'p', id: 'p', uid: 'a', u: 'a' } }))));
+  await chk('etiketli kişi hikayeyi ekler', E(setDoc(doc(D('b'), 'stories/h4'), H1('b', { sh: { k: 's', id: 's', uid: 'a', u: 'a', ov: [], bg: '' } })))); await chk('"Sadece arkadaşlar" hikayesi eklenemez', H(setDoc(doc(D('b'), 'stories/h5'), H1('b', { sh: { k: 's', id: 'z', uid: 'a', u: 'a' } }))));
+  await chk('hikaye yanıtı', E(addDoc(collection(D('b'), 'stories/s/r'), { uid: 'b', x: 'güzel', ts: ST() }))); await chk('eski biçim hikaye', E(setDoc(doc(D('a'), 'stories/h6'), H1('a'))));
+  await t.cleanup(); console.log('SONUC', ok); process.exit(ok ? 0 : 1);
+})();

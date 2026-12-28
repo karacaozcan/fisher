@@ -32,9 +32,9 @@ with sync_playwright() as p:
     E("document.querySelector('#merav').remove();document.querySelector('#mrvS').remove()")
     chk(not E("document.querySelector('#chv .chNo')") and not E("document.querySelector('#chv .chI').hidden"),'arkadaşla yazı kutusu açık')
     # 2 sohbet listesi + not
-    chk('x2' in E("__bh.frConvs().map(c=>c.f.uid).join(',')"),'arkadaş olmayan eski sohbet listede')
+    chk('x2' in E("__bh.frConvs(true).map(c=>c.f.uid).join(',')") and E("__bh.chReq('x2')"),'arkadaş olmayanın mesajı duruyor (v88: istek olarak)')
     E("__bh.frChat('x2')");pg.wait_for_timeout(300)
-    chk('önce arkadaş' in (E("(document.querySelector('#chv .chNo')||{}).textContent")or'') and E("document.querySelector('#chv .chI').hidden"),'arkadaş değilse yazı kutusu yerine not')
+    chk('Kabul et' in (E("(document.querySelector('#chv .chRq')||{}).textContent")or'') and E("document.querySelector('#chv .chI').hidden"),'arkadaş değilse yazı kutusu yerine istek düğmeleri (v88)')
     E("__bh.FR.bo=[{t:'fr1'}];__bh.frChat('fr1')");pg.wait_for_timeout(300)
     chk('gönderemezsin' in (E("(document.querySelector('#chv .chNo')||{}).textContent")or''),'engelde eski sohbet açılıyor, not: Bu kişiye mesaj gönderemezsin')
     chk('fr1' in E("__bh.frConvs().map(c=>c.f.uid).join(',')"),'engellenen kişiyle eski sohbet listede kalıyor')
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     chk(r=='u9','engellenenin yorumu gizli ('+r+')')
     E("__bh.FR.bo=[]")
     # 4 boş @yanıt
-    r=E("""(async()=>{showTab('comm');const P=__bh.CM;__bh.KSF.on=true;__bh.KSF.pub=[Object.assign({},P[0],{fs:true,col:'posts',id:'p1',uid:'other',lk:0,cm:0,ts:Date.now()})];__bh.KSF.cm['p1']=[];__bh.KSF.cmUn['p1']=()=>{};renderComm();__bh.cmGoPost('p1');await new Promise(r=>setTimeout(r,700));
+    r=E("""(async()=>{showTab('comm');const P=__bh.CM;__bh.KSF.on=true;__bh.KSF.pub=[Object.assign({},P[0],{fs:true,col:'posts',id:'p1',uid:'other',lk:0,cm:0,ts:Date.now()})];__bh.KSF.cm['p1']=[];__bh.KSF.cmUn['p1']=()=>{};__bh.renderComm();__bh.cmGoPost('p1',{cm:1});await new Promise(r=>setTimeout(r,700));
       const bx=document.querySelector('[data-cmbx="f:p1"]');bx.querySelector('.cmIn').value='@ali ';await __bh.cmCSend('f:p1');return (document.querySelector('#cmToast')||{}).textContent||''})()""")
     chk('Bir şey yaz' in r,'sadece @ad yazılan yanıt gönderilmiyor ('+r+')')
     # 5 Bildirimler
