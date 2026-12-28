@@ -2,6 +2,8 @@
    - Uygulama kapalıyken telefon bildirimi (FCM, yalnız veri mesajı; APK kendi kanalında gösterir)
    - Sosyal: yeni mesaj, arkadaşlık isteği ve kabulü, yeni takipçi, gönderiye beğeni ve yorum, yorumuna cevap
    - Hikayeler: beğeni, yanıt (Mesajlar'a düşer), 24 saat sonunda silme
+   - v88: etiket bildirimi, Bildirimler listesi kayıtları (ntf), mesaj isteği, arkadaş olunca karşılıklı takip, takipçi sayıları,
+     asıl içerik silinince "Hikayene ekle" ile paylaşılanların silinmesi
    - Sert hava uyarısı (herkese): bulunduğu yer ve ~30 km içindeki meralar; bir gün önce (yerel 19:00) ve aynı gün (yerel 07:00);
      birden fazla gün sürecekse süresi yazılır. Keşfet'e/topluluğa hiçbir şey yazılmaz. */
 const { onDocumentCreated, onDocumentUpdated, onDocumentDeleted } = require('firebase-functions/v2/firestore');
@@ -24,6 +26,9 @@ const TX = {
     cm: 'Gönderine yorum', cmB: (n, x) => n + ': ' + x,
     rp: 'Yorumuna cevap', rpB: (n, x) => n + ' yorumuna cevap verdi' + (x ? ': ' + x : ''),
     sl: 'Hikayen beğenildi', slB: n => n + ' hikayeni beğendi', srB: x => 'hikayene yanıt verdi: ' + x,
+    tp: 'Bir gönderide etiketlendin', tpB: n => n + ' seni bir gönderide etiketledi',
+    ts: 'Bir hikayede etiketlendin', tsB: n => n + ' seni hikayesinde etiketledi',
+    rq: 'Yeni mesaj isteği', rqB: n => n + ' sana mesaj göndermek istiyor',
     mera: 'Mera paylaştı', photo: 'Fotoğraf gönderdi', someone: 'Bir kullanıcı',
     wx: 'Sert hava uyarısı', today: 'Bugün', tomorrow: 'Yarın',
     here: 'bulunduğun bölgede', atMera: m => m + ' merasında',
@@ -45,6 +50,9 @@ const TX = {
     cm: 'New comment', cmB: (n, x) => n + ': ' + x,
     rp: 'Reply to your comment', rpB: (n, x) => n + ' replied to your comment' + (x ? ': ' + x : ''),
     sl: 'Your story was liked', slB: n => n + ' liked your story', srB: x => 'replied to your story: ' + x,
+    tp: 'You were tagged in a post', tpB: n => n + ' tagged you in a post',
+    ts: 'You were tagged in a story', tsB: n => n + ' tagged you in their story',
+    rq: 'New message request', rqB: n => n + ' wants to send you a message',
     mera: 'Shared a spot', photo: 'Sent a photo', someone: 'Someone',
     wx: 'Severe weather warning', today: 'Today', tomorrow: 'Tomorrow',
     here: 'in your area', atMera: m => 'at ' + m,
@@ -103,11 +111,32 @@ async function social(to, from, title, body, tag, go) {
   await push(to, title, body, tag, go);
 }
 
+const now = () => admin.firestore.FieldValue.serverTimestamp();
+/* Bildirimler listesine kayıt (uygulama içi). id sabit: olay iki kez gelse de tek kayıt */
+async function note(id, t, f, k, extra) {
+  if (!t || !f || t === f || await blocked(t, f)) return;
+  const p = await db.doc('pub/' + f).get(), a = p.exists ? p.data() : {};
+  await db.doc('ntf/' + id).set({ t, f, u: a.uname || '', n: a.name || '', k, ts: now(), ...extra });
+}
+async function areFr(a, b) {
+  const [x, y] = await Promise.all([db.doc('freq/' + a + '_' + b).get(), db.doc('freq/' + b + '_' + a).get()]);
+  return (x.exists && x.data().st === 'a') || (y.exists && y.data().st === 'a');
+}
+/* f'nin t'ye yazdığı mesaj istek mi? (uygulamadaki chReq ile aynı: arkadaş değil, t onu takip etmiyor, kabul etmemiş, ona hiç yazmamış; hikaye yanıtı doğrudan Mesajlar'a düşer) */
+async function isReq(f, t) {
+  if (await areFr(f, t)) return false;
+  const [fo, pr, bk] = await Promise.all([db.doc('follows/' + t + '_' + f).get(), db.doc('prefs/' + t).get(),
+    db.collection('msgs').where('p', '==', f < t ? f + '_' + t : t + '_' + f).limit(300).get()]);
+  if (fo.exists || (pr.exists && (pr.data().acp || []).includes(f))) return false;
+  return !bk.docs.some(d => d.data().f === t || d.data().k === 'st');
+}
+
 /* ---------- sosyal tetikleyiciler ---------- */
 exports.onMsg = onDocumentCreated('msgs/{id}', async ev => {
   const m = ev.data && ev.data.data(); if (!m || m.q) return; /* q: hikaye sahibi bildirimi kapatmış */
-  const tk = await tokenOf(m.t); const T = L(tk && tk.lang);
-  const who = m.nm || await nameOf(m.f) || T.someone;
+  const tk = await tokenOf(m.t); if (!tk) return; const T = L(tk.lang);
+  const who = await nameOf(m.f) || T.someone;
+  if (m.k !== 'st' && await isReq(m.f, m.t)) { await social(m.t, m.f, T.rq, T.rqB(who), 'msg' + m.f, 'msg:' + m.f); return; }
   const body = m.k === 'st' ? T.srB(m.x) : m.k ? T.mera + (m.x ? ' · ' + m.x : '') : m.p ? T.photo : m.x;
   await social(m.t, m.f, who, body, 'msg' + m.f, 'msg:' + m.f);
 });
@@ -123,10 +152,26 @@ exports.onFreqAcc = onDocumentUpdated('freq/{id}', async ev => {
   if (!a || !b || a.st === 'a' || b.st !== 'a') return;
   const tk = await tokenOf(b.f); const T = L(tk && tk.lang);
   await social(b.f, b.t, T.fa, T.faB(b.tn || b.tu || T.someone), 'fa' + ev.params.id, 'fr');
+  /* arkadaş olunca karşılıklı takip (a: otomatik, "yeni takipçi" bildirimi gitmez) */
+  const A = { f: b.f, t: b.t, fn: b.fn || '', fu: b.fu || '', tn: b.tn || '', tu: b.tu || '', ts: now(), a: 1 };
+  const B = { f: b.t, t: b.f, fn: b.tn || '', fu: b.tu || '', tn: b.fn || '', tu: b.fu || '', ts: now(), a: 1 };
+  await Promise.all([A, B].map(x => db.doc('follows/' + x.f + '_' + x.t).create(x).catch(e => { if (e.code !== 6) console.warn('takip', e.code); })));
 });
+
+/* takipçi ve takip sayısı: pub/{uid}.fi, fo (profilde görünür) */
+async function cntFo(uid) {
+  if (!uid) return;
+  const C = db.collection('follows'), [a, b] = await Promise.all([C.where('t', '==', uid).count().get(), C.where('f', '==', uid).count().get()]);
+  await db.doc('pub/' + uid).update({ fi: a.data().count, fo: b.data().count }).catch(() => {});
+}
+exports.onPub = onDocumentCreated('pub/{uid}', ev => cntFo(ev.params.uid));
+exports.onPubUpd = onDocumentUpdated('pub/{uid}', async ev => { const d = ev.data.after.data(); if (d && d.fi == null) await cntFo(ev.params.uid); });
+exports.onFollowDel = onDocumentDeleted('follows/{id}', async ev => { const r = ev.data && ev.data.data(); if (r) await Promise.all([cntFo(r.f), cntFo(r.t)]); });
 
 exports.onFollow = onDocumentCreated('follows/{id}', async ev => {
   const r = ev.data && ev.data.data(); if (!r) return;
+  await Promise.all([cntFo(r.f), cntFo(r.t)]);
+  if (r.a) return;
   const tk = await tokenOf(r.t); const T = L(tk && tk.lang);
   await social(r.t, r.f, T.fo, T.foB(r.fn || r.fu || T.someone), 'fo' + r.f, 'fol');
 });
@@ -165,16 +210,46 @@ async function onCmt(col, pid, cid, c) {
   }
   if (re && re.uid !== c.uid) {
     const tk = await tokenOf(re.uid); const T = L(tk && tk.lang);
-    await social(re.uid, c.uid, T.rp, T.rpB(who || T.someone, cut(re.text, 140)), 'rp' + pid, 'post:' + pid);
+    await social(re.uid, c.uid, T.rp, T.rpB(who || T.someone, cut(re.text, 140)), 'rp' + pid, 'cmt:' + pid);
+    await note('rp_' + cid, re.uid, c.uid, 'rp', { pid, col, x: cut(re.text, 140), im: p.data().ph || '' });
   }
   /* gönderi sahibine yorum bildirimi (cevap zaten ona gittiyse ikinci kez gitmez) */
   if (owner && owner !== c.uid && !(re && re.uid === owner)) {
     const tk = await tokenOf(owner); const T = L(tk && tk.lang);
-    await social(owner, c.uid, T.cm, T.cmB(who || T.someone, cut(c.x, 140)), 'cm' + pid, 'post:' + pid);
+    await social(owner, c.uid, T.cm, T.cmB(who || T.someone, cut(c.x, 140)), 'cm' + pid, 'cmt:' + pid);
+    await note('cm_' + cid, owner, c.uid, 'cm', { pid, col, x: cut(c.x, 140), im: p.data().ph || '' });
   }
 }
 exports.onCmtP = onDocumentCreated('posts/{pid}/cmts/{cid}', ev => onCmt('posts', ev.params.pid, ev.params.cid, ev.data && ev.data.data()));
 exports.onCmtF = onDocumentCreated('fposts/{pid}/cmts/{cid}', ev => onCmt('fposts', ev.params.pid, ev.params.cid, ev.data && ev.data.data()));
+
+/* ---------- etiketler (v88) ---------- */
+async function tagNote(k, id, d, extra) {
+  const go = k === 'tp' ? 'post:' + id : 'sto:' + id;
+  for (const uid of [...new Set(Array.isArray(d.tg) ? d.tg : [])].slice(0, 10)) {
+    if (typeof uid !== 'string' || uid === d.uid) continue;
+    /* "Sadece arkadaşlar" ve hikaye: içeriği göremeyene bildirim gitmez */
+    if (Array.isArray(d.rd) && !d.rd.includes(uid)) continue;
+    const tk = await tokenOf(uid); const T = L(tk && tk.lang), n = d.u || await nameOf(d.uid) || T.someone;
+    await note(k + '_' + id + '_' + uid, uid, d.uid, k, extra);
+    await social(uid, d.uid, T[k], T[k + 'B'](n), k + id, go);
+  }
+}
+const onPostNew = (col, pid, d) => d && tagNote('tp', pid, d, { pid, col, im: d.ph || '' });
+exports.onPostNewP = onDocumentCreated('posts/{pid}', ev => onPostNew('posts', ev.params.pid, ev.data && ev.data.data()));
+exports.onPostNewF = onDocumentCreated('fposts/{pid}', ev => onPostNew('fposts', ev.params.pid, ev.data && ev.data.data()));
+exports.onStNew = onDocumentCreated('stories/{sid}', async ev => {
+  const d = ev.data && ev.data.data(); if (d) await tagNote('ts', ev.params.sid, d, { sid: ev.params.sid, fr: d.fr === true, im: d.ph || '' });
+});
+/* asıl gönderi ya da hikaye silinince: ondan paylaşılan hikayeler ve bildirim kayıtları da silinir */
+async function dropShared(id, field) {
+  for (const q of [db.collection('stories').where('sh.id', '==', id), db.collection('ntf').where(field, '==', id)]) {
+    const sn = await q.limit(400).get(); if (!sn.docs.length) continue;
+    const b = db.batch(); sn.docs.forEach(d => b.delete(d.ref)); await b.commit();
+  }
+}
+exports.onPostDelP = onDocumentDeleted('posts/{pid}', ev => dropShared(ev.params.pid, 'pid'));
+exports.onPostDelF = onDocumentDeleted('fposts/{pid}', ev => dropShared(ev.params.pid, 'pid'));
 
 /* ---------- hikayeler ----------
    stories/{sid}: {uid, u, ts, ex (24 saat sonra), fr, rd: [görebilenler], rp: yanıt açık, nt: bildirim açık, ph: foto}
@@ -208,11 +283,15 @@ exports.onStReply = onDocumentCreated('stories/{sid}/r/{rid}', async ev => {
 exports.onStDel = onDocumentDeleted({ document: 'stories/{sid}', retry: true }, async ev => {
   const s = ev.data && ev.data.data();
   await db.recursiveDelete(db.doc('stories/' + ev.params.sid));
+  /* süresi dolmadan silindiyse: bu hikayeden "Hikayene ekle" ile paylaşılanlar da kalkar */
+  if (s && s.ex && s.ex.toMillis() > Date.now()) await dropShared(ev.params.sid, 'sid');
   if (s && s.uid) await admin.storage().bucket(BUCKET).file('stories/' + s.uid + '/' + ev.params.sid + '.jpg').delete({ ignoreNotFound: true });
 });
 
-/* saatte bir: süresi dolan hikayeler */
+/* saatte bir: süresi dolan hikayeler ve 30 günden eski bildirim kayıtları */
 exports.stClean = onSchedule({ schedule: '17 * * * *', timeZone: 'Etc/UTC', timeoutSeconds: 300 }, async () => {
+  const old = await db.collection('ntf').where('ts', '<=', new Date(Date.now() - 30 * 864e5)).limit(400).get();
+  if (old.docs.length) { const b = db.batch(); old.docs.forEach(d => b.delete(d.ref)); await b.commit(); }
   for (let i = 0; i < 20; i++) {
     const q = await db.collection('stories').where('ex', '<=', new Date()).limit(400).get();
     if (!q.docs.length) return;
