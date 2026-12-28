@@ -30,6 +30,7 @@ Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca b
 16. "i" kutusundaki "Puan formülü deneme sürümüdür." cümlesi kaldırılacak.
 17. Tanıtım: mağazaya çıktıktan sonra Instagram (@bluehookapp) üzerinden; "Yakında Google Play'de" yazılmasın.
 18. Telefon değişince hiçbir şey kaybolmasın: meralar, ekipmanlar (olta setleri dahil) ve kanca da hesaba kaydedilecek (şu an yalnız telefonda duruyor, Drive yedeğinde de yok). Google Drive yedeği telefon uygulamasında (APK) hiç denenmedi; WebView'de izin penceresi açılmayabilir, denenip gerekirse düzeltilecek. Hepsi birlikte kontrol edilecek.
+19. KARAR (28 Ara): Canlıya çıkmadan önce Keşfet'teki bütün test gönderilerini Claude silecek (Özcan'ın elle silmesine gerek yok). Silmeden hemen önce liste gösterilip Özcan'dan son onay alınır. Test hikayeleri, yorumlar, mesajlar ve test hesaplarının da silinip silinmeyeceği o gün sorulur.
 
 ## Kanca puanları ve unvanlar: son derleme (28 Ara kararı)
 Mağazaya çıkmadan önce EN SON yapılacak: aşağıdakilerin hepsi Özcan'la birlikte baştan sona yeniden gözden geçirilir. Son sayılar onun onayıyla konur; o zamana kadar değiştirilmez.
