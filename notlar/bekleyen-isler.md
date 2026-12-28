@@ -15,8 +15,8 @@ Güncel durum: deneme sürüm 89 yayında (28 Ara 2026). Sürüm 90 kodlandı, `
 - Taslağı henüz gösterilmemiş görünümler (yazı renkleri, Ayarlar'daki e-posta anahtarı) kodlanmadan önce Özcan'a resimle gösterilir.
 - Bildirimin telefon çubuğundan kalkması yeni APK ister; kodu hazırlanır, APK ayrıca kurulur.
 - Yasal sınırların ülkeye göre çıkması bu sürümde yok (veri hazırlanıyor).
-- **Durum (28 Ara):** hepsi kodlandı ve testlerden geçti. Onay bekleyen iki görünüm henüz kodlanmadı: yazı renkleri satırı ve Ayarlar'daki "E-posta adresimle bulunabileyim" anahtarı (`prefs.em`; başlangıçta açık mı kapalı mı Özcan karar verecek). Anahtar gelene kadar e-postayla arama kimseyi bulmaz.
-- **Yayın sırası:** 1) `kurallar/firestore.txt` (`pub.nk` yalnız sunucu, `prefs.em`), 2) `functions/` (yeni `findMail`; `onPub`, `onPubUpd`, `stClean`, `onUserDel` değişti), 3) `stClean` bir kez çalışsın (saat başı :17; eski profillerin ad araması dolar), 4) uygulama `main`'e, 5) APK 1.8 (`apk.yml` elle çalıştırılır, telefona kurulur). Yeni dizin gerekmez.
+- **Durum (28 Ara):** hepsi kodlandı ve testlerden geçti. Yazı renkleri ve Ayarlar › Gizlilik › "E-posta adresimle bulunabileyim" (`prefs.em`) taslakları onaylandı ve kodlandı. KARAR: anahtar başta kapalı; e-postayla yalnız açanlar bulunur.
+- **Yayın sırası:** 1) `kurallar/firestore.txt` (`pub.nk` yalnız sunucu, `prefs.em`), 2) `functions/` (yeni `findMail`; `onPub`, `onPubUpd`, `stClean`, `nkFill` değişti), 3) `stClean` bir kez çalışsın (saat başı :17; eski profillerin ad araması dolar), 4) uygulama `main`'e, 5) APK 1.8 (`apk.yml` elle çalıştırılır, telefona kurulur). Yeni dizin gerekmez.
 - `findMail` uygulamadan çağrılabilmeli: Cloud Run'da herkese açık çağrı izni olmalı (`firebase deploy` kendisi verir). Giriş ve doğrulanmış e-posta şartını işlev kendisi denetler.
 - Firestore kuralı, dizin ya da sunucu işlevi değişirse yayın sırası burada yazılır; konsol işini Claude sohbeti yapar.
 

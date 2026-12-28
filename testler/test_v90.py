@@ -119,13 +119,29 @@ def deneme(yeni):
     G={'freeUsed':1,'free':1000}
     for p in ('pro','free'):t,s=ac(p,G);chk('deneme' not in E("[...document.querySelectorAll('#pay,#pfFree,.ovl')].filter(n=>n.offsetParent||!n.hidden).map(n=>n.innerText).join()").lower() and not s.get('endShown') and 'denemen bitti' not in t,f"plan '{p}' + süresi geçmiş bit_pro: uyarı yok")
     t,s=ac('pro',{'freeUsed':1,'free':9e15});chk('gün kaldı' not in t,'Pro uygulamasında deneme gün sayısı yok');t,s=ac('',G);chk(s.get('endShown')==1 and 'denemen bitti' in t.lower().replace('i̇','i'),'planı olmayan sürümde uyarı eskisi gibi');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
+def renk(yeni):
+    pg=yeni(400,860);E=pg.evaluate;W=pg.wait_for_timeout;sc=lambda n:pg.screenshot(path=f'{EK}/{n}.png');g=E(FOTO%'minekop');pg.evaluate("g=>__bh.stEdit({ph:g})",g);W(300);pg.click('#seA');W(200);pg.fill('#etT','Sabahın ilk balığı')
+    r=E("(()=>{const c=document.querySelector('.etC');return [c.children.length,c.scrollWidth>c.clientWidth,getComputedStyle(c).overflowX]})()");chk(r==[20,True,'auto'],f'20 renk, satır yana kayıyor {r}')
+    # klavye: görünen alan küçülünce satır klavyenin hemen üstünde
+    E("(()=>{const v=window.visualViewport;Object.defineProperty(v,'height',{get:()=>560,configurable:true});v.dispatchEvent(new Event('resize'))})()");W(150);c=E(KUTU('.etC'));x=E(KUTU('#etT'));chk(abs(c['b']-560)<1 and x['b']<c['y'],f"renkler klavyenin hemen üstünde {round(c['y'])}–{round(c['b'])}");sc('c1_renk')
+    pg.click('.etC [data-c="#F5B544"]');W(100);chk(E("getComputedStyle(document.querySelector('#etT')).color")=='rgb(245, 181, 68)' and E("document.activeElement.id")=='etT','renk anında uygulanıyor, klavye kapanmıyor')
+    pg.click('.etC [data-c="#33C3C9"]');W(100);sc('c2_turkuaz');pg.click('[data-z="1"]');W(100);chk(E("getComputedStyle(document.querySelector('#etT')).color")=='rgb(11, 26, 46)','açık zeminde koyu yazı');pg.click('[data-z="0"]')
+    pg.click('#etG');W(200);o=E("document.querySelector('#sted')._o.ov");chk(o[0]['c']=='#33C3C9' and pg.evaluate("o=>__bh.ovCl(o)[0].c",o)=='#33C3C9','yeni renk hikayede ve izleyende korunuyor');q=E(KUTU('#sted .ovt'));pg.mouse.click(q['cx'],q['cy']);W(300);r=E("(()=>{const c=document.querySelector('.etC').getBoundingClientRect(),n=document.querySelector('.etC .on').getBoundingClientRect();return n.left>=c.left&&n.right<=c.right})()");chk(r,'yeniden açınca seçili renk görünüyor');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
+def eposta(yeni):
+    for dil in ('tr','en'):
+        pg=yeni(400,860,dil);E=pg.evaluate;W=pg.wait_for_timeout;E("__bh.openSet()");W(400);E("(()=>{const b=document.querySelector('#emSw');b.scrollIntoView({block:'center'})})()");W(200);pg.screenshot(path=f'{EK}/m_{dil}.png');t=E("document.querySelector('#emSw').closest('.zc').innerText")
+        if dil=='en':chk('Let people find me by email' in t and not re.search('[ğışŞİ]',t),f'İngilizce: gizlilik {t[:40]!r}');continue
+        chk('E-posta adresimle bulunabileyim' in t and not E("document.querySelector('#emSw').classList.contains('on')"),'anahtar var, başta kapalı');chk(E("document.querySelector('#emSw').closest('.zc').nextElementSibling.innerText.toUpperCase().includes('ENGELLENENLER')"),'Engellenenler kutusunun üstünde')
+        E("__W.length=0;__bh.FB.auth={currentUser:{emailVerified:false}}");pg.click('#emSw');W(100);chk(E("__W.length")==0 and 'Önce e-postanı doğrula.' in E("document.body.innerText"),'doğrulanmamış e-postada açılmıyor');E("__bh.FB.auth.currentUser.emailVerified=true")
+        pg.click('#emSw');W(100);w=E("__W.pop()");chk(w[1]=='prefs/me' and w[2]['em'] is True and set(w[2])=={'em','ts'} and E("__bh.FR.em"),f'açınca yalnız em yazılıyor {w[:2]}');E("__bh.openSet()");W(200);chk(E("document.querySelectorAll('#emSw').length===1&&document.querySelector('#emSw').classList.contains('on')"),'yeniden açılınca açık, tek kutu')
+        E("window.__RED='prefs'");pg.click('#emSw');W(200);chk(E("document.querySelector('#emSw').classList.contains('on')&&__bh.FR.em"),'kaydedilemezse eski haline dönüyor');E("window.__RED='';__bh.frStop()");chk(E("__bh.FR.em")==False,'hesap değişince sıfırlanıyor');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
 def ingilizce(yeni):
     pg=yeni(400,860,'en');E=pg.evaluate;W=pg.wait_for_timeout;sc=lambda n:pg.screenshot(path=f'{EK}/{n}.png');g=E(FOTO%'minekop')
     def en(m,q,*w):W(350);x=E(f"document.querySelector('{q}').innerText+[...document.querySelectorAll('{q} input')].map(i=>i.placeholder).join()");chk(all(a in x for a in w) and not re.search('[ğışŞİĞ]',x.replace('Aydın','').replace('Muratpaşa','')),f'İngilizce: {m} {[a for a in w if a not in x]} {re.findall("[^ ]*[ğışŞİĞ][^ ]*",x)[:4]}');sc('en_'+m)
     E("__bh.shareFlow({id:'q',fish:'Levrek',len:'61',w:0},true)");en('soru','#shFl','Shall we share your catch?','saved to your log.','Not now');pg.click('#shX')
     pg.evaluate("g=>__bh.poStart({img:g})",g);W(400);pg.click('#peN');W(400);en('form','#pocp','Also share in your story','Visible for 24 hours');E("document.querySelector('#pocp').remove();__bh.stSettings(()=>{},__bh.ST.me[0])");W(200);chk('Who can see this story?' in E("document.body.innerText"),'İngilizce: hikaye ayarı')
     E("[...document.querySelectorAll('body>div')].filter(n=>/stSt/.test(n.id)).forEach(n=>n.remove());__bh.FR.nt.push({id:'fr_ce_me',f:'ce',n:'Cem',u:'cemaydin',k:'fr',ts:Date.now(),x:''});__bh.openNotif()");W(300);x=E("document.querySelector('#ntv').innerText");chk('is now your friend' in x and 'arkadaş' not in x,'İngilizce: bildirim');E("document.querySelector('#ntv').hidden=true;__bh.frOpen()");en('ara','#frv','Username, name or email');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
-B={f.__name__:f for f in (hikaye,etiketim,paylas,profil,arama,bildirim,kartlar,deneme,ingilizce)}
+B={f.__name__:f for f in (hikaye,etiketim,paylas,profil,arama,bildirim,kartlar,deneme,renk,eposta,ingilizce)}
 if len(sys.argv)<2:
     # bölümler birbirinden bağımsız: her biri ayrı süreçte, aynı anda
     import subprocess

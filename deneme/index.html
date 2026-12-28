@@ -4452,7 +4452,7 @@ let blkSig='';
 Object.entries({"Paylaşılamadı.":"Couldn't share.","Bir sorun oluştu, birazdan tekrar dene.":"Something went wrong, try again shortly.","Gönderen":"From","Sen gönderdin":"You sent","Yükleniyor…":"Loading…","Haritada göster":"Show on map","Meralarıma kaydet":"Save to my spots","Puan şu an hesaplanamadı.":"Couldn't calculate the score right now.","Bugün 24 saat":"Today, 24 hours","en iyi saat":"best hour","Su":"Water","Ay":"Moon","Bu kişiye mesaj gönderemezsin.":"You can't message this person.","Bir şey yaz.":"Write something.","Profil bulunamadı.":"Profile not found.","Arkadaşlıktan çıkar":"Unfriend","Çıkarmak için tekrar dokun":"Tap again to unfriend","arkadaşlıktan çıkarıldı.":"was unfriended.","Olmadı.":"Didn't work."}).forEach(([a,b])=>{if(!(a in EN_D.PH))EN_D.PH[a]=b});
 
 /* ---------- v88 · 28 Ara: hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, profil ---------- */
-const OVC=['#FFFFFF','#0B1A2E','#5E99C9','#2A5E86','#1FA06A','#F5B544','#E5533D'];
+const OVC=['#FFFFFF','#0B1A2E','#5E99C9','#2A5E86','#1FA06A','#F5B544','#E5533D','#F2894B','#E86FA3','#8E6BD1','#33C3C9','#8BC34A','#FFE08A','#F9C9B6','#D9C6F2','#BFE3F5','#8A5A3B','#8C99A6','#D7DEE5','#000000'];
 const BGC={lac:'#0B1A2E',mavi:'#2A5E86',yes:'#1FA06A',sari:'#F5B544',bey:'#FAFAF8'},BGN=[['','Bulanık'],['lac','Lacivert'],['mavi','Mavi'],['yes','Yeşil'],['sari','Sarı'],['bey','Beyaz']];
 const clp=(v,a,b)=>Math.max(a,Math.min(b,v)),frq=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 /* katman: t yazı, l konum, m etiket, p paylaşılan kart. px,py 9:16 alana göre 0..1; s boyut; r derece */
@@ -4463,7 +4463,8 @@ function ovCl(a){if(!Array.isArray(a))return [];const n=(v,d,x,y)=>typeof v==='n
 function bgCl(b){return b in BGC?b:''}
 function shCl(h){if(!h||typeof h!=='object'||!['p','s'].includes(h.k)||!h.id)return null;return {k:h.k,id:String(h.id).slice(0,60),uid:String(h.uid||'').slice(0,64),u:String(h.u||'').replace(/[^a-z0-9_ ]/gi,'').slice(0,20)||'balikci',ov:ovCl(h.ov).filter(o=>o.t!=='p'),bg:bgCl(h.bg)}}
 const OVF={t:1.5,l:.85,m:.85,p:1};
-const ovInk=c=>c==='#FFFFFF'||c==='#F5B544'?'#0B1A2E':'#FFFFFF';
+/* açık renkli zeminde koyu yazı */
+const ovInk=c=>['#FFFFFF','#F5B544','#33C3C9','#8BC34A','#FFE08A','#F9C9B6','#D9C6F2','#BFE3F5','#D7DEE5'].includes(c)?'#0B1A2E':'#FFFFFF';
 function ovSt(o){return 'left:'+(o.px*100).toFixed(2)+'%;top:'+(o.py*100).toFixed(2)+'%;font-size:'+(OVF[o.t]*o.s).toFixed(3)+'em;transform:translate(-50%,-50%) rotate('+(+o.r).toFixed(1)+'deg)'}
 function ovHt(L,sh,ph){return L.map((o,i)=>{const a='class="ovL ov'+o.t+(o.z?' z':'')+'" data-oi="'+i+'" style="'+ovSt(o)+'"';
   if(o.t==='t')return '<div '+a+' translate="no"><span style="'+(o.z?'background:'+o.c+';color:'+ovInk(o.c):'color:'+o.c)+'">'+esc(o.x).replace(/\n/g,'<br>')+'</span></div>';
@@ -4508,7 +4509,11 @@ function edTx(o,done){const L=Object.assign({t:'t',x:'',u:'',px:.5,py:.36,s:1,r:
   const dr=()=>{tx.style.fontSize=(W/20*1.5*L.s)+'px';tx.style.color=L.z?ovInk(L.c):L.c;tx.style.background=L.z?L.c:'transparent';tx.style.textShadow=L.z?'none':'';tx.style.height='auto';tx.style.height=tx.scrollHeight+'px';
     d.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',(b.dataset.z==='1')===L.z));d.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===L.c))};
   tx.oninput=dr;d.querySelector('#etS').oninput=e=>{L.s=+e.target.value;dr()};d.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{L.z=b.dataset.z==='1';dr();tx.focus()});d.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{L.c=b.dataset.c;dr();tx.focus()});
-  d.querySelector('#etX').onclick=()=>d.remove();d.querySelector('#etG').onclick=()=>{L.x=tx.value.trim();if(L.x&&!bhClean(L.x))return;d.remove();done(L.x?L:null)};dr();setTimeout(()=>tx.focus(),60);return d}
+  d.querySelector('#etX').onclick=()=>d.remove();d.querySelector('#etG').onclick=()=>{L.x=tx.value.trim();if(L.x&&!bhClean(L.x))return;d.remove();done(L.x?L:null)};/* renk satırı hep klavyenin üstünde: pencere görünen alana sığar; düğmeye basınca klavye kapanmaz */
+  const vv=window.visualViewport,fit=()=>{if(!d.isConnected){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit);return}d.style.bottom='auto';d.style.top=vv.offsetTop+'px';d.style.height=vv.height+'px'};
+  if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
+  d.querySelectorAll('[data-c],[data-z]').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+  dr();{const C=d.querySelector('.etC'),n=C.querySelector('.on');if(n)C.scrollLeft=n.offsetLeft-C.offsetLeft-C.clientWidth/2+16}setTimeout(()=>tx.focus(),60);return d}
 /* konum: yalnız bölge adı */
 const regNm=n=>String(n||'').split(',')[0].trim().slice(0,40);
 async function edLoc(cur,cb,z){const IL=Object.values(IL_RG).join(' ').split(' ').sort((a,b)=>a.localeCompare(b,'tr')),O=[];
@@ -4805,7 +4810,7 @@ setInterval(pubSync,10e3);
 
 /* v88 dinleyicileri: tercihler (kabul edilen/silinen istekler) ve bildirim kayıtları */
 function v88Listen(){const me=FR.uid,{Fs}=FB.m,db=FB.db;
-  FR.unsub.push(Fs.onSnapshot(Fs.doc(db,'prefs',me),g=>{const x=g.exists()?g.data():{};FR.acp=Array.isArray(x.acp)?x.acp:[];FR.dl=x.dl&&typeof x.dl==='object'?x.dl:{};if(+x.ns>store.get('bit_ntfs',0))store.set('bit_ntfs',+x.ns);store.set('bit_acp',FR.acp);store.set('bit_dl',FR.dl);frRefresh()},e=>console.warn('prefs',e&&e.code)));
+  FR.unsub.push(Fs.onSnapshot(Fs.doc(db,'prefs',me),g=>{const x=g.exists()?g.data():{};FR.acp=Array.isArray(x.acp)?x.acp:[];FR.dl=x.dl&&typeof x.dl==='object'?x.dl:{};if(+x.ns>store.get('bit_ntfs',0))store.set('bit_ntfs',+x.ns);FR.em=x.em===true;emSw();store.set('bit_acp',FR.acp);store.set('bit_dl',FR.dl);frRefresh()},e=>console.warn('prefs',e&&e.code)));
   const nt=d=>{const x=d.data()||{};return {id:d.id,s:!!x.s,f:String(x.f||''),n:String(x.n||'').slice(0,60),u:String(x.u||'').replace(/[^a-z0-9_ ]/gi,'').slice(0,20),k:x.k,pid:String(x.pid||''),col:x.col==='fposts'?'fposts':'posts',sid:String(x.sid||''),x:String(x.x||'').slice(0,140),fr:!!x.fr,im:stUrl(x.im),ts:x.ts&&x.ts.toMillis?x.ts.toMillis():Date.now()}},on=sn=>{FR.nt=sn.docs.map(nt).sort((a,b)=>b.ts-a.ts);frRefresh()},Q=[Fs.collection(db,'ntf'),Fs.where('t','==',me)];
   /* dizin henüz kurulmadıysa sırasız sorguya düşer */
   FR.unsub.push(Fs.onSnapshot(Fs.query(...Q,Fs.orderBy('ts','desc'),Fs.limit(200)),on,e=>{console.warn('ntf',e&&e.code);if(e&&e.code==='failed-precondition'&&FR.on&&FR.uid===me)FR.unsub.push(Fs.onSnapshot(Fs.query(...Q,Fs.limit(500)),on,e=>console.warn('ntf',e&&e.code)))}));pubSync()}
@@ -5028,6 +5033,15 @@ let ntSeenT=0;
 {const _o=stSeen;stSeen=function(s){bhClear('ts'+s.id);return _o.apply(this,arguments)}}
 {const _o=stViewers;stViewers=function(id){bhClear((ST.lk[id]||[]).map(p=>'sl'+id+p.uid));return _o.apply(this,arguments)}}
 
+/* Ayarlar › Gizlilik: e-posta adresimle bulunabileyim (prefs.em; başta kapalı, findMail yalnız açıksa bulur) */
+function emSw(){const b=$('#emSw');if(b){b.classList.toggle('on',!!FR.em);b.setAttribute('aria-checked',!!FR.em)}}
+{const _o=openSet;openSet=function(){const r=_o.apply(this,arguments),d=$('#setv');if(!d||!FR.on||d.querySelector('#emSw'))return r;
+  const z=[...d.querySelectorAll('.zc')].find(z=>{const s=z.querySelector('.st');return s&&['Engellenenler',T('Engellenenler')].includes(s.textContent.trim())});if(!z)return r;
+  z.insertAdjacentHTML('beforebegin','<div class="zc"><div class="st">'+T('Gizlilik')+'</div><div class="zr" style="border-top:none"><span>'+T('E-posta adresimle bulunabileyim')+'</span><button type="button" id="emSw" role="switch" class="stSw" aria-label="'+T('E-posta adresimle bulunabileyim')+'"><i></i></button></div><p class="mute" style="font-size:12px;margin:6px 0 0">'+T('Açıkken, e-posta adresinin tamamını bilen biri Arkadaş bul’da seni bulabilir. Adresin kimseye gösterilmez.')+'</p></div>');emSw();
+  $('#emSw').onclick=()=>{const au=FB.auth&&FB.auth.currentUser;if(!FR.em&&au&&au.emailVerified===false){cmToast(T('Önce e-postanı doğrula.'));return}const v=!FR.em,me=FR.uid,{Fs}=FB.m;FR.em=v;emSw();
+    Fs.setDoc(Fs.doc(FB.db,'prefs',me),{em:v,ts:Fs.serverTimestamp()},{merge:true}).catch(e=>{console.warn('prefs-yaz',e&&e.code);if(FR.uid!==me)return;FR.em=!v;emSw();cmToast(bhErrMsg(e&&e.code,T('Kaydedilemedi.')))})};return r}}
+{const _o=frStop;frStop=function(){FR.em=false;return _o.apply(this,arguments)}}
+
 /* profil resminde hikaye halkası: mavi, "Sadece arkadaşlar" yeşil, görülmüşse soluk; görme hakkı yoksa (stGroups'ta yok) halka da yok */
 function pfSt(u){if(!KSF.on||!u)return null;if(u===FR.uid){const F=stLive(ST.me);return F.length?{fr:F[F.length-1].fr}:null}const g=stGroups().find(x=>x.uid===u);return g?{g,fr:g.F[g.nx].fr,seen:g.seen}:null}
 function pfCls(u){const s=pfSt(u);return s?' pfR'+(s.seen?' seen':s.fr?' fr':''):''}
@@ -5036,14 +5050,14 @@ document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest
 /* kendi etiketinden Profil'e gidildiyse geri tuşu hikayeye döndürür */
 {const _b=bhStep;bhStep=function(){if(ST.ret&&!bhTopOv()&&!bhInl()){ST.ret();return 1}return _b.apply(this,arguments)}}
 
-document.head.insertAdjacentHTML('beforeend','<style id="v90css">.stHn{display:flex;align-items:center;gap:8px;min-width:0}#stHd.ov .stHn{background:rgba(8,18,30,.72);border-radius:24px;padding:4px 14px 4px 4px;margin:-4px 0 -4px -4px}#stHd.ov #stX{background:rgba(8,18,30,.72)!important;border-radius:50%;width:38px;height:38px;padding:0;margin-right:-4px}.stBl.dn em{bottom:auto;top:-6px}'+
+document.head.insertAdjacentHTML('beforeend','<style id="v90css">.etC{justify-content:flex-start;gap:13px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));overflow-x:auto;flex:none;scrollbar-width:none}.etC::-webkit-scrollbar{display:none}.etC button{flex:none}.stHn{display:flex;align-items:center;gap:8px;min-width:0}#stHd.ov .stHn{background:rgba(8,18,30,.72);border-radius:24px;padding:4px 14px 4px 4px;margin:-4px 0 -4px -4px}#stHd.ov #stX{background:rgba(8,18,30,.72)!important;border-radius:50%;width:38px;height:38px;padding:0;margin-right:-4px}.stBl.dn em{bottom:auto;top:-6px}'+
  '.frRow .btn{white-space:nowrap}#folv .frBt .btn{flex:none}.pfV{border-radius:50%;flex:none}.pfa.pfR{border-color:transparent}.pfR{cursor:pointer;box-shadow:0 0 0 3px var(--bg),0 0 0 6px #2F7FD8;margin:6px}.pfR.fr{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #1FA855}.pfR.seen{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--edge)}'+
  '.poSt{cursor:default;box-sizing:border-box}.poSt span{flex:1;min-width:0}.poSt small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}</style>');
-Object.entries({"Avını paylaşalım mı?":"Shall we share your catch?","günlüğüne kaydedildi.":"saved to your log.","Şimdi değil":"Not now","Hikayende de paylaş":"Also share in your story","24 saat görünür; boy, kilo ve konum gitmez":"Visible for 24 hours; size, weight and location aren't included","Keşfet’te ve hikayende paylaşıldı.":"Shared in Explore and your story.","Keşfet’te paylaşıldı, hikayende paylaşılamadı.":"Shared in Explore, but not in your story.","Hikayende paylaşıldı, Keşfet’te paylaşılamadı. Tekrar dene.":"Shared in your story, but not in Explore. Try again.",
+Object.entries({"Gizlilik":"Privacy","E-posta adresimle bulunabileyim":"Let people find me by email","Açıkken, e-posta adresinin tamamını bilen biri Arkadaş bul’da seni bulabilir. Adresin kimseye gösterilmez.":"When on, someone who knows your full email address can find you in Find friends. Your address is never shown to anyone.","Önce e-postanı doğrula.":"Verify your email first.","Avını paylaşalım mı?":"Shall we share your catch?","günlüğüne kaydedildi.":"saved to your log.","Şimdi değil":"Not now","Hikayende de paylaş":"Also share in your story","24 saat görünür; boy, kilo ve konum gitmez":"Visible for 24 hours; size, weight and location aren't included","Keşfet’te ve hikayende paylaşıldı.":"Shared in Explore and your story.","Keşfet’te paylaşıldı, hikayende paylaşılamadı.":"Shared in Explore, but not in your story.","Hikayende paylaşıldı, Keşfet’te paylaşılamadı. Tekrar dene.":"Shared in your story, but not in Explore. Try again.",
  "ile arkadaş oldunuz":"is now your friend","Kullanıcı adı, ad ya da e-posta":"Username, name or email","Kimse bulunamadı.":"No one found.","Bugünkü e-posta arama hakkın doldu. Yarın tekrar dene.":"You've used today's email searches. Try again tomorrow.","E-posta ile aramak için önce kendi e-postanı doğrula.":"Verify your own email first to search by email.","Aranamadı. İnternetini kontrol edip tekrar dene.":"Search failed. Check your internet and try again.","Bu hikayeyi kimler görsün?":"Who can see this story?","Kimlerin göreceği yalnız bu hikayede değişir":"Who can see it changes for this story only"}).forEach(([a,b])=>{if(!(a in EN_D.PH))EN_D.PH[a]=b});
 try{LG.re=null}catch(e){}
 
-if(location.hostname==='127.0.0.1'&&window.__bh)Object.assign(window.__bh,{stEdit,poStart,poEdit,poForm,poFake,pvOpen,cmtOpen,stView,stGroups,upOpen,rqAcc,rqDel,rqOpen,chReq,chTxt,frAuto,pubData,csRender,KP,ntList,catchBan,BANS,poOpen,poCrop,shPrev,csKanca,kncOk,shareFlow:(c,n)=>shareFlow(c,n),stShare:()=>stShare(),XPO,stFlat,adNote,ovCl,frUnread,renderComm,showTab,cmGoPost,stPublish,frChat:(u,k)=>frChat(u,k),frConvs:a=>frConvs(a),chGate:u=>chGate(u),openNotif:()=>openNotif(),frUserMenu:x=>frUserMenu(x),cmCSend:k=>cmCSend(k),cmCList:p=>cmCList(p),mrNow,bhErrMsg,bhClear,ntTags,frSearch:q=>frSearch(q),frOpen:k=>frOpen(k),folOpen:t=>folOpen(t),stSettings,bhStep:()=>bhStep(),pfRing,cmToast,FIMG_F,INFO});
+if(location.hostname==='127.0.0.1'&&window.__bh)Object.assign(window.__bh,{stEdit,poStart,poEdit,poForm,poFake,pvOpen,cmtOpen,stView,stGroups,upOpen,rqAcc,rqDel,rqOpen,chReq,chTxt,frAuto,pubData,csRender,KP,ntList,catchBan,BANS,poOpen,poCrop,shPrev,csKanca,kncOk,shareFlow:(c,n)=>shareFlow(c,n),stShare:()=>stShare(),XPO,stFlat,adNote,ovCl,frUnread,renderComm,showTab,cmGoPost,stPublish,frChat:(u,k)=>frChat(u,k),frConvs:a=>frConvs(a),chGate:u=>chGate(u),openNotif:()=>openNotif(),frUserMenu:x=>frUserMenu(x),cmCSend:k=>cmCSend(k),cmCList:p=>cmCList(p),mrNow,bhErrMsg,bhClear,ntTags,frSearch:q=>frSearch(q),frOpen:k=>frOpen(k),folOpen:t=>folOpen(t),stSettings,bhStep:()=>bhStep(),pfRing,openSet:()=>openSet(),frStop:()=>frStop(),cmToast,FIMG_F,INFO});
 
 }
 </script>
