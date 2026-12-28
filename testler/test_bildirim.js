@@ -8,7 +8,7 @@ const db = {
   runTransaction: async f => f({ get: r => r.get(), set: (r, v) => { D[r.path] = v; } }),
   recursiveDelete: async r => { Object.keys(D).forEach(a => { if (a.startsWith(r.path + '/')) delete D[a]; }); },
   collection: (k, W = []) => { let n = 1e9; const al = (x, f) => f.split('.').reduce((o, i) => o && o[i], x); const q = {
-    orderBy: () => q, where: (f, o, v) => db.collection(k, [...W, o === '<=' ? x => al(x, f) && +(al(x, f).toMillis ? al(x, f).toMillis() : al(x, f)) <= +v : x => al(x, f) === v]), limit: x => { n = x; return q; },
+    orderBy: () => q, where: (f, o, v) => db.collection(k, [...W, o === '<' ? x => al(x, f) < v : o === '<=' ? x => al(x, f) && +(al(x, f).toMillis ? al(x, f).toMillis() : al(x, f)) <= +v : x => al(x, f) === v]), limit: x => { n = x; return q; },
     count: () => ({ get: async () => ({ data: () => ({ count: q.L().length }) }) }),
     L: () => Object.keys(D).filter(a => a.startsWith(k + '/') && !a.slice(k.length + 1).includes('/') && W.every(w => w(D[a]))),
     get: async () => ({ docs: q.L().sort((a, b) => D[b].ts - D[a].ts).slice(0, n).map(a => Object.assign(snap(a), { ref: { path: a } })) }) }; return q; },
@@ -146,6 +146,7 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   kur(); st('doğrulanmamış adres, bilinmeyen ve kendisi aynı yanıt', await fm('cem@ornek.com') === null && await fm('yok@ornek.com') === null && await fm('can@ornek.com') === null);
   st('yarım adres, girişsiz ve doğrulanmamış arayan reddedilir', await fm('ali@orn') === 'invalid-argument' && await fm('ali@ornek.com', null) === 'unauthenticated' && await fm('ali@ornek.com', { uid: 'can', token: {} }) === 'failed-precondition');
   kur(); for (let i = 0; i < 20; i++) await fm('yok@ornek.com'); st('günde 20 deneme', await fm('ali@ornek.com') === 'resource-exhausted' && D['mailq/can'].n === 20); D['mailq/can'].d = '2000-01-01'; st('ertesi gün açılır', (await fm('ali@ornek.com')).uid === 'ali');
-  await F.onUserDel({ params: { uid: 'can' } }); st('hesap silinince sayaç silinir', !D['mailq/can']);
+  await F.onUserDel({ params: { uid: 'can' } }); st('hesap kaydı silinince sayaç sıfırlanmaz', !!D['mailq/can']);
+  D['mailq/eski'] = { d: '2000-01-01', n: 20 }; await F.stClean(); st('günü geçen sayaç silinir, bugünkü kalır', !D['mailq/eski'] && !!D['mailq/can']);
   console.log('SONUC', ok); process.exit(ok ? 0 : 1);
 })();

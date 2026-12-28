@@ -353,7 +353,6 @@ async function onPostDel(col, pid) {
 exports.onUserDel = onDocumentDeleted('users/{uid}', async ev => {
   for (const k of ['t', 'f']) await dropAll(db.collection('ntf').where(k, '==', ev.params.uid));
   await dropAll(db.collection('tagd').where('t', '==', ev.params.uid));
-  await db.doc('mailq/' + ev.params.uid).delete();
 });
 exports.onPostDelP = onDocumentDeleted('posts/{pid}', ev => onPostDel('posts', ev.params.pid));
 exports.onPostDelF = onDocumentDeleted('fposts/{pid}', ev => onPostDel('fposts', ev.params.pid));
@@ -400,6 +399,8 @@ exports.onStDel = onDocumentDeleted({ document: 'stories/{sid}', retry: true }, 
 /* saatte bir: süresi dolan hikayeler */
 exports.stClean = onSchedule({ schedule: '17 * * * *', timeZone: 'Etc/UTC', timeoutSeconds: 300 }, async () => {
   await nkFill().catch(e => console.error('nk', e && e.code));
+  /* e-posta arama sayacı hesap kaydı silinince değil, günü geçince silinir; yoksa kayıt silinip sınır sıfırlanabilirdi */
+  await dropAll(db.collection('mailq').where('d', '<', new Date().toISOString().slice(0, 10))).catch(e => console.error('mailq', e && e.code));
   for (let i = 0; i < 20; i++) {
     const q = await db.collection('stories').where('ex', '<=', new Date()).limit(400).get();
     if (!q.docs.length) return;
