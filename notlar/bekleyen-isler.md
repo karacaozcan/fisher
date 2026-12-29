@@ -24,13 +24,17 @@ Güncel durum: deneme sürüm 91 yayında (28 Ara 2026); kurallar ve sunucu işl
 - KARAR (28 Ara, Özcan): 18 yaş altının profil fotoğrafı yayınlanmaz, harfler kalır; yaş değişince sunucu fotoğrafı açar ya da siler.
 - Storage kurallarında `avatars` için izin olmamalı; dosyayı yalnız sunucu yazar, resim adresindeki anahtarla okunur.
 
+## Sürüm 92 (29 Ara): kodlandı, YAYIN ONAYI BEKLİYOR
+- Kapsam: test-notlari.md › "Yapılacaklar (v91 sonrası)" iki hata, İspanya'nın kalanı ve Fransa bölgeleri, yorum sayısında `lc`.
+- **Yayın:** yalnız uygulama `main`'e. Kural, sunucu işlevi, dizin ve APK gerekmez.
+
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
 3. **Sert hava Pro bildirimi**: 7 gün içindeki sert hava için tarihli telefon bildirimi (olay başına bir kez); Bildirimler'de tarihiyle durur, gün geçince silinir; zil sayısı yalnız yeni uyarıda yanar. Bugün kutusu şu an bugün + 3 gün; Pro'da 7 gün. Sunucu bildirimi de uygulamadaki gibi gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr"); şu an eski cümleyi kullanıyor. Sunucu değişikliği gerekir.
 4. **Elle girilen ekipmanın öğrenilmesi (sunucu işi)**: listede olmayan marka/model/varyant elle girilince sunucuya kaydedilir; küfür filtresinden geçer; aynı model (varyantlarıyla) 4'ten fazla farklı kullanıcı tarafından girilince herkesin öneri listesine eklenir; yazım farkları birleştirilir.
 5. **Kural denetiminin kalanı** (28 Ara; yeni Firestore kuralları yayında). Özcan "güncelle" deyince:
-   - Uygulama yorum yazarken ve silerken gönderideki `lc` alanına yorumun kimliğini de yazar (silme ile sayı düşürme tek işlemde). Herkes yeni sürüme geçince kurallardaki "GEÇİŞ" satırı silinir.
+   - Uygulama yorum yazarken ve silerken `lc` alanını yazıyor (v92). Herkes v92'ye geçince kurallardaki "GEÇİŞ" satırı silinir (konsol işi, Claude sohbeti).
    - Günlük mesaj ve paylaşım sayımı sunucuda yapılır, sonucu `quota/{uid}` kaydına yazılır (`mu` mesaj, `su` paylaşım; kural hazır). Önce sunucunun Pro üyeliği nasıl doğrulayacağı kararlaştırılır.
 
 ## Kod uzantıları
@@ -64,13 +68,9 @@ Kurulum ve kontrol listesi: uzantilar.md.
 - Video paylaşımı (tam genişlik dikey, kaydırınca sessiz başlar): Av ekle'de en fazla 30 sn, Cloudflare Stream (ödeme önce konuşulur); müzik için lisanslı kendi kütüphane + doğal ses. Önce taslak ve maliyet onayı.
 - Sunucuda ikinci küfür kontrolü ve tekrar edene kısıtlama.
 - "Av raporum › Senin analizin" şimdilik yapılmayacak; Pro özellik önerilerinin 6–14. maddeleri seçim bekliyor.
-- Yasak bölge sırası: İspanya'nın kalanı ve Fransa hazır (aşağıda), sonra Hırvatistan, Portekiz, Birleşik Krallık, Norveç. Çizim düzeltmeleri gece 03:00'te yapılır.
+- Yasak bölge sırası: İspanya'nın kalanı ve Fransa v92'de; sonra Hırvatistan, Portekiz, Birleşik Krallık, Norveç. Çizim düzeltmeleri gece 03:00'te yapılır.
 - KARAR (29 Ara, Özcan): Yasak olup olmadığından ya da sınırından emin olunamayan yer bütün ülkelerde boş bırakılmaz; haritada "Yasak bölge olabilir. Resmî kaynaklardan kontrol edin." notu konur. Bundan sonra eklenen her ülkede de geçerli. Kesin olanlar onay beklenmeden hazırlanır.
-- **İspanya'nın kalanı ve Fransa bölgeleri (29 Ara, Claude sohbeti hazırladı; "güncelle" denince kodlanır):** veri `notlar/ispanya-fransa-bolgeler.json`.
-  1. `zones` (38 kayıt, 36 bölge) `BINTL.zones` sonuna eklenir; biçim aynı (`rod` yoksa tam yasak, `ho` ada boşlukları). Kimlikler mevcutlarla çakışmıyor, çizimler gerçek kıyıda bitiyor (OpenStreetMap kıyısı).
-  2. `en` sözlüğü İngilizce metinlere eklenir (Türkçe metin → İngilizce).
-  3. ONAYLANDI (29 Ara, Özcan taslağı gördü): `notes` (28 kayıt, `x:1`) `BINTL.notes` sonuna eklenir. `x:1` notunda şerit "Yasak bölge olabilir." kalın başlığıyla açılır (mevcut "Bu bölgede yerel av yasakları var." yerine), kapatılınca küçük düğme "ⓘ Yasak bölge olabilir" yazar; haritada kesik turuncu daire çizilir (dolgu çok hafif, taralı değil). Yasak alanlar katmanı kapalıysa daire çizilmez. Av kaydını ve paylaşımı engellemez.
-  4. Mevcut `x`'siz notlar aynen kalır. Test: nokta içeride/dışarıda, bir bölge ve bir not için TR ve EN şerit, bütün eski bölgeler duruyor.
+- İspanya'nın kalanı ve Fransa bölgeleri v92'de kodlandı (veri: `notlar/ispanya-fransa-bolgeler.json`). Notlarda `x:1` = "Yasak bölge olabilir" (kesik turuncu daire); yeni ülkelerde de kullanılır.
   - İspanya ve Fransa'nın boy sınırı, günlük adet ve av yasağı dönemleri henüz tamam değil; bu veriyle gelmedi.
 - KARAR (28 Ara): Balık kartındaki yasal sınırlar (en küçük boy, günlük adet, av yasağı dönemi, tamamen yasak tür) kullanıcının bulunduğu ülkeye göre çıkar. Şu an `LIMITS` yalnız Türkiye'nin kuralı; Av ekle uyarısı ve paylaşım engeli (`cmBlock`) her ülkede bununla çalışıyor, bu yanlış. Veri ülke koduna göre tutulmalı; kart, Av ekle uyarısı ve paylaşım engeli aynı ülke verisini kullanmalı. Kuralı girilmemiş ülkede Türkiye sınırı gösterilmez, engel çalışmaz. Kartın altındaki "Türkiye'deki kurallara göredir" cümlesi de ülkeye göre değişir. İspanya ve Fransa verisi Claude sohbetinde hazırlanıyor; veri gelmeden kodlanmaz, görünüm önce taslak olarak gösterilir. (Haritadaki yasak bölgeler zaten ülke ülke var.)
 - KARAR (28 Ara, v89 testinde): Arkadaş bul araması yalnız kullanıcı adında (`usernames`) arıyor. Şunlarla da bulunsun:
