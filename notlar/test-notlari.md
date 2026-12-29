@@ -230,4 +230,10 @@
 ### Yapılacaklar (v91 sonrası; Özcan "güncelle" deyince)
 - [x] HATA: Yaş değişikliği kaybolabiliyor. "18 ve üzeri"ne ilk geri alma sunucuya hiç ulaşmadı (`onUserUpd` kaydında yalnız 19:39 var), telefonda yaş kendiliğinden yine "18'den küçük" oldu. Olası neden: `fbSync`, `FB.ready` değilken sessizce çıkıyor; sonra profil okunurken `p.age!==U.age` satırı sunucudaki eski yaşı geri yazıyor. Bekleyen yaş ve dil değişikliği telefonda saklansın, bağlanınca sunucuya gönderilsin, gönderilmeden eski değer üstüne yazılmasın. Önce hatayı gösteren test yazılır, sonra düzeltilir. — v92 (hata testte aynen çıktı; bekleyen değişiklik `bit_prp`)
 - [x] HATA: `bit_av` boş fotoğraf yanıtını da bir saat saklıyor: fotoğraf sonradan açılınca Keşfet'te harfler kalıyor, profil açılınca düzeliyor. Boş yanıt çok daha kısa saklansın. — v92 (2 dakika)
-- [ ] Açık temada haritadaki yasak bölge şeridinin kaynak yazısı koyu zeminde zor okunuyor (`.bsrc` #4F6A86 oluyor; kural gri-mavi #9FB6CC). Bütün ülkelerde aynı, eski sürümlerde de var. (v92 kodlanırken görüldü, Özcan'a soruldu.)
+- [x] Açık temada haritadaki yasak bölge şeridinin kaynak yazısı koyu zeminde zor okunuyor (`.bsrc` #4F6A86 oluyor; kural gri-mavi #9FB6CC). Bütün ülkelerde aynı, eski sürümlerde de var. (v92 kodlanırken görüldü.) — v92
+
+## v92 telefon testi (yapılacak)
+- [ ] v91'den kalanlar: yukarıdaki "v91 telefon testi" listesinde açık duranlar (yaş testi dahil).
+- [ ] Harita: İspanya ve Fransa bölgeleri kıyıya oturuyor mu; "Yasak bölge olabilir" dairesi ve şeridi (ör. Cap de Creus).
+- [ ] Balıklar: 13 yeni çizim.
+- [ ] Yorum yazma ve silmede sayı doğru.

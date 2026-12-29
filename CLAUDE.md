@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 28 Ara 2026, sürüm 91).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 29 Ara 2026, sürüm 92).
 
 ## Notlar (her oturumda okunur)
 Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmasın diye her oturumda otomatik yüklenir. Yeni bir karar, kural ya da yapılacak iş çıkınca ilgili nota hemen ekle ve aynı commit'te gönder; biten işi bekleyen-isler.md'den silip surum-arsivi.md'ye yaz.
@@ -67,7 +67,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
   - Bildirimlerde "görüldü" (`bit_ntfs`, `bit_ntseen`, `prefs.ns`; zil ve telefon çubuğu) ile "okundu" (`bit_ntrb`/`prefs.rb` geçiş anı, `bit_ntrd`/`prefs.rd` dokunulan kayıtlar, `bit_ntry` yerel satırlar) ayrıdır; Yeni / Daha önce ayrımı `ntUn` ile yapılır.
   - Profil fotoğrafı: `pub.ph` (yalnız sunucu; `setAv`, Google hesabındaki fotoğrafın 192 px kopyası, Storage `avatars/{uid}/`). Uygulamada kişi yuvarlağı `frAv(ad, kullanıcı, boy, uid)` ile çizilir; uid verilmezse fotoğraf çıkmaz. Telefonda `bit_av` (bir saatlik saklama).
 
-- **v92 (29 Ara, kodlandı, yayın onayı bekliyor):**
+- **v92 (29 Ara, deneme sitesinde):**
   - `bit_prp` {uid: {age, lang}}: sunucuya ulaşmamış yaş/dil değişikliği (`fbSync(k)`); varken sunucudaki yaş telefona yazılmaz.
   - Harita notlarında (`BINTL.notes`) `x:1`: yasağı ya da sınırı kesinleşmemiş yer; kesik turuncu daire, av kaydını ve paylaşımı engellemez.
   - Yorum eklerken ve silerken gönderiye `cm` ile birlikte `lc` (yorumun kimliği) tek işlemde yazılır.

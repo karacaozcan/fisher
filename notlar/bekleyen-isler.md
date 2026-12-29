@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 91 yayında (28 Ara 2026); kurallar ve sunucu işlevleri uygulamadan önce yayınlandı (28 işlev, `srv/av` n=3). APK 1.8 Özcan'ın telefonunda kurulu. Sırada: v91 karşılıklı testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu işlevi ya da APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. Sırada: v92 telefon testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
@@ -24,9 +24,9 @@ Güncel durum: deneme sürüm 91 yayında (28 Ara 2026); kurallar ve sunucu işl
 - KARAR (28 Ara, Özcan): 18 yaş altının profil fotoğrafı yayınlanmaz, harfler kalır; yaş değişince sunucu fotoğrafı açar ya da siler.
 - Storage kurallarında `avatars` için izin olmamalı; dosyayı yalnız sunucu yazar, resim adresindeki anahtarla okunur.
 
-## Sürüm 92 (29 Ara): kodlandı, YAYIN ONAYI BEKLİYOR
-- Kapsam: test-notlari.md › "Yapılacaklar (v91 sonrası)" iki hata, İspanya'nın kalanı ve Fransa bölgeleri, yorum sayısında `lc`.
-- **Yayın:** yalnız uygulama `main`'e. Kural, sunucu işlevi, dizin ve APK gerekmez.
+## Sürüm 92 (29 Ara): yayında
+- İskarmoz'dan Lambuka'ya 13 yeni balık çizimi de bu sürümde bağlandı (`cizim/onayli/` ile `deneme/img/` aynı). Sonraki onaylanan çizimler yeni sürümde eklenir.
+- Sırada: v92 telefon testi (test-notlari.md › "v92 telefon testi").
 
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.

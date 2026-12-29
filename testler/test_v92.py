@@ -60,10 +60,10 @@ def yorum(yeni):
     w=E("__W.filter(x=>x[0]==='set'||x[0]==='upd').map(x=>[x[0],x[1],x[2]])");u=[x for x in w if x[0]=='upd' and 'cm' in x[2]];c=[x for x in w if '/cmts/' in x[1]]
     chk(len(u)==1 and len(c)==1 and u[0][2]['cm']==1 and u[0][2].get('lc')==c[0][1].split('/')[-1],f'yorumla birlikte kimliği de yazılıyor {u}')
     sil=lambda:(E("""(()=>{__bh.KSF.cm.p1=[{id:'b1',uid:'me',u:'bluefisher',x:'Sil beni',ts:Date.now()}];document.querySelector('#cmtS')&&document.querySelector('#cmtS').remove();__W.length=0;__bh.cmtOpen('f:p1')})()"""),W(400),pg.click('#cmtS [data-cmdel]'),W(100),pg.click('#cmtS [data-cmdel]'),W(400))
-    sil();w=E("__W.map(x=>[x[0],x[1],x[2]||{}])");chk([x[0] for x in w]==['del','upd'] and w[0][1].endswith('/cmts/b1') and w[1][2]=={'cm':-1,'lc':'b1'},f'silme ve sayı düşürme tek işlemde {w}')
+    sil();w=E("__W.filter(x=>x[1].startsWith('posts/')).map(x=>[x[0],x[1],x[2]||{}])");chk([x[0] for x in w]==['del','upd'] and w[0][1].endswith('/cmts/b1') and w[1][2]=={'cm':-1,'lc':'b1'},f'silme ve sayı düşürme tek işlemde {w}')
     E("(()=>{const Fs=__bh.FB.m.Fs,o=Fs.writeBatch;Fs.writeBatch=()=>{const b=o();return Object.assign({},b,{delete(){},update(){},commit:async()=>{throw {code:window.__kod}}})};window.__kod='permission-denied'})()")
-    sil();chk(E("__W.map(x=>x[0]+x[1]).join()").endswith('/cmts/b1') and 'Yorum silindi.' in E("document.body.innerText"),'sayı tutmayan eski kayıtta yorum yine silinebiliyor')
-    W(3500);E("window.__kod='unavailable'");sil();chk(E("__W.length")==0 and 'Olmadı.' in E("document.body.innerText"),'bağlantı yoksa uyarı çıkıyor');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
+    sil();chk(E("__W.filter(x=>x[1].startsWith('posts/')).map(x=>x[0]+x[1]).join()").endswith('/cmts/b1') and 'Yorum silindi.' in E("document.body.innerText"),'sayı tutmayan eski kayıtta yorum yine silinebiliyor')
+    W(3500);E("window.__kod='unavailable'");sil();chk(E("__W.filter(x=>x[1].startsWith('posts/')).length")==0 and 'Olmadı.' in E("document.body.innerText"),'bağlantı yoksa uyarı çıkıyor');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
 import json
 VERI=json.load(open(os.path.join(BU,'..','notlar','ispanya-fransa-bolgeler.json'),encoding='utf8'))
 def bolge(yeni):
@@ -93,11 +93,24 @@ def harita(yeni):
         else:
             chk(x.startswith('Possible restricted area.') and not re.search('[ğışŞİ]',x),f'İngilizce not {x!r}');pg.click('#mpban .mpbx');E("__bh.applyLang()");W(100);chk(t()=='ⓘ Possible restricted area',f'İngilizce küçük düğme {t()!r}')
         Z=next(z for z in VERI['zones'] if z['cc']=='FR' and not z.get('rod'));ic=pg.evaluate("z=>{const B=__bh.BANS.find(b=>b.id===z);__bh.banIn(B,0,0);for(let i=1;i<60;i++)for(let j=1;j<60;j++){const x=B.bb[0]+(B.bb[2]-B.bb[0])*i/60,y=B.bb[1]+(B.bb[3]-B.bb[1])*j/60;if(__bh.banIn(B,x,y))return [x,y]}}",Z['id'])
-        pg.evaluate(HR,[ic[0],ic[1],6000]);W(200);x=t();sc('bolge');chk((Z['n'] in x and x.startswith('Seçtiğiniz bölge yasak avlanma')) if dil=='tr' else (VERI['en'][Z['n']] in x and not re.search('[ğışŞİ]',x)),f'{dil} bölge şeridi {x[:110]!r}')
+        pg.evaluate(HR,[ic[0],ic[1],6000]);W(200);x=t();sc('bolge');
+        chk([pg.evaluate("t=>{__bh.U.th=t;__bh.applyTheme();return getComputedStyle(document.querySelector('#mpban .bsrc')).color}",x) for x in ('koyu','acik')]==['rgb(159, 182, 204)']*2,'şeritteki kaynak yazısı iki temada da gri-mavi')
+        chk(pg.evaluate("()=>{const d=document.createElement('div');d.innerHTML='<p class=bsrc>x</p>';document.body.appendChild(d);const c=getComputedStyle(d.firstChild).color;d.remove();return c}")=='rgb(79, 106, 134)','açık zeminli kutuda yazı koyu kalıyor');sc('bolge');chk((Z['n'] in x and x.startswith('Seçtiğiniz bölge yasak avlanma')) if dil=='tr' else (VERI['en'][Z['n']] in x and not re.search('[ğışŞİ]',x)),f'{dil} bölge şeridi {x[:110]!r}')
         if dil=='en':
             k=pg.evaluate("""V=>{const d=document.createElement('div');document.body.appendChild(d);const T=[...new Set([...V.zones,...V.notes].flatMap(z=>[z.n,z.t,z.src]))];d.innerHTML=T.map(()=>'<p></p>').join('');[...d.children].forEach((p,i)=>p.textContent=T[i]);__bh.applyLang();const r=[...d.children].map((p,i)=>[T[i],p.textContent,V.en[T[i]]]).filter(x=>x[1]!==x[2]).map(x=>x.slice(0,2));d.remove();return r}""",VERI);chk(k==[],f'bütün bölge metinlerinin İngilizcesi {k[:3]}')
         chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
-B={'yas':yas,'bosfoto':bosfoto,'yorum':yorum,'bolge':bolge,'harita':harita}
+def resim(yeni):
+    pg=yeni(400,860);E=pg.evaluate;W=pg.wait_for_timeout
+    Y={'iskarmoz':'Iskarmoz','iskatarya':'İskatarya','iskorpit':'İskorpit','isparoz':'İsparoz','istavrit':'İstavrit','izmarit':'İzmarit','kalkan':'Kalkan balığı','karagoz':'Karagöz','kirlangic':'Kırlangıç','kolyoz':'Kolyoz','kum-gridasi':'Kum gridası','kupez':'Kupez','lambuka':'Lambuka'}
+    r=pg.evaluate("Y=>Promise.all(Object.entries(Y).map(([f,n])=>new Promise(r=>{const i=new Image();i.onload=()=>r(__bh.FIMG_F[n]==='local:img/'+f+'.jpg'&&i.naturalWidth===1000&&i.naturalHeight===667&&!!__bh.INFO[n]);i.onerror=()=>r(false);i.src='img/'+f+'.jpg'})))",Y);chk(len(r)==13 and all(r),f'13 yeni çizim doğru karta bağlı {r}')
+    sw=open(os.path.join(BU,'..','deneme','sw.js'),encoding='utf8').read();chk(all(f"'img/{f}.jpg'" in sw for f in Y),'çizimler çevrimdışı da duruyor')
+    W(2500);k=[]
+    for f,n in Y.items():
+        pg.evaluate("n=>{__bh.S.fsel=n;__bh.showTab('fish')}",n);W(250)
+        if not E("[...document.querySelectorAll('#tab-fish .card img')].some(i=>i.naturalWidth===1000&&i.naturalHeight===667)"):k.append(n)
+        if f in('kalkan','iskorpit'):pg.screenshot(path=f'{EK}/k_{f}.png')
+    chk(k==[],f'kartlarda çizim görünüyor {k}');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
+B={'yas':yas,'bosfoto':bosfoto,'yorum':yorum,'bolge':bolge,'harita':harita,'resim':resim}
 if len(sys.argv)<2:
     # bölümler birbirinden bağımsız: her biri ayrı süreçte, aynı anda
     import subprocess
