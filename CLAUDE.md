@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 29 Ara 2026, sürüm 92).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 29 Ara 2026, sürüm 93).
 
 ## Notlar (her oturumda okunur)
 Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmasın diye her oturumda otomatik yüklenir. Yeni bir karar, kural ya da yapılacak iş çıkınca ilgili nota hemen ekle ve aynı commit'te gönder; biten işi bekleyen-isler.md'den silip surum-arsivi.md'ye yaz.
@@ -72,7 +72,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
   - Harita notlarında (`BINTL.notes`) `x:1`: yasağı ya da sınırı kesinleşmemiş yer; kesik turuncu daire, av kaydını ve paylaşımı engellemez.
   - Yorum eklerken ve silerken gönderiye `cm` ile birlikte `lc` (yorumun kimliği) tek işlemde yazılır.
 
-- **v93 (29 Ara, kodlandı; yayın bekliyor):**
+- **v93 (29 Ara, deneme sitesinde):**
   - `users/{uid}/meras/{id}` ve `users/{uid}/gear/{tür_id}`: alanlar + `up` (değişiklik anı); silinen kayıt `{del, up}` olarak durur. Kod `hsSync`, `hsMark`; meralar yalnız `meraSave`, ekipman yalnız `gearSave` ile yazılır (yoksa değişiklik gönderilmez). Telefonda `bit_hsu` (gönderilmemişler), `bit_hsv_{uid}` (sunucuda görülen son `up`).
   - Kanca: `wallet/{uid}` (`b` bakiye, `t` toplam, `d` UTC gün, `n` o günkü sayı), `wallet/{uid}/aw/{avın kimliği}`, `gift/{özet}`, `cfg/kanca` (bütün değerler). Yalnız sunucu yazar. Telefonda `bit_wl`, `bit_wlp` (bekleyenler), `bit_kcfg`. `pub.k` alanını sunucu yazar.
 

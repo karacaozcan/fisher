@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu işlevi ya da APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). Sürüm 93 kodlandı, yayın onayı bekliyor. Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 93 yayında (29 Ara 2026); kurallar ve sunucu işlevleri önce yayınlandı, APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). Sırada v93 telefon testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
@@ -29,8 +29,7 @@ Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu
 - Sırada: v92 telefon testi (test-notlari.md › "v92 telefon testi").
 
 ## Sürüm 93: meralar, ekipmanlar ve kanca hesaba kaydedilir (29 Ara kararı)
-**Durum (29 Ara):** kodlandı, testlerden geçti, YAYINDA DEĞİL. Özcan'ın "yayınla" sözü beklenir.
-**Sıradaki (Claude sohbeti):** kurallar, `functions/`, test ve notlar main'de; konsolda 1. ve 2. adım yayınlanır. Uygulama (v93) `claude/zealous-bohr-z0dr2s` dalında bekliyor, main'deki `deneme/` hâlâ v92.
+**Durum (29 Ara):** YAYINDA (kurallar, functions, uygulama).
 **Yayın sırası:** 1) `kurallar/firestore.txt` (users/meras, users/gear, wallet, cfg), 2) `functions/` (yeni `onGainP`, `onGainF`; değişen `onUserNew`, `onUserDel`, `onPub`, `onPubUpd`, `stClean`), 3) uygulama. Yeni dizin ve APK gerekmez. `stClean` ilk çalıştığında (saat başı :17) `cfg/kanca` kaydını oluşturur.
 **Kanca ayarı:** Firestore `cfg/kanca`: `all` 10, `fr` 5, `day` 3, `neu` 20, `pro` 40, `proOn` kapalı. Konsoldan değişir, uygulama güncellemesi gerekmez.
 Kodlarken alınan kararlar (Özcan görsün):
@@ -130,11 +129,11 @@ Kurulum ve kontrol listesi: uzantilar.md.
 - Yeni aktivite puanı modeli kararlar tamamlanınca uygulamaya girer (aktivite-puani.md); gelgit saatleri (+37 dk düzeltme) henüz uygulamada değil.
 
 ## Sürüm 93'e eklenecek balık kartı resimleri (29 Ara, onaylı)
-**Durum:** [x] 21'i de sürüm 93'e eklendi (dalda; yayın bekliyor).
+**Durum:** [x] 21'i de sürüm 93'e eklendi (yayında).
 **KURAL:** aynı adla yenilenen resmin adresine `FIMG_F`'de `?2` eklenir (`?3`…); yoksa telefonlar sakladığı eski resmi gösterir.
 `cizim/onayli/` içindeki 21 resim, öncekiler gibi `deneme/img/` altına konur ve kartlarına bağlanır; kesmeden, renk değiştirmeden. `iskatarya.jpg` yenilendi, eskisinin yerine geçer; diğer 20'si yeni.
 Eşleşme: iskatarya=İskatarya (yeni hali), inci-kefali=İnci kefali, kadife=Kadife, karabalik=Karabalık, kasna=Kasna, lipsoz=Lipsöz, lokum=Lokum, lufer=Lüfer, mavi-yuzgecli-orkinos=Mavi yüzgeçli orkinos, maya=Maya, melanurya=Melanurya, mercan=Mercan, mezgit=Mezgit, mirmir=Mırmır, orfoz=Orfoz, palamut=Palamut, perch=Perch, pisi=Pisi, pullu-sazan=Pullu sazan, sargoz=Sargoz, sarpa=Sarpa.
 Kalan çizimler (Sinarit, Siraz, Sudak ve sonrası) onaylanınca sonraki sürümde eklenir.
 
 ## v93 kodlanırken görülenler (Özcan "güncelle" deyince)
-- [ ] Açık temada tatlı su balıklarının kartındaki "Tatlı su" etiketi koyu yeşil zeminde koyu mavi yazıyla okunmuyor, bütün satırı kaplıyor (ör. Karabalık).
+- [x] (v93) Açık temada tatlı su balıklarının kartındaki "Tatlı su" etiketi koyu yeşil zeminde koyu mavi yazıyla okunmuyor, bütün satırı kaplıyor (ör. Karabalık).

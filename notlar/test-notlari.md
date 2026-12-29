@@ -242,3 +242,11 @@
 - [x] 13 yeni çizim kartlarda; İskatarya yeniden çizilecek.
 - [ ] Üçüncü kişiyle yazışma: kabul edilen mesaj isteği listeden kalkıyor mu (üçüncü hesap gerekir, sonra).
 - [ ] E-posta araması sayfa yenilemeden doğru mu.
+
+## v93 telefon testi (yapılacak)
+- [ ] Meralar ve ekipmanlar öteki telefonda / web'de görünüyor; birinde silinen ötekinde de kalkıyor.
+- [ ] İnternet kapalıyken eklenen mera, bağlanınca gidiyor.
+- [ ] İnternet kapalıyken av kaydedince eski avlar yerinde duruyor.
+- [ ] Av paylaşınca Profil'de "+10 kanca bekliyor", sonra sayı artıyor; aynı av ikinci kez kazandırmıyor.
+- [ ] Yeni açılan hesaba 20 kanca geliyor.
+- [ ] 21 balık kartının resmi yeni (İskatarya dahil); "Tatlı su" etiketi okunuyor.

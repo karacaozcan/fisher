@@ -11,14 +11,15 @@ class Q(http.server.SimpleHTTPRequestHandler):
         self.send_response(200);self.send_header('content-length',str(len(o)));self.end_headers();self.wfile.write(o)
 KIL=threading.Lock()
 http.server.ThreadingHTTPServer.handle_error=lambda *a:None # kapanan sayfanın yarım kalan isteği
+http.server.ThreadingHTTPServer.request_queue_size=128 # varsayılan 5: makine doluyken bağlantı reddediliyor
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=KOK));threading.Thread(target=srv.serve_forever,daemon=True).start()
 URL=f'http://127.0.0.1:{srv.server_port}/'
 ok=True
 def chk(c,m):
     global ok;print(('✅ ' if c else '❌ ')+m,flush=True);ok=ok and bool(c)
-def chkB(pg,f,m):
-    # olması beklenen şey: sabit süre yerine olana kadar (en çok 15 sn) beklenir, makine doluyken de sonuç aynı çıkar
-    s=time.time()+15;c=False
+def chkB(pg,f,m,sn=15):
+    # olması beklenen şey: sabit süre yerine olana kadar (en çok sn saniye) beklenir, makine doluyken de sonuç aynı çıkar
+    s=time.time()+sn;c=False
     while not c and time.time()<s:
         try:c=f()
         except Exception:c=False
@@ -162,12 +163,15 @@ def resim(b):
     # v92'den gelen telefon: eski İskatarya çizimi ve kırpılmış eski Lüfer fotoğrafı saklı
     P=tel(b,ek={'bit_fimg':{'İskatarya':{'file':'local:img/iskatarya.jpg','crop':'','a':'','l':'','local':1},'Lüfer':{'file':'Ist-Bogaz-Lufer-20210922.jpg','crop':'0.1,0,0.75,0.62','a':'','l':''}}});E=P.evaluate
     boy=lambda f,k:os.path.getsize(os.path.join(BU,'..',k,f+'.jpg'));eski=[f for f in Y if open(os.path.join(BU,'..','deneme/img',f+'.jpg'),'rb').read()!=open(os.path.join(BU,'..','cizim/onayli',f+'.jpg'),'rb').read()];chk(not eski,f'21 resim onaylı dosyanın aynısı {eski}')
-    chkB(P,lambda:all(E("n=>__bh.IDB.get('img',n).then(b=>b?b.size:0)",n)==boy(f,'cizim/onayli') for f,n in Y.items()),'telefondaki eski resimlerin yerine yenisi geçiyor')
+    chkB(P,lambda:all(E("n=>__bh.IDB.get('img',n).then(b=>b?b.size:0)",n)==boy(f,'cizim/onayli') for f,n in Y.items()),'telefondaki eski resimlerin yerine yenisi geçiyor',60) # 64 resim sırayla iner; makine doluyken tanesi yarım saniye
     sw=open(os.path.join(BU,'..','deneme/sw.js'),encoding='utf8').read();chk(all(f"'img/{f}.jpg'" in sw for f in Y),'çizimler çevrimdışı da duruyor');k=[]
     for f,n in Y.items():
         E("n=>{__bh.S.fsel=n;__bh.showTab('fish')}",n);P.wait_for_timeout(200)
         if not E("n=>!!__bh.INFO[n]&&[...document.querySelectorAll('#tab-fish .card img')].some(i=>i.naturalWidth===1000&&i.naturalHeight===667)",n):k.append(n)
         if f in('iskatarya','lufer','karabalik','lipsoz'):P.screenshot(path=f'{EK}/k_{f}.png')
+    r=E(r"""()=>{const L=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};__bh.S.fsel='Karabalık';__bh.showTab('fish');
+      return ['acik','gece','turkuaz','gunbatimi','zeytin','siyah'].map(t=>{__bh.U.th=t;__bh.applyTheme();const e=document.querySelector('.fwt'),c=getComputedStyle(e),a=L(c.color),b=L(c.backgroundColor);return [t,+((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(1),Math.round(e.getBoundingClientRect().width)]})}""")
+    chk(all(x[1]>=4.5 and x[2]<100 for x in r),f'"Tatlı su" etiketi her temada okunuyor, satırı kaplamıyor {r}');E("__bh.U.th='acik';__bh.applyTheme()");P.screenshot(path=EK+'/tatli.png')
     chk(not k,f'21 kartta çizim kırpılmadan görünüyor {k}');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
 def kucuk(b):
     hesap('me')

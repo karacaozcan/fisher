@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright
 BU=os.path.dirname(os.path.abspath(__file__));KOK=os.path.join(BU,'..','deneme');EK=os.environ.get('EK','/tmp/v90');os.makedirs(EK,exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
+http.server.ThreadingHTTPServer.request_queue_size=128 # varsayılan 5: makine doluyken bağlantı reddediliyor
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=KOK));threading.Thread(target=srv.serve_forever,daemon=True).start()
 URL=f'http://127.0.0.1:{srv.server_port}/'
 ok=True
@@ -47,7 +48,7 @@ def etiketim(yeni):
     ME=[{'t':'m','x':'bluefisher','u':'me','px':.5,'py':.5,'s':1.1,'r':0,'c':'#FFFFFF','z':False}]
     def ac():pg.evaluate(IZ,[ME,0]);W(700);q=E(KUTU('#stv .ovm'));pg.touchscreen.tap(q['cx'],q['cy']);W(200);pg.click('.stBl');W(350)
     ac();chk(E("__bh.S.tab")=='log' and E("document.querySelector('#stv').hidden"),'kendi etiketinden Profil açılıyor');sc('e1_profil')
-    W(1200);E("history.back()");W(500);chk(E("__bh.S.tab")=='comm' and E("(()=>{const s=document.querySelector('#stv');return !!s&&!s.hidden})()"),'geri tuşu hikayeye döndürüyor');p1=E(KUTU('#stProg'))['w'];W(500);chk(E(KUTU('#stProg'))['w']>p1,'hikaye sürüyor');E("history.back()");W(300);chk(not E("!!document.querySelector('#stv')") and E("__bh.S.tab")=='comm','ikinci geri hikayeyi kapatıyor, Keşfet kalıyor')
+    W(1200);E("history.back()");W(500);chk(E("__bh.S.tab")=='comm' and E("(()=>{const s=document.querySelector('#stv');return !!s&&!s.hidden})()"),'geri tuşu hikayeye döndürüyor');p1=E(KUTU('#stProg'))['w'];chk(any(W(100)or E(KUTU('#stProg'))['w']>p1 for _ in range(30)),'hikaye sürüyor');E("history.back()");W(300);chk(not E("!!document.querySelector('#stv')") and E("__bh.S.tab")=='comm','ikinci geri hikayeyi kapatıyor, Keşfet kalıyor')
     ac();E("__bh.showTab('fish')");W(400);chk(not E("!!document.querySelector('#stv')"),'başka sekmeye geçince hikaye kapanıyor');E("history.back()");W(300);chk(E("__bh.S.tab")=='today','sonra geri tuşu eskisi gibi')
     # Keşfet düğmesi
     E("__bh.showTab('comm')");W(500);E("document.querySelector('#kpB').scrollTo(0,3000)");W(500);y=E("document.querySelector('#kpB').scrollTop");pg.click('nav.tabs button[data-t=comm]');W(1200);z=E("document.querySelector('#kpB').scrollTop");chk(y>500 and z<5,f'Keşfet düğmesi en üste dönüyor {round(y)}→{round(z)}')
@@ -132,7 +133,7 @@ def eposta(yeni):
         pg=yeni(400,860,dil);E=pg.evaluate;W=pg.wait_for_timeout;E("__bh.openSet()");W(400);E("(()=>{const b=document.querySelector('#emSw');b.scrollIntoView({block:'center'})})()");W(200);pg.screenshot(path=f'{EK}/m_{dil}.png');t=E("document.querySelector('#emSw').closest('.zc').innerText")
         if dil=='en':chk('Let people find me by email' in t and not re.search('[ğışŞİ]',t),f'İngilizce: gizlilik {t[:40]!r}');continue
         chk('E-posta adresimle bulunabileyim' in t and not E("document.querySelector('#emSw').classList.contains('on')"),'anahtar var, başta kapalı');chk(E("document.querySelector('#emSw').closest('.zc').nextElementSibling.innerText.toUpperCase().includes('ENGELLENENLER')"),'Engellenenler kutusunun üstünde')
-        E("__W.length=0;__bh.FB.auth={currentUser:{emailVerified:false}}");pg.click('#emSw');W(100);chk(E("__W.length")==0 and 'Önce e-postanı doğrula.' in E("document.body.innerText"),'doğrulanmamış e-postada açılmıyor');E("__bh.FB.auth.currentUser.emailVerified=true")
+        E("__W.length=0;__bh.FB.auth={currentUser:{emailVerified:false}}");pg.click('#emSw');y=any(W(50)or 'Önce e-postanı doğrula.' in E("document.body.innerText") for _ in range(100));w=E("JSON.stringify(__W)");chk(y and w=='[]',f'doğrulanmamış e-postada açılmıyor {"" if y and w=="[]" else (y,w)}');E("__bh.FB.auth.currentUser.emailVerified=true")
         pg.click('#emSw');W(100);w=E("__W.pop()");chk(w[1]=='prefs/me' and w[2]['em'] is True and set(w[2])=={'em','ts'} and E("__bh.FR.em"),f'açınca yalnız em yazılıyor {w[:2]}');E("__bh.openSet()");W(200);chk(E("document.querySelectorAll('#emSw').length===1&&document.querySelector('#emSw').classList.contains('on')"),'yeniden açılınca açık, tek kutu')
         E("window.__RED='prefs'");pg.click('#emSw');W(200);chk(E("document.querySelector('#emSw').classList.contains('on')&&__bh.FR.em"),'kaydedilemezse eski haline dönüyor');E("window.__RED='';__bh.frStop()");chk(E("__bh.FR.em")==False,'hesap değişince sıfırlanıyor');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
 def ingilizce(yeni):
