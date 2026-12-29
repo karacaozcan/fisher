@@ -4851,9 +4851,12 @@ async function sqEnd(q,r){if(!SQ.L.includes(q))return;
   if(q.st&&q.im&&!SQ.del)await stPublish(q.im,q.to==='fr',{bg:q.bg});cmToast(T('Bekleyen paylaşımın gönderildi.'))}
 function sqLater(){clearTimeout(SQ.t);SQ.t=setTimeout(sqKick,CS.wait)}
 function sqKick(){sqFlush().catch(e=>console.warn('sıra',e&&e.message))}
-/* hesap silinirken: yeni gönderim başlamaz, yoldakiler beklenir, yüklenmiş ama paylaşılmamış fotoğraflar silinir. Sıra ancak silme bitince boşalır */
-async function sqStop(uid){SQ.del=true;clearTimeout(SQ.t);await sqLoad();while(SQ.busy||SQ.R.size)await new Promise(z=>setTimeout(z,50));
-  const St=FB.m.St;for(const q of SQ.L)if(q.o===uid&&q.ph){try{await St.deleteObject(St.ref(FB.st,'posts/'+uid+'/'+q.id+'.jpg'))}catch(e){}q.ph=''}}
+/* süren hikaye paylaşımı ve sıra sonucu: hesap silme bunları bekler */
+const SQ_P=new Set(),sqTrk=f=>function(){const p=f.apply(this,arguments),e=()=>SQ_P.delete(p);SQ_P.add(p);p.then(e,e);return p};
+sqEnd=sqTrk(sqEnd);{const _p=sqTrk(stPublish);stPublish=function(){return SQ.del?Promise.resolve(false):_p.apply(this,arguments)}}
+/* hesap silinirken: yeni gönderim başlamaz, yoldakiler beklenir, yüklenmiş ama paylaşılmamış fotoğraflar silinir (bağlantı koparsa silme durur, yeniden denenir). Sıra ancak silme bitince boşalır */
+async function sqStop(uid){SQ.del=true;clearTimeout(SQ.t);await sqLoad();while(SQ.busy||SQ.R.size||SQ_P.size)await new Promise(z=>setTimeout(z,50));
+  const St=FB.m.St;for(const q of SQ.L)if(q.o===uid&&q.im){try{await St.deleteObject(St.ref(FB.st,'posts/'+uid+'/'+q.id+'.jpg'))}catch(e){if(SQ_NET.test(String(e&&e.code)))throw e}q.ph=''}}
 async function sqFlush(){if(SQ.busy||SQ.del||!KSF.on||!FB.ready)return;SQ.busy=true;
   try{if(CS.ready)await CS.ready.catch(()=>{});await sqLoad();const me=FR.uid;
     for(const q of SQ.L.filter(x=>x.o===me)){if(FR.uid!==me||acOwner()!==me)return;if(!SQ.L.includes(q)||SQ.R.has(q.id))continue;if(SQ.del)return;if(navigator.onLine===false){sqLater();return}

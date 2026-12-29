@@ -93,6 +93,14 @@ def sira(b):
     # hesap silinirken yoldaki gönderi: fotoğraf yüklenirken silme başlar, gönderiler silindikten sonra yükleme biter; geride gönderi kalmaz
     ag(P,False);pay(None,'all',True,'silinen');W(200);E("()=>{const {St,Fs}=__bh.FB.m,B=n=>new Promise(r=>setTimeout(r,n));__bh.FB.m={...__bh.FB.m,St:{...St,uploadString:async()=>{while(!window.__birak)await B(50)}},Fs:{...Fs,getDocs:async q=>{if(/^users\\/me\\/catches/.test(q.path))await B(3500);return Fs.getDocs(q)}}}}");ag(P,True);P.wait_for_function("__bh.SQ.R.size>0");E("__bh.fbDelAsk()");P.click('#fbDelGo');W(1500);E('window.__birak=1');chkB(P,lambda:'users/me' not in D and KU()==0,'hesap silinince sıra boşalıyor',20);W(2000);k=[(x,D[x].get('note'),D[x].get('uid')) for x in PS()+PS('stories/')];chk(not k,f'silinen hesaptan sonradan gönderi ya da hikaye çıkmıyor {k}')
     chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
+def hsil(b):
+    # hesap silinirken geç kalan paylaşımın hikayesi ve yarım kalan fotoğraf geride kalmaz
+    hesap('me');P=tel(b,ek={'bit_pro':{'on':1}});E=P.evaluate;W=P.wait_for_timeout;P.wait_for_function("__bh.KSF.on",timeout=15000);KAL=lambda:[k for k in D if k.startswith(('posts/','stories/'))]
+    E("()=>{const {St,Fs}=__bh.FB.m,B=n=>new Promise(r=>setTimeout(r,n));window.__sil=[];__bh.SQ.ms=300;__bh.FB.m={...__bh.FB.m,St:{...St,uploadString:async r=>{const h=r.p.startsWith('stories/');if(h)window.__hik=1;while(!(h?window.__b2:window.__b1))await B(50)},deleteObject:async r=>{if(window.__kop)throw {code:'storage/retry-limit-exceeded'};window.__sil.push(r.p)}},Fs:{...Fs,getDocs:async q=>{if(/^users\\/me\\/catches/.test(q.path))await B(3500);return Fs.getDocs(q)}}}}")
+    E(PAY,[None,'all',True,'geç']);P.click('#pfG');P.wait_for_function("!document.querySelector('#pocp')",timeout=15000);E("window.__b1=1");P.wait_for_function("window.__hik",timeout=15000);chk(len(KAL())==1,'gönderi gitti, hikayesi yolda')
+    # yüklemesi yarım kalmış (adresi alınamamış) sıradaki gönderi
+    E("window.__kop=1;__bh.fbDelAsk()");P.click('#fbDelGo');P.wait_for_function("__bh.SQ.del",timeout=15000);E("()=>{__bh.SQ.L.push({id:'yarim',o:'me',to:'all',d:{k:'c'},im:'x',ph:'',c:'',at:Date.now()})}");W(1200);E("window.__b2=1");chkB(P,lambda:not E("document.querySelector('#fbDelGo').disabled"),'bağlantı koparsa silme duruyor',15);chk('users/me' in D and E("__bh.SQ.L.some(q=>q.id==='yarim')&&!__bh.SQ.del"),'hesap ve sıra yerinde, yeniden denenebilir')
+    E("window.__kop=0");E("document.querySelector('#fbDelGo').click()");chkB(P,lambda:'users/me' not in D,'ikinci denemede hesap siliniyor',20);W(1500);chk(not KAL(),f'geride gönderi ya da hikaye yok {KAL()}');chk('posts/me/yarim.jpg' in E("window.__sil"),'yarım kalan fotoğraf da siliniyor');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
 def mera(b):
     for dil,tema in(('tr','acik'),('en','gece')):
         hesap('me');en=dil=='en';P=tel(b,dil=dil,ek={'bit_set':{'age':'adult','lang':dil,'th':tema}});E=P.evaluate;W=P.wait_for_timeout;Q=P.query_selector;M=lambda:E("__bh.meraList()");KY=lambda:E("__bh.S.catches.length")
@@ -126,7 +134,7 @@ def resim(b):
         r=P.request.get(URL+f'img/{f}.jpg');chk(r.ok and r.body()==open(os.path.join(BU,'..','cizim','onayli',f+'.jpg'),'rb').read() and f"'img/{f}.jpg'" in open(os.path.join(KOK,'sw.js')).read(),f'{n}: onaylı çizimle aynı, çevrimdışı listede')
         chkB(P,lambda:E("n=>__bh.IDB.get('img',n).then(b=>b&&b.size)",n)==len(r.body()),f'{n}: telefona iniyor',60);E("n=>{__bh.S.fsel=n;__bh.showTab('fish')}",n);chkB(P,lambda:E("(()=>{const i=document.querySelector('#fimg');return i&&i.naturalWidth+'x'+i.naturalHeight})()")=='1000x667',f'{n}: kartta görünüyor');P.screenshot(path=f'{EK}/k_{f}.png')
     chk(E("BH_V")>=94 and 'bit-deneme-v'+str(E("BH_V")) in open(os.path.join(KOK,'sw.js')).read() and E("document.querySelector('.vtag').textContent")=='v'+str(E("BH_V")),'sürüm numaraları aynı');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
-B={'silme':silme,'oldur':oldur,'sira':sira,'mera':mera,'resim':resim}
+B={'silme':silme,'oldur':oldur,'sira':sira,'hsil':hsil,'mera':mera,'resim':resim}
 if len(sys.argv)<2:
     import subprocess
     P=[subprocess.Popen([sys.executable,__file__,k],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True) for k in B];k=0
