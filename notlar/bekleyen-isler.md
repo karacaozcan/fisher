@@ -80,17 +80,22 @@ Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil v
   - Paylaşınca "Paylaşıldı" yerine internet gelince paylaşılacağı söylenir. Av gönderilmeden silinirse sıradan da çıkar; hesap değişirse başka hesaptan gitmez.
   - Yeni bir ekran ya da düğme eklenmez; gerekirse önce taslak gösterilir.
 
-**Kararı verildi, taslağı onay bekliyor (onaydan önce kodlanmaz):**
-- [ ] Av kaydederken konum için "Sadece bende kalsın" seçilince altında "Meralarıma da kaydet" çıksın. Seçilince doğrudan meranın adı sorulsun; hazır öneri yok, alan boş gelir.
-  - Ad zorunlu: ad yazılmadan kaydedilemez ve bunun zorunlu olduğu ekranda belli olur.
-  - 100 metre içinde kayıtlı mera varsa sorulsun: "Zaten bu koordinatta bir meranız var, yine de kaydetmek ister misiniz?" Aynı uyarı haritadan mera kaydederken de çıkar.
-  - Ücretsizde 5 mera sınırı burada da geçerli.
+**Onaylandı, kodlanabilir (Özcan, 29 Ara):**
+- [ ] Av kaydederken "Meralarıma da kaydet". Onaylı ekranlar: `notlar/av-mera-kaydet-taslak.png`; görünüş birebir uygulanacak.
+  - "Konumu gizli tut, sadece bende kalsın" işaretlenince altında, bir adım içeride "Meralarıma da kaydet" kutusu çıkar; boş gelir. Gizli tut kaldırılırsa kutu ve ad alanı kaybolur, mera kaydedilmez. "Konumsuz kaydet" seçiliyken çıkmaz.
+  - Kutu işaretlenince "Meranın adı (zorunlu)" alanı açılır; hazır öneri yok, alan boş.
+  - Ad boşken (yalnız boşluk da boş sayılır) Kaydet'e basılırsa ne av ne mera kaydedilir; alan kırmızı olur, altında "Meranın adını yazmadan kaydedemezsin." yazar.
+  - 100 metre içinde kayıtlı mera varsa kart çıkar: başlık "Yakında bir meran var", metin "Zaten bu koordinatta bir meran var: <ad> (<uzaklık> m). Yine de kaydetmek ister misin?", düğmeler Vazgeç / Kaydet. Vazgeç forma döner, yazılanlar silinmez. Birden çoksa en yakını yazılır. Aynı kart haritadan mera kaydederken de çıkar.
+  - Ücretsizde 5 mera sınırı burada da geçerli. Sınır doluysa uygulamadaki var olan sınır uyarısı gösterilir; avın kendisi kaybolmaz.
+  - İnternetsizken de çalışır; mera da av da bağlanınca hesaba bir kez gider. İngilizce karşılıkları eklenir.
+- [ ] Onaylı üç yeni balık resmi: `cizim/onayli/siraz.jpg`, `sinarit.jpg`, `sudak.jpg`. v93'teki 21 resimle aynı yolla uygulamaya eklenecek (uygulamadaki adlarla eşleştir; aynı adla yenilenen dosyada `?2` kuralı). Kalan 8 tür sonra gelecek.
+
+**Bekliyor (başlanmasın):**
 - [ ] Gizlilik politikası, hesap silme sayfası ve kullanım şartları: metin ve ekranlar taslakta. Hesap silinince sunucudaki bütün kayıtların silinmesi de bu işin parçası; ayrıntısı onaydan sonra yazılacak.
 
 **Sonraki adımlara (şimdi değil):**
 - Unvan atlayınca tebrik: telefona bildirim ve uygulamada küçük kart ("Tebrikler, usta oltacı oldunuz" gibi). Kanca ve unvan derlemesinde yapılacak, önce taslak.
 - Av günlüğü sıralaması değişmeyecek: av tarihine göre kalır (Özcan, 29 Ara).
-- Onaylanan yeni çizimler: Siraz, Sinarit, Sudak. Kalanlarla birlikte toplu yüklenecek.
 
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.
