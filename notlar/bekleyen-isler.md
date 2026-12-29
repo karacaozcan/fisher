@@ -35,6 +35,7 @@ Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu
 Kodlarken alınan kararlar (Özcan görsün):
 - Var olan hesaplar 0'dan başlar; 20 kanca yalnız bundan sonra açılan hesaba verilir.
 - Kanca günü sunucunun saatine (UTC) göre döner: Türkiye'de gece 03:00.
+- E-postayla açılan hesapta 20 kanca, adres doğrulandıktan sonraki ilk açılışta gelir (Google hesabında hemen).
 - Silinen mera ya da ekipman öteki telefonda değiştirilmiş olsa da geri gelmez; yalnız yedekten bilerek geri yüklenirse döner. Yem işaretinde son yapılan geçerlidir.
 - Hesabım'daki örnek "Bu hafta +46" yazısı kalktı, not "Rozetler şimdilik örnektir" oldu.
 - Başkalarının gördüğü unvanı artık sunucu yazar (`pub.k`), uygulamadan uydurulamaz.
