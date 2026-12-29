@@ -67,7 +67,7 @@ Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil v
   SVG (viewBox 24): <circle cx="9" cy="8" r="4"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6M16 10h6"/>
 - Balık kartı çizimi atlanan türler (çizim sırasında eklenecek, Lokum'dan önce): İnci kefali, Kadife, Karabalık, Kasna. Sonra: Lipsöz, Lokum, Lüfer, Mavi yüzgeçli orkinos, Maya, Melanurya, Mercan, Mezgit, Mırmır, Orfoz, Palamut, Perch, Pisi, Pullu sazan, Sargoz, Sarpa, Sinarit, Siraz, Sudak, Şabut, Tatlı su turnası, Tekir, Uskumru, Yayın, Yazılı orkinos, Zargana, Züber - Şeytan.
 - İskatarya yeniden çizilecek: gövde kambur, kuyruk tarafı bükük duruyor; Karagöz'ün pozuna göre (tam yandan, gövde düz).
-- KURAL (tüm balık kartları): duruş örneği karagoz.jpg — tam yandan, gövde düz, sola bakar, yüzgeçler açık, aynı lacivert fon. Her çizimde ikinci referans olarak verilir.
+- KURAL (tüm balık kartları): duruş örneği karagoz.jpg — tam yandan, gövde düz, sola bakar, yüzgeçler açık, aynı lacivert fon. Karagöz yalnız duruş kuralıdır: duruş yazıyla anlatılır, resmi referans olarak verilmez.
 - [x] (v93) Harita bölge kutusunun başlığı (ör. "⛔ Illes Medes – kısmi deniz rezervi") açık temada soluk somon renkte, beyaz üstünde zor okunuyor: koyu kırmızıya (#C8452F gibi, kontrast ≥4,5) çekilsin.
 
 ## Sıradaki işler
@@ -128,3 +128,8 @@ Kurulum ve kontrol listesi: uzantilar.md.
 - Uygulama içine kısa animasyon videoları (iğne bağlama, ip birleştirme, takım yapma); gerekirse Balıklar sekmesi "Rehber" olur. Önce birbirine benzemeyen global düğüm listesi istendi.
 - Rusça dil İngilizce tamamlandıktan sonra; zıpkıncılar oltacılar oturduktan sonra.
 - Yeni aktivite puanı modeli kararlar tamamlanınca uygulamaya girer (aktivite-puani.md); gelgit saatleri (+37 dk düzeltme) henüz uygulamada değil.
+
+## Sürüm 93'e eklenecek balık kartı resimleri (29 Ara, onaylı)
+`cizim/onayli/` içindeki 21 resim, öncekiler gibi `deneme/img/` altına konur ve kartlarına bağlanır; kesmeden, renk değiştirmeden. `iskatarya.jpg` yenilendi, eskisinin yerine geçer; diğer 20'si yeni.
+Eşleşme: iskatarya=İskatarya (yeni hali), inci-kefali=İnci kefali, kadife=Kadife, karabalik=Karabalık, kasna=Kasna, lipsoz=Lipsöz, lokum=Lokum, lufer=Lüfer, mavi-yuzgecli-orkinos=Mavi yüzgeçli orkinos, maya=Maya, melanurya=Melanurya, mercan=Mercan, mezgit=Mezgit, mirmir=Mırmır, orfoz=Orfoz, palamut=Palamut, perch=Perch, pisi=Pisi, pullu-sazan=Pullu sazan, sargoz=Sargoz, sarpa=Sarpa.
+Kalan çizimler (Sinarit, Siraz, Sudak ve sonrası) onaylanınca sonraki sürümde eklenir.
