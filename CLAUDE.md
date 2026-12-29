@@ -26,7 +26,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - `deneme/sw.js` — çevrimdışı önbellek (`const V='bit-deneme-vNN'`).
 - `functions/index.js` — Firebase Cloud Functions (telefon bildirimleri: beğeni, yorum, takip, mesaj, sert hava). Firebase projesi `kanca-62393`, bölge europe-west3.
 - `android/` — APK sarmalayıcı (Bluehook / Bluehook Pro / Deneme). Release: `apk-deneme`.
-- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_v89.py` (hikaye katmanları, kırpma, gönderi düzenleme, paylaşma, Bildirimler; sahte sunucuyu test_v88'den alır), `test_v90.py`, `test_v91.py`, `test_v92.py`, `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
+- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_v89.py` (hikaye katmanları, kırpma, gönderi düzenleme, paylaşma, Bildirimler; sahte sunucuyu test_v88'den alır), `test_v90.py`, `test_v91.py`, `test_v92.py`, `test_v93.py` (iki telefon, tek sahte sunucu), `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
 - `kurallar/firestore.txt` — konsoldaki Firestore kurallarının tam kopyası; kural değişince ikisi birlikte güncellenir. `hikaye-storage.txt` Storage kuralının hikaye bölümü.
 - `etiket.sh` her sürüme `deneme-vNN` etiketi koyar.
 - Testlerde sayfa 127.0.0.1'den açılır; bu durumda `window.__bh` test kancası açılır (canlıda yok).
@@ -71,6 +71,10 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
   - `bit_prp` {uid: {age, lang}}: sunucuya ulaşmamış yaş/dil değişikliği (`fbSync(k)`); varken sunucudaki yaş telefona yazılmaz.
   - Harita notlarında (`BINTL.notes`) `x:1`: yasağı ya da sınırı kesinleşmemiş yer; kesik turuncu daire, av kaydını ve paylaşımı engellemez.
   - Yorum eklerken ve silerken gönderiye `cm` ile birlikte `lc` (yorumun kimliği) tek işlemde yazılır.
+
+- **v93 (29 Ara, kodlandı; yayın bekliyor):**
+  - `users/{uid}/meras/{id}` ve `users/{uid}/gear/{tür_id}`: alanlar + `up` (değişiklik anı); silinen kayıt `{del, up}` olarak durur. Kod `hsSync`, `hsMark`; meralar yalnız `meraSave`, ekipman yalnız `gearSave` ile yazılır (yoksa değişiklik gönderilmez). Telefonda `bit_hsu` (gönderilmemişler), `bit_hsv_{uid}` (sunucuda görülen son `up`).
+  - Kanca: `wallet/{uid}` (`b` bakiye, `t` toplam, `d` UTC gün, `n` o günkü sayı), `wallet/{uid}/aw/{avın kimliği}`, `gift/{özet}`, `cfg/kanca` (bütün değerler). Yalnız sunucu yazar. Telefonda `bit_wl`, `bit_wlp` (bekleyenler), `bit_kcfg`. `pub.k` alanını sunucu yazar.
 
 ## Google Play öncesi eksikler (özet; ayrıntı notlar/magaza-oncesi.md)
 - Gizlilik politikası ve hesap silme için herkese açık web sayfaları.

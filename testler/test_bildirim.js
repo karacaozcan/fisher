@@ -175,5 +175,27 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   kur(); for (let i = 0; i < 20; i++) await fm('yok@ornek.com'); st('günde 20 deneme', await fm('ali@ornek.com') === 'resource-exhausted' && D['mailq/can'].n === 20); D['mailq/can'].d = '2000-01-01'; st('ertesi gün açılır', (await fm('ali@ornek.com')).uid === 'ali');
   await F.onUserDel({ params: { uid: 'can' } }); st('hesap kaydı silinince sayaç sıfırlanmaz', !!D['mailq/can']);
   D['mailq/eski'] = { d: '2000-01-01', n: 20 }; await F.stClean(); st('günü geçen sayaç silinir, bugünkü kalır', !D['mailq/eski'] && !!D['mailq/can']);
+  /* v93: kanca */
+  const day = () => new Date().toISOString().slice(0, 10), W = () => D['wallet/ali'] || {}, gp = (cid, o, col) => F[col === 'f' ? 'onGainF' : 'onGainP']({ params: { pid: 'p' }, data: { data: () => ({ uid: 'ali', k: 'c', cid, ...o }) } });
+  const yk = o => { D = { 'users/ali': { age: 'adult' }, 'pub/ali': { name: 'Ali', nk: ['al', 'ali'], fi: 0, k: 340 }, ...(o || {}) }; }; USR = { ali: { email: 'Ali.Surf+x@gmail.com', emailVerified: true }, ali2: { email: 'alisurf@gmail.com', emailVerified: true }, can: { email: 'can@ornek.com', emailVerified: true } };
+  yk(); await gp('1'); st('Herkes +10', W().b === 10 && W().t === 10 && W().n === 1 && W().d === day() && D['wallet/ali/aw/1'].a === 10); st('herkese açık unvan cüzdandan gelir', D['pub/ali'].k === 10);
+  await gp('1'); st('aynı olay iki kez gelse de tek ödül', W().b === 10); await gp('1', {}, 'f'); st('aynı av arkadaşlara da paylaşılsa tek ödül', W().b === 10 && W().n === 1);
+  await gp('2', {}, 'f'); st('Sadece arkadaşlar +5', W().b === 15 && D['wallet/ali/aw/2'].a === 5); await gp('3'); await gp('4'); st('günde ilk 3', W().b === 25 && W().n === 3 && D['wallet/ali/aw/4'].a === 0);
+  D['wallet/ali'].d = '2000-01-01'; await gp('5'); st('ertesi gün yeniden kazandırır', W().b === 35 && W().n === 1 && W().d === day()); await gp('4'); st('sınırda paylaşılan av ertesi gün de kazandırmaz', W().b === 35);
+  const b0 = W().b; await gp('', {}); await gp('a/b'); await gp('9', { k: 'm' }); await gp(7); await gp('__x__'); st('avsız, mera ve geçersiz kimlik kazandırmaz', W().b === b0); await gp('6', { uid: 'yok' }); st('hesabı olmayana cüzdan açılmaz', !D['wallet/yok']);
+  yk({ 'cfg/kanca': { all: 7, fr: -1, day: 1, neu: 'x' } }); await gp('1', {}, 'f'); await gp('2'); st('ayar sunucudan değişir, bozuk değer yok sayılır', W().b === 5 && W().n === 1); yk({ 'cfg/kanca': { all: 7 } }); await gp('1'); st('yeni değer hemen geçerli', W().b === 7);
+  const nw = u => F.onUserNew({ params: { uid: u } });
+  yk(); await nw('ali'); st('yeni üyeye 20', W().b === 20 && W().t === 20 && !W().n && D['pub/ali'].k === 20); await nw('ali'); st('olay iki kez gelse de tek hediye', W().b === 20); await gp('1'); st('hediye günlük paylaşım hakkını yemez', W().b === 30 && W().n === 1);
+  st('hediye kaydında adres yok', !JSON.stringify(D).toLowerCase().includes('gmail'));
+  D['users/ali/meras/m'] = {}; D['users/ali/gear/g'] = {}; delete D['users/ali']; await F.onUserDel({ params: { uid: 'ali' } }); st('hesap silinince cüzdan, meralar ve ekipmanlar silinir', !Object.keys(D).some(k => /^(wallet|users)\/ali/.test(k)));
+  D['users/ali'] = { age: 'adult' }; await nw('ali'); st('kaydı silip yeniden açan tekrar alamaz', !W().b); D['users/ali2'] = { age: 'adult' }; await nw('ali2'); st('aynı adresle yeni hesap tekrar alamaz', !D['wallet/ali2']); D['users/can'] = {}; await nw('can'); st('başka kişi alır', D['wallet/can'].b === 20);
+  { const ac = u => F.onPubUpd({ params: { uid: u }, data: { before: { data: () => ({ ts: 1 }) }, after: { data: () => ({ ...D['pub/' + u], ts: 2 }) } } }), nk = ['x'], D0 = D;
+    D = { 'users/sahte': {}, 'pub/sahte': { fi: 0, nk }, 'users/cem': {}, 'pub/cem': { fi: 0, nk } }; USR.sahte = { email: 'cem@ornek.com', emailVerified: false }; USR.cem = { email: 'cem@ornek.com', emailVerified: true };
+    await nw('sahte'); await ac('sahte'); st('doğrulanmamış adrese hediye yok', !D['wallet/sahte']); await nw('cem'); st('adresin gerçek sahibi hediyesini alır', D['wallet/cem'].b === 20);
+    USR.sahte = { email: 'deniz@ornek.com', emailVerified: true }; await ac('sahte'); await ac('sahte'); st('doğrulanınca bir kez gelir', D['wallet/sahte'].b === 20);
+    D['users/eski'] = {}; D['pub/eski'] = { fi: 0, nk }; USR.eski = { email: 'eski@ornek.com', emailVerified: true }; await ac('eski'); st('var olan hesaba hediye yok', !D['wallet/eski']); D = D0; }
+  st('Pro hediyesi kapalı', await F.giveGift('can', 'pro') === 0 && D['wallet/can'].b === 20); D['cfg/kanca'] = { proOn: true }; st('açılınca bir kez 40', await F.giveGift('can', 'pro') === 40 && await F.giveGift('can', 'pro') === 0 && D['wallet/can'].b === 60 && D['wallet/can'].t === 60);
+  yk({ 'wallet/ali': { b: 5, t: 120 } }); await F.onPubUpd({ params: { uid: 'ali' }, data: { before: { data: () => ({ ts: 1 }) }, after: { data: () => ({ ...D['pub/ali'], ts: 1 }) } } }); st('uydurulan unvan düzeltilir, unvan toplama göre', D['pub/ali'].k === 120);
+  D = {}; await F.stClean(); st('kanca ayarı bir kez oluşur', D['cfg/kanca'].all === 10 && D['cfg/kanca'].proOn === false); D['cfg/kanca'].all = 8; await F.stClean(); st('konsoldaki değer ezilmez', D['cfg/kanca'].all === 8);
   console.log('SONUC', ok); process.exit(ok ? 0 : 1);
 })();

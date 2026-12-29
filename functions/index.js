@@ -233,12 +233,75 @@ async function avFill() {
 }
 /* yaş kaydı oluşunca ya da değişince fotoğraf da açılır ya da silinir */
 const avAge = async uid => { const p = await db.doc('pub/' + uid).get(); if (p.exists) await setAv(uid, p.data()); else await avDrop(uid); };
-exports.onUserNew = onDocumentCreated({ document: 'users/{uid}', retry: true }, ev => avAge(ev.params.uid));
+/* ---------- kanca (v93) ----------
+   wallet/{uid}: b bakiye, t toplam kazanılan (unvan buna göre), d gün (UTC), n o gün kanca kazandıran paylaşım.
+   wallet/{uid}/aw/{cid}: o avın ödülü verildi (a: miktar; günlük sınır dolduysa 0). gift/{özet}: hediye verildi.
+   Bütün değerler cfg/kanca kaydındadır (konsoldan değişir, uygulama güncellemesi gerekmez); kayıt yoksa KN geçerlidir. */
+const KN = { all: 10, fr: 5, day: 3, neu: 20, pro: 40, proOn: false };
+async function knCfg() {
+  const s = await db.doc('cfg/kanca').get(), x = s.exists ? s.data() : {}, o = { ...KN };
+  for (const k of ['all', 'fr', 'day', 'neu', 'pro']) if (Number.isInteger(x[k]) && x[k] >= 0 && x[k] <= 1000) o[k] = x[k];
+  o.proOn = x.proOn === true; return o;
+}
+const utcDay = () => new Date().toISOString().slice(0, 10);
+const wOf = s => { const w = s.exists ? s.data() : {}, d = utcDay(); return { b: w.b || 0, t: w.t || 0, d, n: w.d === d ? w.n || 0 : 0 }; };
+/* herkesin gördüğü unvan (pub.k) cüzdandan gelir; uygulamadan yazılan değer düzeltilir */
+async function setK(uid, d) {
+  const w = await db.doc('wallet/' + uid).get(), k = w.exists ? w.data().t || 0 : 0;
+  if (d === undefined) { const p = await db.doc('pub/' + uid).get(); d = p.exists ? p.data() : null; }
+  if (d && d.k !== k) await db.doc('pub/' + uid).update({ k }).catch(e => { if (e && e.code !== 5) throw e; });
+}
+/* paylaşım ödülü: aynı av bir kez, günde ilk KN.day; olay iki kez gelse de tek ödül */
+async function shareGain(col, d) {
+  if (!d || d.k !== 'c' || typeof d.uid !== 'string' || typeof d.cid !== 'string' || !/^[\w-]{1,40}$/.test(d.cid) || /^__.*__$/.test(d.cid)) return; /* __x__ Firestore'da ayrılmış ad: yazılamaz, boşuna yeniden denenir */
+  const c = await knCfg(), wr = db.doc('wallet/' + d.uid), ar = db.doc('wallet/' + d.uid + '/aw/' + d.cid);
+  await db.runTransaction(async t => {
+    const [u, a, s] = [await t.get(db.doc('users/' + d.uid)), await t.get(ar), await t.get(wr)];
+    if (!u.exists || a.exists) return; /* silinen hesaba cüzdan açılmaz */
+    const w = wOf(s), g = w.n < c.day ? (col === 'fposts' ? c.fr : c.all) : 0;
+    t.set(ar, { a: g, ts: now() });
+    t.set(wr, { b: w.b + g, t: w.t + g, d: w.d, n: w.n + (g ? 1 : 0), ts: now() });
+  });
+  await setK(d.uid);
+}
+exports.onGainP = onDocumentCreated({ document: 'posts/{pid}', retry: true }, ev => shareGain('posts', ev.data && ev.data.data()));
+exports.onGainF = onDocumentCreated({ document: 'fposts/{pid}', retry: true }, ev => shareGain('fposts', ev.data && ev.data.data()));
+/* hediye: hesap başına bir kez. Hesap silinip aynı adresle yeniden açılınca tekrar verilmez; adresin kendisi değil yalnız özeti saklanır.
+   'pro' yalnız Google Play'de doğrulanmış satın almada çağrılacak; ödeme sistemi gelene kadar cfg/kanca proOn kapalıdır. */
+const giftKeys = (uid, mail) => {
+  let [a, b] = String(mail || '').toLowerCase().split('@');
+  if (b === 'gmail.com' || b === 'googlemail.com') { a = a.split('+')[0].replace(/\./g, ''); b = 'gmail.com'; }
+  return ['u:' + uid].concat(b ? ['e:' + a + '@' + b] : []).map(x => crypto.createHash('sha256').update('kanca-hediye|' + x).digest('hex'));
+};
+async function giveGift(uid, kind) {
+  const c = await knCfg(), g = kind === 'pro' ? (c.proOn ? c.pro : 0) : kind === 'neu' ? c.neu : 0; if (!g) return 0;
+  const u = await admin.auth().getUser(uid).catch(e => { if (e && e.code === 'auth/user-not-found') return null; throw e; }); if (!u) return 0;
+  const R = giftKeys(uid, u.email).map(k => db.doc('gift/' + k)), wr = db.doc('wallet/' + uid);
+  /* doğrulanmamış adres: başkasının adresiyle açılan hesap onun hediyesini yakmasın. Bekler, doğrulanınca giftWait verir */
+  if (!u.emailVerified) { if (kind === 'neu') { const s = await R[0].get(); await R[0].set({ ...(s.exists ? s.data() : {}), wait: true }); } return 0; }
+  const ok = await db.runTransaction(async t => {
+    const us = await t.get(db.doc('users/' + uid)), s = await t.get(wr), G = []; for (const r of R) G.push(await t.get(r));
+    if (!us.exists || G.some(x => x.exists && x.data()[kind])) return false;
+    const w = wOf(s); t.set(wr, { ...w, b: w.b + g, t: w.t + g, ts: now() });
+    R.forEach((r, i) => t.set(r, { ...(G[i].exists ? G[i].data() : {}), [kind]: true }));
+    return true;
+  });
+  await setK(uid);
+  return ok ? g : 0;
+}
+exports.giveGift = giveGift;
+/* uygulama açılışında: adresi sonradan doğrulanan yeni üyenin bekleyen hediyesi */
+async function giftWait(uid) {
+  const r = db.doc('gift/' + giftKeys(uid)[0]), s = await r.get(); if (!s.exists || s.data().wait !== true) return;
+  const u = await admin.auth().getUser(uid).catch(() => null); if (!u || !u.emailVerified) return;
+  await giveGift(uid, 'neu'); await r.update({ wait: false });
+}
+exports.onUserNew = onDocumentCreated({ document: 'users/{uid}', retry: true }, async ev => { await giveGift(ev.params.uid, 'neu'); await avAge(ev.params.uid); });
 exports.onUserUpd = onDocumentUpdated({ document: 'users/{uid}', retry: true }, async ev => { const a = ev.data.before.data(), b = ev.data.after.data(); if (a && b && a.age !== b.age) await avAge(ev.params.uid); });
-exports.onPub = onDocumentCreated('pub/{uid}', ev => { const d = ev.data && ev.data.data(); return Promise.all([cntFo(ev.params.uid), setNk(ev.params.uid, d), av(ev.params.uid, d)]); });
-exports.onPubUpd = onDocumentUpdated('pub/{uid}', async ev => { const d = ev.data.after.data(), o = ev.data.before && ev.data.before.data(); if (!d) return; await setNk(ev.params.uid, d); if (d.fi == null) await cntFo(ev.params.uid);
+exports.onPub = onDocumentCreated('pub/{uid}', ev => { const d = ev.data && ev.data.data(); return Promise.all([cntFo(ev.params.uid), setNk(ev.params.uid, d), setK(ev.params.uid, d), av(ev.params.uid, d)]); });
+exports.onPubUpd = onDocumentUpdated('pub/{uid}', async ev => { const d = ev.data.after.data(), o = ev.data.before && ev.data.before.data(); if (!d) return; await setNk(ev.params.uid, d); await setK(ev.params.uid, d); if (d.fi == null) await cntFo(ev.params.uid);
   /* uygulama her açılışta ts yazar; sunucunun kendi yazdıkları ts'yi değiştirmez */
-  if (tms(d) !== tms(o)) await av(ev.params.uid, d); });
+  if (tms(d) !== tms(o)) { await giftWait(ev.params.uid).catch(e => console.error('hediye', e && e.code)); await av(ev.params.uid, d); } });
 /* v90'dan önceki profiller bir kez doldurulur (stClean içinden) */
 async function nkFill() {
   const m = await db.doc('srv/nk').get(); if (m.exists) return;
@@ -402,6 +465,9 @@ async function onPostDel(col, pid) {
 }
 /* hesap silinince: kendi listesi ve başkalarının listesindeki satırları da silinir (kayıtlar artık kendiliğinden silinmiyor) */
 exports.onUserDel = onDocumentDeleted('users/{uid}', async ev => {
+  /* meralar ve ekipmanlar uygulamada da silinir; burada kalan olursa o da gider */
+  for (const k of ['meras', 'gear']) await dropAll(db.collection('users/' + ev.params.uid + '/' + k));
+  await db.recursiveDelete(db.doc('wallet/' + ev.params.uid)); await db.doc('wallet/' + ev.params.uid).delete();
   for (const k of ['t', 'f']) await dropAll(db.collection('ntf').where(k, '==', ev.params.uid));
   await dropAll(db.collection('tagd').where('t', '==', ev.params.uid));
   await db.doc('pub/' + ev.params.uid).update({ ph: admin.firestore.FieldValue.delete() }).catch(() => {});
@@ -452,6 +518,8 @@ exports.onStDel = onDocumentDeleted({ document: 'stories/{sid}', retry: true }, 
 exports.stClean = onSchedule({ schedule: '17 * * * *', timeZone: 'Etc/UTC', timeoutSeconds: 300 }, async () => {
   await nkFill().catch(e => console.error('nk', e && e.code));
   await avFill().catch(e => console.error('foto', e && e.code));
+  /* kanca ayarları kaydı yoksa bir kez oluşturulur; sonra konsoldan değiştirilebilir */
+  await db.doc('cfg/kanca').create({ ...KN }).catch(e => { if (e && e.code !== 6) console.error('cfg', e.code); });
   /* e-posta arama sayacı hesap kaydı silinince değil, günü geçince silinir; yoksa kayıt silinip sınır sıfırlanabilirdi */
   await dropAll(db.collection('mailq').where('d', '<', new Date().toISOString().slice(0, 10))).catch(e => console.error('mailq', e && e.code));
   for (let i = 0; i < 20; i++) {

@@ -20,7 +20,7 @@ def yol(r):
 KUR=open(os.path.join(BU,'test_v88.py'),encoding='utf8').read().split('KUR="""')[1].split('"""')[0]
 EKK="""(()=>{const Fs=__bh.FB.m.Fs,W=__W,D=__D;Fs.deleteField=()=>'__SIL';Fs.updateDoc=async(r,v)=>{if(window.__RED&&r.path.startsWith(window.__RED))throw {code:'permission-denied'};W.push(['upd',r.path,v]);if(D[r.path])for(const k in v){if(v[k]==='__SIL')delete D[r.path][k];else D[r.path][k]=v[k]}};
  Fs.deleteDoc=async r=>{W.push(['del',r.path]);delete D[r.path];__bh.FR.req=__bh.FR.req.filter(q=>'freq/'+q.id!==r.path)};
- __bh.store.set('bit_kanca',{k:340,d:'',n:0})})()"""
+ __bh.store.set('bit_wl',null);__bh.store.set('bit_wlp',[])})()"""
 FOTO="fetch('img/%s.jpg').then(r=>r.blob()).then(b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)}))"
 KUTU=lambda s:"(()=>{const r=document.querySelector(%r).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom,r:r.right,cx:r.x+r.width/2,cy:r.y+r.height/2}})()"%s
 IZ="([o,bir])=>{const s=__bh.ST.inn[0];s.ov=__bh.ovCl(o);__bh.ST.view=__bh.stGroups();__bh.stView(__bh.stGroups().findIndex(g=>g.uid==='cl'))}"
