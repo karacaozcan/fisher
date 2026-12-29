@@ -69,6 +69,25 @@ Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil v
 - KURAL (tüm balık kartları): duruş örneği karagoz.jpg — tam yandan, gövde düz, sola bakar, yüzgeçler açık, aynı lacivert fon. Karagöz yalnız duruş kuralıdır: duruş yazıyla anlatılır, resmi referans olarak verilmez.
 - [x] (v93) Harita bölge kutusunun başlığı (ör. "⛔ Illes Medes – kısmi deniz rezervi") açık temada soluk somon renkte, beyaz üstünde zor okunuyor: koyu kırmızıya (#C8452F gibi, kontrast ≥4,5) çekilsin.
 
+## Sürüm 94 (29 Ara, v93 telefon testinden sonra)
+**Önce hata (hemen kodlanabilir; yayın için ayrıca "yayınla" beklenir):**
+- [ ] HATA: silinen mera geri geliyor. Adımlar: telefonda uçak modundayken uygulama kapatılıp açıldı; internetsiz bir mera ve bir av kaydedildi; uçak modu kapandı, ikisi de sunucuya gitti; AYNI oturumda, internet açıkken mera iki dokunuşla silindi. Telefonda kayboldu ama dakikalarca sunucuda `del` olmadı; uygulama kapatılıp açılınca mera geri geldi. Yeni oturumda aynı mera yeniden silinince hemen `{del, up}` yazıldı. Web'de (hep internetli) silme de çalışıyor.
+  - Özcan ilk silmenin tam olmamış olabileceğini de söyledi; önce senaryo testle yeniden üretilsin. Neden kesin değil. Bakılacak yerler: internetsiz açılan oturumda `hsSync` takılı kalıyor mu (`HS.busy`), `bit_hsu` içindeki silme kaydı siliniyor ya da eziliyor mu (`acStash`/`acLoad` birleştirmesi dahil).
+  - Test: internetsiz aç → bağlan → sil → sunucuya gitti mi → yeniden aç, geri gelmiyor. Aynısı ekipman ve avlar için de.
+- [ ] İnternetsiz paylaşım: Profil'deki "+10 kanca bekliyor · internete bağlanınca eklenecek" satırı internetsizken hiç çıkmıyor, çünkü `csKanca` ancak gönderi sunucuya yazılınca çağrılıyor; internetsizken paylaşım gitmiyor. KARAR BEKLİYOR: paylaşım sıraya alınıp bağlanınca kendiliğinden mi gitsin, yoksa baştan "İnternet yok" mu denilsin. Karardan önce kodlanmaz.
+
+**Kararı verildi, taslağı onay bekliyor (onaydan önce kodlanmaz):**
+- [ ] Av kaydederken konum için "Sadece bende kalsın" seçilince altında "Meralarıma da kaydet" çıksın. Seçilince doğrudan meranın adı sorulsun; hazır öneri yok, alan boş gelir.
+  - Ad zorunlu: ad yazılmadan kaydedilemez ve bunun zorunlu olduğu ekranda belli olur.
+  - 100 metre içinde kayıtlı mera varsa sorulsun: "Zaten bu koordinatta bir meranız var, yine de kaydetmek ister misiniz?" Aynı uyarı haritadan mera kaydederken de çıkar.
+  - Ücretsizde 5 mera sınırı burada da geçerli.
+- [ ] Gizlilik politikası, hesap silme sayfası ve kullanım şartları: metin ve ekranlar taslakta. Hesap silinince sunucudaki bütün kayıtların silinmesi de bu işin parçası; ayrıntısı onaydan sonra yazılacak.
+
+**Sonraki adımlara (şimdi değil):**
+- Unvan atlayınca tebrik: telefona bildirim ve uygulamada küçük kart ("Tebrikler, usta oltacı oldunuz" gibi). Kanca ve unvan derlemesinde yapılacak, önce taslak.
+- Av günlüğü sıralaması değişmeyecek: av tarihine göre kalır (Özcan, 29 Ara).
+- Onaylanan yeni çizimler: Siraz, Sinarit, Sudak. Kalanlarla birlikte toplu yüklenecek.
+
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
