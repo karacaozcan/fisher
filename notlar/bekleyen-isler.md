@@ -64,31 +64,39 @@ Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil v
 ### Sürüm 93: küçük düzeltmeler (29 Ara)
 - [x] (v93) Kişi menüsü, "Arkadaşlıktan çıkar" (#umUnf): 👋 yerine kırmızı (#E5533D) çizgili "kişi eksi" simgesi, 18px, stroke-width 2.9, yazı koyu kalır. "Çıkarmak için tekrar dokun" halinde de aynı simge. Menünün geri kalanı aynı.
   SVG (viewBox 24): <circle cx="9" cy="8" r="4"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6M16 10h6"/>
-- Çizimi kalan türler: Sinarit, Siraz, Sudak, Şabut, Tatlı su turnası, Tekir, Uskumru, Yayın, Yazılı orkinos, Zargana, Züber - Şeytan.
+- Çizimi kalan türler: Şabut, Tatlı su turnası, Tekir, Uskumru, Yayın, Yazılı orkinos, Zargana, Züber - Şeytan.
 - [x] (v93) İskatarya yeniden çizildi: gövde kambur, kuyruk tarafı bükük duruyor; Karagöz'ün pozuna göre (tam yandan, gövde düz).
 - KURAL (tüm balık kartları): duruş örneği karagoz.jpg — tam yandan, gövde düz, sola bakar, yüzgeçler açık, aynı lacivert fon. Karagöz yalnız duruş kuralıdır: duruş yazıyla anlatılır, resmi referans olarak verilmez.
 - [x] (v93) Harita bölge kutusunun başlığı (ör. "⛔ Illes Medes – kısmi deniz rezervi") açık temada soluk somon renkte, beyaz üstünde zor okunuyor: koyu kırmızıya (#C8452F gibi, kontrast ≥4,5) çekilsin.
 
 ## Sürüm 94 (29 Ara, v93 telefon testinden sonra)
+**Durum (29 Ara):** dört iş kodlandı, bütün testler geçti; YAYINDA DEĞİL, Özcan'ın "yayınla" demesi bekleniyor. Yalnız uygulama değişti: kural, sunucu işlevi, dizin ve APK gerekmez.
+**Hatanın nedeni:** tarayıcı telefondaki kaydı (localStorage) diske geç yazıyor; fotoğraflı av kaydından sonra 40 saniye geçse bile yazmamış olabiliyor. Bağlantı da asılı kaldığı için silme sunucuya gidemedi; uygulama kapatılınca hem silme hem "sunucudan sil" notu kayboldu. Aynı hata avlarda da vardı ve silinen av hesaba yeniden yükleniyordu. Artık bu kayıtlar anında kalıcı yazılıyor, yanıt gelmeyen bağlantı 15 saniyede yenileniyor.
+Kodlarken alınan kararlar (Özcan görsün):
+- Sıradaki aynı av yeniden paylaşılmak istenirse "Bu av sırada bekliyor; internete bağlanınca paylaşılacak." denir.
+- "Hikayende de paylaş" açıksa hikaye de sırayla gider. Tek başına hikaye ve mera paylaşımı sıraya girmez, eskisi gibi internet ister.
+- Av bilgisi olmayan fotoğraf gönderisi de sıraya girer.
+- 5 mera doluyken kutuya dokununca sınır uyarısı çıkar, kutu boş kalır; av kaydedilebilir.
+- Sıradaki paylaşım gidince "Bekleyen paylaşımın gönderildi." yazısı çıkar; sunucu reddederse sıradan düşer.
 **Önce hata (hemen kodlanabilir; yayın için ayrıca "yayınla" beklenir):**
-- [ ] HATA: silinen mera geri geliyor. Adımlar: telefonda uçak modundayken uygulama kapatılıp açıldı; internetsiz bir mera ve bir av kaydedildi; uçak modu kapandı, ikisi de sunucuya gitti; AYNI oturumda, internet açıkken mera iki dokunuşla silindi. Telefonda kayboldu ama dakikalarca sunucuda `del` olmadı; uygulama kapatılıp açılınca mera geri geldi. Yeni oturumda aynı mera yeniden silinince hemen `{del, up}` yazıldı. Web'de (hep internetli) silme de çalışıyor.
+- [x] (v94) HATA: silinen mera geri geliyor. Adımlar: telefonda uçak modundayken uygulama kapatılıp açıldı; internetsiz bir mera ve bir av kaydedildi; uçak modu kapandı, ikisi de sunucuya gitti; AYNI oturumda, internet açıkken mera iki dokunuşla silindi. Telefonda kayboldu ama dakikalarca sunucuda `del` olmadı; uygulama kapatılıp açılınca mera geri geldi. Yeni oturumda aynı mera yeniden silinince hemen `{del, up}` yazıldı. Web'de (hep internetli) silme de çalışıyor.
   - Özcan ilk silmenin tam olmamış olabileceğini de söyledi; önce senaryo testle yeniden üretilsin. Neden kesin değil. Bakılacak yerler: internetsiz açılan oturumda `hsSync` takılı kalıyor mu (`HS.busy`), `bit_hsu` içindeki silme kaydı siliniyor ya da eziliyor mu (`acStash`/`acLoad` birleştirmesi dahil).
   - Test: internetsiz aç → bağlan → sil → sunucuya gitti mi → yeniden aç, geri gelmiyor. Aynısı ekipman ve avlar için de.
-- [ ] İnternetsiz paylaşım: Profil'deki "+10 kanca bekliyor · internete bağlanınca eklenecek" satırı internetsizken hiç çıkmıyor, çünkü `csKanca` ancak gönderi sunucuya yazılınca çağrılıyor; internetsizken paylaşım gitmiyor. KARAR (Özcan, 29 Ara): paylaşım sıraya alınsın, internet gelince kendiliğinden gitsin.
+- [x] (v94) İnternetsiz paylaşım: Profil'deki "+10 kanca bekliyor · internete bağlanınca eklenecek" satırı internetsizken hiç çıkmıyor, çünkü `csKanca` ancak gönderi sunucuya yazılınca çağrılıyor; internetsizken paylaşım gitmiyor. KARAR (Özcan, 29 Ara): paylaşım sıraya alınsın, internet gelince kendiliğinden gitsin.
   - Sıra telefonda kalıcı durur: uygulama kapanıp açılsa da kaybolmaz, bağlanınca bir kez gider (iki kez paylaşılmaz).
   - Sırada beklerken Profil'de "+10 kanca bekliyor · internete bağlanınca eklenecek" görünür; kancayı yine sunucu verir. Günlük sınır ve "aynı av bir kez" kuralı değişmez.
   - Paylaşınca "Paylaşıldı" yerine internet gelince paylaşılacağı söylenir. Av gönderilmeden silinirse sıradan da çıkar; hesap değişirse başka hesaptan gitmez.
   - Yeni bir ekran ya da düğme eklenmez; gerekirse önce taslak gösterilir.
 
 **Onaylandı, kodlanabilir (Özcan, 29 Ara):**
-- [ ] Av kaydederken "Meralarıma da kaydet". Onaylı ekranlar: `notlar/av-mera-kaydet-taslak.png`; görünüş birebir uygulanacak.
+- [x] (v94) Av kaydederken "Meralarıma da kaydet". Onaylı ekranlar: `notlar/av-mera-kaydet-taslak.png`; görünüş birebir uygulanacak.
   - "Konumu gizli tut, sadece bende kalsın" işaretlenince altında, bir adım içeride "Meralarıma da kaydet" kutusu çıkar; boş gelir. Gizli tut kaldırılırsa kutu ve ad alanı kaybolur, mera kaydedilmez. "Konumsuz kaydet" seçiliyken çıkmaz.
   - Kutu işaretlenince "Meranın adı (zorunlu)" alanı açılır; hazır öneri yok, alan boş.
   - Ad boşken (yalnız boşluk da boş sayılır) Kaydet'e basılırsa ne av ne mera kaydedilir; alan kırmızı olur, altında "Meranın adını yazmadan kaydedemezsin." yazar.
   - 100 metre içinde kayıtlı mera varsa kart çıkar: başlık "Yakında bir meran var", metin "Zaten bu koordinatta bir meran var: <ad> (<uzaklık> m). Yine de kaydetmek ister misin?", düğmeler Vazgeç / Kaydet. Vazgeç forma döner, yazılanlar silinmez. Birden çoksa en yakını yazılır. Aynı kart haritadan mera kaydederken de çıkar.
   - Ücretsizde 5 mera sınırı burada da geçerli. Sınır doluysa uygulamadaki var olan sınır uyarısı gösterilir; avın kendisi kaybolmaz.
   - İnternetsizken de çalışır; mera da av da bağlanınca hesaba bir kez gider. İngilizce karşılıkları eklenir.
-- [ ] Onaylı üç yeni balık resmi: `cizim/onayli/siraz.jpg`, `sinarit.jpg`, `sudak.jpg`. v93'teki 21 resimle aynı yolla uygulamaya eklenecek (uygulamadaki adlarla eşleştir; aynı adla yenilenen dosyada `?2` kuralı). Kalan 8 tür sonra gelecek.
+- [x] (v94) Onaylı üç yeni balık resmi: `cizim/onayli/siraz.jpg`, `sinarit.jpg`, `sudak.jpg`. v93'teki 21 resimle aynı yolla uygulamaya eklenecek (uygulamadaki adlarla eşleştir; aynı adla yenilenen dosyada `?2` kuralı). Kalan 8 tür sonra gelecek.
 
 **Bekliyor (başlanmasın):**
 - [ ] Gizlilik politikası, hesap silme sayfası ve kullanım şartları: metin ve ekranlar taslakta. Hesap silinince sunucudaki bütün kayıtların silinmesi de bu işin parçası; ayrıntısı onaydan sonra yazılacak.

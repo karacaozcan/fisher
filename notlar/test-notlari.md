@@ -255,3 +255,11 @@
 - GEÇTİ: mera sunucuya gidiyor; eski ekipman ve set hesaba taşındı; internetsiz mera ve av kaydediliyor, uygulama kapanıp açılınca duruyor, eski avlar yerinde; bağlanınca ikisi de kendiliğinden gidiyor; paylaşınca +10 kanca geliyor ve sunucuda 10 yazıyor; gönderi arkadaşın Keşfet'inde görünüyor; Mırmır, İskatarya ve Lipsöz kartlarına bakıldı, resimler kabul edildi; kanca ayarı (`cfg/kanca`) sunucuda oluşmuş.
 - KALDI: silinen meranın geri gelmesi ve internetsiz paylaşım (bekleyen-isler.md, Sürüm 94).
 - DENENMEDİ: yeni hesaba 20 kanca; uygulama kapalıyken arkadaşlık isteği bildirimi (yeni hesapla birlikte denenecek); aynı hesapla ikinci telefon; "Arkadaşlıktan çıkar" simgesi; haritada bölge kutusunun başlığı.
+
+## v94 telefon testi (yayından sonra yapılacak)
+- [ ] Mera sil, birkaç saniye içinde uygulamayı kapat, yeniden aç: mera geri gelmiyor. Aynısı av ve ekipmanla.
+- [ ] İnternet kapalıyken av paylaş: "İnternete bağlanınca kendiliğinden paylaşılacak.", Profil'de "+10 kanca bekliyor"; uygulamayı kapatıp aç, interneti aç: gönderi bir kez çıkıyor, kanca geliyor.
+- [ ] Sıradaki av silinince paylaşılmıyor.
+- [ ] Av eklerken "Konumu gizli tut" → "Meralarıma da kaydet": adsız kaydetmiyor, adla av ve mera birlikte kaydediliyor.
+- [ ] Yakında mera varken kart çıkıyor (av eklerken ve haritadan).
+- [ ] Siraz, Sinarit, Sudak kartlarının resmi yeni.
