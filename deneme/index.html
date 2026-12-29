@@ -2498,7 +2498,8 @@ function saveCatches(isNew){
   return ok;
 }
 /* v53 · Sunucu Adım 2: av günlüğü hesaba eşitlenir (users/{uid}/catches). Fotoğraflar Adım 3'te; burada gönderilmez, telefondaki fotoğraf korunur. */
-var CS={busy:false,again:false,t:null};
+/* wait: bağlantı yokken yeniden deneme aralığı */
+var CS={busy:false,again:false,t:null,wait:30000};
 function csSort(v){if(Array.isArray(v))return v.map(csSort);if(v&&typeof v==='object'){const o={};Object.keys(v).sort().forEach(k=>{o[k]=csSort(v[k])});return o}return v}
 function csClean(c){const o=JSON.parse(JSON.stringify(c||{}));delete o.photo;delete o.updatedAt;delete o.hasPhotoR;o.hasPhoto=!!(c&&(c.photo||c.hasPhotoR));return csSort(o)}
 function csDel(id){if(!id)return;const d=store.get('bit_cs_del',[])||[];if(!d.includes(id)){d.push(id);store.set('bit_cs_del',d)}}
@@ -2509,7 +2510,10 @@ function csKick(){if(!store.get('bit_fb',0)||!fbU())return;clearTimeout(CS.t);CS
 async function csSync(){
   if(CS.busy){CS.again=true;return}CS.busy=true;
   try{if(CS.ready)await CS.ready.catch(()=>{});const F=await fbLoad(),u=F.auth.currentUser;if(!u)return;const {Fs}=F.m,uid=u.uid,DEL=new Set(store.get('bit_cs_del',[])||[]);
-    const snap=await Fs.getDocs(Fs.collection(F.db,'users',uid,'catches'));const R={};snap.forEach(d=>{R[d.id]=csFromRemote(d.data())});
+    const snap=await Fs.getDocs(Fs.collection(F.db,'users',uid,'catches'));
+    /* yanıt sunucudan değil telefondaki önbellekten geldiyse (bağlantı yok) boş liste "silinmiş" sayılmaz: hiçbir ava dokunulmaz, sonra yeniden denenir */
+    if(snap.metadata&&snap.metadata.fromCache){clearTimeout(CS.t);CS.t=setTimeout(csKick,CS.wait);return}
+    const R={};snap.forEach(d=>{R[d.id]=csFromRemote(d.data())});
     const map=csMap(uid),L=new Map(S.catches.map(c=>[c.id,c]));let ch=false;
     for(const id in R){const r=R[id],rh=csH(r),l=L.get(id);
       if(!l){if(DEL.has(id))continue;const c=Object.assign({},r);c.hasPhotoR=!!c.hasPhoto;delete c.hasPhoto;c.photo='';S.catches.push(fixFish(c));map[id]=rh;ch=true}
@@ -2560,7 +2564,7 @@ function hsMark(save){const a=hsLocal();save();const b=hsLocal(),P=store.get('bi
   new Set(Object.keys(a).concat(Object.keys(b))).forEach(p=>{if(J(csSort(a[p]))===J(csSort(b[p])))return;const u=Math.max(Date.now(),(V[p]||0)+1,((P[p]||{}).u||0)+1);
     P[p]=!b[p]?{u,d:1}:!a[p]||(P[p]&&P[p].n)?{u,n:1}:{u}});store.set('bit_hsu',P)}
 function hsSaved(){if(GD.on){GD.pending=true;gdSave()}hsKick()}
-function hsKick(){if(!store.get('bit_fb',0)||!fbU())return;clearTimeout(HS.t);HS.t=setTimeout(()=>{hsSync().catch(e=>console.warn('mera/ekipman',e&&e.code))},500)}
+function hsKick(){if(!store.get('bit_fb',0)||!fbU())return;clearTimeout(HS.t);HS.t=setTimeout(()=>{hsSync().catch(e=>{console.warn('mera/ekipman',e&&e.code);if(e&&e.code==='unavailable'){clearTimeout(HS.t);HS.t=setTimeout(hsKick,CS.wait)}})},500)}
 async function hsSync(){
   if(HS.busy){HS.again=true;return}HS.busy=true;
   try{const F=await fbLoad(),u=F.auth.currentUser;if(!u)return;const {Fs}=F.m,uid=u.uid,mine=()=>acOwner()===uid;if(!mine())return;
@@ -5188,7 +5192,7 @@ Object.entries({"1 Mart–31 Mayıs levrek avı yasak; diğer türler genel kura
 Object.entries({"kanca bekliyor":"hooks pending","internete bağlanınca eklenecek":"added once you're online","Hesabın bağlı. Rozetler şimdilik örnektir.":"Your account is connected. Badges are examples for now.","Yedekteki kayıtların hepsi zaten var.":"Everything in the backup is already saved.","Yedeğin bulundu. Geri yüklensin mi?":"Backup found. Restore it?","mera ve ekipman":"spots and gear"}).forEach(([a,b])=>{EN_D.PH[a]=b});
 try{LG.re=null}catch(e){}
 
-if(location.hostname==='127.0.0.1'&&window.__bh)Object.assign(window.__bh,{hsSync,hsLocal,HS,meraList,meraSave,meraEdit,gearSave,bkData,gdJson,bkRestoreFile,GD,wl,wlP,wlCheck,wlListen,wlDraw,kcf,mpPop,fbDelAsk,fbSignOut,fbOnUser0,fbSync:k=>fbSync(k),U,BNOTES,noteAt,applyTheme,banAt,banIn,mpBanBar:()=>mpBanBar(),mpDraw:()=>mpDraw(),MP,mpPx,mlSt,pickPoint,applyLang,cmFind,AV,avA,avU,avSet,avPaint,cmComplain,frRefresh:()=>frRefresh(),WXN,ntRdIn,ntUn,chShut,openMsgs:()=>openMsgs(),stEdit,poStart,poEdit,poForm,poFake,pvOpen,cmtOpen,stView,stGroups,upOpen,rqAcc,rqDel,rqOpen,chReq,chTxt,frAuto,pubData,csRender,KP,ntList,catchBan,BANS,poOpen,poCrop,shPrev,csKanca,kncOk,shareFlow:(c,n)=>shareFlow(c,n),stShare:()=>stShare(),XPO,stFlat,adNote,ovCl,frUnread,renderComm,showTab,cmGoPost,stPublish,frChat:(u,k)=>frChat(u,k),frConvs:a=>frConvs(a),chGate:u=>chGate(u),openNotif:()=>openNotif(),frUserMenu:x=>frUserMenu(x),cmCSend:k=>cmCSend(k),cmCList:p=>cmCList(p),mrNow,bhErrMsg,bhClear,ntTags,frSearch:q=>frSearch(q),frOpen:k=>frOpen(k),folOpen:t=>folOpen(t),stSettings,bhStep:()=>bhStep(),pfRing,openSet:()=>openSet(),frStop:()=>frStop(),cmToast,FIMG_F,INFO});
+if(location.hostname==='127.0.0.1'&&window.__bh)Object.assign(window.__bh,{CS,csSync,hsSync,hsLocal,HS,meraList,meraSave,meraEdit,gearSave,bkData,gdJson,bkRestoreFile,GD,wl,wlP,wlCheck,wlListen,wlDraw,kcf,mpPop,fbDelAsk,fbSignOut,fbOnUser0,fbSync:k=>fbSync(k),U,BNOTES,noteAt,applyTheme,banAt,banIn,mpBanBar:()=>mpBanBar(),mpDraw:()=>mpDraw(),MP,mpPx,mlSt,pickPoint,applyLang,cmFind,AV,avA,avU,avSet,avPaint,cmComplain,frRefresh:()=>frRefresh(),WXN,ntRdIn,ntUn,chShut,openMsgs:()=>openMsgs(),stEdit,poStart,poEdit,poForm,poFake,pvOpen,cmtOpen,stView,stGroups,upOpen,rqAcc,rqDel,rqOpen,chReq,chTxt,frAuto,pubData,csRender,KP,ntList,catchBan,BANS,poOpen,poCrop,shPrev,csKanca,kncOk,shareFlow:(c,n)=>shareFlow(c,n),stShare:()=>stShare(),XPO,stFlat,adNote,ovCl,frUnread,renderComm,showTab,cmGoPost,stPublish,frChat:(u,k)=>frChat(u,k),frConvs:a=>frConvs(a),chGate:u=>chGate(u),openNotif:()=>openNotif(),frUserMenu:x=>frUserMenu(x),cmCSend:k=>cmCSend(k),cmCList:p=>cmCList(p),mrNow,bhErrMsg,bhClear,ntTags,frSearch:q=>frSearch(q),frOpen:k=>frOpen(k),folOpen:t=>folOpen(t),stSettings,bhStep:()=>bhStep(),pfRing,openSet:()=>openSet(),frStop:()=>frStop(),cmToast,FIMG_F,INFO});
 
 }
 </script>

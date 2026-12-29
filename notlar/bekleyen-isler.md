@@ -40,7 +40,7 @@ Kodlarken alınan kararlar (Özcan görsün):
 - Hesabım'daki örnek "Bu hafta +46" yazısı kalktı, not "Rozetler şimdilik örnektir" oldu.
 - Başkalarının gördüğü unvanı artık sunucu yazar (`pub.k`), uygulamadan uydurulamaz.
 - Hediyenin tekrar alınmaması için silinen hesabın e-postasının yalnız özeti tutulur (gizlilik metnine yazılacak).
-**HATA, Özcan'ın kararını bekliyor (av eşitlemesi, eski sürümlerde de var):** uygulama açıkken bağlantı kesilip yeni av kaydedilirse, `csSync` boş önbellek yanıtını "sunucuda silinmiş" sanıyor; eski avlar telefondan kayboluyor, bağlanınca geri geliyor, ama o arada gönderilmemiş değişiklik kaybolabilir. Düzeltme tek satır (sunucudan gelmeyen yanıtta dur). "Avlara dokunulmaz" dendiği için yapılmadı.
+- [x] HATA (eski sürümlerde de vardı): bağlantı yokken av kaydedilince eski avlar telefondan kayboluyordu. Yanıt sunucudan gelmediyse av eşitlemesi artık duruyor, avlara dokunulmuyor, 30 saniyede bir ve bağlanınca yeniden deniyor (Özcan 29 Ara'da istedi).
 
 Amaç: telefon değişince ya da uygulama silinince hiçbir şey kaybolmasın; aynı hesap her telefonda aynı veriyi görsün. Avlar ve fotoğrafları zaten hesapta (`users/{uid}/catches`), oraya dokunulmaz.
 
