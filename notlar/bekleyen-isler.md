@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu işlevi ya da APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). Sırada: sürüm 93 (kodlama). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu işlevi ya da APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). Sürüm 93 kodlandı, yayın onayı bekliyor. Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
@@ -29,6 +29,18 @@ Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu
 - Sırada: v92 telefon testi (test-notlari.md › "v92 telefon testi").
 
 ## Sürüm 93: meralar, ekipmanlar ve kanca hesaba kaydedilir (29 Ara kararı)
+**Durum (29 Ara):** kodlandı, testlerden geçti, YAYINDA DEĞİL. Özcan'ın "yayınla" sözü beklenir.
+**Yayın sırası:** 1) `kurallar/firestore.txt` (users/meras, users/gear, wallet, cfg), 2) `functions/` (yeni `onGainP`, `onGainF`; değişen `onUserNew`, `onUserDel`, `onPub`, `onPubUpd`, `stClean`), 3) uygulama. Yeni dizin ve APK gerekmez. `stClean` ilk çalıştığında (saat başı :17) `cfg/kanca` kaydını oluşturur.
+**Kanca ayarı:** Firestore `cfg/kanca`: `all` 10, `fr` 5, `day` 3, `neu` 20, `pro` 40, `proOn` kapalı. Konsoldan değişir, uygulama güncellemesi gerekmez.
+Kodlarken alınan kararlar (Özcan görsün):
+- Var olan hesaplar 0'dan başlar; 20 kanca yalnız bundan sonra açılan hesaba verilir.
+- Kanca günü sunucunun saatine (UTC) göre döner: Türkiye'de gece 03:00.
+- Silinen mera ya da ekipman öteki telefonda değiştirilmiş olsa da geri gelmez; yalnız yedekten bilerek geri yüklenirse döner. Yem işaretinde son yapılan geçerlidir.
+- Hesabım'daki örnek "Bu hafta +46" yazısı kalktı, not "Rozetler şimdilik örnektir" oldu.
+- Başkalarının gördüğü unvanı artık sunucu yazar (`pub.k`), uygulamadan uydurulamaz.
+- Hediyenin tekrar alınmaması için silinen hesabın e-postasının yalnız özeti tutulur (gizlilik metnine yazılacak).
+**HATA, Özcan'ın kararını bekliyor (av eşitlemesi, eski sürümlerde de var):** uygulama açıkken bağlantı kesilip yeni av kaydedilirse, `csSync` boş önbellek yanıtını "sunucuda silinmiş" sanıyor; eski avlar telefondan kayboluyor, bağlanınca geri geliyor, ama o arada gönderilmemiş değişiklik kaybolabilir. Düzeltme tek satır (sunucudan gelmeyen yanıtta dur). "Avlara dokunulmaz" dendiği için yapılmadı.
+
 Amaç: telefon değişince ya da uygulama silinince hiçbir şey kaybolmasın; aynı hesap her telefonda aynı veriyi görsün. Avlar ve fotoğrafları zaten hesapta (`users/{uid}/catches`), oraya dokunulmaz.
 
 **KARAR (Özcan):** kanca telefonda değil sunucuda tutulur. Meralar ve ekipmanlar hesaba kaydedilir. İnternetsiz yapılan değişiklik telefonda saklanır, bağlanınca kendiliğinden gönderilir. İnternetsizken kazanılacak kanca "bekliyor" diye görünür.
@@ -49,12 +61,12 @@ Tüm kanca değerleri (paylaşım, hediye, günlük sınır) sunucuda tek yerde 
 Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil ve Hesabım'da uygulamanın kendi çizdiği kanca simgesi (STHOOK) kullanılacak.
 
 ### Sürüm 93: küçük düzeltmeler (29 Ara)
-- Kişi menüsü, "Arkadaşlıktan çıkar" (#umUnf): 👋 yerine kırmızı (#E5533D) çizgili "kişi eksi" simgesi, 18px, stroke-width 2.9, yazı koyu kalır. "Çıkarmak için tekrar dokun" halinde de aynı simge. Menünün geri kalanı aynı.
+- [x] (v93) Kişi menüsü, "Arkadaşlıktan çıkar" (#umUnf): 👋 yerine kırmızı (#E5533D) çizgili "kişi eksi" simgesi, 18px, stroke-width 2.9, yazı koyu kalır. "Çıkarmak için tekrar dokun" halinde de aynı simge. Menünün geri kalanı aynı.
   SVG (viewBox 24): <circle cx="9" cy="8" r="4"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6M16 10h6"/>
 - Balık kartı çizimi atlanan türler (çizim sırasında eklenecek, Lokum'dan önce): İnci kefali, Kadife, Karabalık, Kasna. Sonra: Lipsöz, Lokum, Lüfer, Mavi yüzgeçli orkinos, Maya, Melanurya, Mercan, Mezgit, Mırmır, Orfoz, Palamut, Perch, Pisi, Pullu sazan, Sargoz, Sarpa, Sinarit, Siraz, Sudak, Şabut, Tatlı su turnası, Tekir, Uskumru, Yayın, Yazılı orkinos, Zargana, Züber - Şeytan.
 - İskatarya yeniden çizilecek: gövde kambur, kuyruk tarafı bükük duruyor; Karagöz'ün pozuna göre (tam yandan, gövde düz).
 - KURAL (tüm balık kartları): duruş örneği karagoz.jpg — tam yandan, gövde düz, sola bakar, yüzgeçler açık, aynı lacivert fon. Her çizimde ikinci referans olarak verilir.
-- Harita bölge kutusunun başlığı (ör. "⛔ Illes Medes – kısmi deniz rezervi") açık temada soluk somon renkte, beyaz üstünde zor okunuyor: koyu kırmızıya (#C8452F gibi, kontrast ≥4,5) çekilsin.
+- [x] (v93) Harita bölge kutusunun başlığı (ör. "⛔ Illes Medes – kısmi deniz rezervi") açık temada soluk somon renkte, beyaz üstünde zor okunuyor: koyu kırmızıya (#C8452F gibi, kontrast ≥4,5) çekilsin.
 
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.

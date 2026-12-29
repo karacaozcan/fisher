@@ -35,7 +35,44 @@ service cloud.firestore {
           && request.resource.data.keys().size() <= 40
           && !('photo' in request.resource.data);
       }
+      // v93: meralar ve ekipmanlar. Son değişen kalır (up: değişiklik anı); silinen kayıt yalnız {del, up} olarak durur, öteki telefondan geri gelmez
+      function hsUp(d) {
+        return request.auth != null && request.auth.uid == uid && d.up is int && d.up >= 0
+          && (resource == null || d.up >= resource.data.up);
+      }
+      function hsDel(d) { return d.keys().hasOnly(['del', 'up']) && d.del == true; }
+      match /meras/{mid} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if hsUp(request.resource.data) && mid.size() <= 40
+          && (hsDel(request.resource.data) || meraOk(request.resource.data));
+        function meraOk(d) {
+          return d.keys().hasOnly(['lat', 'lon', 'nm', 'nt', 'at', 'up'])
+            && d.lat is number && d.lat >= -90 && d.lat <= 90 && d.lon is number && d.lon >= -180 && d.lon <= 180
+            && d.nm is string && d.nm.size() <= 100 && optStr(d, 'nt', 400) && optNum(d, 'at');
+        }
+      }
+      match /gear/{gid} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if hsUp(request.resource.data) && gid.size() <= 50
+          && (hsDel(request.resource.data) || gearOk(request.resource.data));
+        // k: rod, reel, line, set (parça ya da set) · bait, own (yem; adı v alanında)
+        function gearOk(d) {
+          return d.k in ['rod', 'reel', 'line', 'bait', 'own', 'set']
+            && d.keys().hasOnly(['k', 'v', 'br', 'md', 'tip', 'len', 'cw', 'sz', 'typ', 'dia', 'pe', 'use', 'act', 'pc', 'ratio', 'str', 'nm', 'rod', 'reel', 'line', 'lid', 'up'])
+            && optStr(d, 'v', 100) && optStr(d, 'br', 100) && optStr(d, 'md', 100) && optStr(d, 'tip', 100) && optStr(d, 'len', 100)
+            && optStr(d, 'cw', 100) && optStr(d, 'sz', 100) && optStr(d, 'typ', 100) && optStr(d, 'dia', 100) && optStr(d, 'pe', 100)
+            && optStr(d, 'use', 100) && optStr(d, 'act', 100) && optStr(d, 'pc', 100) && optStr(d, 'ratio', 100) && optStr(d, 'str', 100)
+            && optStr(d, 'nm', 100) && optStr(d, 'rod', 100) && optStr(d, 'reel', 100) && optStr(d, 'line', 100) && optStr(d, 'lid', 100);
+        }
+      }
     }
+    // v93: kanca. Yalnız sunucu yazar, yalnız sahibi okur. aw/{avın kimliği}: o avın ödülü verildi mi. gift koleksiyonu tamamen kapalıdır (kural yok).
+    match /wallet/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      match /aw/{cid} { allow get: if request.auth != null && request.auth.uid == uid; }
+    }
+    // cfg/kanca: kanca değerleri (tek ayar yeri). Konsoldan değiştirilir, uygulama yalnız okur
+    match /cfg/{k} { allow get: if request.auth != null; }
     match /usernames/{name} {
       allow get: if true; // kayıt olurken "bu ad boş mu" sorusu için
       allow list: if request.auth != null && request.query.limit <= 20;

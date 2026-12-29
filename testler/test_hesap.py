@@ -19,7 +19,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page();pg.route('**/*',route)
     pg.add_init_script("""if(!sessionStorage.getItem('seeded')){sessionStorage.setItem('seeded',1);localStorage.clear();
      localStorage.setItem('bit_onb','1');localStorage.setItem('bit_accq','1');localStorage.setItem('bit_set',JSON.stringify({age:'adult',lang:'tr'}));
-     localStorage.setItem('bit_catches',JSON.stringify([{id:'100',fish:'Levrek',date:'1 Ara'}]));localStorage.setItem('bit_gear',JSON.stringify({rod:[{id:'r1',brand:'Daiwa'}]}));localStorage.setItem('bit_kanca',JSON.stringify({k:500}))}""")
+     localStorage.setItem('bit_catches',JSON.stringify([{id:'100',fish:'Levrek',date:'1 Ara'}]));localStorage.setItem('bit_gear',JSON.stringify({rod:[{id:'r1',brand:'Daiwa'}]}));localStorage.setItem('bit_kanca',JSON.stringify({k:500}));localStorage.setItem('bit_wl',JSON.stringify({b:500,t:500}))}""")
     pg.goto(URL);pg.wait_for_timeout(2500)
     E=pg.evaluate
     chk(E("__bh.store.get('bit_owner',null)")=='', 'ilk açılış: sahip boş (misafir)')
@@ -32,7 +32,7 @@ with sync_playwright() as p:
         pg.wait_for_load_state('load');pg.wait_for_timeout(2500)
     nav("__bh.acOn(null)")
     chk(E("__bh.store.get('bit_owner')")=='' ,'çıkış: sahip boş')
-    chk(E("__bh.S.catches.length")==0 and E("__bh.store.get('bit_gear',null)")==None and E("__bh.ACC.k")==340,'çıkış: avlar, ekipman, kanca görünmüyor')
+    chk(E("__bh.S.catches.length")==0 and E("__bh.store.get('bit_gear',null)")==None and E("__bh.ACC.k")==0,'çıkış: avlar, ekipman, kanca görünmüyor')
     chk(E("!!document.getElementById('accg')"),'çıkış: giriş ekranı açıldı')
     chk(E("JSON.parse(localStorage.getItem('bit_catches@A')).length")==1,'A hesabının avları telefonda saklı')
     chk(E("__bh.IDB.get('kv','catches').then(x=>x.length)")==0,'IndexedDB yedeği de boş (eski avlar geri gelmiyor)')

@@ -21,6 +21,7 @@ Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca b
 7. Harita mağaza sürümünde telefonun kendi Google harita altyapısına (Android, sonra iPhone) taşınacak; yasak bölgeler, katmanlar ve seçilen nokta kutusu orada da aynı çıkmalı. Bugün'deki küçük harita resmi telefonda saklanacak + konum yuvarlanacak.
 8. Çevrimdışı çalışma: internetsiz sıfırdan açılabilsin, uygulama gibi kurulsun (sw.js var).
 9. Gizlilik politikası ve KVKK metni (konum, fotoğraf, Drive). Fotoğraf konumu: paylaşılan fotoğraftan gizli GPS siliniyor; ileride tutulacak veride konum yönetim için lazım; çekim yeri/saatinin sadece yönetimin göreceği şekilde saklanması ve metinde ne yazılacağı tekrar konuşulacak.
+    - v93: hediye kancanın tekrar alınmaması için hesap silinse de e-postanın özeti (adresin kendisi değil) sunucuda kalır (`gift`); gizlilik politikasına yazılacak.
     - v91: Google hesabındaki profil fotoğrafının küçük kopyası sunucuda tutulur ve bütün kullanıcılara görünür; 18 yaş altında yayınlanmaz. Gizlilik politikasına ve Veri güvenliği formuna yazılacak.
 10. Kendi alan adı alınacak; Firebase doğrulama/şifre e-postalarında gönderen adı program adı, metinler Türkçe; alan adı gelince gönderen adresi de ona geçecek (noreply@…).
 11. Sürüm numarasının uygulamada nasıl gösterileceği (ör. "Sürüm 1.0" ya da hiç) mağazaya çıkarken belirlenecek.
@@ -30,7 +31,7 @@ Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca b
 15. Uygulama simgesi: profesyonel simge çalışması; Instagram profilindeki altın şafak aylı logo simgelere de uygulanacak. Bildirim simgesi: üst çubukta tek beyaz kanca; bildirim aşağı çekilince solda deniz mavisi yuvarlak içinde kanca, sağda renkli logo (aysız hali Gemini'den alınacak).
 16. "i" kutusundaki "Puan formülü deneme sürümüdür." cümlesi kaldırılacak.
 17. Tanıtım: mağazaya çıktıktan sonra Instagram (@bluehookapp) üzerinden; "Yakında Google Play'de" yazılmasın.
-18. Telefon değişince hiçbir şey kaybolmasın: meralar, ekipmanlar (olta setleri dahil) ve kanca da hesaba kaydedilecek (şu an yalnız telefonda duruyor, Drive yedeğinde de yok). Google Drive yedeği telefon uygulamasında (APK) hiç denenmedi; WebView'de izin penceresi açılmayabilir, denenip gerekirse düzeltilecek. Hepsi birlikte kontrol edilecek.
+18. Telefon değişince hiçbir şey kaybolmasın: meralar, ekipmanlar (olta setleri dahil) ve kanca hesaba kaydedilir, yedeklere de girer (v93). Google Drive yedeği telefon uygulamasında (APK) hiç denenmedi; WebView'de izin penceresi açılmayabilir, denenip gerekirse düzeltilecek. Hepsi birlikte kontrol edilecek.
 19. KARAR (28 Ara): Canlıya çıkmadan önce Keşfet'teki bütün test gönderilerini Claude silecek (Özcan'ın elle silmesine gerek yok). Silmeden hemen önce liste gösterilip Özcan'dan son onay alınır. Test hikayeleri, yorumlar, mesajlar ve test hesaplarının da silinip silinmeyeceği o gün sorulur.
 
 ## Kanca puanları ve unvanlar: son derleme (28 Ara kararı)
