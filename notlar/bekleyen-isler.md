@@ -74,7 +74,11 @@ Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil v
 - [ ] HATA: silinen mera geri geliyor. Adımlar: telefonda uçak modundayken uygulama kapatılıp açıldı; internetsiz bir mera ve bir av kaydedildi; uçak modu kapandı, ikisi de sunucuya gitti; AYNI oturumda, internet açıkken mera iki dokunuşla silindi. Telefonda kayboldu ama dakikalarca sunucuda `del` olmadı; uygulama kapatılıp açılınca mera geri geldi. Yeni oturumda aynı mera yeniden silinince hemen `{del, up}` yazıldı. Web'de (hep internetli) silme de çalışıyor.
   - Özcan ilk silmenin tam olmamış olabileceğini de söyledi; önce senaryo testle yeniden üretilsin. Neden kesin değil. Bakılacak yerler: internetsiz açılan oturumda `hsSync` takılı kalıyor mu (`HS.busy`), `bit_hsu` içindeki silme kaydı siliniyor ya da eziliyor mu (`acStash`/`acLoad` birleştirmesi dahil).
   - Test: internetsiz aç → bağlan → sil → sunucuya gitti mi → yeniden aç, geri gelmiyor. Aynısı ekipman ve avlar için de.
-- [ ] İnternetsiz paylaşım: Profil'deki "+10 kanca bekliyor · internete bağlanınca eklenecek" satırı internetsizken hiç çıkmıyor, çünkü `csKanca` ancak gönderi sunucuya yazılınca çağrılıyor; internetsizken paylaşım gitmiyor. KARAR BEKLİYOR: paylaşım sıraya alınıp bağlanınca kendiliğinden mi gitsin, yoksa baştan "İnternet yok" mu denilsin. Karardan önce kodlanmaz.
+- [ ] İnternetsiz paylaşım: Profil'deki "+10 kanca bekliyor · internete bağlanınca eklenecek" satırı internetsizken hiç çıkmıyor, çünkü `csKanca` ancak gönderi sunucuya yazılınca çağrılıyor; internetsizken paylaşım gitmiyor. KARAR (Özcan, 29 Ara): paylaşım sıraya alınsın, internet gelince kendiliğinden gitsin.
+  - Sıra telefonda kalıcı durur: uygulama kapanıp açılsa da kaybolmaz, bağlanınca bir kez gider (iki kez paylaşılmaz).
+  - Sırada beklerken Profil'de "+10 kanca bekliyor · internete bağlanınca eklenecek" görünür; kancayı yine sunucu verir. Günlük sınır ve "aynı av bir kez" kuralı değişmez.
+  - Paylaşınca "Paylaşıldı" yerine internet gelince paylaşılacağı söylenir. Av gönderilmeden silinirse sıradan da çıkar; hesap değişirse başka hesaptan gitmez.
+  - Yeni bir ekran ya da düğme eklenmez; gerekirse önce taslak gösterilir.
 
 **Kararı verildi, taslağı onay bekliyor (onaydan önce kodlanmaz):**
 - [ ] Av kaydederken konum için "Sadece bende kalsın" seçilince altında "Meralarıma da kaydet" çıksın. Seçilince doğrudan meranın adı sorulsun; hazır öneri yok, alan boş gelir.
