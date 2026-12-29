@@ -30,6 +30,7 @@ Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu
 
 ## Sürüm 93: meralar, ekipmanlar ve kanca hesaba kaydedilir (29 Ara kararı)
 **Durum (29 Ara):** kodlandı, testlerden geçti, YAYINDA DEĞİL. Özcan'ın "yayınla" sözü beklenir.
+**Sıradaki (Claude sohbeti):** kurallar, `functions/`, test ve notlar main'de; konsolda 1. ve 2. adım yayınlanır. Uygulama (v93) `claude/zealous-bohr-z0dr2s` dalında bekliyor, main'deki `deneme/` hâlâ v92.
 **Yayın sırası:** 1) `kurallar/firestore.txt` (users/meras, users/gear, wallet, cfg), 2) `functions/` (yeni `onGainP`, `onGainF`; değişen `onUserNew`, `onUserDel`, `onPub`, `onPubUpd`, `stClean`), 3) uygulama. Yeni dizin ve APK gerekmez. `stClean` ilk çalıştığında (saat başı :17) `cfg/kanca` kaydını oluşturur.
 **Kanca ayarı:** Firestore `cfg/kanca`: `all` 10, `fr` 5, `day` 3, `neu` 20, `pro` 40, `proOn` kapalı. Konsoldan değişir, uygulama güncellemesi gerekmez.
 Kodlarken alınan kararlar (Özcan görsün):
