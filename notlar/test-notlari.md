@@ -232,8 +232,13 @@
 - [x] HATA: `bit_av` boş fotoğraf yanıtını da bir saat saklıyor: fotoğraf sonradan açılınca Keşfet'te harfler kalıyor, profil açılınca düzeliyor. Boş yanıt çok daha kısa saklansın. — v92 (2 dakika)
 - [x] Açık temada haritadaki yasak bölge şeridinin kaynak yazısı koyu zeminde zor okunuyor (`.bsrc` #4F6A86 oluyor; kural gri-mavi #9FB6CC). Bütün ülkelerde aynı, eski sürümlerde de var. (v92 kodlanırken görüldü.) — v92
 
-## v92 telefon testi (yapılacak)
-- [ ] v91'den kalanlar: yukarıdaki "v91 telefon testi" listesinde açık duranlar (yaş testi dahil).
-- [ ] Harita: İspanya ve Fransa bölgeleri kıyıya oturuyor mu; "Yasak bölge olabilir" dairesi ve şeridi (ör. Cap de Creus).
-- [ ] Balıklar: 13 yeni çizim.
-- [ ] Yorum yazma ve silmede sayı doğru.
+## v92 telefon testi (29 Ara, geçti)
+- [x] Yaş seçimi ilk seferde kalıyor; 18 altında fotoğraf kalkıyor, 18 üstünde geri geliyor.
+- [x] Dokunulmayan bildirim "Yeni" altında mavi noktalı kalıyor; zildeki sayı sayfa açılınca kalkıyor.
+- [x] Sohbette ada dokununca profil açılıyor, geri tuşu sohbete dönüyor.
+- [x] "Dosyadan geri yükle" yazısı düzgün.
+- [x] Yorum yazınca ve silince sayı doğru. KARAR: yorum gönderilince yorum sayfası açık kalır.
+- [x] İspanya ve Fransa: 38 bölge ve 28 "Yasak bölge olabilir" yeri doğru yerde, doğru metinle.
+- [x] 13 yeni çizim kartlarda; İskatarya yeniden çizilecek.
+- [ ] Üçüncü kişiyle yazışma: kabul edilen mesaj isteği listeden kalkıyor mu (üçüncü hesap gerekir, sonra).
+- [ ] E-posta araması sayfa yenilemeden doğru mu.

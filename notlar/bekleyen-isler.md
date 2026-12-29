@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu işlevi ya da APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. Sırada: v92 telefon testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu işlevi ya da APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). Sırada: sürüm 93 (kodlama). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
@@ -27,6 +27,34 @@ Güncel durum: deneme sürüm 92 yayında (29 Ara 2026); v92 için kural, sunucu
 ## Sürüm 92 (29 Ara): yayında
 - İskarmoz'dan Lambuka'ya 13 yeni balık çizimi de bu sürümde bağlandı (`cizim/onayli/` ile `deneme/img/` aynı). Sonraki onaylanan çizimler yeni sürümde eklenir.
 - Sırada: v92 telefon testi (test-notlari.md › "v92 telefon testi").
+
+## Sürüm 93: meralar, ekipmanlar ve kanca hesaba kaydedilir (29 Ara kararı)
+Amaç: telefon değişince ya da uygulama silinince hiçbir şey kaybolmasın; aynı hesap her telefonda aynı veriyi görsün. Avlar ve fotoğrafları zaten hesapta (`users/{uid}/catches`), oraya dokunulmaz.
+
+**KARAR (Özcan):** kanca telefonda değil sunucuda tutulur. Meralar ve ekipmanlar hesaba kaydedilir. İnternetsiz yapılan değişiklik telefonda saklanır, bağlanınca kendiliğinden gönderilir. İnternetsizken kazanılacak kanca "bekliyor" diye görünür.
+
+1. **Meralar** (`bit_meras`): `users/{uid}/meras/{id}`, her mera ayrı kayıt.
+2. **Ekipmanlar ve olta setleri** (`bit_gear`: rod, reel, line, bait, own, set): `users/{uid}/gear/{id}`, her parça ayrı kayıt.
+3. **Birleştirme:** av eşitlemesindeki yöntem örnek alınır. İki telefonda aynı kayıt değiştiyse son değişen kalır; silinen kayıt diğer telefondan geri gelmez. İlk girişte telefondaki mevcut kayıtlar hesaba yüklenir, hiçbiri silinmez. Misafirken eklenenler hesaba geçer. Hesap değişince karışmaz (`AC_K`, `bit_owner`).
+4. **Kanca:** `wallet/{uid}`: bakiye, toplam kazanılan (unvan buna göre), günlük sayaç. Yalnız sunucu yazar, yalnız sahibi okur. Paylaşımda ödülü sunucu verir: Herkes +10, Sadece arkadaşlar +5, günde ilk 3, aynı av bir kez; aynı olay iki kez işlense de tek ödül. Gün sınırı sunucu saatine göre.
+5. **Ekran:** paylaşınca kanca hemen görünür; sunucu onaylayana kadar "bekliyor". Taslak onaylandı (29 Ara): Profil'de unvan satırının altında, 13px saat simgesiyle tek satır: "**+10 kanca bekliyor** · internete bağlanınca eklenecek" (12,5px, soluk renk; sayı kısmı koyu ve kalın). Bağlanınca satır kalkar, sayı ve çubuk güncellenir.
+6. **Hesap silme:** meras, gear ve wallet kayıtları da silinir.
+7. **Google Drive yedeği ve dosyaya yedekle:** meralar ve ekipmanlar da eklenir; eski yedek dosyaları okunmaya devam eder.
+8. **Kurallar:** kendi kaydından başkasını okuyamaz/yazamaz; kayıt boyutu ve alan sayısı sınırlı. `kurallar/firestore.txt` ve `testler/kural_testi.js` güncellenir.
+9. **Testler:** iki telefon, internetsiz ekle/sil/değiştir, hesap değiştirme, misafirden hesaba geçiş, çift paylaşım, gün değişimi, hesap silme.
+10. **Yayın sırası:** 1) kurallar, 2) functions, 3) uygulama. Kurallar ve functions'ı Claude sohbeti yayınlar.
+**KARAR (Özcan, 29 Ara): herkes kancaya 0'dan başlar (yeni üye hediyesi 20 hariç).** Telefondaki örnek 340 ve üstüne eklenenler hesaba taşınmaz; koddaki `k:340` varsayılanı kalkar, unvan Çaylak'tan başlar.
+Tüm kanca değerleri (paylaşım, hediye, günlük sınır) sunucuda tek yerde ayar olarak durur; puan tablosu yapılınca değişebilir, uygulama güncellemesi gerekmesin.
+**KARAR (Özcan, 29 Ara): hediye kanca.** Yeni üyeye 20 kanca; Pro'yu satın alana bunun üstüne 40 kanca (toplam 60). Hesap başına bir kez, yalnız sunucu verir. Hesabı silip yeniden açanın hediyeyi tekrar alması engellenir. Pro hediyesi yalnız gerçek (Google Play'de doğrulanmış) satın almada verilir; ücretsiz denemede verilmez. Ödeme sistemi henüz olmadığından Pro kısmı hazırlanır ama ödeme sistemi gelene kadar kapalı durur.
+Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil ve Hesabım'da uygulamanın kendi çizdiği kanca simgesi (STHOOK) kullanılacak.
+
+### Sürüm 93: küçük düzeltmeler (29 Ara)
+- Kişi menüsü, "Arkadaşlıktan çıkar" (#umUnf): 👋 yerine kırmızı (#E5533D) çizgili "kişi eksi" simgesi, 18px, stroke-width 2.9, yazı koyu kalır. "Çıkarmak için tekrar dokun" halinde de aynı simge. Menünün geri kalanı aynı.
+  SVG (viewBox 24): <circle cx="9" cy="8" r="4"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6M16 10h6"/>
+- Balık kartı çizimi atlanan türler (çizim sırasında eklenecek, Lokum'dan önce): İnci kefali, Kadife, Karabalık, Kasna. Sonra: Lipsöz, Lokum, Lüfer, Mavi yüzgeçli orkinos, Maya, Melanurya, Mercan, Mezgit, Mırmır, Orfoz, Palamut, Perch, Pisi, Pullu sazan, Sargoz, Sarpa, Sinarit, Siraz, Sudak, Şabut, Tatlı su turnası, Tekir, Uskumru, Yayın, Yazılı orkinos, Zargana, Züber - Şeytan.
+- İskatarya yeniden çizilecek: gövde kambur, kuyruk tarafı bükük duruyor; Karagöz'ün pozuna göre (tam yandan, gövde düz).
+- KURAL (tüm balık kartları): duruş örneği karagoz.jpg — tam yandan, gövde düz, sola bakar, yüzgeçler açık, aynı lacivert fon. Her çizimde ikinci referans olarak verilir.
+- Harita bölge kutusunun başlığı (ör. "⛔ Illes Medes – kısmi deniz rezervi") açık temada soluk somon renkte, beyaz üstünde zor okunuyor: koyu kırmızıya (#C8452F gibi, kontrast ≥4,5) çekilsin.
 
 ## Sıradaki işler
 1. **Karşılıklı test (v89 ile)**: v89 maddeleri (surum-arsivi.md), mesaj istekleri ekranı, profil sekmeleri ve takipçi sayıları. İki farklı arkadaş arasında hikaye geçişi için üçüncü hesap gerekir.

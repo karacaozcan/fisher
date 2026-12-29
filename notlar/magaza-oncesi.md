@@ -47,6 +47,8 @@ Mağazaya çıkmadan önce EN SON yapılacak: aşağıdakilerin hepsi Özcan'la 
 
 **Harcama:** kullanıcı adını ikinci kez değiştirme 50 kanca; profil fotoğrafı bir kez ücretsiz, sonrası kancayla (bedel belirlenmedi); asistana soru (bedel belirlenmedi).
 
+**Hediye kanca (29 Ara kararı, puan tablosu yapılırken Özcan'a MUTLAKA hatırlat):** herkes 0'dan başlar; yeni üyeye 20 kanca, Pro'yu satın alana bunun üstüne 40 kanca (toplam 60), hesap başına bir kez. Bu değerler o gün değişebilir.
+
 **Derlemede karara bağlanacaklar:** aynı gün çok av paylaşılınca kancanın nasıl verileceği; rozet listesi ve ödülleri (Hesabım'daki rozetler şimdilik örnek); günlük ve haftalık üst sınırlar; bedeller; kancanın diğer kullanım yerleri; unvan adlarının diğer dillerdeki karşılıkları; hile önlemleri (sahte av maddesiyle birlikte).
 
 ## Uyarı ve kural gerektiren yerler (uygulamadan önce birlikte bakılacak)
