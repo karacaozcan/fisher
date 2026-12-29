@@ -66,10 +66,10 @@ def oldur(b):
 PAY="([i,to,st,note])=>{const c=i==null?null:__bh.S.catches.find(c=>c.id===i),f=c?c.photo:'"+F+"';__bh.poForm({src:f,out:f,bg:'',rt:'o',ov:[],c,to,loc:'yok',reg:'',note:note||'',tg:[],st})}"
 def sira(b):
     hesap('me');D['wallet/me']={'b':20,'t':20,'d':'','n':0};P=tel(b,ek={'bit_catches':[AV(f'10{i}') for i in range(7)],'bit_pro':{'on':1}});E=P.evaluate;W=P.wait_for_timeout
-    PS=lambda c='posts/':[k for k in list(D) if k.startswith(c) and k.count('/')==1];KU=lambda:E("__bh.IDB.get('kv','shq').then(L=>(L||[]).length)");TO=lambda:E("(document.querySelector('#cmToast')||{}).textContent||''")
-    def pay(*a):P.wait_for_function("__bh.KSF.on");E(PAY,list(a));P.click('#pfG');P.wait_for_function("!document.querySelector('#pocp')||(document.querySelector('#pfG')&&!document.querySelector('#pfG').disabled)",timeout=15000)
+    PS=lambda c='posts/':[k for k in list(D) if k.startswith(c) and k.count('/')==1];KU=lambda:E("__bh.IDB.get('kv','shq').then(L=>(L||[]).length)");TO=lambda:E("window.__to||''")
+    def pay(*a):P.wait_for_function("__bh.KSF.on");E("()=>{window.__to='';if(!window.__tm){window.__tm=1;new MutationObserver(()=>{const t=document.querySelector('#cmToast');if(t&&t.textContent)window.__to=t.textContent}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}}");E(PAY,list(a));P.click('#pfG');P.wait_for_function("!document.querySelector('#pocp')||(document.querySelector('#pfG')&&!document.querySelector('#pfG').disabled)",timeout=15000)
     P.wait_for_function("__bh.KSF.on&&__bh.ACC.b===20")
-    pay('100','all',False,'');chk(len(PS())==1 and KU()==0 and 'Paylaşıldı' in TO() and E("__bh.S.catches[0].kn")==1,f'internet varken eskisi gibi hemen gidiyor {TO()!r}');E("__bh.store.set('bit_wlp',[])")
+    pay('100','all',False,'');P.wait_for_function("window.__to",timeout=8000);chk(len(PS())==1 and KU()==0 and 'Paylaşıldı' in TO() and E("__bh.S.catches[0].kn")==1,f'internet varken eskisi gibi hemen gidiyor {TO()!r}');E("__bh.store.set('bit_wlp',[])")
     ag(P,False);pay('101','all',True,'not');t=TO();chk(t=='İnternete bağlanınca kendiliğinden paylaşılacak.',f'internetsiz: {t!r}');chk(len(PS())==1 and KU()==1,'sırada, henüz gitmedi')
     E("__bh.showTab('log')");W(300);r=lambda:E("(document.querySelector('.pfw')||{}).textContent||''").strip();chk(r()=='+10 kanca bekliyor · internete bağlanınca eklenecek',f'Profil satırı {r()!r}');P.screenshot(path=EK+'/sirada.png')
     E("__bh.shDup(__bh.S.catches.find(c=>c.id==='101'))");W(100);chk('sırada bekliyor' in TO(),'aynı av ikinci kez sıraya girmiyor');pay('102','fr',False,'');pay('103','all',False,'');E("__bh.showTab('log')");W(200);chk(KU()==3 and r().startswith('+25 '),f'arka arkaya paylaşımlar toplanıyor {r()!r}')
