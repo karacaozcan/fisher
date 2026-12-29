@@ -4,6 +4,9 @@ import os, sys, shutil, signal, tempfile
 _t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'test_v93.py'),encoding='utf8').read();exec(_t[:_t.index('def esitle(b):')]);EK=os.environ.get('EK','/tmp/v94');os.makedirs(EK,exist_ok=True)
 # __kes: bağlantı yok (hata döner) · __as: bağlantı ölü (hiç yanıt gelmez); ikisi de yeniden açılışta sürer
 MOD['firestore']=FS.replace("if(window.__kes)throw","if(window.__as)await new Promise(()=>{});if(window.__kes)throw",1)
+# sorgu sonucundaki kayıtların adresi (d.ref): hesap silme bununla siler
+FS=MOD['firestore'];assert 'getDocs=async q=>window.__kes' in FS
+MOD['firestore']=FS.replace("getDocs=async q=>window.__kes","getDocs=async q=>rf(q,await gd0(q)),rf=(q,r)=>{(r.docs||[]).forEach(d=>{try{d.ref={path:q.path+'/'+d.id}}catch(e){}});return r},gd0=async q=>window.__kes",1)
 MOD['storage']=MOD['storage'].replace("uploadString=async()=>{}","uploadString=async r=>{if(window.__as)await new Promise(()=>{});if(window.__kes)throw {code:'storage/retry-limit-exceeded'};window.__yuk=(window.__yuk||[]).concat(r.p)}")
 _sun=sunucu;RED=set();ILK={}
 def sunucu(op,p,v=None):
@@ -86,7 +89,10 @@ def sira(b):
     # ret: sıraya girmez, eskisi gibi hata
     RED.add('posts');pay('105','all',False,'');chk('Paylaşılamadı' in TO() and P.query_selector('#pocp') and KU()==0 and not E("__bh.S.catches.find(c=>c.id==='105').kn"),f'sunucu reddederse hata, sırada kalmıyor {TO()!r}');E("document.querySelector('#pocp').remove()")
     ag(P,False);pay('106','all',False,'');chk(KU()==1,'sırada');ag(P,True);chkB(P,lambda:KU()==0 and not E("__bh.S.catches.find(c=>c.id==='106').kn") and not any(p['id']=='106' for p in E("__bh.wlP()")),'sıradaki reddedilirse düşüyor, kancası beklemiyor');RED.clear()
-    ag(P,False);pay(None,'all',False,'fotoğraf');chk(KU()==1,'avsız fotoğraf gönderisi de sıraya giriyor');ag(P,True);chkB(P,lambda:any(D[k].get('note')=='fotoğraf' for k in PS()) and KU()==0,'o da gidiyor');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
+    ag(P,False);pay(None,'all',False,'fotoğraf');chk(KU()==1,'avsız fotoğraf gönderisi de sıraya giriyor');ag(P,True);chkB(P,lambda:any(D[k].get('note')=='fotoğraf' for k in PS()) and KU()==0,'o da gidiyor')
+    # hesap silinirken yoldaki gönderi: fotoğraf yüklenirken silme başlar, gönderiler silindikten sonra yükleme biter; geride gönderi kalmaz
+    ag(P,False);pay(None,'all',True,'silinen');W(200);E("()=>{const {St,Fs}=__bh.FB.m,B=n=>new Promise(r=>setTimeout(r,n));__bh.FB.m={...__bh.FB.m,St:{...St,uploadString:async()=>{while(!window.__birak)await B(50)}},Fs:{...Fs,getDocs:async q=>{if(/^users\\/me\\/catches/.test(q.path))await B(3500);return Fs.getDocs(q)}}}}");ag(P,True);P.wait_for_function("__bh.SQ.R.size>0");E("__bh.fbDelAsk()");P.click('#fbDelGo');W(1500);E('window.__birak=1');chkB(P,lambda:'users/me' not in D and KU()==0,'hesap silinince sıra boşalıyor',20);W(2000);k=[(x,D[x].get('note'),D[x].get('uid')) for x in PS()+PS('stories/')];chk(not k,f'silinen hesaptan sonradan gönderi ya da hikaye çıkmıyor {k}')
+    chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
 def mera(b):
     for dil,tema in(('tr','acik'),('en','gece')):
         hesap('me');en=dil=='en';P=tel(b,dil=dil,ek={'bit_set':{'age':'adult','lang':dil,'th':tema}});E=P.evaluate;W=P.wait_for_timeout;Q=P.query_selector;M=lambda:E("__bh.meraList()");KY=lambda:E("__bh.S.catches.length")

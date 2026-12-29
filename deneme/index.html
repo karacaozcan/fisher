@@ -4031,10 +4031,10 @@ function fbDelAsk(){const d=cmSheet('fbDelS','<div style="text-align:center"><di
     try{await fbLoad();const {Au,Fs}=FB.m,u=FB.auth.currentUser;if(!u)throw new Error('no-user');
       const last=Date.parse(u.metadata&&u.metadata.lastSignInTime||0)||0;
       if(FB.reauth||Date.now()-last>4*60e3){if((fbU()||{}).pv==='password'){const pw=window.prompt(T('Güvenlik için şifreni yaz:'));if(!pw){b.disabled=false;b.textContent=T('Hesabımı kalıcı olarak sil');return}await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,pw))}else if(bhNative()){const tok=await bhGoogleTok();await Au.reauthenticateWithCredential(u,Au.GoogleAuthProvider.credential(tok))}else{const pr=new Au.GoogleAuthProvider();pr.setCustomParameters({login_hint:u.email||''});await Au.reauthenticateWithPopup(u,pr)}}
-      FB.reauth=false;try{const St=FB.m.St,L=await St.listAll(St.ref(FB.st,'users/'+u.uid+'/catches'));for(const it of L.items)await St.deleteObject(it)}catch(e){if(!(e&&e.code==='storage/object-not-found'))throw e}store.set('bit_cp_'+u.uid,null);await cmDelAllMine(u.uid);for(const cl of ['catches','meras','gear']){const cs=await Fs.getDocs(Fs.collection(FB.db,'users',u.uid,cl)),ids=[];cs.forEach(d=>ids.push(d.id));for(let i=0;i<ids.length;i+=400){const b=Fs.writeBatch(FB.db);ids.slice(i,i+400).forEach(id=>b.delete(Fs.doc(FB.db,'users',u.uid,cl,id)));await b.commit()}}['bit_cs_','bit_hsv_'].forEach(k=>store.set(k+u.uid,null));store.set('bit_wl',null);store.set('bit_wlp',null);await sqLoad();SQ.L=SQ.L.filter(q=>q.o!==u.uid);await sqSave()
+      FB.reauth=false;try{const St=FB.m.St,L=await St.listAll(St.ref(FB.st,'users/'+u.uid+'/catches'));for(const it of L.items)await St.deleteObject(it)}catch(e){if(!(e&&e.code==='storage/object-not-found'))throw e}store.set('bit_cp_'+u.uid,null);await sqStop(u.uid);await cmDelAllMine(u.uid);for(const cl of ['catches','meras','gear']){const cs=await Fs.getDocs(Fs.collection(FB.db,'users',u.uid,cl)),ids=[];cs.forEach(d=>ids.push(d.id));for(let i=0;i<ids.length;i+=400){const b=Fs.writeBatch(FB.db);ids.slice(i,i+400).forEach(id=>b.delete(Fs.doc(FB.db,'users',u.uid,cl,id)));await b.commit()}}['bit_cs_','bit_hsv_'].forEach(k=>store.set(k+u.uid,null));store.set('bit_wl',null);store.set('bit_wlp',null);await sqLoad();SQ.L=SQ.L.filter(q=>q.o!==u.uid);await sqSave();SQ.del=false
       {const k=(unameOf()||'').toLowerCase(),b=Fs.writeBatch(FB.db);if(k)b.delete(Fs.doc(FB.db,'usernames',k));b.delete(Fs.doc(FB.db,'users',u.uid));await b.commit()}store.set('bit_owner','');try{await Au.deleteUser(u)}catch(e){store.set('bit_owner',u.uid);throw e}
       store.set('bit_fbu',null);store.set('bit_fb',0);FB.user=null;d.remove();fbRefresh();cmToast(T('Hesabın silindi.'))}
-    catch(e){console.warn('silme',e&&e.code);b.disabled=false;b.textContent=T('Hesabımı kalıcı olarak sil');
+    catch(e){SQ.del=false;sqLater();console.warn('silme',e&&e.code);b.disabled=false;b.textContent=T('Hesabımı kalıcı olarak sil');
       const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
       if(c==='auth/requires-recent-login'){FB.reauth=true;cmToast(T('Güvenlik için Google hesabını bir kez daha onaylaman gerekiyor. Tekrar dokun.'));return}
       cmToast(T('Hesap silinemedi. İnternetini kontrol edip tekrar dene.'))}}}
@@ -4831,11 +4831,11 @@ function sqHas(c){return !!c&&(SQ.L||[]).some(q=>q.c===String(c.id)&&q.o===acOwn
 async function sqDrop(cid){await sqLoad();const me=acOwner(),n=SQ.L.length,id=String(cid);SQ.L=SQ.L.filter(q=>!(q.c===id&&q.o===me));if(SQ.L.length===n)return;await sqSave();store.set('bit_wlp',wlP().filter(p=>p.id!==id.slice(0,40)));wlDraw()}
 /* true = gönderildi, yazı = hata kodu */
 async function sqSend(q){const {Fs}=FB.m,me=q.o,ref=Fs.doc(FB.db,q.to==='fr'?'fposts':'posts',q.id),get=Fs.getDocFromServer||Fs.getDoc,var_=async()=>{try{const g=await fsW(get(ref));return g.exists()&&!(g.metadata&&g.metadata.hasPendingWrites)}catch(e){if(e&&e.code==='unavailable')throw e;return false}};
-  try{if(q.t&&await var_())return true;
+  try{if(SQ.del)return 'unavailable';if(q.t&&await var_())return true;
     if(q.im&&!q.ph){window.__csErr='';q.ph=await csPhoto(q.im,'posts/'+me+'/'+q.id+'.jpg');if(!q.ph)throw {code:window.__csErr||'foto'}}
     /* kaydederken internet yoktuysa hava bilgisi şimdi tamamlanır */
     const c=q.k&&q.c?S.catches.find(x=>String(x.id)===q.c):null;if(c){const f=await poAvF(c);q.d.cx=f.cx;q.d.sc=f.sc}
-    if(FR.uid!==me)return 'unavailable';q.t=1;await sqSave();
+    q.t=1;await sqSave();if(FR.uid!==me||SQ.del)return 'unavailable';
     try{await fsW(Fs.setDoc(ref,Object.assign({},q.d,csBase(q.to),{ph:q.ph||''})))}catch(e){if(e&&e.code==='permission-denied'&&await var_())return true;throw e}
     return true}catch(e){console.warn('paylaş',e&&e.code);return String(e&&e.code||'hata')}}
 function sqGo(q){let r=SQ.R.get(q.id);if(!r){r=sqSend(q).finally(()=>SQ.R.delete(q.id));SQ.R.set(q.id,r)}return r}
@@ -4848,12 +4848,15 @@ async function sqEnd(q,r){if(!SQ.L.includes(q))return;
   const c=q.c?S.catches.find(x=>String(x.id)===q.c):null;
   if(r!==true){if(c&&c.kn){c.kn=0;saveCatches()}if(q.c)await sqDrop(q.c);else{SQ.L=SQ.L.filter(x=>x!==q);await sqSave()}cmToast(bhErrMsg(r));return}
   sqCnt(q,c);SQ.L=SQ.L.filter(x=>x!==q);await sqSave();store.set('bit_wlp',wlP().map(p=>p.q&&p.id===(q.c||'').slice(0,40)?{id:p.id,a:p.a,at:Date.now()}:p));wlDraw();wlCheck();
-  if(q.st&&q.im)await stPublish(q.im,q.to==='fr',{bg:q.bg});cmToast(T('Bekleyen paylaşımın gönderildi.'))}
+  if(q.st&&q.im&&!SQ.del)await stPublish(q.im,q.to==='fr',{bg:q.bg});cmToast(T('Bekleyen paylaşımın gönderildi.'))}
 function sqLater(){clearTimeout(SQ.t);SQ.t=setTimeout(sqKick,CS.wait)}
 function sqKick(){sqFlush().catch(e=>console.warn('sıra',e&&e.message))}
-async function sqFlush(){if(SQ.busy||!KSF.on||!FB.ready)return;SQ.busy=true;
+/* hesap silinirken: yeni gönderim başlamaz, yoldakiler beklenir, yüklenmiş ama paylaşılmamış fotoğraflar silinir. Sıra ancak silme bitince boşalır */
+async function sqStop(uid){SQ.del=true;clearTimeout(SQ.t);await sqLoad();while(SQ.busy||SQ.R.size)await new Promise(z=>setTimeout(z,50));
+  const St=FB.m.St;for(const q of SQ.L)if(q.o===uid&&q.ph){try{await St.deleteObject(St.ref(FB.st,'posts/'+uid+'/'+q.id+'.jpg'))}catch(e){}q.ph=''}}
+async function sqFlush(){if(SQ.busy||SQ.del||!KSF.on||!FB.ready)return;SQ.busy=true;
   try{if(CS.ready)await CS.ready.catch(()=>{});await sqLoad();const me=FR.uid;
-    for(const q of SQ.L.filter(x=>x.o===me)){if(FR.uid!==me||acOwner()!==me)return;if(!SQ.L.includes(q)||SQ.R.has(q.id))continue;if(navigator.onLine===false){sqLater();return}
+    for(const q of SQ.L.filter(x=>x.o===me)){if(FR.uid!==me||acOwner()!==me)return;if(!SQ.L.includes(q)||SQ.R.has(q.id))continue;if(SQ.del)return;if(navigator.onLine===false){sqLater();return}
       if(q.c&&!S.catches.some(c=>String(c.id)===q.c)){await sqDrop(q.c);continue}
       const r=await sqGo(q);await sqEnd(q,r);if(r!==true&&sqNet(r))return}
   }finally{SQ.busy=false}}
