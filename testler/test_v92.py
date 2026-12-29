@@ -102,7 +102,7 @@ def harita(yeni):
 def resim(yeni):
     pg=yeni(400,860);E=pg.evaluate;W=pg.wait_for_timeout
     Y={'iskarmoz':'Iskarmoz','iskatarya':'İskatarya','iskorpit':'İskorpit','isparoz':'İsparoz','istavrit':'İstavrit','izmarit':'İzmarit','kalkan':'Kalkan balığı','karagoz':'Karagöz','kirlangic':'Kırlangıç','kolyoz':'Kolyoz','kum-gridasi':'Kum gridası','kupez':'Kupez','lambuka':'Lambuka'}
-    r=pg.evaluate("Y=>Promise.all(Object.entries(Y).map(([f,n])=>new Promise(r=>{const i=new Image();i.onload=()=>r(__bh.FIMG_F[n]==='local:img/'+f+'.jpg'&&i.naturalWidth===1000&&i.naturalHeight===667&&!!__bh.INFO[n]);i.onerror=()=>r(false);i.src='img/'+f+'.jpg'})))",Y);chk(len(r)==13 and all(r),f'13 yeni çizim doğru karta bağlı {r}')
+    r=pg.evaluate("Y=>Promise.all(Object.entries(Y).map(([f,n])=>new Promise(r=>{const i=new Image();i.onload=()=>r(__bh.FIMG_F[n].split('?')[0]==='local:img/'+f+'.jpg'&&i.naturalWidth===1000&&i.naturalHeight===667&&!!__bh.INFO[n]);i.onerror=()=>r(false);i.src='img/'+f+'.jpg'})))",Y);chk(len(r)==13 and all(r),f'13 yeni çizim doğru karta bağlı {r}')
     sw=open(os.path.join(BU,'..','deneme','sw.js'),encoding='utf8').read();chk(all(f"'img/{f}.jpg'" in sw for f in Y),'çizimler çevrimdışı da duruyor')
     W(2500);k=[]
     for f,n in Y.items():

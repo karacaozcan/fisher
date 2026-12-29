@@ -157,6 +157,18 @@ def yedek(b):
     B.evaluate(SIL,'m1');ES(B);R(J);ES(B);ES(B);chk(MR(B)==['Koy'] and not D['users/me/meras/m1'].get('del'),'silinen mera yedekten bilerek geri yüklenebiliyor')
     m=R({'app':'x','v':1,'catches':[{'id':'6','fish':'Sargoz','date':'2 Ara'}]});chk(m=='1 av yedekten geri yüklendi.' and MR(B)==['Koy'],'eski yedek (v1) okunuyor');m=R([{'id':'7','fish':'Sargoz','date':'2 Ara'}]);chk(m.startswith('1 av'),'en eski yedek (düz liste) okunuyor')
     R({'catches':[],'meras':[{'id':'"><img src=x>','lat':1,'lon':1,'nm':'k'},{'id':'m7','lat':'x','lon':1,'nm':'k'},None],'gear':{'rod':[{'id':'a b','md':'k'},None],'bait':[5]}});chk(MR(B)==['Koy'] and len(GR(B,'rod'))==1 and GR(B,'bait')==['Karides'],'bozuk kayıt alınmıyor');chk(not B.E,f'sayfa hatası yok {B.E[:2]}')
+def resim(b):
+    hesap('me');Y={'iskatarya': 'İskatarya', 'inci-kefali': 'İnci kefali', 'kadife': 'Kadife', 'karabalik': 'Karabalık', 'kasna': 'Kasna', 'lipsoz': 'Lipsöz', 'lokum': 'Lokum', 'lufer': 'Lüfer', 'mavi-yuzgecli-orkinos': 'Mavi yüzgeçli orkinos', 'maya': 'Maya', 'melanurya': 'Melanurya', 'mercan': 'Mercan', 'mezgit': 'Mezgit', 'mirmir': 'Mırmır', 'orfoz': 'Orfoz', 'palamut': 'Palamut', 'perch': 'Perch', 'pisi': 'Pisi', 'pullu-sazan': 'Pullu sazan', 'sargoz': 'Sargoz', 'sarpa': 'Sarpa'}
+    # v92'den gelen telefon: eski İskatarya çizimi ve kırpılmış eski Lüfer fotoğrafı saklı
+    P=tel(b,ek={'bit_fimg':{'İskatarya':{'file':'local:img/iskatarya.jpg','crop':'','a':'','l':'','local':1},'Lüfer':{'file':'Ist-Bogaz-Lufer-20210922.jpg','crop':'0.1,0,0.75,0.62','a':'','l':''}}});E=P.evaluate
+    boy=lambda f,k:os.path.getsize(os.path.join(BU,'..',k,f+'.jpg'));eski=[f for f in Y if open(os.path.join(BU,'..','deneme/img',f+'.jpg'),'rb').read()!=open(os.path.join(BU,'..','cizim/onayli',f+'.jpg'),'rb').read()];chk(not eski,f'21 resim onaylı dosyanın aynısı {eski}')
+    chkB(P,lambda:all(E("n=>__bh.IDB.get('img',n).then(b=>b?b.size:0)",n)==boy(f,'cizim/onayli') for f,n in Y.items()),'telefondaki eski resimlerin yerine yenisi geçiyor')
+    sw=open(os.path.join(BU,'..','deneme/sw.js'),encoding='utf8').read();chk(all(f"'img/{f}.jpg'" in sw for f in Y),'çizimler çevrimdışı da duruyor');k=[]
+    for f,n in Y.items():
+        E("n=>{__bh.S.fsel=n;__bh.showTab('fish')}",n);P.wait_for_timeout(200)
+        if not E("n=>!!__bh.INFO[n]&&[...document.querySelectorAll('#tab-fish .card img')].some(i=>i.naturalWidth===1000&&i.naturalHeight===667)",n):k.append(n)
+        if f in('iskatarya','lufer','karabalik','lipsoz'):P.screenshot(path=f'{EK}/k_{f}.png')
+    chk(not k,f'21 kartta çizim kırpılmadan görünüyor {k}');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
 def kucuk(b):
     hesap('me')
     for tema,dil in(('acik','tr'),('gece','en')):
@@ -166,7 +178,7 @@ def kucuk(b):
         a=s();chk('👋' not in a[0] and a[1:]==['#E5533D','2.9',18,True],f'{dil}: arkadaşlıktan çıkar simgesi {a}');P.screenshot(path=f'{EK}/menu-{dil}.png');P.click('#umUnf');c=s();chk(c[0]!=a[0] and c[1]=='#E5533D' and '👋' not in c[0],f'{dil}: tekrar dokun halinde de aynı simge {c[0]!r}');E("document.querySelector('#frUm').remove()")
         E("__bh.showTab('map')");W(600);r=E("(()=>{const d=__bh.mpPop(200,300,'<b style=\"color:#FF9B7A;padding-right:18px;display:block\">⛔ Illes Medes</b><div>x</div>'),b=d.querySelector('b'),L=c=>{const v=c.match(/[\\d.]+/g).slice(0,3).map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},f=L(getComputedStyle(b).color),g=L(getComputedStyle(d).backgroundColor);return [(Math.max(f,g)+.05)/(Math.min(f,g)+.05),getComputedStyle(b).color]})()");chk(r[0]>=4.5 and (tema!='acik' or r[1]=='rgb(200, 69, 47)'),f'{tema}: bölge kutusu başlığı okunuyor {r[0]:.1f} {r[1]}');P.screenshot(path=f'{EK}/kutu-{tema}.png')
         chk(E("BH_V")==93 and 'v93' in E("document.querySelector('.vtag').textContent"),'sürüm 93');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
-B={'esitle':esitle,'avlar':avlar,'hesaplar':hesaplar,'kanca':kanca,'yedek':yedek,'kucuk':kucuk}
+B={'esitle':esitle,'avlar':avlar,'hesaplar':hesaplar,'kanca':kanca,'yedek':yedek,'resim':resim,'kucuk':kucuk}
 if len(sys.argv)<2:
     import subprocess
     P=[subprocess.Popen([sys.executable,__file__,k],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True) for k in B];k=0

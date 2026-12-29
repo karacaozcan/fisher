@@ -65,8 +65,8 @@ Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil v
 ### Sürüm 93: küçük düzeltmeler (29 Ara)
 - [x] (v93) Kişi menüsü, "Arkadaşlıktan çıkar" (#umUnf): 👋 yerine kırmızı (#E5533D) çizgili "kişi eksi" simgesi, 18px, stroke-width 2.9, yazı koyu kalır. "Çıkarmak için tekrar dokun" halinde de aynı simge. Menünün geri kalanı aynı.
   SVG (viewBox 24): <circle cx="9" cy="8" r="4"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6M16 10h6"/>
-- Balık kartı çizimi atlanan türler (çizim sırasında eklenecek, Lokum'dan önce): İnci kefali, Kadife, Karabalık, Kasna. Sonra: Lipsöz, Lokum, Lüfer, Mavi yüzgeçli orkinos, Maya, Melanurya, Mercan, Mezgit, Mırmır, Orfoz, Palamut, Perch, Pisi, Pullu sazan, Sargoz, Sarpa, Sinarit, Siraz, Sudak, Şabut, Tatlı su turnası, Tekir, Uskumru, Yayın, Yazılı orkinos, Zargana, Züber - Şeytan.
-- İskatarya yeniden çizilecek: gövde kambur, kuyruk tarafı bükük duruyor; Karagöz'ün pozuna göre (tam yandan, gövde düz).
+- Çizimi kalan türler: Sinarit, Siraz, Sudak, Şabut, Tatlı su turnası, Tekir, Uskumru, Yayın, Yazılı orkinos, Zargana, Züber - Şeytan.
+- [x] (v93) İskatarya yeniden çizildi: gövde kambur, kuyruk tarafı bükük duruyor; Karagöz'ün pozuna göre (tam yandan, gövde düz).
 - KURAL (tüm balık kartları): duruş örneği karagoz.jpg — tam yandan, gövde düz, sola bakar, yüzgeçler açık, aynı lacivert fon. Karagöz yalnız duruş kuralıdır: duruş yazıyla anlatılır, resmi referans olarak verilmez.
 - [x] (v93) Harita bölge kutusunun başlığı (ör. "⛔ Illes Medes – kısmi deniz rezervi") açık temada soluk somon renkte, beyaz üstünde zor okunuyor: koyu kırmızıya (#C8452F gibi, kontrast ≥4,5) çekilsin.
 
@@ -130,6 +130,11 @@ Kurulum ve kontrol listesi: uzantilar.md.
 - Yeni aktivite puanı modeli kararlar tamamlanınca uygulamaya girer (aktivite-puani.md); gelgit saatleri (+37 dk düzeltme) henüz uygulamada değil.
 
 ## Sürüm 93'e eklenecek balık kartı resimleri (29 Ara, onaylı)
+**Durum:** [x] 21'i de sürüm 93'e eklendi (dalda; yayın bekliyor).
+**KURAL:** aynı adla yenilenen resmin adresine `FIMG_F`'de `?2` eklenir (`?3`…); yoksa telefonlar sakladığı eski resmi gösterir.
 `cizim/onayli/` içindeki 21 resim, öncekiler gibi `deneme/img/` altına konur ve kartlarına bağlanır; kesmeden, renk değiştirmeden. `iskatarya.jpg` yenilendi, eskisinin yerine geçer; diğer 20'si yeni.
 Eşleşme: iskatarya=İskatarya (yeni hali), inci-kefali=İnci kefali, kadife=Kadife, karabalik=Karabalık, kasna=Kasna, lipsoz=Lipsöz, lokum=Lokum, lufer=Lüfer, mavi-yuzgecli-orkinos=Mavi yüzgeçli orkinos, maya=Maya, melanurya=Melanurya, mercan=Mercan, mezgit=Mezgit, mirmir=Mırmır, orfoz=Orfoz, palamut=Palamut, perch=Perch, pisi=Pisi, pullu-sazan=Pullu sazan, sargoz=Sargoz, sarpa=Sarpa.
 Kalan çizimler (Sinarit, Siraz, Sudak ve sonrası) onaylanınca sonraki sürümde eklenir.
+
+## v93 kodlanırken görülenler (Özcan "güncelle" deyince)
+- [ ] Açık temada tatlı su balıklarının kartındaki "Tatlı su" etiketi koyu yeşil zeminde koyu mavi yazıyla okunmuyor, bütün satırı kaplıyor (ör. Karabalık).
