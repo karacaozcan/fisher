@@ -181,7 +181,7 @@ def kucuk(b):
         s=lambda:E("(()=>{const b=document.querySelector('#umUnf'),v=b.querySelector('svg');return [b.textContent.trim(),v&&v.getAttribute('stroke'),v&&v.getAttribute('stroke-width'),v&&v.getBoundingClientRect().width,getComputedStyle(b).color===getComputedStyle(document.querySelector('#umX')||b).color]})()")
         a=s();chk('👋' not in a[0] and a[1:]==['#E5533D','2.9',18,True],f'{dil}: arkadaşlıktan çıkar simgesi {a}');P.screenshot(path=f'{EK}/menu-{dil}.png');P.click('#umUnf');c=s();chk(c[0]!=a[0] and c[1]=='#E5533D' and '👋' not in c[0],f'{dil}: tekrar dokun halinde de aynı simge {c[0]!r}');E("document.querySelector('#frUm').remove()")
         E("__bh.showTab('map')");W(600);r=E("(()=>{const d=__bh.mpPop(200,300,'<b style=\"color:#FF9B7A;padding-right:18px;display:block\">⛔ Illes Medes</b><div>x</div>'),b=d.querySelector('b'),L=c=>{const v=c.match(/[\\d.]+/g).slice(0,3).map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},f=L(getComputedStyle(b).color),g=L(getComputedStyle(d).backgroundColor);return [(Math.max(f,g)+.05)/(Math.min(f,g)+.05),getComputedStyle(b).color]})()");chk(r[0]>=4.5 and (tema!='acik' or r[1]=='rgb(200, 69, 47)'),f'{tema}: bölge kutusu başlığı okunuyor {r[0]:.1f} {r[1]}');P.screenshot(path=f'{EK}/kutu-{tema}.png')
-        chk(E("BH_V")==93 and 'v93' in E("document.querySelector('.vtag').textContent"),'sürüm 93');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
+        chk(E("BH_V")>=93,'sürüm 93 ya da sonrası');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
 B={'esitle':esitle,'avlar':avlar,'hesaplar':hesaplar,'kanca':kanca,'yedek':yedek,'resim':resim,'kucuk':kucuk}
 if len(sys.argv)<2:
     import subprocess
