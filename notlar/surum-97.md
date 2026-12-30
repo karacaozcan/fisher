@@ -1,6 +1,6 @@
 # Sürüm 97: yeni Keşfet, tek ekran Av raporu, "Haber ver" (30 Ara)
 
-**Durum:** kodlanmadı. Özcan "sürüm 97'yi kodla" deyince başlanır; yayın için ayrıca "yayınla" beklenir. 96'nın telefon testi bitmeden başlanmaz (96 yayında).
+**Durum:** kodlanmadı. Özcan "sürüm 97'yi kodla" deyince başlanır; yayın için ayrıca "yayınla" beklenir. 96 yayında; telefon testi 30 Ara'da geçti (Haritada göster ve geri dönüş, balık adının kendiliğinden seçilmesi, yakın mera kartı, meraya ekleme, ayrı mera, en yeni üstte, Kılıç resmi).
 **Kural:** taslaklar bağlayıcı. Taslakta olmayan ekranlar değişmez. Yeni yazıların İngilizcesi de eklenir.
 
 ## 1. Keşfet (taslak: `kesfet-gizlenen-hikaye-taslak.png`, ONAYLI; `kesfet-diger-haller-taslak.png`, ONAYLI: "bu halde görelim, gerekirse yeni sürümde düzeltiriz")
@@ -59,6 +59,15 @@
 
 **Deneme sonucu (30 Ara, geçmiş gerçek hava, 4 kıyı x 237 av):** bu sınırlarla 60 günde avların yaklaşık %38'i en az bir kez eşleşiyor. Az ama isabetli bildirim Özcan'ın tercihi; sınırlar kendiliğinden gevşetilmez.
 
-## 4. Bu sürümde ayrıca
+## 4. Meralarım (taslak: `mera-pencere-taslak.png`, ONAYLI)
+1. [ ] Mera kartında adın altında TEK satır: "**3 balık** · 12 Kas – 30 Ara 2026 · en büyük **48 cm**". Tür tür döküm ve "son av" kalkar. Tek gün varsa tek tarih; yıllar farklıysa ikisi de yazılır; boy girilmemişse "en büyük" yazılmaz; av yoksa bugünkü "Henüz bu merada av kaydın yok".
+2. [ ] Karta dokununca (düğmeler hariç) alttan pencere: her av ayrı satır, en yeni üstte; balık resmimiz, ad, boy, kilo, tarih ve saat, o anki puan. Aynı gün tutulanlar da ayrı satır. Satıra dokununca o avın raporu. Liste uzunsa pencere içinde kayar. Avı olmayan merada pencere açılmaz.
+3. [ ] Kart ve pencere klavye/ekran okuyucuyla da açılır; geri tuşu pencereyi kapatır.
+
+## 5. Balık adı kutuları (Av ekle, Balıklar)
+1. [ ] "mez" yazınca kutuda adın kalanı mavi tamamlanıyor; kullanıcı kutudaki bu YAZIYA dokununca o balık seçilir ve Av ekle'de boy kutusuna geçilir (Balıklar'da kart açılır). Tamamlanmış yazı yokken dokunma yalnız imleci koyar.
+2. [ ] Adı sonuna kadar yazınca kendiliğinden seçilme ve öneri satırına dokunma bugünkü gibi KALIR.
+
+## 6. Bu sürümde ayrıca
 - [ ] İngilizcede mera adı çevrilmesin ("Barakuda" adlı mera "Yellowmouth barracuda" oluyor): kullanıcının yazdığı ad hiçbir yerde çevrilmez. (Özcan'a soruldu.)
 - [ ] `testler/test_v97.py` + eski testlerin hepsi. Kural ve sunucu işlevi değişir: yayın sırası kural → işlev → uygulama; Özcan'ın yapacağı adımlar ayrıca yazılır.
