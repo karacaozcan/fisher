@@ -1,27 +1,36 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 95 yayında (30 Ara 2026); kural, sunucu işlevi ve APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). v93 testinin çoğu geçti; v94 ve v95 telefon testleri geçti (30 Ara); sırada sürüm 96. Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 95 yayında (30 Ara 2026); kural, sunucu işlevi ve APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). v93 testinin çoğu geçti; v94 ve v95 telefon testleri geçti (30 Ara); sürüm 96 kodlandı, yayın onayı bekliyor. Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
 - Kalan: bildirimden açılış gecikmesi (APK), hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 
 ## Sürüm 96 (30 Ara, v95 telefon testinden sonra; Özcan "kodlanacak" dedi, yayın için ayrıca "yayınla" beklenir)
+**Durum (30 Ara):** kodlandı, bütün testler geçti; YAYINDA DEĞİL, Özcan'ın "yayınla" demesi bekleniyor. Yalnız uygulama değişti.
+Kodlarken alınan kararlar (Özcan görsün):
+- "Yalnız o balık eşleşiyorsa" kuralı yüzünden Kefal (İnci kefali), Barbun (Tekir'in "kaya barbunu" adı) ve Karagöz (İstavrit'in "karagöz istavrit" adı) yazınca kendiliğinden seçilmez, öneriler açık kalır.
+- "kılıç", "kalkan", "dil" gibi yarım adlarda "balığı" yazılana kadar beklenir.
+- Av ekle'de ad seçildikten sonra yazılan harfler ("mezgit balığı"nın "balığı"sı) boy kutusuna düşmez.
+- Avdan oluşan yerin sorusunda başlık simgesi ⭐ yerine 📍. Haritadan mera kaydederken de adsız yere bakılır; metin ve iki düğme aynı.
+- 350 px'ten dar telefonda düğmeler iki sıra olur.
+- Avda seçilen meranın kimliği: `mr`.
+Görülen, dokunulmayan (Özcan "düzelt" deyince): [ ] İngilizcede mera adı çevriliyor ("Barakuda" adlı mera listede "Yellowmouth barracuda", "Mera 3" "Spots 3" oluyor; eski sürümlerde de var).
 Kural, sunucu işlevi ve APK beklenmiyor. Taslaklar onaylı; ekranların geri kalanı değişmez.
 
-1. - [ ] **Meralarım › "Haritada göster"** (taslak: `notlar/mera-haritada-goster-taslak.png`). Mera kartında "Bu meranın tahmini" ile "Paylaş" arasına üçüncü düğme. Basınca Bluehook haritası o merada açılır; nokta, kullanıcı haritada oraya dokunmuş gibi seçilir: alttaki kutuda puan, 7 günlük tahmin, varsa yasak bölge ve sert hava uyarısı aynen çıkar. Hem adlı (⭐) hem avdan oluşan (📍) kartlarda. Geri tuşu Meralarım sekmesine, aynı kaydırma yerine döner. 360 px genişlikte üç düğme taşmaz.
-2. - [ ] **Avın meraya bağlanması 100 metre.** `mpMeras()` şu an yaklaşık 400 m (0.004/0.005 derece) içindeki İLK meraya yazıyor; bu yüzden yakındaki av başka meranın içinde görünüyor (Minekop, Barakuda merasında çıktı). Gerçek mesafe (`kmD`) 100 m ve altındaysa EN YAKIN meraya bağlanır, değilse ayrı yer olur. Aynı ölçüt harita işaretleri, mera kartı, tahmin ve paylaşımda geçerli (hepsi `mpMeras`). Kişisel av bildirimindeki "yakın meralar" ölçütü değişmez. Var olan avların konumu değişmez, yalnız gruplama düzelir.
-3. - [ ] **"Yakında bir meran var" kartı, av eklerken** (taslak: `notlar/yakin-mera-taslak.png`). Metin: "Buraya **1 m** uzakta **Barakuda** adlı meran var. Bu avı nereye kaydedelim?" Düğmeler alt alta: "Barakuda merasına ekle" (dolu mavi), "Ayrı mera olarak kaydet", "Vazgeç" (düz yazı).
+1. - [x] (v96) **Meralarım › "Haritada göster"** (taslak: `notlar/mera-haritada-goster-taslak.png`). Mera kartında "Bu meranın tahmini" ile "Paylaş" arasına üçüncü düğme. Basınca Bluehook haritası o merada açılır; nokta, kullanıcı haritada oraya dokunmuş gibi seçilir: alttaki kutuda puan, 7 günlük tahmin, varsa yasak bölge ve sert hava uyarısı aynen çıkar. Hem adlı (⭐) hem avdan oluşan (📍) kartlarda. Geri tuşu Meralarım sekmesine, aynı kaydırma yerine döner. 360 px genişlikte üç düğme taşmaz.
+2. - [x] (v96) **Avın meraya bağlanması 100 metre.** `mpMeras()` şu an yaklaşık 400 m (0.004/0.005 derece) içindeki İLK meraya yazıyor; bu yüzden yakındaki av başka meranın içinde görünüyor (Minekop, Barakuda merasında çıktı). Gerçek mesafe (`kmD`) 100 m ve altındaysa EN YAKIN meraya bağlanır, değilse ayrı yer olur. Aynı ölçüt harita işaretleri, mera kartı, tahmin ve paylaşımda geçerli (hepsi `mpMeras`). Kişisel av bildirimindeki "yakın meralar" ölçütü değişmez. Var olan avların konumu değişmez, yalnız gruplama düzelir.
+3. - [x] (v96) **"Yakında bir meran var" kartı, av eklerken** (taslak: `notlar/yakin-mera-taslak.png`). Metin: "Buraya **1 m** uzakta **Barakuda** adlı meran var. Bu avı nereye kaydedelim?" Düğmeler alt alta: "Barakuda merasına ekle" (dolu mavi), "Ayrı mera olarak kaydet", "Vazgeç" (düz yazı).
    - "... merasına ekle": av kaydedilir, yeni mera açılmaz, av o meraya bağlanır. Avda meranın kimliği saklanmalı; böylece 100 m içinde iki mera olsa da av seçilen merada görünür. Mera silinirse av silinmez, yine mesafeye göre gruplanır. Alan avla birlikte hesaba eşitlenir, eski sürüm bozulmaz.
    - "Ayrı mera olarak kaydet": yazılan adla yeni mera açılır, av ona bağlanır.
    - "Vazgeç": hiçbir şey kaydedilmez, form olduğu gibi kalır.
    - Haritadan yalnız mera kaydederken eklenecek av yok: bugünkü metin ve iki düğme kalır.
-4. - [ ] **Uyarı avdan oluşan yerlere de baksın.** `meraNear()` yalnız adlı meralara bakıyor. 100 m içinde adsız ama av kayıtlı yer (📍) varsa da sorulsun; yerin adı (av kaydındaki yer adı, yoksa koordinat) yazılır. Bu durumda "ekle" seçilirse av o yerde kalır, yeni mera açılmaz.
-5. - [ ] **Meralarım sırası:** en yeni en üstte (`at`; adsız yerlerde son avın tarihi). "Meralarımdan paylaş" listesinde de aynı. Düğmelerdeki sıra numarası (`data-mrf`, `data-mrs`) yeni sıraya uymalı, başka meranın açılmaması test edilmeli.
-6. - [ ] **"Meralarıma da kaydet"** yazısı kalın ve tam metin renginde (`--ink`), rahat görünsün.
-7. - [ ] **Balık adı tamamlanınca kendiliğinden seçilsin** (taslak: `notlar/balik-oto-secme-taslak.png`). Balıklar (`#fq`) ve Av ekle (`#lq`) kutularında: yazarken öneri satırı bugünkü gibi açılır; kullanıcı adı sonuna kadar kendisi yazınca ve yalnız o balık eşleşiyorsa dokunmadan seçilir, satır kapanır, Balıklar'da kart açılır. Kutunun kendi tamamladığı (seçili mavi) harfler yazılmış sayılmaz. Büyük/küçük harf ve Türkçe harf farkı önemsiz; İngilizce adlarla da çalışır. Birden fazla balık eşleşiyorsa (Kefal ve İnci kefali; grida, orkinos, sazan gibi ortak adlar) seçilmez, öneriler açık kalır. Harf silerken yeniden seçmez.
-8. - [ ] **Kılıç balığı yeni çizimi:** `cizim/onayli/kilic.jpg` yenilendi (daha iri, canlı). `deneme/img/kilic.jpg` yerine geçer, kartta `?3`.
-9. - [ ] İngilizce karşılıklar, `testler/test_v96.py` ve eski testlerin hepsi.
+4. - [x] (v96) **Uyarı avdan oluşan yerlere de baksın.** `meraNear()` yalnız adlı meralara bakıyor. 100 m içinde adsız ama av kayıtlı yer (📍) varsa da sorulsun; yerin adı (av kaydındaki yer adı, yoksa koordinat) yazılır. Bu durumda "ekle" seçilirse av o yerde kalır, yeni mera açılmaz.
+5. - [x] (v96) **Meralarım sırası:** en yeni en üstte (`at`; adsız yerlerde son avın tarihi). "Meralarımdan paylaş" listesinde de aynı. Düğmelerdeki sıra numarası (`data-mrf`, `data-mrs`) yeni sıraya uymalı, başka meranın açılmaması test edilmeli.
+6. - [x] (v96) **"Meralarıma da kaydet"** yazısı kalın ve tam metin renginde (`--ink`), rahat görünsün.
+7. - [x] (v96) **Balık adı tamamlanınca kendiliğinden seçilsin** (taslak: `notlar/balik-oto-secme-taslak.png`). Balıklar (`#fq`) ve Av ekle (`#lq`) kutularında: yazarken öneri satırı bugünkü gibi açılır; kullanıcı adı sonuna kadar kendisi yazınca ve yalnız o balık eşleşiyorsa dokunmadan seçilir, satır kapanır, Balıklar'da kart açılır. Kutunun kendi tamamladığı (seçili mavi) harfler yazılmış sayılmaz. Büyük/küçük harf ve Türkçe harf farkı önemsiz; İngilizce adlarla da çalışır. Birden fazla balık eşleşiyorsa (Kefal ve İnci kefali; grida, orkinos, sazan gibi ortak adlar) seçilmez, öneriler açık kalır. Harf silerken yeniden seçmez.
+8. - [x] (v96) **Kılıç balığı yeni çizimi:** `cizim/onayli/kilic.jpg` yenilendi (daha iri, canlı). `deneme/img/kilic.jpg` yerine geçer, kartta `?3`.
+9. - [x] (v96) İngilizce karşılıklar, `testler/test_v96.py` ve eski testlerin hepsi.
 
 ## Sürüm 95 (30 Ara): son 11 balık kartı resmi
 **Durum:** YAYINDA. Yalnız uygulama değişti: kural, sunucu işlevi ve APK gerekmez.
