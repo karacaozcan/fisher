@@ -51,10 +51,10 @@ def sira(b):
     E("()=>{__bh.S.pt={lat:36.1,lon:30.62};__bh.showTab('map')}");P.wait_for_selector('#tagShare');W(500);E("document.querySelector('#tagShare').click()");P.wait_for_selector('#shMr');P.click('#shMr');P.wait_for_selector('#shPk');x=E("[...document.querySelectorAll('#shPk .shO b')].map(b=>b.textContent)");chk(x==['Sonradan']+[y[2:] for y in BK],f'"Meralarımdan paylaş" aynı sırada {x}');P.screenshot(path=f'{EK}/sira_paylas.png');P.click('#shPk [data-k="2"]');W(300);t=E("[...document.body.children].filter(e=>e.style.position==='fixed'&&!e.hidden).map(e=>e.innerText).join('|')");chk('Adsız A' in t,'listeden doğru mera seçiliyor');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
 def harita(b):
     T=1700000000000
-    for w,dil,tema in((400,'tr','acik'),(360,'tr','koyu'),(360,'en','acik'),(320,'en','koyu')):
+    for w,dil,tema in((400,'tr','acik'),(360,'tr','gece'),(360,'en','acik'),(320,'en','gece')):
         hesap('me');en=dil=='en'
         M=[MRA(f'm{i}',36.0+i/100,f'Mera {i}',T+i*1000) for i in range(4)]
-        P=tel(b,w=w,dil=dil,ek={'bit_set':{'age':'adult','lang':dil,'th':tema},'bit_pro':{'on':1},'bit_meras':M,'bit_catches':[AV(1,36.55,place='Adsız koy',date='1 Ocak 2020')]});E=P.evaluate;W=P.wait_for_timeout
+        P=tel(b,w=w,dil=dil,ek={'bit_th73':1,'bit_set':{'age':'adult','lang':dil,'th':tema},'bit_pro':{'on':1},'bit_meras':M,'bit_catches':[AV(1,36.55,place='Adsız koy',date='1 Ocak 2020')]});E=P.evaluate;W=P.wait_for_timeout
         E("()=>{__bh.S.pTab='mera';__bh.showTab('log')}");P.wait_for_selector('.mrc');W(200)
         x=E("[...document.querySelectorAll('.mrB')].map(r=>{const k=r.closest('.card').getBoundingClientRect(),B=[...r.children].map(b=>{const c=b.getBoundingClientRect();return [Math.round(c.left),Math.round(c.width),Math.round(c.height),Math.round(c.top),b.scrollWidth<=b.clientWidth&&b.scrollHeight<=b.clientHeight&&c.left>=k.left+10&&c.right<=k.right-10]});return [[...r.children].map(b=>b.textContent),B]})")
         ad=['Forecast for this spot','Show on map','Share'] if en else ['Bu meranın tahmini','Haritada göster','Paylaş']
@@ -80,8 +80,8 @@ def harita(b):
     A=kutu(P);P2=tel(b);P2.evaluate("()=>{__bh.S.pt={lat:36,lon:30};__bh.showTab('map')}");P2.wait_for_function("window.__map");P2.evaluate("([a,o])=>__bh.pickPoint(a,o)",ic[:2]);C=kutu(P2);chk(A==C and re.search('fırtına|sert|kuvvetli|3,5 m',A,re.I),f'kutu, haritaya dokununca çıkanın aynısı (sert hava dahil) {A!r} {"" if A==C else C!r}');P.screenshot(path=f'{EK}/harita_yasak.png');FIRT[0]=False
 def kart(b):
     L=36.858
-    for dil,tema in(('tr','acik'),('en','koyu')):
-        hesap('me');en=dil=='en';P=tel(b,dil=dil,ek={'bit_set':{'age':'adult','lang':dil,'th':tema},'bit_meras':[MRA('u',L+m_(60),'Uzakça',5),MRA('k',L+m_(1),'Barakuda',9)]});E=P.evaluate;W=P.wait_for_timeout;Q=P.query_selector;KY=lambda:E("__bh.S.catches.length");M=lambda:E("__bh.meraList()");SON=lambda:E("__bh.S.catches[__bh.S.catches.length-1]");TEK=lambda a:E("a=>{__bh.S.catches.forEach(c=>__bh.csDel(c.id));__bh.S.catches=[a];__bh.saveCatches(false)}",a)
+    for dil,tema in(('tr','acik'),('en','gece')):
+        hesap('me');en=dil=='en';P=tel(b,dil=dil,ek={'bit_th73':1,'bit_set':{'age':'adult','lang':dil,'th':tema},'bit_meras':[MRA('u',L+m_(60),'Uzakça',5),MRA('k',L+m_(1),'Barakuda',9)]});E=P.evaluate;W=P.wait_for_timeout;Q=P.query_selector;KY=lambda:E("__bh.S.catches.length");M=lambda:E("__bh.meraList()");SON=lambda:E("__bh.S.catches[__bh.S.catches.length-1]");TEK=lambda a:E("a=>{__bh.S.catches.forEach(c=>__bh.csDel(c.id));__bh.S.catches=[a];__bh.saveCatches(false)}",a)
         def form(la,ad='Yeni yer'):
             E("la=>{const g=__bh.S.log;g.lat=la;g.lon=30.62;g.src='gps';g.sp='Akya';g.noloc=false;g.priv=true;__bh.S.lfOpen=true;__bh.showTab('log')}",la);P.wait_for_selector('#lms');P.fill('#llen','50');P.check('#lms');W(120);P.fill('#lmn',ad)
         def kay():P.click('#lf [type=submit]')
