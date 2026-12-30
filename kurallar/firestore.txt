@@ -125,19 +125,49 @@ service cloud.firestore {
       allow delete: if request.auth != null && (resource.data.f == request.auth.uid || resource.data.t == request.auth.uid);
     }
     // v88: arkadaş olmayana da mesaj atılabilir (alıcıda "Mesaj istekleri"ne düşer); engel ve 18 yaş kontrolü sunucuda
+    // v97: gönderi paylaşma (k: 'post'). "Sadece arkadaşlar" gönderisi yalnız onu ikisi de görebiliyorsa gönderilir
+    function msgK(d) {
+      return d.get('k', 'mera') == 'mera'
+        ? !('pid' in d) && !('pc' in d)
+        : d.k == 'post' && d.pid is string && d.pid.matches('[A-Za-z0-9_-]{1,60}') && !('lat' in d) && !('nm' in d)
+          && (d.pc == 'posts' || (d.pc == 'fposts'
+            && get(/databases/$(database)/documents/fposts/$(d.pid)).data.rd.hasAll([d.f, d.t])));
+    }
     match /msgs/{id} {
       allow read: if request.auth != null && (resource.data.f == request.auth.uid || resource.data.t == request.auth.uid);
       allow create: if request.auth != null && request.resource.data.f == request.auth.uid
         && request.resource.data.t is string && request.resource.data.t != request.auth.uid
-        && request.resource.data.keys().hasOnly(['f', 't', 'p', 'x', 'ts', 'k', 'nm', 'lat', 'lon', 'sc'])
+        && request.resource.data.keys().hasOnly(['f', 't', 'p', 'x', 'ts', 'k', 'nm', 'lat', 'lon', 'sc', 'pid', 'pc'])
         && request.resource.data.x is string && request.resource.data.x.size() <= 1000
-        && (!('k' in request.resource.data) || request.resource.data.k == 'mera')
+        && msgK(request.resource.data)
         && request.resource.data.ts == request.time && optStr(request.resource.data, 'p', 300) && optStr(request.resource.data, 'nm', 200)
         && optNum(request.resource.data, 'lat') && optNum(request.resource.data, 'lon') && optNum(request.resource.data, 'sc')
         && dayOpen('mu')
         && !isBlk(request.auth.uid, request.resource.data.t)
         && isAdult(request.auth.uid) && isAdult(request.resource.data.t);
       allow delete: if request.auth != null && resource.data.f == request.auth.uid;
+    }
+    // v97: "Haber ver" ile takip edilen avlar. Yalnız sahibi okur ve yazar; R (sonuçlar) yalnız sunucunun
+    match /hab/{uid} {
+      function mine() { return request.auth != null && request.auth.uid == uid; }
+      // beş av birlikte denetlendiği için kısa tutuldu (kural başına işlem sınırı var); sayıların türünü sunucu ayrıca denetler
+      function okE(e) {
+        return e.keys().hasOnly(['f', 'l', 'u', 'at', 'sc', 'cx']) && e.f.size() <= 40 && e.u.size() <= 20
+          && e.at <= request.time.toMillis() + 600000 && e.sc <= 100
+          && e.cx.keys().hasOnly(['hr', 'p', 'dp', 'ws', 'wh', 'sst', 'ta', 'ph']) && e.cx.hr >= 0 && e.cx.hr < 24;
+      }
+      function okL(l) {
+        return l is map && l.size() <= 5
+          && (l.size() < 1 || okE(l.values()[0])) && (l.size() < 2 || okE(l.values()[1])) && (l.size() < 3 || okE(l.values()[2]))
+          && (l.size() < 4 || okE(l.values()[3])) && (l.size() < 5 || okE(l.values()[4]));
+      }
+      function okH(d) {
+        return d.keys().hasOnly(['pr', 'pu', 'tz', 'lang', 'up', 'L', 'R']) && d.pr is bool && d.pu is number
+          && d.tz is string && d.tz.size() <= 60 && d.lang in ['tr', 'en'] && d.up is number && okL(d.L);
+      }
+      allow read, delete: if mine();
+      allow create: if mine() && !('R' in request.resource.data) && okH(request.resource.data);
+      allow update: if mine() && okH(request.resource.data) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['R']);
     }
     match /follows/{id} {
       allow read: if request.auth != null && (resource.data.f == request.auth.uid || resource.data.t == request.auth.uid);

@@ -2,6 +2,9 @@
 
 Güncel durum: deneme sürüm 96 yayında (30 Ara 2026); kural, sunucu işlevi ve APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). v93 testinin çoğu geçti; v94 ve v95 telefon testleri geçti (30 Ara); sırada v96 telefon testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
+## Sürüm 97 (30 Ara)
+**Durum:** kodlandı; kural ve sunucu dosyaları `main`'de, yayınlanmayı bekliyor; uygulama yayın onayı bekliyor. Kapsam, kararlar ve yayın sırası: surum-97.md.
+
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
 - Kalan: bildirimden açılış gecikmesi (APK), hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.

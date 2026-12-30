@@ -8,13 +8,15 @@
    - v90: ada göre arama için kelime başları (pub.nk), tam e-postayla arama (findMail; adres hiçbir yere yazılmaz, yanıtta dönmez)
    - v91: profil fotoğrafının küçük kopyası (pub.ph, avatars/{uid}/), yalnız Google hesabındaki fotoğraftan
    - Sert hava uyarısı (herkese): bulunduğu yer ve ~30 km içindeki meralar; bir gün önce (yerel 19:00) ve aynı gün (yerel 07:00);
-     birden fazla gün sürecekse süresi yazılır. Keşfet'e/topluluğa hiçbir şey yazılmaz. */
+     birden fazla gün sürecekse süresi yazılır. Keşfet'e/topluluğa hiçbir şey yazılmaz.
+   - v97: mesajda gönderi paylaşma; "Haber ver" (habAlerts): takip edilen avın şartları kullanıcının meralarında yeniden oluşunca bildirim */
 const { onDocumentCreated, onDocumentUpdated, onDocumentDeleted } = require('firebase-functions/v2/firestore');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { setGlobalOptions } = require('firebase-functions/v2');
 const admin = require('firebase-admin');
 const crypto = require('crypto');
+const SC = require('./score');
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -35,7 +37,7 @@ const TX = {
     tp: 'Bir gönderide etiketlendin', tpB: n => n + ' seni bir gönderide etiketledi',
     ts: 'Bir hikayede etiketlendin', tsB: n => n + ' seni hikayesinde etiketledi',
     rq: 'Yeni mesaj isteği', rqB: n => n + ' sana mesaj göndermek istiyor',
-    mera: 'Mera paylaştı', photo: 'Fotoğraf gönderdi', someone: 'Bir kullanıcı',
+    post: 'Gönderi paylaştı', mera: 'Mera paylaştı', photo: 'Fotoğraf gönderdi', someone: 'Bir kullanıcı',
     wx: 'Sert hava uyarısı', today: 'Bugün', tomorrow: 'Yarın',
     here: 'bulunduğun bölgede', atMera: m => m + ' merasında',
     expect: (w, where, what) => w + ' ' + where + ' ' + what + ' bekleniyor',
@@ -46,7 +48,9 @@ const TX = {
     care: 'Denize ve göle çıkmadan önce dikkatli ol.',
     days: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
     lv: ['sakin', 'esinti', 'hafif rüzgâr', 'tatlı rüzgâr', 'orta şiddette rüzgâr', 'sert rüzgâr', 'kuvvetli rüzgâr', 'fırtınamsı rüzgâr', 'fırtına', 'kuvvetli fırtına', 'tam fırtına', 'şiddetli fırtına', 'kasırga'],
-    bf: ' bofor'
+    bf: ' bofor',
+    hb: 'Benzer şartlar', hb1: (n, d, s) => n + ': ' + d.toLocaleLowerCase('tr') + ' ' + s + ' benzer şartlar bekleniyor', hbN: (d, n) => d + ' ' + n + ' meranda benzer şartlar var',
+    hx: 'Takip süresi doldu', hxB: e => (e.u ? e.u + ', ' : '') + e.f + ' avındaki şartlar 60 günde oluşmadı'
   },
   en: {
     fr: 'Friend request', frB: n => n + ' wants to add you as a friend',
@@ -60,7 +64,7 @@ const TX = {
     tp: 'You were tagged in a post', tpB: n => n + ' tagged you in a post',
     ts: 'You were tagged in a story', tsB: n => n + ' tagged you in their story',
     rq: 'New message request', rqB: n => n + ' wants to send you a message',
-    mera: 'Shared a spot', photo: 'Sent a photo', someone: 'Someone',
+    post: 'Shared a post', mera: 'Shared a spot', photo: 'Sent a photo', someone: 'Someone',
     wx: 'Severe weather warning', today: 'Today', tomorrow: 'Tomorrow',
     here: 'in your area', atMera: m => 'at ' + m,
     expect: (w, where, what) => w + ' ' + what + ' expected ' + where,
@@ -71,7 +75,9 @@ const TX = {
     care: 'Take care before going out on the water.',
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     lv: ['calm', 'light air', 'light breeze', 'gentle breeze', 'moderate breeze', 'fresh breeze', 'strong breeze', 'near gale', 'gale', 'strong gale', 'storm', 'violent storm', 'hurricane'],
-    bf: ' Bft'
+    bf: ' Bft',
+    hb: 'Similar conditions', hb1: (n, d, s) => n + ': similar conditions expected ' + d.toLowerCase() + ' ' + s, hbN: (d, n) => d + ': similar conditions at ' + n + ' of your spots',
+    hx: 'Tracking ended', hxB: e => 'The conditions of ' + (e.u ? e.u + '’s catch' : 'your catch') + ' didn’t occur within 60 days'
   }
 };
 const L = lang => TX[lang === 'en' ? 'en' : 'tr'];
@@ -147,7 +153,7 @@ exports.onMsg = onDocumentCreated('msgs/{id}', async ev => {
   const tk = await tokenOf(m.t); if (!tk) return; const T = L(tk.lang);
   const who = await nameOf(m.f) || T.someone;
   if (m.k !== 'st' && await isReq(m.f, m.t)) { await social(m.t, m.f, T.rq, T.rqB(who), 'msg' + m.f, 'msg:' + m.f); return; }
-  const body = m.k === 'st' ? T.srB(m.x) : m.k ? T.mera + (m.x ? ' · ' + m.x : '') : m.p ? T.photo : m.x;
+  const body = m.k === 'st' ? T.srB(m.x) : m.k ? (m.k === 'post' ? T.post : T.mera) + (m.x ? ' · ' + m.x : '') : m.p ? T.photo : m.x;
   await social(m.t, m.f, who, body, 'msg' + m.f, 'msg:' + m.f);
 });
 
@@ -468,6 +474,7 @@ exports.onUserDel = onDocumentDeleted('users/{uid}', async ev => {
   /* meralar ve ekipmanlar uygulamada da silinir; burada kalan olursa o da gider */
   for (const k of ['meras', 'gear']) await dropAll(db.collection('users/' + ev.params.uid + '/' + k));
   await db.recursiveDelete(db.doc('wallet/' + ev.params.uid)); await db.doc('wallet/' + ev.params.uid).delete();
+  for (const k of ['hab', 'habs']) await db.doc(k + '/' + ev.params.uid).delete();
   for (const k of ['t', 'f']) await dropAll(db.collection('ntf').where(k, '==', ev.params.uid));
   await dropAll(db.collection('tagd').where('t', '==', ev.params.uid));
   await db.doc('pub/' + ev.params.uid).update({ ph: admin.firestore.FieldValue.delete() }).catch(() => {});
@@ -618,3 +625,164 @@ exports.wxAlerts = onSchedule({ schedule: '3 * * * *', timeZone: 'Etc/UTC', time
     for (const d of qs.docs) { try { await wxUser(d, kind); } catch (e) { console.warn('wx', d.id, e.message); } }
   }
 });
+
+/* ---------- "Haber ver" (v97) ----------
+   hab/{uid}: uygulama yazar {pr Pro, pu Pro bitişi (0 süresiz), tz, lang, up, L: {kimlik: {f balık, l boy, u paylaşan, at, sc, cx}}}; R yalnız sunucu
+     R: {L: [oluşan aralıklar], x: [süresi dolanlar]}
+   habs/{uid}: yalnız sunucu (kuralda yok, kapalı): c son bakış, s {gün: gönderilen aşama}, o {kimlik: 1 (en az bir kez oluştu)}, g {mera: kıyı yönü ya da göl açıklığı} */
+const HR = 36e5, HB_DAY = 60;
+/* Özcan'ın onayladığı sınırlar; kendiliğinden gevşetilmez */
+const HB = { ws: 3, wh: .2, sst: 2, ta: 2, p: 2, moon: 3, hr: 1, sc: 10 };
+const near = (a, b, d) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= d + 1e-6;
+const trend = d => d <= -.5 ? -1 : d >= .5 ? 1 : 0;
+/* büyüyen ve küçülen aynı görünüm bir sayılır; 29,53 günlük devir */
+const moonD = (a, b) => { const f = p => Math.min(p, 1 - p); return Math.abs(f(a) - f(b)) * 29.53; };
+const hrD = (a, b) => { const d = Math.abs(a - b) % 24; return Math.min(d, 24 - d); };
+/* e: takip edilen av, w: meradaki saat {hr, ws, wh, sst, ta, p, dp, ph, sc, sea}. Hepsi tutmalı. */
+function hbMatch(e, w) {
+  const x = e.cx || {}, sea = typeof x.sst === 'number';
+  return sea === !!w.sea && hrD(Math.floor(x.hr), w.hr) <= HB.hr && near(x.ws, w.ws, HB.ws) && near(x.p, w.p, HB.p)
+    && typeof x.dp === 'number' && typeof w.dp === 'number' && trend(x.dp) === trend(w.dp)
+    && typeof x.ph === 'number' && moonD(x.ph, w.ph) <= HB.moon && near(e.sc, w.sc, HB.sc)
+    && (sea ? near(x.wh, w.wh, HB.wh) && near(x.sst, w.sst, HB.sst) : near(x.ta, w.ta, HB.ta));
+}
+exports.hbMatch = hbMatch;
+
+/* kullanıcının yerel saati (tz bozuksa UTC) */
+function tzOff(tz, t) {
+  try { const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz || 'UTC', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(t)).forEach(x => p[x.type] = +x.value);
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(t / 6e4) * 6e4; } catch (e) { return 0; }
+}
+const mins = (t, tz) => { const l = t + tzOff(tz, t); return Math.floor((l % 864e5) / 6e4); };
+const quiet = (t, tz) => { const m = mins(t, tz); return m >= 23 * 60 || m < 450; };
+/* gece kuralı: 23:00-07:30 arasına denk gelen bildirim aynı akşam 21:00'e alınır */
+function hbDue(t, tz) { if (!quiet(t, tz)) return t; const m = mins(t, tz), k = m < 450 ? m + 180 : m - 21 * 60; return Math.floor(t / 6e4) * 6e4 - k * 6e4; }
+exports.hbDue = hbDue;
+
+/* hava, uygulamadaki getData ile aynı kaynak ve aynı işlem. Yerler toplu sorulur; dönen sıra sorulan sıradır. */
+async function hbJson(u) { const r = await fetch(u); if (!r.ok) throw new Error('open-meteo ' + r.status); const j = await r.json(); return Array.isArray(j) ? j : [j]; }
+async function hbWeather(P) {
+  const q = 'latitude=' + P.map(p => p.lat).join(',') + '&longitude=' + P.map(p => p.lon).join(',');
+  const [F, S] = await Promise.all([
+    hbJson('https://api.open-meteo.com/v1/forecast?' + q + '&hourly=pressure_msl,wind_speed_10m,wind_direction_10m,temperature_2m,cloud_cover&past_days=1&forecast_days=3&timezone=auto&wind_speed_unit=kmh'),
+    hbJson('https://marine-api.open-meteo.com/v1/marine?' + q + '&hourly=wave_height,wave_direction,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&past_days=1&forecast_days=3&timezone=auto')]);
+  if (F.length !== P.length || S.length !== P.length) throw new Error('open-meteo eksik yanıt');
+  /* bir yerin hatası yalnız o yeri düşürür */
+  return Promise.all(P.map((p, i) => (async () => {
+    const f = F[i].hourly, m = S[i] && S[i].hourly, H = {}; let sea = false; if (!f) throw new Error('open-meteo boş');
+    f.time.forEach((t, k) => { H[t] = { p: f.pressure_msl[k], ws: f.wind_speed_10m[k], wd: f.wind_direction_10m[k], t: f.temperature_2m[k], cc: f.cloud_cover[k] }; });
+    if (m) m.time.forEach((t, k) => { const o = H[t]; if (!o) return; o.wh = m.wave_height[k]; o.sst = m.sea_surface_temperature[k]; o.cv = m.ocean_current_velocity[k]; o.cd = m.ocean_current_direction[k]; o.wvd = m.wave_direction[k]; if (o.sst != null) sea = true; });
+    const D = { H, sea, RD: {}, fetch: null, off: F[i].utc_offset_seconds || 0, times: f.time };
+    if (!sea) {
+      const la = [], lo = []; [-.05, 0, .05].forEach(a => [-.05, 0, .05].forEach(b => { la.push(Math.max(-90, Math.min(90, p.lat + a)).toFixed(3)); lo.push(((p.lon + b + 540) % 360 - 180).toFixed(3)); }));
+      let bm = -1, bx = null; (await hbJson('https://flood-api.open-meteo.com/v1/flood?latitude=' + la.join(',') + '&longitude=' + lo.join(',') + '&daily=river_discharge&past_days=7&forecast_days=7')).forEach(x => {
+        const v = (x && x.daily && x.daily.river_discharge || []).filter(y => y != null), mn = v.length ? v.reduce((a, b) => a + b, 0) / v.length : -1; if (mn > bm) { bm = mn; bx = x; } });
+      if (bx && bx.daily) bx.daily.time.forEach((t, k) => { const v = bx.daily.river_discharge[k]; if (v != null) D.RD[t] = v; });
+    }
+    return D;
+  })().catch(e => { console.warn('haber yer', e.message); return null; })));
+}
+/* toplu istek reddedilirse yerler tek tek denenir: bozuk bir yer ötekileri durdurmasın */
+async function hbWeatherAll(P) {
+  try { return await hbWeather(P); } catch (e) {
+    console.warn('haber hava', e.message); if (P.length < 2 || /429|5\d\d/.test(e.message)) return P.map(() => null);
+    const R = []; for (const p of P) R.push((await hbWeather([p]).catch(() => [null]))[0]); return R;
+  }
+}
+const hbPt = m => m.lat.toFixed(4) + ',' + m.lon.toFixed(4);
+/* kıyı yönü / göl açıklığı değişmez: mera başına bir kez sorulur, habs'ta saklanır */
+async function hbGround(m, D, g) {
+  const k = hbPt(m); let v = g[m.id]; if (!v || v.k !== k || v.sea !== D.sea) {
+    v = { k, sea: D.sea }; if (D.sea) { const c = await SC.coastInfo(m.lat, m.lon); if (!c) throw new Error('kıyı'); v.n = c.n; } else v.f = await SC.lakeFetch(m.lat, m.lon);
+    g[m.id] = v; }
+  return v;
+}
+/* meradaki eşleşen aralıklar: şimdiden sonraki 36 saat; art arda saatler tek aralık olur */
+function hbFind(E, m, D, gr, t0) {
+  SC.zone(D.off); const H = {}; Object.keys(D.H).forEach(k => { H[k] = { ...D.H[k] }; if (D.sea) SC.curEst(H[k], { n: gr.n }); });
+  const X = { ...D, H, fetch: gr.f || null }, out = [], open = {};
+  for (const s of D.times) {
+    const hr = +s.slice(11, 13), a = Date.parse(s + ':00Z') - D.off * 1000; if (a <= t0 || a > t0 + 36 * HR) continue;
+    let w = null;
+    for (const k of Object.keys(E)) {
+      if (hrD(Math.floor((E[k].cx || {}).hr), hr) > HB.hr) continue;
+      if (!w) { const d = new SC.LD(a), r = SC.hourScore(d, X, m.lat, m.lon), o = r.o, v = SC.WV(X, o); w = { hr, ws: o.ws, wh: D.sea ? o.wh : v && v.v, sst: o.sst, ta: o.t, p: o.p, dp: r.dp, ph: SC.solunar(d, m.lat, m.lon).ill.phase, sc: r.score, sea: D.sea }; }
+      if (!hbMatch(E[k], w)) continue;
+      const q = open[k], dst = hrD(Math.floor(E[k].cx.hr), hr), val = () => { const z = {}; ['ws', 'wh', 'sst', 'ta', 'p', 'dp'].forEach(n => { if (typeof w[n] === 'number') z[n] = Math.round(w[n] * 100) / 100; }); return { ...z, sc: w.sc }; };
+      if (q && q.b === a) { q.b = a + HR; if (dst < q._d) { Object.assign(q, val()); q._d = dst; } }
+      else out.push(open[k] = { e: k, m: m.id, nm: cut(m.nm, 60), a, b: a + HR, off: D.off, ...val(), _d: dst });
+    }
+  }
+  return out.map(({ _d, ...w }) => w);
+}
+exports.hbFind = hbFind;
+const hbDayOf = w => new Date(w.a + w.off * 1000).toISOString().slice(0, 10);
+const hbWhen = (w, T, t) => { const n = Math.round((Date.parse(hbDayOf(w)) - Date.parse(new Date(t + w.off * 1000).toISOString().slice(0, 10))) / 864e5); return n <= 0 ? T.today : n === 1 ? T.tomorrow : T.days[new Date(w.a + w.off * 1000).getUTCDay()]; };
+const hbSpan = w => [w.a, w.b].map(x => new Date(x + w.off * 1000).toISOString().slice(11, 16)).join('–');
+
+/* bu saatte bakmak gerekiyor mu: son bakıştan beri bir bildirim zamanı geçtiyse, yeni av eklendiyse ya da gece ertelenen varsa */
+function hbLook(E, M, st, tz, t) {
+  const c = st.c || 0; if (!c || st.w && !quiet(t, tz) || Object.values(E).some(e => e.at > c)) return true;
+  for (const m of M) for (const e of Object.values(E)) for (let d = 0; d < 3; d++) for (const h of [-1, 0, 1]) {
+    const off = st.g && st.g[m.id] && st.g[m.id].off != null ? st.g[m.id].off * 1000 : tzOff(tz, t), l0 = Math.floor((t + off) / 864e5) * 864e5 - off, a = l0 + d * 864e5 + (Math.floor(e.cx.hr) + h) * HR;
+    if (a > t) for (const q of [24, 12]) { const x = hbDue(a - q * HR, tz); if (x > c && x <= t) return true; }
+  }
+  return false;
+}
+exports.hbLook = hbLook;
+/* iş sürerken hesap silindiyse kayıt yeniden oluşturulmaz (onUserDel ikisini de siler) */
+const hbSave = (uid, st) => db.runTransaction(async x => { const g = await x.get(db.doc('hab/' + uid)); if (!g.exists) return false; x.set(db.doc('habs/' + uid), st); return true; });
+
+/* t: şimdiki an. WX: aynı saatte aynı yer ikinci kez istenmesin diye bütün kullanıcılar için ortak */
+async function habRun(t) {
+  const q = await db.collection('hab').where('pr', '==', true).get(), J = [], WX = {};
+  for (const d of q.docs) {
+    try {
+      const h = d.data(); if (h.pu && h.pu < t) continue; const uid = d.id, tz = h.tz, T = L(h.lang);
+      let E = {}; Object.keys(h.L || {}).forEach(k => { const e = h.L[k]; if (e && e.cx && typeof e.cx.hr === 'number') E[k] = e; });
+      const s0 = await db.doc('habs/' + uid).get(), st = s0.exists ? { ...s0.data() } : {}; st.g = { ...st.g }; st.s = { ...st.s }; st.o = { ...st.o };
+      /* 60 gün dolunca kapanır; hiç oluşmadıysa haber verilir */
+      const old = quiet(t, tz) ? [] : Object.keys(E).filter(k => E[k].at + HB_DAY * 864e5 <= t);
+      if (old.length) {
+        const no = old.filter(k => !st.o[k]), R = { L: ((h.R || {}).L || []).filter(w => !old.includes(w.e)), x: [...((h.R || {}).x || []), ...no.map(k => ({ k, f: String(E[k].f || '').slice(0, 40), u: String(E[k].u || '').slice(0, 20), t }))].slice(-5) };
+        await db.runTransaction(async x => { const g = await x.get(db.doc('hab/' + uid)); if (!g.exists) return; const N = { ...(g.data().L || {}) }; old.forEach(k => delete N[k]); x.update(db.doc('hab/' + uid), { L: N, R }); });
+        h.R = R; for (const k of no) await push(uid, T.hx, T.hxB(E[k]), 'hbx' + k, 'hb'); old.forEach(k => { delete E[k]; delete st.o[k]; }); if (!await hbSave(uid, st)) continue;
+      }
+      if (!Object.keys(E).length) { if (h.R && h.R.L && h.R.L.length) await db.doc('hab/' + uid).update({ R: { ...h.R, L: [] } }); continue; }
+      const M = (await db.collection('users/' + uid + '/meras').get()).docs.map(x => ({ id: x.id, ...x.data() })).filter(m => !m.del && Math.abs(m.lat) <= 90 && Math.abs(m.lon) <= 180).slice(0, 60);
+      if (!hbLook(E, M, st, tz, t)) continue;
+      M.forEach(m => { WX[hbPt(m)] = null; }); J.push({ uid, h, tz, T, E, M, st });
+    } catch (e) { console.warn('haber', d.id, e.message); }
+  }
+  const K = Object.keys(WX);
+  for (let i = 0; i < K.length; i += 50) {
+    const P = K.slice(i, i + 50).map(k => { const [a, b] = k.split(',').map(Number); return { lat: a, lon: b }; });
+    (await hbWeatherAll(P)).forEach((x, n) => { WX[K[i + n]] = x; });
+  }
+  for (const { uid, h, tz, T, E, M, st } of J) {
+    try {
+      let W = [], bad = false; const g = {};
+      for (const m of M) { const D = WX[hbPt(m)]; if (!D) { bad = true; continue; }
+        try { const v = await hbGround(m, D, st.g); v.off = D.off; g[m.id] = v; W.push(...hbFind(E, m, D, v, t)); } catch (e) { bad = true; console.warn('haber mera', e.message); } }
+      st.g = g;
+      W.sort((a, b) => a.a - b.a); const Y = {}; W.forEach(w => (Y[hbDayOf(w)] = Y[hbDayOf(w)] || []).push(w));
+      /* gün başına tek bildirim: aşama o günün ilk aralığına göre (1: bir gün önce, 2: 12 saat önce) */
+      const vis = [], send = []; st.w = false;
+      for (const y of Object.keys(Y)) {
+        const a = Y[y][0].a, n = t >= hbDue(a - 12 * HR, tz) ? 2 : t >= hbDue(a - 24 * HR, tz) ? 1 : 0; if (!n) continue;
+        vis.push(...Y[y]); Y[y].forEach(w => { st.o[w.e] = 1; }); if ((st.s[y] || 0) >= n) continue;
+        if (quiet(t, tz)) { st.w = true; continue; } st.s[y] = n; send.push(Y[y]);
+      }
+      /* hava alınamayan mera varsa: o meranın eski aralıkları (saati geçmemişse) durur, bir saat sonra yeniden bakılır */
+      const keep = bad ? ((h.R || {}).L || []).filter(w => w.b > t && E[w.e] && !g[w.m] && M.some(m => m.id === w.m)) : [];
+      const RL = [...keep, ...vis].slice(0, 60), R0 = h.R || {}; if (JSON.stringify(R0.L || []) !== JSON.stringify(RL)) await db.doc('hab/' + uid).update({ R: { ...R0, L: RL } });
+      const lim = new Date(t - 3 * 864e5).toISOString().slice(0, 10); Object.keys(st.s).forEach(y => { if (y < lim) delete st.s[y]; }); Object.keys(st.o).forEach(k => { if (!E[k]) delete st.o[k]; });
+      if (!bad) st.c = t;
+      if (!await hbSave(uid, st)) continue; /* önce kayıt: iş yarıda kesilirse aynı bildirim ikinci kez gitmesin */
+      for (const D of send) { const n = new Set(D.map(w => w.m)).size, w = D[0], d = hbWhen(w, T, t);
+        await push(uid, T.hb, n > 1 ? T.hbN(d, n) : T.hb1(w.nm || '⭐', d, hbSpan(w)), 'hb' + hbDayOf(w), n > 1 ? 'hb' : 'hb:' + w.m + ':' + w.a); }
+    } catch (e) { console.warn('haber', uid, e.message); }
+  }
+}
+exports.habRun = habRun;
+exports.habAlerts = onSchedule({ schedule: '8 * * * *', timeZone: 'Etc/UTC', timeoutSeconds: 540, memory: '512MiB' }, () => habRun(Date.now()));

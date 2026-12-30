@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 30 Ara 2026, sürüm 96).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 30 Ara 2026, sürüm 96 yayında, 97 onay bekliyor).
 
 ## Notlar (her oturumda okunur)
 Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmasın diye her oturumda otomatik yüklenir. Yeni bir karar, kural ya da yapılacak iş çıkınca ilgili nota hemen ekle ve aynı commit'te gönder; biten işi bekleyen-isler.md'den silip surum-arsivi.md'ye yaz.
@@ -26,7 +26,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - `deneme/sw.js` — çevrimdışı önbellek (`const V='bit-deneme-vNN'`).
 - `functions/index.js` — Firebase Cloud Functions (telefon bildirimleri: beğeni, yorum, takip, mesaj, sert hava). Firebase projesi `kanca-62393`, bölge europe-west3.
 - `android/` — APK sarmalayıcı (Bluehook / Bluehook Pro / Deneme). Release: `apk-deneme`.
-- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_v89.py` (hikaye katmanları, kırpma, gönderi düzenleme, paylaşma, Bildirimler; sahte sunucuyu test_v88'den alır), `test_v90.py`, `test_v91.py`, `test_v92.py`, `test_v93.py` (iki telefon, tek sahte sunucu), `test_v94.py` (kapanan uygulama, internetsiz sıra; sahte sunucuyu test_v93'ten alır), `test_v95.py` (68 balık kartının resmi), `test_v96.py` (meralar, yakın mera kartı, balık adının seçilmesi; sahte Google haritası ve sahte hava), `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
+- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_v89.py` (hikaye katmanları, kırpma, gönderi düzenleme, paylaşma, Bildirimler; sahte sunucuyu test_v88'den alır), `test_v90.py`, `test_v91.py`, `test_v92.py`, `test_v93.py` (iki telefon, tek sahte sunucu), `test_v94.py` (kapanan uygulama, internetsiz sıra; sahte sunucuyu test_v93'ten alır), `test_v95.py` (68 balık kartının resmi), `test_v96.py` (meralar, yakın mera kartı, balık adının seçilmesi; sahte Google haritası ve sahte hava), `test_v97.py` (Keşfet, Av raporu, Haber ver, mera penceresi, Seç listesi; yardımcıları test_v96'dan alır), `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
 - `kurallar/firestore.txt` — konsoldaki Firestore kurallarının tam kopyası; kural değişince ikisi birlikte güncellenir. `hikaye-storage.txt` Storage kuralının hikaye bölümü.
 - `etiket.sh` her sürüme `deneme-vNN` etiketi koyar.
 - Testlerde sayfa 127.0.0.1'den açılır; bu durumda `window.__bh` test kancası açılır (canlıda yok).
@@ -83,6 +83,11 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 
 - **v96 (30 Ara, deneme sitesinde):**
   - Avda `mr`: avın bağlandığı meranın kimliği; yoksa ya da mera silindiyse `mpMeras` 100 metre (`MR_M`) içindeki en yakına bağlar. Mera listeleri yalnız `mpMeras` ile alınır, sıra (en yeni üstte) oradan gelir.
+
+- **v97 (30 Ara, onay bekliyor):** kod `deneme/index.html` sonundaki "v97" bloğunda; küçükler yerinde.
+  - `functions/score.js`: aktivite puanının sunucu kopyası. Uygulamada `hourScore`, `solunar`, `WV`, `curEst`, `coastInfo`, `lakeFetch`, `lakeWave` ya da SunCalc değişirse burada da harfi harfine değişir (`test_bildirim.js` denetler).
+  - `hab/{uid}` ("Haber ver"): `pr` `pu` `tz` `lang` `up` `L` (takip edilen avlar, en çok 5) uygulama yazar; `R` (`L` oluşan aralıklar, `x` süresi dolanlar) yalnız sunucu. `habs/{uid}` yalnız sunucu (gönderilen aşamalar, kıyı yönü). Telefonda `bit_hab`. Eşleşme sınırları `HB` (functions/index.js).
+  - Av şartlarında (`cx`) `sr` `ss` gün doğumu ve batımı, `sl` solunar aralık (`M`/`m`/`p` + saatler). Konumu gizli ya da konumsuz avın gönderisine `sr` `ss` yazılmaz, `sl` yalnız harftir; gönderinin `cx` alanı hep `cxPub(av, loc)` ile hazırlanır. Mesajda `k:'post'`, `pid`, `pc`. Mera penceresi `mrWin`, takip listesi `hbList`, `bhGo` hedefleri `hb` ve `hb:<mera>:<başlangıç>`.
 
 ## Google Play öncesi eksikler (özet; ayrıntı notlar/magaza-oncesi.md)
 - Gizlilik politikası ve hesap silme için herkese açık web sayfaları.

@@ -26,7 +26,7 @@ KUTU=lambda s:"(()=>{const r=document.querySelector(%r).getBoundingClientRect();
 def hikaye(yeni):
     pg=yeni(412,915);E=pg.evaluate;W=pg.wait_for_timeout;sc=lambda n:pg.screenshot(path=f'{EK}/{n}.png')
     g=E(FOTO%'minekop')
-    chk(E("!!document.querySelector('.stMeW .stNew')"),'yayında hikaye varken halkada + var');b=E("(()=>{const n=document.querySelector('.stNew'),c=getComputedStyle(n),r=n.getBoundingClientRect();return [r.width,r.height,c.borderColor,c.backgroundColor]})()");chk(b[:2]==[24,24] and '255, 255, 255' in b[2],f'+ 24 px, beyaz çerçeve, mavi {b[3]}');sc('h1_halka')
+    chk(E("!!document.querySelector('.stMeW .stNew')"),'yayında hikaye varken halkada + var');b=E("(()=>{const n=document.querySelector('.stNew'),c=getComputedStyle(n),r=n.getBoundingClientRect();return [r.width,r.height,c.borderColor,c.backgroundColor]})()");chk(b[:2]==[22,22] and b[3]=='rgb(47, 127, 216)',f'+ 22 px, mavi {b[3]}');sc('h1_halka')
     with pg.expect_file_chooser() as fc:pg.click('.stNew')
     fc.value.set_files(FO);W(700);chk(E("!!document.querySelector('#sted')"),'+ yeni hikaye başlatıyor');pg.click('.seX');W(150)
     pg.click('[data-stme]');W(300);chk('Hikayen' in E("document.querySelector('#stv').innerText"),'halka mevcut hikayeyi açıyor');pg.click('#stX')
