@@ -7,7 +7,7 @@
 1. [ ] Her kaydırmada tek gönderi (bugünkü yapışma kalır), fotoğraf tam ekran, alt menü koyu. Bilgi kutuları fotoğrafın üstünde.
 2. [ ] İlk açılışta üstte yalnız "Keşfet", "+" (Avını paylaş), zil, mesaj ve hikayeler. Aşağı kaydırınca hepsi kaybolur, av tam ekran kalır. Yukarı kaydırınca (önceki gönderiye geçerken) kendiliğinden geri açılır.
 3. [ ] Altta solda: profil resmi, ad, unvan, süre; altında TEK küçük satır "Minekop · 57 cm · 4,2 kg" (ad kalın). Balık adının yanında ya da üstünde ayrı balık çizimi YOK.
-4. [ ] Altta sağda: KÜÇÜK aktivite puanı halkası (42 px, çevresinde kutu yok), altında yalnız "Aktivite puanı". "Av raporu" puandan AYRI: solda, yazıların altında kendi düğmesi. Halkanın rengi uygulamanın puan rengiyle aynı (`col()`).
+4. [ ] SAĞ ÜSTTE yan yana, aynı boyda (40 px) ve aynı hizada: "Av raporu" düğmesi + aktivite puanı halkası. Halkada YALNIZ SAYI, "Aktivite puanı" yazısı yok (ekran okuyucu için etiket kalır). Hikayeler açıkken ikisi hikayelerin hemen altına iner. Halkanın rengi uygulamanın puan rengiyle aynı (`col()`).
 5. [ ] En altta tek çubuk: beğeni, yorum, gönder, beğenenlerin resimleri + "12 beğeni", "⋯".
 6. [ ] Yatay fotoğraf kırpılmaz; boş kalan yer aynı fotoğrafın bulanığıyla dolar. Kullanıcının seçtiği arka plan (`pbg`) varsa o kullanılır.
 7. [ ] Rüzgâr ve hava değeri Keşfet'te yazılmaz (yalnız Av raporunda).
