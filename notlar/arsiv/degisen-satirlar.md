@@ -10,3 +10,15 @@ Eski kararla çelişen satırlar. Geçerli olan yüklenen notlardaki hâlleridir
 
 ## bekleyen-isler.md (günde ilk 2 → günde ilk 3)
 - Topluluk sunucusu ile: "Bu hafta yakınında öne çıkan türler", yasak bölge avı onay beklemesi, kanca kazanımı (Herkes +10, Arkadaşlar +5, günde ilk 2); kullanıcı adı ikinci değişim 50 kanca, profil fotoğrafı bir kez ücretsiz sonra kanca bedeli.
+
+## calisma-kurallari.md (kirli beyaz fon → baştan kurumsal lacivert fon)
+- Kart resimleri tek düzen: Gemini çizimi (gerçekçi rehber tarzı, sola bakan yan görünüş, kirli beyaz fonla üretilip kartta ortak fon). Kartta fotoğrafçı/kaynak yazısı istemiyor.
+
+## bekleyen-isler.md (yasak bölge sırası)
+- Yasak bölge sırası: İspanya'nın kalanı ve Fransa v92'de; sonra Hırvatistan, Portekiz, Birleşik Krallık, Norveç. Çizim düzeltmeleri gece 03:00'te yapılır.
+
+## surum-97.md (telefon testinin yeri)
+**Durum (30 Ara):** YAYINDA (kurallar, functions, uygulama). Sırada telefon testi (test-notlari.md).
+
+## teknik.md (sürüm arşivinin yeri)
+- **v86–v88 (27–28 Ara):** gerçek hikayeler, karşılıklı test düzeltmeleri, hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, kişi profili. Ayrıntı notlar/surum-arsivi.md.

@@ -11,7 +11,7 @@ Uygulama, sunucu ya da kural kodu değişmeden önce okunur; kendiliğinden yük
   - Yorumlarda "Yanıtla" (`cmThread`): "@kullanıcıadı" ile başlayan yorum o kişinin yorumunun altında girintili.
   - Bildirime (`post:pid`) dokununca Keşfet'te gönderi açılıp vurgulanıyor (`cmGoPost`).
 
-- **v86–v88 (27–28 Ara):** gerçek hikayeler, karşılıklı test düzeltmeleri, hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, kişi profili. Ayrıntı notlar/surum-arsivi.md.
+- **v86–v88 (27–28 Ara):** gerçek hikayeler, karşılıklı test düzeltmeleri, hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, kişi profili. Ayrıntı notlar/arsiv/surum-arsivi.md.
   - v88 kodu `deneme/index.html` sonundaki "v88" bloğunda. Blok içindeki işlevler sonradan yeniden atanıyor; testte `window.__bh` üzerinden çağrılmalı, sayfadaki genel ad eski işlevi verir.
   - Firestore alanları: hikaye `ov` (katmanlar), `bg`, `tg`, `sh` (Hikayene ekle); gönderi `note`, `bg`, `tg`, `tu`; `prefs` `acp`, `dl` (mesaj istekleri); `pub` `k`, `ds`, `st`, `fi`, `fo`; `ntf` (Bildirimler kayıtları, yalnız sunucu yazar).
 

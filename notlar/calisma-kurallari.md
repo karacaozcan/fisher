@@ -42,7 +42,7 @@ Bu dosya, Özcan'ın Claude ile nasıl çalışmak istediğini ve uygulamanın k
 - GitHub'da otomatik test ve deneme-vNN sürüm etiketleri kullanılıyor (testler/ klasörü).
 
 ## Balık kartları kuralları
-- Kart resimleri tek düzen: Gemini çizimi (gerçekçi rehber tarzı, sola bakan yan görünüş, kirli beyaz fonla üretilip kartta ortak fon). Kartta fotoğrafçı/kaynak yazısı istemiyor.
+- Kart resimleri tek düzen: Gemini çizimi (gerçekçi rehber tarzı, sola bakan yan görünüş, çizim baştan kurumsal lacivert fonla istenir, bütün kartlarda aynı fon olur). Kartta fotoğrafçı/kaynak yazısı istemiyor.
 - Görsel seçerken yalnızca gerçekçi, net, düzgün görseller; çizim/doldurulmuş/parçalanmış balık, uzak/bulanık, kişinin öne çıktığı kare sunulmaz. Seçenekleri 6'şar göster; uygun olan azsa kötü seçenekle tamamlama. Yeni kartların görsellerini sormadan seçme.
 - Yemlerde belirli canlı tür yerine genel "canlı balık"; belirli balık filetosu yerine "balık fleto" (lüfer türlerinde zargana ayrıca belirtilir). "Kalamar" geçen yerde "sübye" de yazılır. Balık için "alınır" değil "yakalanır". Çok teknik sahte yem adları yerine genel adlar.
 - Yasal sınırlar 6/2 amatör balıkçılık tebliğine göre (2024/21 ana tebliğ + 2026/26 değişikliği). Boy sınırı olmayan "Diğer türler"de kartta "Boy sınırı yok · en fazla 5 kg/kişi". Kartların altındaki "Yasal sınırlar: 6/2 Numaralı…" cümlesinin sonuna "(En önemli limit vicdani limittir 🙂)". Mırmır: "Yasal boy sınırı yok, önerimiz en az 20 cm" (av günlüğü uyarır, engellemez). Tebliğdeki %5 tolerans uyarıya eklenmez.
