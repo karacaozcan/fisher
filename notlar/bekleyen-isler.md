@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 93 yayında (29 Ara 2026); kurallar ve sunucu işlevleri önce yayınlandı, APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). Sırada v93 telefon testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 94 yayında (30 Ara 2026); kural, sunucu işlevi ve APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). v93 testinin çoğu geçti; sırada v94 telefon testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
@@ -70,7 +70,7 @@ Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil v
 - [x] (v93) Harita bölge kutusunun başlığı (ör. "⛔ Illes Medes – kısmi deniz rezervi") açık temada soluk somon renkte, beyaz üstünde zor okunuyor: koyu kırmızıya (#C8452F gibi, kontrast ≥4,5) çekilsin.
 
 ## Sürüm 94 (29 Ara, v93 telefon testinden sonra)
-**Durum (29 Ara):** dört iş kodlandı, bütün testler geçti; YAYINDA DEĞİL, Özcan'ın "yayınla" demesi bekleniyor. Yalnız uygulama değişti: kural, sunucu işlevi, dizin ve APK gerekmez.
+**Durum (30 Ara):** YAYINDA. Yalnız uygulama değişti: kural, sunucu işlevi, dizin ve APK gerekmez.
 **Hatanın nedeni:** tarayıcı telefondaki kaydı (localStorage) diske geç yazıyor; fotoğraflı av kaydından sonra 40 saniye geçse bile yazmamış olabiliyor. Bağlantı da asılı kaldığı için silme sunucuya gidemedi; uygulama kapatılınca hem silme hem "sunucudan sil" notu kayboldu. Aynı hata avlarda da vardı ve silinen av hesaba yeniden yükleniyordu. Artık bu kayıtlar anında kalıcı yazılıyor, yanıt gelmeyen bağlantı 15 saniyede yenileniyor.
 Kodlarken alınan kararlar (Özcan görsün):
 - Sıradaki aynı av yeniden paylaşılmak istenirse "Bu av sırada bekliyor; internete bağlanınca paylaşılacak." denir.
@@ -78,6 +78,7 @@ Kodlarken alınan kararlar (Özcan görsün):
 - Av bilgisi olmayan fotoğraf gönderisi de sıraya girer.
 - 5 mera doluyken kutuya dokununca sınır uyarısı çıkar, kutu boş kalır; av kaydedilebilir.
 - Sıradaki paylaşım gidince "Bekleyen paylaşımın gönderildi." yazısı çıkar; sunucu reddederse sıradan düşer.
+- Hesap silinirken yoldaki paylaşım beklenir ve o da silinir; sırada yarım kalan fotoğraf silinirken bağlantı koparsa hesap silme durur, yeniden denenir.
 **Önce hata (hemen kodlanabilir; yayın için ayrıca "yayınla" beklenir):**
 - [x] (v94) HATA: silinen mera geri geliyor. Adımlar: telefonda uçak modundayken uygulama kapatılıp açıldı; internetsiz bir mera ve bir av kaydedildi; uçak modu kapandı, ikisi de sunucuya gitti; AYNI oturumda, internet açıkken mera iki dokunuşla silindi. Telefonda kayboldu ama dakikalarca sunucuda `del` olmadı; uygulama kapatılıp açılınca mera geri geldi. Yeni oturumda aynı mera yeniden silinince hemen `{del, up}` yazıldı. Web'de (hep internetli) silme de çalışıyor.
   - Özcan ilk silmenin tam olmamış olabileceğini de söyledi; önce senaryo testle yeniden üretilsin. Neden kesin değil. Bakılacak yerler: internetsiz açılan oturumda `hsSync` takılı kalıyor mu (`HS.busy`), `bit_hsu` içindeki silme kaydı siliniyor ya da eziliyor mu (`acStash`/`acLoad` birleştirmesi dahil).

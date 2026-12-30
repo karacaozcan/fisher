@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 29 Ara 2026, sürüm 93).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 30 Ara 2026, sürüm 94).
 
 ## Notlar (her oturumda okunur)
 Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmasın diye her oturumda otomatik yüklenir. Yeni bir karar, kural ya da yapılacak iş çıkınca ilgili nota hemen ekle ve aynı commit'te gönder; biten işi bekleyen-isler.md'den silip surum-arsivi.md'ye yaz.
@@ -76,7 +76,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
   - `users/{uid}/meras/{id}` ve `users/{uid}/gear/{tür_id}`: alanlar + `up` (değişiklik anı); silinen kayıt `{del, up}` olarak durur. Kod `hsSync`, `hsMark`; meralar yalnız `meraSave`, ekipman yalnız `gearSave` ile yazılır (yoksa değişiklik gönderilmez). Telefonda `bit_hsu` (gönderilmemişler), `bit_hsv_{uid}` (sunucuda görülen son `up`).
   - Kanca: `wallet/{uid}` (`b` bakiye, `t` toplam, `d` UTC gün, `n` o günkü sayı), `wallet/{uid}/aw/{avın kimliği}`, `gift/{özet}`, `cfg/kanca` (bütün değerler). Yalnız sunucu yazar. Telefonda `bit_wl`, `bit_wlp` (bekleyenler), `bit_kcfg`. `pub.k` alanını sunucu yazar.
 
-- **v94 (29 Ara, yayın onayı bekliyor):**
+- **v94 (30 Ara, deneme sitesinde):**
   - Tarayıcı localStorage'ı diske geç yazar. Hesaba gidecek kayıtlar IndexedDB `kv/snap` içine de anında yazılır (`dskT`, `store.set` içinden; anahtarlar `DSK_K`), açılışta `dskLoad` sırası (`bit_sn`) yeni olanı geçerli sayar. Kaybolmaması gereken yeni bir anahtar `DSK_K`'ye eklenir. `bit_cs_rm`: silinen avların kimlikleri.
   - Firestore isteği `fsW` ile beklenir (15 sn; bağlantı ölüyse yenilenir).
   - Paylaşım sırası: IndexedDB `kv/shq`, kod `SQ`, `sqFlush`, `poPublish`; bekleyen kancada (`bit_wlp`) `q:1` = henüz gönderilmedi.

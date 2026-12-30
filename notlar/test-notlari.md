@@ -256,7 +256,7 @@
 - KALDI: silinen meranın geri gelmesi ve internetsiz paylaşım (bekleyen-isler.md, Sürüm 94).
 - DENENMEDİ: yeni hesaba 20 kanca; uygulama kapalıyken arkadaşlık isteği bildirimi (yeni hesapla birlikte denenecek); aynı hesapla ikinci telefon; "Arkadaşlıktan çıkar" simgesi; haritada bölge kutusunun başlığı.
 
-## v94 telefon testi (yayından sonra yapılacak)
+## v94 telefon testi (yapılacak)
 - [ ] Mera sil, birkaç saniye içinde uygulamayı kapat, yeniden aç: mera geri gelmiyor. Aynısı av ve ekipmanla.
 - [ ] İnternet kapalıyken av paylaş: "İnternete bağlanınca kendiliğinden paylaşılacak.", Profil'de "+10 kanca bekliyor"; uygulamayı kapatıp aç, interneti aç: gönderi bir kez çıkıyor, kanca geliyor.
 - [ ] Sıradaki av silinince paylaşılmıyor.
