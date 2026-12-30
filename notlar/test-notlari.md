@@ -256,10 +256,13 @@
 - KALDI: silinen meranın geri gelmesi ve internetsiz paylaşım (bekleyen-isler.md, Sürüm 94).
 - DENENMEDİ: yeni hesaba 20 kanca; uygulama kapalıyken arkadaşlık isteği bildirimi (yeni hesapla birlikte denenecek); aynı hesapla ikinci telefon; "Arkadaşlıktan çıkar" simgesi; haritada bölge kutusunun başlığı.
 
-## v94 telefon testi (yapılacak)
-- [ ] Mera sil, birkaç saniye içinde uygulamayı kapat, yeniden aç: mera geri gelmiyor. Aynısı av ve ekipmanla.
-- [ ] İnternet kapalıyken av paylaş: "İnternete bağlanınca kendiliğinden paylaşılacak.", Profil'de "+10 kanca bekliyor"; uygulamayı kapatıp aç, interneti aç: gönderi bir kez çıkıyor, kanca geliyor.
-- [ ] Sıradaki av silinince paylaşılmıyor.
-- [ ] Av eklerken "Konumu gizli tut" → "Meralarıma da kaydet": adsız kaydetmiyor, adla av ve mera birlikte kaydediliyor.
-- [ ] Yakında mera varken kart çıkıyor (av eklerken ve haritadan).
-- [ ] Siraz, Sinarit, Sudak kartlarının resmi yeni.
+## v94 ve v95 telefon testi (30 Ara): GEÇTİ
+- [x] Mera sil, birkaç saniye içinde uygulamayı kapat, yeniden aç: mera geri gelmiyor (yalnız mera denendi).
+- [x] İnternet kapalıyken av paylaş: "İnternete bağlanınca kendiliğinden paylaşılacak.", Profil'de "+10 kanca bekliyor"; uygulamayı kapatıp aç, interneti aç: gönderi bir kez çıkıyor, kanca geliyor.
+- [x] Sıradaki av silinince paylaşılmıyor.
+- [x] Av eklerken "Konumu gizli tut" → "Meralarıma da kaydet": adsız kaydetmiyor, adla av ve mera birlikte kaydediliyor.
+- [x] Yakında mera varken kart çıkıyor (yalnız av eklerken denendi).
+- [ ] Siraz, Sinarit, Sudak kartlarının resmi yeni (otomatik testte geçti, telefonda sorulmadı).
+- Kılıç balığı dışındaki yeni kartlardan Zargana, Trança ve Karadeniz alabalığı onaylandı; Kılıç yeniden çizildi (Sürüm 96).
+- DENENMEDİ: av ve ekipman silip hemen kapatma (yalnız mera denendi); haritadan mera kaydederken yakın mera uyarısı; yeni hesaba 20 kanca ve uygulama kapalıyken arkadaşlık isteği bildirimi.
+- Testte çıkan istekler: bekleyen-isler.md › Sürüm 96.
