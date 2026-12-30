@@ -1,6 +1,6 @@
 # Sürüm 97: yeni Keşfet, tek ekran Av raporu, "Haber ver" (30 Ara)
 
-**Durum (30 Ara):** KODLANDI, bütün testler geçti. Kural, sunucu, test ve not dosyaları `main`'de; kurallar ve functions'ı Claude sohbeti yayınlayacak. Uygulama (`deneme/`) dalda, Özcan'ın "yayınla" onayı bekleniyor. Dal: `claude/zealous-bohr-z0dr2s`.
+**Durum (30 Ara):** YAYINDA (kurallar, functions, uygulama). Sırada telefon testi (test-notlari.md).
 **Yayın sırası:** 1) `kurallar/firestore.txt` (yeni `hab`, `msgs` içinde `k:'post'`), 2) `functions/` (yeni `habAlerts` ve `score.js`; değişen `onMsg`, `onUserDel`), 3) uygulama `main`'e. Yeni dizin, Storage kuralı ve APK gerekmez.
 Kodlarken alınan kararlar (Özcan görsün):
 - Dikey fotoğraf ekranı doldurmak için kenarlardan biraz kırpılır; yatay ve kareye yakın olan kırpılmaz.

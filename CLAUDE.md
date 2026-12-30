@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 30 Ara 2026, sürüm 96 yayında, 97 onay bekliyor).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 30 Ara 2026, sürüm 97 yayında).
 
 ## Notlar (her oturumda okunur)
 Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmasın diye her oturumda otomatik yüklenir. Yeni bir karar, kural ya da yapılacak iş çıkınca ilgili nota hemen ekle ve aynı commit'te gönder; biten işi bekleyen-isler.md'den silip surum-arsivi.md'ye yaz.
@@ -84,7 +84,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - **v96 (30 Ara, deneme sitesinde):**
   - Avda `mr`: avın bağlandığı meranın kimliği; yoksa ya da mera silindiyse `mpMeras` 100 metre (`MR_M`) içindeki en yakına bağlar. Mera listeleri yalnız `mpMeras` ile alınır, sıra (en yeni üstte) oradan gelir.
 
-- **v97 (30 Ara, onay bekliyor):** kod `deneme/index.html` sonundaki "v97" bloğunda; küçükler yerinde.
+- **v97 (30 Ara, deneme sitesinde):** kod `deneme/index.html` sonundaki "v97" bloğunda; küçükler yerinde.
   - `functions/score.js`: aktivite puanının sunucu kopyası. Uygulamada `hourScore`, `solunar`, `WV`, `curEst`, `coastInfo`, `lakeFetch`, `lakeWave` ya da SunCalc değişirse burada da harfi harfine değişir (`test_bildirim.js` denetler).
   - `hab/{uid}` ("Haber ver"): `pr` `pu` `tz` `lang` `up` `L` (takip edilen avlar, en çok 5) uygulama yazar; `R` (`L` oluşan aralıklar, `x` süresi dolanlar) yalnız sunucu. `habs/{uid}` yalnız sunucu (gönderilen aşamalar, kıyı yönü). Telefonda `bit_hab`. Eşleşme sınırları `HB` (functions/index.js).
   - Av şartlarında (`cx`) `sr` `ss` gün doğumu ve batımı, `sl` solunar aralık (`M`/`m`/`p` + saatler). Konumu gizli, konumsuz ya da bölgesi elle yazılmış gönderiye `sr` `ss` yazılmaz, `sl` yalnız harftir; gönderinin `cx` alanı hep `cxPub(av, loc, bölge)` ile hazırlanır. Mesajda `k:'post'`, `pid`, `pc`. Mera penceresi `mrWin`, takip listesi `hbList`, `bhGo` hedefleri `hb` ve `hb:<mera>:<başlangıç>`.
