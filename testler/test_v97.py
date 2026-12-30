@@ -82,7 +82,7 @@ def rapor(b):
         P.set_viewport_size({'width':w,'height':h});E("z=>{let s=document.getElementById('zz')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'zz'}));s.textContent=z>1?'#cmRp .shS{zoom:'+z+'}':''}",z);t=ac_({'fish':'Mavi yüzgeçli orkinos'});chk(E("(()=>{const s=document.querySelector('#cmRp .shS');return s.scrollHeight<=s.clientHeight+1})()"),f'{w}x{h} yazı {z}: kaydırma yok')
         if w==320:chk('Doğuş' in t and 'Batış' in t,'dar ekranda Doğuş / Batış');P.screenshot(path=f'{EK}/r_{w}_{h}.png')
     E("document.getElementById('zz').remove()");P.set_viewport_size({'width':390,'height':844})
-    t=ac_(None,{'wh':None,'sst':None});chk('Dalga' not in t and 'Su sıcaklığı' not in t and E("[...document.querySelectorAll('#cmRp .rpG>div')].length")==4 and E("[...document.querySelectorAll('#cmRp .rpG>div')].slice(3).map(d=>d.style.gridColumn)")==['span 6'],'tatlı suda boş kutu yok');t=ac_({'loc':'yok'});chk('Konum gizli' in t and '08:12' in t and 'Minör' in t,'konumu gizli avda saatler var');E("__bh.bhStep()");chk(not E("!!document.querySelector('#cmRp')"),'geri tuşu kapatıyor')
+    t=ac_(None,{'wh':None,'sst':None});chk('Dalga' not in t and 'Su sıcaklığı' not in t and E("[...document.querySelectorAll('#cmRp .rpG>div')].length")==4 and E("[...document.querySelectorAll('#cmRp .rpG>div')].slice(3).map(d=>d.style.gridColumn)")==['span 6'],'tatlı suda boş kutu yok');t=ac_({'loc':'yok'});chk('Konum gizli' in t and 'Minör' in t and not any(x in t for x in('08:12','17:52','11:48','Doğ','Bat')),f'konumu gizli gönderide yalnız Minör yazıyor {t!r}');t=ac_({'loc':'yok','own':1});chk('08:12' in t and '17:52' in t and 'Minör 11:48–12:48' in t,'kendi av kaydında saatler duruyor');E("__bh.bhStep()");chk(not E("!!document.querySelector('#cmRp')"),'geri tuşu kapatıyor')
     # solunar aralık
     x=E("""(()=>{const A=[],la=36.85,lo=30.6;for(let i=0;i<24*40;i++){const t=new Date(2026,10,20,0,i*18.3),g=__bh.slSeg(t,la,lo),s=[-1,0,1].map(k=>__bh.solunar(new Date(t.getFullYear(),t.getMonth(),t.getDate()+k,12),la,lo)),M=s.flatMap(x=>x.major).some(m=>Math.abs(m.t-t)<=36e5),n=s.flatMap(x=>x.minor).some(m=>Math.abs(m.t-t)<=18e5);A.push(!!g&&g[1]<=+t&&g[2]>=+t&&g[0]===(M?'M':n?'m':'p')&&(g[0]!=='p'||g[2]-g[1]<9*36e5)&&(g[0]!=='M'||g[2]-g[1]===72e5)&&(g[0]!=='m'||g[2]-g[1]===36e5))}return [A.filter(Boolean).length,A.length]})()""");chk(x[0]==x[1],f'solunar aralığı her anda doğru {x}')
     # konumsuz av: şu anki yerin havası yazılmaz
@@ -153,6 +153,34 @@ E2=lambda P:P.evaluate("document.querySelector('.fwt').innerText")
 def en(b):
     kur();D['hab/me']=HD({'a':HL('Minekop','cemaydin',8,84)});P=ac(b,dil='en',bit_meras=[MRA('m1',36.85,'Koy',9)]);E=P.evaluate;W=P.wait_for_timeout;TRK=re.compile('[ğışİŞĞçöü]')
     P.click('nav.tabs [data-t=comm]');P.wait_for_selector('[data-kp="f:p1"]');W(1200);t=E("[...document.querySelectorAll('#kpTp h1,.kpRb,.kpLn,.kpTi,.kpUn small')].map(x=>x.innerText).join('|')");chk(not TRK.search(t) and 'Catch report' in t,f'Keşfet {t[:200]!r}');P.click('[data-kp="f:p1"] [data-rp]');W(400);t=E("(()=>{const c=document.querySelector('#cmRp').cloneNode(true);c.querySelectorAll('[translate=no],.rpU').forEach(x=>x.remove());return c.textContent})()");chk(not TRK.search(t) and 'Notify me' in t and 'Solunar time' in t,f'rapor {t!r}');P.screenshot(path=EK+'/en1.png');E("__bh.bhStep()");P.click('[data-kp="f:p1"] [data-kps]');W(300);t=E("document.querySelector('#kpSs .btn').innerText");chk(t=='Send','Gönder İngilizce');E("__bh.bhStep()");E("__bh.hbList()");W(200);t=P.inner_text('#hbLs');chk('days left' in t and not re.search('[ğışİŞĞ]',t),f'takip listesi {t!r}');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
+def gizli(b):
+    # konumu gizli avda gün doğumu, batımı ve solunar saatler gönderinin kaydına hiç yazılmaz; sonradan gizlenince silinir
+    kur();SA=re.compile(r'\d{1,2}:\d\d')
+    av=lambda i,**k:{'id':i,'fish':'Levrek','len':'50','w':'','bait':'Teke','time':'09:30','date':'27 Aralık 2026','lat':36.85,'lon':30.6,'place':'Konyaaltı','coord':'','score':70,'cond':'','photo':'','note':'','cx':{**{k:v for k,v in CX.items() if k not in('gr','gm','gi','ds')},'sl':'M08:30–10:30'},**k}
+    C=[av('g1'),av('g2',priv=True),av('g3',lat=None,lon=None,place='')];P=ac(b,bit_catches=C);E=P.evaluate;W=P.wait_for_timeout;P.wait_for_function("__bh.KSF.on&&__bh.S.catches.length>=3")
+    G=lambda c:[(k,v) for k,v in D.items() if re.match(r'f?posts/[^/]+$',k) and v.get('cid')==c]
+    def pay(c,loc,to='all',reg=''):
+        for k,_ in G(c):D.pop(k)
+        E("([i,l,to,r])=>__bh.poForm({src:'',out:'',bg:'',rt:'o',ov:[],c:__bh.S.catches.find(c=>c.id===i),to,loc:l,reg:r,note:'',tg:[]})",[c,loc,to,reg]);P.click('#pfG');P.wait_for_function("!document.querySelector('#pocp')");t0=time.time()
+        while not G(c) and time.time()-t0<15:W(100)
+        return G(c)[0] if G(c) else ('',{'cx':{}})
+    def temiz(v):x=v['cx'];return 'sr' not in x and 'ss' not in x and x.get('sl')=='M' and [k for k,z in x.items() if k!='t' and isinstance(z,str) and SA.search(z)]==[] and x.get('p')==1012.6
+    for c,l,to,r,ad in(('g1','yok','all','','konumsuz'),('g1','yok','fr','','konumsuz, sadece arkadaşlar'),('g2','yok','all','','konumu gizli av'),('g3','yok','all','','konumsuz kaydedilen av'),('g2','bolge','all','Muğla civarı','gizli av, elle bölge')):k,v=pay(c,l,to,r);chk(k and v.get('loc')==l and temiz(v),f'{ad}: kayıtta saat yok {v["cx"]}')
+    k,v=pay('g1','bolge');chk((v['cx'].get('sr'),v['cx'].get('ss'),v['cx'].get('sl'))==('08:12','17:52','M08:30–10:30'),f'konumu görünen gönderide saatler yazılıyor {v["cx"]}')
+    # yayındaki gönderinin konumu sonradan gizlenir
+    pid=k.split('/')[1];P.wait_for_function("i=>__bh.KSF.pub.some(p=>p.id===i)",arg=pid);E("i=>__bh.poOpen(__bh.KSF.pub.find(p=>p.id===i))",pid);P.click('#pfL');P.click('#plN');P.click('#pfG');P.wait_for_function("!document.querySelector('#pocp')");t0=time.time()
+    while D[k].get('loc')!='yok' and time.time()-t0<15:W(100)
+    v=D[k];chk('cx.sr' in v and v['cx.sr'] is None and 'cx.ss' in v and v['cx.ss'] is None and v.get('cx.sl')=='M' and v.get('loc')=='yok',f'konum sonradan gizlenince saatler kayıttan siliniyor { {a:z for a,z in v.items() if a.startswith("cx.")} }')
+    for a in [a for a in v if a.startswith('cx.')]:
+        z=v.pop(a)
+        if z is None:v['cx'].pop(a[3:],None)
+        else:v['cx'][a[3:]]=z
+    chk(temiz(v),'silindikten sonra kayıt temiz')
+    x=E("()=>__bh.S.catches.filter(c=>/^g[123]$/.test(c.id)).map(c=>[c.cx.sr,c.cx.ss,c.cx.sl])");chk(x==[['08:12','17:52','M08:30–10:30']]*3,f'kendi av kaydı değişmiyor {x}')
+    # av bilgisi değiştirilerek gizleme
+    k,v=pay('g1','tam');pid=k.split('/')[1];P.wait_for_function("i=>__bh.KSF.pub.some(p=>p.id===i)",arg=pid);E("i=>__bh.poOpen(__bh.KSF.pub.find(p=>p.id===i))",pid);P.click('#pfA');P.click('[data-pa=g2]');P.click('#pfG');P.wait_for_function("!document.querySelector('#pocp')");t0=time.time()
+    while D[k].get('cid')!='g2' and time.time()-t0<15:W(100)
+    chk(D[k].get('loc')=='yok' and temiz(D[k]),f'av değiştirilince de saat yok {D[k]["cx"]}');chk(not P.E,f'sayfa hatası yok {P.E[:2]}');P.context.close()
 def bozuk(b):
     # kötü niyetli gönderi: nesnelerin hazır adları balık, arka fon, yem ya da yer olarak yazılırsa akış ve pencereler çalışmaya devam etmeli
     for dil in('tr','en'):
@@ -166,7 +194,7 @@ def surum(b):
     KOK=os.path.join(os.path.dirname(_f),'..','deneme');oku=lambda *a:open(os.path.join(*a),'rb').read()
     x=oku(KOK,'index.html').decode();s=oku(KOK,'sw.js').decode();chk('<span class="vtag">v97</span>' in x and 'Bluehook · sürüm 97 · DENEME' in x and 'var BH_V=97;' in x and 'bit-deneme-v97' in s,'sürüm numarası dört yerde 97')
     kur();D['hab/me']=HD({'a':HL('Minekop','cemaydin',8,84)});P=ac(b);P.wait_for_function("__bh.HB.d&&__bh.HB.d.L");chkB(P,lambda:'cemaydin' in (P.evaluate("localStorage.getItem('bit_hab')")or''),'takip listesi telefonda da duruyor');P.evaluate("__bh.fbSignOut()");chkB(P,lambda:'cemaydin' not in (P.evaluate("localStorage.getItem('bit_hab')")or''),'çıkışta öteki hesaba kalmıyor');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
-B={'kes':kes,'pro':pro,'rapor':rapor,'haber':haber,'isaret':isaret,'mera':mera,'balik':balik,'en':en,'bozuk':bozuk,'surum':surum}
+B={'kes':kes,'pro':pro,'rapor':rapor,'haber':haber,'isaret':isaret,'mera':mera,'balik':balik,'en':en,'bozuk':bozuk,'gizli':gizli,'surum':surum}
 if len(sys.argv)<2:
     import subprocess
     from concurrent.futures import ThreadPoolExecutor

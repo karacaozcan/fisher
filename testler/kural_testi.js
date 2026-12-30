@@ -85,6 +85,10 @@ let ok = true; const chk = async (ad, p) => { try { await p; console.log('✅ ' 
   console.log('— v89. gönderi düzenleme, av kimliği, bildirim okundu bilgisi');
   await srv(async d => { await setDoc(doc(d, 'posts/ed'), { uid: 'a', u: 'a', lk: 5, cm: 2, k: 'c', ph: 'x', loc: 'tam', lat: 1, lon: 2, reg: 'Bölge', rg: 'ege', fish: 'Levrek', note: 'eski' }); await setDoc(doc(d, 'fposts/ed'), { uid: 'a', u: 'a', lk: 0, cm: 0, k: 'c', ph: 'x', rd: ['a', 'b'] }); await setDoc(doc(d, 'ntf/n9'), { t: 'b', f: 'a', ts: 5 }); });
   const ed = (u, o, c) => updateDoc(doc(D(u), (c || 'posts') + '/ed'), o);
+  // v97: konum sonradan gizlenince gün doğumu, batımı ve solunar saatler kayıttan silinir, öteki ölçüler kalır
+  await t.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'posts/ed'), { cx: { p: 1012, sr: '08:12', ss: '17:52', sl: 'm11:48–12:48' } }));
+  await chk('v97: konum gizlenince saatler silinebilir', E(ed('a', { loc: 'yok', 'cx.sr': deleteField(), 'cx.ss': deleteField(), 'cx.sl': 'm' })));
+  const gx = (await getDoc(doc(D('a'), 'posts/ed'))).data().cx; await chk('v97: kayıtta yalnız Minör kalır', JSON.stringify(gx) === JSON.stringify({ p: 1012, sl: 'm' }) ? Promise.resolve() : Promise.reject(new Error(JSON.stringify(gx))));
   await chk('av kimliğiyle gönderi', E(setDoc(doc(D('a'), 'posts/ci'), G({ cid: '1766900000000' })))); await chk('aşırı uzun av kimliği yok', H(setDoc(doc(D('a'), 'posts/ci2'), G({ cid: 'x'.repeat(41) }))));
   await chk('sahibi açıklama ve etiketi değiştirir', E(ed('a', { note: 'yeni', tg: ['b'], tu: ['b'] }))); await chk('etiketler boşaltılabilir', E(ed('a', { note: '', tg: [], tu: [] })));
   await chk('sahibi konum ve av bilgisini değiştirir', E(ed('a', { loc: 'yok', reg: 'Bölge', rg: deleteField(), lat: deleteField(), lon: deleteField(), fish: 'Çipura', len: 32, w: 0, bait: '—', sc: null, cd: null, cx: {}, cid: 'k3' }))); await chk('arkadaş gönderisi de düzenlenir', E(ed('a', { note: 'yeni' }, 'fposts')));

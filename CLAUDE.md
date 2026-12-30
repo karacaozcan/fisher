@@ -87,7 +87,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - **v97 (30 Ara, onay bekliyor):** kod `deneme/index.html` sonundaki "v97" bloğunda; küçükler yerinde.
   - `functions/score.js`: aktivite puanının sunucu kopyası. Uygulamada `hourScore`, `solunar`, `WV`, `curEst`, `coastInfo`, `lakeFetch`, `lakeWave` ya da SunCalc değişirse burada da harfi harfine değişir (`test_bildirim.js` denetler).
   - `hab/{uid}` ("Haber ver"): `pr` `pu` `tz` `lang` `up` `L` (takip edilen avlar, en çok 5) uygulama yazar; `R` (`L` oluşan aralıklar, `x` süresi dolanlar) yalnız sunucu. `habs/{uid}` yalnız sunucu (gönderilen aşamalar, kıyı yönü). Telefonda `bit_hab`. Eşleşme sınırları `HB` (functions/index.js).
-  - Av şartlarında (`cx`) `sr` `ss` gün doğumu ve batımı, `sl` solunar aralık (`M`/`m`/`p` + saatler). Mesajda `k:'post'`, `pid`, `pc`. Mera penceresi `mrWin`, takip listesi `hbList`, `bhGo` hedefleri `hb` ve `hb:<mera>:<başlangıç>`.
+  - Av şartlarında (`cx`) `sr` `ss` gün doğumu ve batımı, `sl` solunar aralık (`M`/`m`/`p` + saatler). Konumu gizli ya da konumsuz avın gönderisine `sr` `ss` yazılmaz, `sl` yalnız harftir; gönderinin `cx` alanı hep `cxPub(av, loc)` ile hazırlanır. Mesajda `k:'post'`, `pid`, `pc`. Mera penceresi `mrWin`, takip listesi `hbList`, `bhGo` hedefleri `hb` ve `hb:<mera>:<başlangıç>`.
 
 ## Google Play öncesi eksikler (özet; ayrıntı notlar/magaza-oncesi.md)
 - Gizlilik politikası ve hesap silme için herkese açık web sayfaları.

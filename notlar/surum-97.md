@@ -1,10 +1,11 @@
 # Sürüm 97: yeni Keşfet, tek ekran Av raporu, "Haber ver" (30 Ara)
 
-**Durum (30 Ara):** KODLANDI, bütün testler geçti; Özcan'ın "yayınla" onayı bekleniyor. Dal: `claude/zealous-bohr-z0dr2s`.
+**Durum (30 Ara):** KODLANDI, bütün testler geçti. Kural, sunucu, test ve not dosyaları `main`'de; kurallar ve functions'ı Claude sohbeti yayınlayacak. Uygulama (`deneme/`) dalda, Özcan'ın "yayınla" onayı bekleniyor. Dal: `claude/zealous-bohr-z0dr2s`.
 **Yayın sırası:** 1) `kurallar/firestore.txt` (yeni `hab`, `msgs` içinde `k:'post'`), 2) `functions/` (yeni `habAlerts` ve `score.js`; değişen `onMsg`, `onUserDel`), 3) uygulama `main`'e. Yeni dizin, Storage kuralı ve APK gerekmez.
 Kodlarken alınan kararlar (Özcan görsün):
 - Dikey fotoğraf ekranı doldurmak için kenarlardan biraz kırpılır; yatay ve kareye yakın olan kırpılmaz.
-- Konumu gizli eski gönderilerde gün doğumu, gün batımı ve solunar saat yazmaz (kayıtta yok); v97'den sonra kaydedilen avlarda yazar.
+- "Konumu gizli tut" ya da "Konumsuz kaydet" ile kaydedilen av, paylaşırken elle bölge seçilse bile saatsiz gider.
+- Gizlenen gönderinin konumu sonradan yeniden açılırsa saatler geri gelmez; avın bilgisi yeniden seçilirse gelir.
 - Ölçülerinden biri eksik olan avda (eski gönderiler, puansız av) "Haber ver" kutusu çıkmaz.
 - Şartlar oluşup haber verilince takip bitmez, 60 gün dolana kadar yeniden haber verir. Hiç oluşmadan dolan için "Takip süresi doldu" bildirimi gider; o da gece gitmez.
 - Aynı gün iki farklı avın şartları oluşsa da tek bildirim gider. Son 12 saatte ilk kez oluşan şart için bir bildirim gider.
@@ -36,7 +37,7 @@ Bilinen eksik: Pro bilgisi `hab.pr` içinde telefondan geliyor; ödeme sistemi o
 3. [x] Puan kutusu: puan, "Çok hareketli", "O saatteki aktivite puanı"; sağında avın saati ve tarihi.
 4. [x] 3'lü iki sıra: Basınç (ok + gidiş), Rüzgâr (yön), Dalga, Su sıcaklığı, Hava, Ay evresi. Olmayan değer (tatlı suda dalga gibi) boş kutu bırakmaz.
 5. [x] Gün doğumu ve gün batımı; altında "Solunar saat": av Majör ya da Minör içindeyse "Minör 11:48–12:48", değilse "Pasif 07:15–11:48" (iki dönem arası; gece yarısını aşarsa önceki ya da sonraki günle). Majör ±60 dk, Minör ±30 dk. "Denk geldi / gelmedi" yazılmaz.
-6. [x] Konumu gizli avda da bu saatler yazılır (Özcan'ın kararı).
+6. [x] KARAR (Özcan, 30 Ara; önceki kararın yerine): konumu gizli avda gün doğumu, gün batımı ve solunar saatler yazılmaz, çünkü bu saatlerden yaklaşık bölge bulunabilir. Raporda yalnız "Majör", "Minör" ya da "Pasif" yazar, saat aralığı yazmaz. Saatler paylaşılan kaydın içine de hiç yazılmaz (`cxPub`, `cxHide`); paylaşılmış avın konumu sonradan gizlenirse kayıttan da silinir (`poSave`). Kullanıcı kendi av kaydında saatleri görmeye devam eder.
 7. [x] Yem, disiplin, ekipman altta.
 8. [x] En altta: "Meranda benzer şartlar oluşunca haber almak ister misin?" + düğme:
    - Pro olmayan: SARI, kilitli "Pro" → Pro tanıtımı.

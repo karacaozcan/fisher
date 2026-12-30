@@ -277,7 +277,7 @@
 
 ## v97 telefon testi (yayından sonra)
 - [ ] Keşfet: aşağı kaydırınca üst bölüm kayboluyor, yukarı kaydırınca geliyor; dikey ve yatay fotoğraf düzgün.
-- [ ] Av raporu tek ekranda, kaydırma yok.
+- [ ] Av raporu tek ekranda, kaydırma yok; konumu gizli avda yalnız Majör / Minör / Pasif yazıyor, kendi av kaydında saatler duruyor.
 - [ ] "Gönder": arkadaşa gidiyor, sohbette resimli kutu, dokununca gönderi açılıyor; telefon bildirimi "Gönderi paylaştı".
 - [ ] "Haber ver" → "✓ Haber verilecek"; Meralarım'da "1 av takip ediliyor".
 - [ ] Şartlar oluşunca bildirim, sarı işaret ve karşılaştırma (gerçek havayla; günler sürebilir).

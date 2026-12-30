@@ -1826,7 +1826,7 @@ async function fillCx(c){const x=c&&c.cx;if(!c||(x&&x.p!=null&&x.ta!==undefined&
   c.cx=Object.assign({p:o.p,dp:r.dp,ws:o.ws,wd:o.wd,wh:o.wh,sst:o.sst,ta:o.t,ph:sl.ill.phase,hr:d.getHours()+d.getMinutes()/60},slCx(d,la,lo));if(typeof c.score!=='number')c.score=r.score;try{saveCatches(false)}catch(e){}return c.cx}
 async function cmPublish(c,to,loc){try{await Promise.race([fillCx(c),new Promise(r=>setTimeout(r,7000))])}catch(e){}const gain=0;
   const ph=c.photo&&c.photo.length<350000?c.photo:'';
-  const p={mine:1,ts:Date.now(),u:'Demo Oltacı',ini:'DO',c:'#F5B544',fish:c.fish,len:parseFloat(String(c.len||'0').replace(',','.'))||0,w:+c.w||0,bait:c.bait||'—',reg:c.place?c.place+' civarı':'Bölge',km:0,loc:loc,fr:true,fo:to==='fr',lk:0,cm:0,sc:typeof c.score==='number'?c.score:'—',cid:c.id,cd:catchTs(c),cx:Object.assign({},c.cx||{},{t:c.time||''},gearCx(c)),bg:['#2F6E8E','#123A52'],fc:'#B9C8D3',photo:ph};
+  const p={mine:1,ts:Date.now(),u:'Demo Oltacı',ini:'DO',c:'#F5B544',fish:c.fish,len:parseFloat(String(c.len||'0').replace(',','.'))||0,w:+c.w||0,bait:c.bait||'—',reg:c.place?c.place+' civarı':'Bölge',km:0,loc:loc,fr:true,fo:to==='fr',lk:0,cm:0,sc:typeof c.score==='number'?c.score:'—',cid:c.id,cd:catchTs(c),cx:cxPub(c,loc),bg:['#2F6E8E','#123A52'],fc:'#B9C8D3',photo:ph};
   if(loc!=='yok'&&c.lat!=null){p.rg=ilRg(String(c.place||'').split(',').pop());if(!p.rg)placeName(c.lat,c.lon).then(n=>{const rg=ilRg(String(n||'').split(',').pop());if(!rg)return;const M2=store.get('bit_myposts',[]);const q=M2.find(x=>x.ts===p.ts);if(q){q.rg=rg;store.set('bit_myposts',M2)}})}
   dayInc('share');const M=store.get('bit_myposts',[]);M.unshift(p);if(!store.set('bit_myposts',M.slice(0,20))){p.photo='';M[0]=p;store.set('bit_myposts',M.slice(0,20))}
   CM.tab=to==='fr'?'fr':'all';showTab('comm');window.scrollTo(0,0);let t=$('#cmToast');if(t)t.remove();t=document.createElement('div');t.id='cmToast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:2400;max-width:528px;margin:0 auto;background:#10342F;border:1px solid #4FD1C5;color:#D8F5F1;border-radius:14px;padding:11px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)';t.innerHTML='✓ Paylaşıldı'+(gain?' · <b style="color:#F5B544">+'+gain+' kanca</b>':'')+' <span style="opacity:.75;font-size:12px">(demo)</span>'+(gain?'':'<div style="font-size:12.5px;opacity:.85;margin-top:2px">Bugünkü 3 kanca kazandıran paylaşımını kullandın.</div>');document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
@@ -3581,7 +3581,7 @@ const _cmPublish78=cmPublish;
 cmPublish=async function(c,to,loc){if(!KSF.on){if(!frNeedAcc())cmToast(T('Hesabına bağlanılıyor, birkaç saniye sonra tekrar dene.'));return}
   try{await Promise.race([fillCx(c),new Promise(r=>setTimeout(r,7000))])}catch(e){}
   const col=to==='fr'?'fposts':'posts',me=FR.uid,{ref,go}=await csWrite(col,{});
-  const d=Object.assign(csBase(to),{k:'c',fish:String(c.fish||'').slice(0,40),len:parseFloat(String(c.len||'0').replace(',','.'))||0,w:+c.w||0,bait:String(c.bait||'—').slice(0,40),reg:String(c.place?c.place+' civarı':'Bölge').slice(0,60),loc:['yok','bolge','tam'].includes(loc)?loc:'yok',sc:typeof c.score==='number'?c.score:null,cd:catchTs(c)||null,cid:String(c.id||'').slice(0,40),cx:csCx(Object.assign({},c.cx||{},{t:c.time||''},gearCx(c)))});
+  const d=Object.assign(csBase(to),{k:'c',fish:String(c.fish||'').slice(0,40),len:parseFloat(String(c.len||'0').replace(',','.'))||0,w:+c.w||0,bait:String(c.bait||'—').slice(0,40),reg:String(c.place?c.place+' civarı':'Bölge').slice(0,60),loc:['yok','bolge','tam'].includes(loc)?loc:'yok',sc:typeof c.score==='number'?c.score:null,cd:catchTs(c)||null,cid:String(c.id||'').slice(0,40),cx:csCx(cxPub(c,loc))});
   if(loc==='tam'&&c.lat!=null){d.lat=+(+c.lat).toFixed(5);d.lon=+(+c.lon).toFixed(5)}
   if(loc!=='yok'&&c.place){const rg=ilRg(String(c.place||'').split(',').pop());if(rg)d.rg=rg}
   cmToast(T('Paylaşılıyor…'));
@@ -4822,14 +4822,16 @@ function poForm(P){const ed=P.ed;let d=$('#pocp');if(d)d.remove();d=document.cre
 function poReg(P){return P.loc==='yok'?'Bölge':String(P.reg||(poLc(P)&&poLc(P).place?poLc(P).place+' civarı':'Bölge')).slice(0,60)}
 function poFake(P){if(P.ed)return poFakeE(P);const c=P.c||{},u=String(unameOf()||'').slice(0,20);return {fs:1,pv:1,id:'onizleme',col:'posts',uid:FR.uid,mine:1,ts:Date.now(),h:0,u,ini:u.slice(0,2).toUpperCase(),c:'#82B6E0',fish:esc(c.fish||''),len:parseFloat(String(c.len||'0').replace(',','.'))||0,w:+c.w||0,bait:esc(c.bait||'—'),reg:esc(poReg(P)),loc:P.loc,fr:true,fo:P.to==='fr',lk:0,cm:0,sc:typeof c.score==='number'?c.score:'—',cx:{},photo:P.out,pbg:P.bg,note:P.note,tg:P.tg.map(f=>f.uid),tu:P.tg.map(f=>f.u),bg:['#2F6E8E','#123A52'],fc:'#B9C8D3'}}
 /* gönderinin av ve konum alanları (paylaşırken ve düzenlerken aynı) */
-async function poAvF(c){if(c)try{await Promise.race([fillCx(c),new Promise(r=>setTimeout(r,7000))])}catch(e){}
-  return {fish:String(c&&c.fish||'').slice(0,40),len:c?parseFloat(String(c.len||'0').replace(',','.'))||0:0,w:c?+c.w||0:0,bait:String(c&&c.bait||'—').slice(0,40),sc:c&&typeof c.score==='number'?c.score:null,cd:c?catchTs(c)||null:null,cx:c?csCx(Object.assign({},c.cx||{},{t:c.time||''},gearCx(c))):{},cid:c?String(c.id||'').slice(0,40):''}}
+async function poAvF(c,loc){if(c)try{await Promise.race([fillCx(c),new Promise(r=>setTimeout(r,7000))])}catch(e){}
+  return {fish:String(c&&c.fish||'').slice(0,40),len:c?parseFloat(String(c.len||'0').replace(',','.'))||0:0,w:c?+c.w||0:0,bait:String(c&&c.bait||'—').slice(0,40),sc:c&&typeof c.score==='number'?c.score:null,cd:c?catchTs(c)||null:null,cx:c?csCx(cxPub(c,loc)):{},cid:c?String(c.id||'').slice(0,40):''}}
 function poLocF(P){const c=poLc(P),o={reg:poReg(P),loc:P.loc};if(c&&P.loc==='tam'&&c.lat!=null){o.lat=+(+c.lat).toFixed(5);o.lon=+(+c.lon).toFixed(5)}if(P.loc!=='yok'){const rg=ilRg(P.reg||String(c&&c.place||'').split(',').pop());if(rg)o.rg=rg}return o}
 /* yayındaki gönderiyi düzenleme: açıklama, etiket, konum, av bilgisi */
 function poOpen(p){if(!KSF.on||!p||!p.mine)return;poForm({ed:p,src:'',out:p.photo||p.card||'',bg:p.pbg||'',ov:[],c:null,kc:!!p.fish,k0:p.cid?(S.catches||[]).find(c=>c.id===p.cid)||null:null,lk:true,to:p.fo?'fr':'all',loc:p.loc,reg:'',note:p.note||'',tg:(p.tg||[]).map((u,i)=>({uid:u,u:(p.tu||[])[i]||'',n:(frNames()[u]||{}).n||''}))})}
 function poFakeE(P){const c=P.c||{},o=Object.assign({},P.ed,{pv:1,id:'onizleme',note:P.note,tg:P.tg.map(f=>f.uid),tu:P.tg.map(f=>f.u)});if(!P.kc)Object.assign(o,{fish:esc(c.fish||''),len:parseFloat(String(c.len||'0').replace(',','.'))||0,w:+c.w||0,bait:esc(c.bait||'—'),sc:typeof c.score==='number'?c.score:'—'});if(!P.lk)Object.assign(o,{loc:P.loc,reg:esc(poReg(P)),lat:null,lon:null});return o}
 async function poSave(P){const p=P.ed,{Fs}=FB.m,X=Fs.deleteField(),d={note:P.note.slice(0,300),tg:P.tg.map(f=>f.uid).slice(0,10),tu:P.tg.map(f=>String(f.u).slice(0,20)).slice(0,10)};
-  if(!P.lk){const l=poLocF(P);Object.assign(d,l);['rg','lat','lon'].forEach(k=>{if(!(k in l))d[k]=X})}if(!P.kc&&!p.mera)Object.assign(d,await poAvF(P.c));
+  if(!P.lk){const l=poLocF(P);Object.assign(d,l);['rg','lat','lon'].forEach(k=>{if(!(k in l))d[k]=X})}if(!P.kc&&!p.mera)Object.assign(d,await poAvF(P.c,P.loc));
+  /* konumu gizli gönderide gün doğumu, batımı ve solunar saatler kayıttan silinir (yaklaşık yeri ele verir) */
+  else if(P.loc==='yok'&&p.cx&&!p.mera){d['cx.sr']=d['cx.ss']=X;if(p.cx.sl)d['cx.sl']=String(p.cx.sl)[0]}
   try{await Fs.updateDoc(Fs.doc(FB.db,p.col,p.id),d)}catch(e){console.warn('gönderi düzenle',e&&e.code);cmToast(bhErrMsg(e&&e.code,T('Kaydedilemedi.')));return false}
   delete XPO[p.id];const v=$('#pvv');if(v&&!v.hidden&&v.dataset.pid===p.id){const q=await pcGet(p.id,p.col);if(q)pvOpen(q)}return true}
 /* v94 · Paylaşım sırası: gönderi önce telefona (IndexedDB kv 'shq') yazılır, sonra gönderilir; internet yoksa ya da yanıt gelmezse sırada bekler, bağlanınca bir kez gider.
@@ -4845,7 +4847,7 @@ async function sqSend(q){const {Fs}=FB.m,me=q.o,ref=Fs.doc(FB.db,q.to==='fr'?'fp
   try{if(SQ.del)return 'unavailable';if(q.t&&await var_())return true;
     if(q.im&&!q.ph){window.__csErr='';q.ph=await csPhoto(q.im,'posts/'+me+'/'+q.id+'.jpg');if(!q.ph)throw {code:window.__csErr||'foto'}}
     /* kaydederken internet yoktuysa hava bilgisi şimdi tamamlanır */
-    const c=q.k&&q.c?S.catches.find(x=>String(x.id)===q.c):null;if(c){const f=await poAvF(c);q.d.cx=f.cx;q.d.sc=f.sc}
+    const c=q.k&&q.c?S.catches.find(x=>String(x.id)===q.c):null;if(c){const f=await poAvF(c,q.d.loc);q.d.cx=f.cx;q.d.sc=f.sc}
     q.t=1;await sqSave();if(FR.uid!==me||SQ.del)return 'unavailable';
     try{await fsW(Fs.setDoc(ref,Object.assign({},q.d,csBase(q.to),{ph:q.ph||''})))}catch(e){if(e&&e.code==='permission-denied'&&await var_())return true;throw e}
     return true}catch(e){console.warn('paylaş',e&&e.code);return String(e&&e.code||'hata')}}
@@ -4877,7 +4879,7 @@ async function sqFlush(){if(SQ.busy||SQ.del||!KSF.on||!FB.ready)return;SQ.busy=t
 {const _s=frStart;frStart=async function(){const was=FR.on&&FR.uid===frMe();await _s.apply(this,arguments);if(!was&&FR.on)setTimeout(sqKick,1500)}}
 /* false = olmadı, sayı = kazanılan kanca. P.w: internet yok, sıraya alındı */
 async function poPublish(P){const c=P.c,A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';P.w=false;
-  const av=await poAvF(c);if(!c)delete av.cid;const d=Object.assign({k:'c'},av,poLocF(P));
+  const av=await poAvF(c,P.loc);if(!c)delete av.cid;const d=Object.assign({k:'c'},av,poLocF(P));
   if(P.note)d.note=P.note.slice(0,300);if(P.tg.length){d.tg=P.tg.map(f=>f.uid).slice(0,10);d.tu=P.tg.map(f=>String(f.u).slice(0,20)).slice(0,10)}if(P.bg)d.bg=P.bg;
   await sqLoad();const q={id:[...crypto.getRandomValues(new Uint8Array(20))].map(x=>A[x%62]).join(''),o:FR.uid,to:P.to==='fr'?'fr':'all',d,im:P.out||'',c:c?String(c.id):'',st:!!P.st,bg:P.bg||'',at:Date.now()};
   SQ.L.push(q);const ok=await sqSave(),off=navigator.onLine===false;
@@ -5355,14 +5357,17 @@ document.addEventListener('click',mrTap);document.addEventListener('keydown',mrT
 function slSeg(t,la,lo){const E=[];[-1,0,1].forEach(k=>{const s=solunar(new Date(t.getFullYear(),t.getMonth(),t.getDate()+k,12),la,lo);s.major.forEach(m=>E.push(['M',+m.t,36e5]));s.minor.forEach(m=>E.push(['m',+m.t,18e5]))});
   const x=+t,I=E.filter(e=>Math.abs(x-e[1])<=e[2]).sort((a,b)=>(a[0]==='m')-(b[0]==='m')||Math.abs(x-a[1])-Math.abs(x-b[1]))[0];if(I)return [I[0],I[1]-I[2],I[1]+I[2]];
   const a=Math.max(...E.map(e=>e[1]+e[2]).filter(v=>v<x)),b=Math.min(...E.map(e=>e[1]-e[2]).filter(v=>v>x));return isFinite(a)&&isFinite(b)?['p',a,b]:null}
-/* gün doğumu, batımı ve solunar aralık avın şartlarıyla birlikte saklanır; konumu gizli avda da raporda yazılır */
+/* gün doğumu, batımı ve solunar aralık avın şartlarıyla birlikte kendi av kaydında saklanır */
 function slCx(t,la,lo){const o={sr:'',ss:'',sl:''};try{const s=solunar(t,la,lo),g=slSeg(t,la,lo),v=d=>d&&isFinite(+d)?hm(new Date(+d)):'';o.sr=v(s.rise);o.ss=v(s.set);if(g)o.sl=g[0]+v(g[1])+'–'+v(g[2]);o.ph=s.ill.phase}catch(e){}return o}
+/* konumu gizli (ya da konumsuz) avın paylaşımında bu saatler yaklaşık yeri ele verir: gönderiye yazılmaz, yalnız Majör / Minör / Pasif (M/m/p) kalır */
+function cxHide(x){const o=Object.assign({},x);delete o.sr;delete o.ss;if(o.sl)o.sl=String(o.sl)[0];return o}
+function cxPub(c,loc){const o=Object.assign({},c.cx||{},{t:c.time||''},gearCx(c));return (loc==='bolge'||loc==='tam')&&c.lat!=null&&!c.priv?o:cxHide(o)}
 const SUN_I=u=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D88A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6.5 16a5.5 5.5 0 0 1 11 0"/><path d="M12 '+(u?'8V3M9.5 5.3 12 3l2.5 2.3':'3v5M9.5 5.7 12 8l2.5-2.3')+'"/></svg>',MOON_I='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F74A0" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
-function cmReport(p){if(!p)return;const x0=p.cx||{};
+function cmReport(p){if(!p)return;const x0=p.cx||{},gz=p.loc==='yok'&&!p.own;
   if(p.mine&&(x0.p==null||x0.sr===undefined)&&!p._fx){p._fx=1;const c=(S.catches||[]).find(x=>(p.cid&&x.id===p.cid)||(x.fish===p.fish&&(parseFloat(String(x.len||'0').replace(',','.'))||0)===p.len));
-    if(c)fillCx(c).then(cx=>{if(!cx||cx.p==null&&cx.sr===undefined)return;p.cx=Object.assign({},p.cx,cx,{t:c.time||''});if(typeof c.score==='number')p.sc=c.score;const M=store.get('bit_myposts',[]),q=p.ts&&M.find(x=>x.ts===p.ts);if(q){q.cx=p.cx;q.sc=p.sc;q.cid=c.id;store.set('bit_myposts',M)}const o=$('#cmRp');if(o&&o._p===p)cmReport(p)}).catch(()=>{})}
+    if(c)fillCx(c).then(cx=>{if(!cx||cx.p==null&&cx.sr===undefined)return;p.cx=Object.assign({},p.cx,p.own?cx:cxPub(c,p.loc),{t:c.time||''});if(typeof c.score==='number')p.sc=c.score;const M=store.get('bit_myposts',[]),q=p.ts&&M.find(x=>x.ts===p.ts);if(q){q.cx=p.cx;q.sc=p.sc;q.cid=c.id;store.set('bit_myposts',M)}const o=$('#cmRp');if(o&&o._p===p)cmReport(p)}).catch(()=>{})}
   const ts=cmCatchTs(p),t0=ts?new Date(ts):null;if(x0.sr===undefined&&p.lat!=null&&p.lon!=null&&t0){const s=slCx(t0,p.lat,p.lon);p.cx=Object.assign({},s,p.cx||{})}
-  const x=p.cx||{},sc=typeof p.sc==='number'?p.sc:/^\d+$/.test(String(p.sc))?+p.sc:null,fish=T(unEsc(p.fish));
+  const x=gz?cxHide(p.cx):p.cx||{},sc=typeof p.sc==='number'?p.sc:/^\d+$/.test(String(p.sc))?+p.sc:null,fish=T(unEsc(p.fish));
   const trT=x.dp==null?'':x.dp<=-2?'Hızlı düşüyor':x.dp<=-.5?'Yavaş düşüyor':x.dp<.5?'Sabit':x.dp<2?'Yükseliyor':'Hızlı yükseliyor';
   const Q=[x.p!=null&&['Basınç',fPr(x.p)+hbTr(x.dp),T(trT)],x.ws!=null&&['Rüzgâr',fWs(x.ws),x.wd!=null?T(dirName(x.wd)+' yönünden'):''],x.wh!=null&&['Dalga',fWh(x.wh),''],x.sst!=null&&['Su sıcaklığı',fTe(x.sst),''],x.ta!=null&&['Hava',fTe(x.ta),''],x.ph!=null&&['Ay evresi',T(phaseName(x.ph)),'','s']].filter(Boolean),ls=Q.length%3,
     sp=i=>ls&&i>=Q.length-ls?(ls===1?6:3):2;
@@ -5371,7 +5376,7 @@ function cmReport(p){if(!p)return;const x0=p.cx||{};
     (sc!=null?'<div class="rpS">'+scDot(sc,50)+'<div style="flex:1;min-width:0"><b style="font-size:16px;color:'+vcol(sc)+'">'+T(verdict(sc))+'</b><small>'+T('O saatteki aktivite puanı')+'</small></div>'+(t0?'<div class="rpD"><b class="num">'+hm(t0)+'</b><small translate="no">'+t0.getDate()+' '+moS(t0.getMonth())+' '+t0.getFullYear()+'</small></div>':'')+'</div>':'')+
     (Q.length?'<div class="rpG">'+Q.map((q,i)=>'<div style="grid-column:span '+sp(i)+'"><small>'+T(q[0])+'</small><b class="num'+(q[3]?' s':'')+'">'+q[1]+'</b>'+(q[2]?'<em>'+q[2]+'</em>':'')+'</div>').join('')+'</div>':'')+
     (x.sr||x.ss||sl?'<div class="rpA">'+(x.sr||x.ss?'<div>'+(x.sr?'<span>'+SUN_I(1)+'<u class="w">'+T('Gün doğumu')+'</u><u class="n">'+T('Doğuş')+'</u> <b>'+esc(x.sr)+'</b></span>':'')+(x.ss?'<span>'+SUN_I(0)+'<u class="w">'+T('Gün batımı')+'</u><u class="n">'+T('Batış')+'</u> <b>'+esc(x.ss)+'</b></span>':'')+'</div>':'')+
-      (sl?'<div><span>'+MOON_I+'<u>'+T('Solunar saat')+'</u></span><b>'+T(sl[0]==='M'?'Majör':sl[0]==='m'?'Minör':'Pasif')+' '+esc(sl.slice(1))+'</b></div>':'')+'</div>':'')+
+      (sl?'<div><span>'+MOON_I+'<u>'+T('Solunar saat')+'</u></span><b>'+T(sl[0]==='M'?'Majör':sl[0]==='m'?'Minör':'Pasif')+(sl[1]?' '+esc(sl.slice(1)):'')+'</b></div>':'')+'</div>':'')+
     '<div class="rpK">'+[bt&&bt!=='—'?kv('Yem',T(bt)):'',x.ds?kv('Disiplin',T(unEsc(x.ds))):''].filter(Boolean).join(' · ')+(g.length?'<div class="rpE">'+T('Ekipman')+': <b translate="no">'+esc(g.join(' · '))+'</b></div>':'')+'</div><div id="rpHb"></div>',2500);
   o._p=p;o.querySelector('#rpX').onclick=()=>o.remove();hbBtn();
   rpFit()}
