@@ -1,6 +1,7 @@
 # Sürüm 97: yeni Keşfet, tek ekran Av raporu, "Haber ver" (30 Ara)
 
 **Durum:** kapsam tamam, bütün taslaklar ONAYLI; kodlanmadı. Özcan "sürüm 97'yi kodla" deyince başlanır; yayın için ayrıca "yayınla" beklenir. 96 yayında; telefon testi 30 Ara'da geçti (Haritada göster ve geri dönüş, balık adının kendiliğinden seçilmesi, yakın mera kartı, meraya ekleme, ayrı mera, en yeni üstte, Kılıç resmi).
+**Bu sürümde YOK:** yeni balık kartları, yeni balık resimleri ve ülkeye göre balık listesi. Resimler onaylanınca hepsi birlikte sürüm 98'de gelecek (bkz. madde 8).
 **Kural:** taslaklar bağlayıcı. Taslakta olmayan ekranlar değişmez. Yeni yazıların İngilizcesi de eklenir.
 
 ## 1. Keşfet (taslak: `kesfet-gizlenen-hikaye-taslak.png`, ONAYLI; `kesfet-diger-haller-taslak.png`, ONAYLI: "bu halde görelim, gerekirse yeni sürümde düzeltiriz")
@@ -63,14 +64,55 @@
 1. [ ] Mera kartında adın altında TEK satır: "**3 balık** · 12 Kas – 30 Ara 2026 · en büyük **48 cm**". Tür tür döküm ve "son av" kalkar. Tek gün varsa tek tarih; yıllar farklıysa ikisi de yazılır; boy girilmemişse "en büyük" yazılmaz; av yoksa bugünkü "Henüz bu merada av kaydın yok".
 2. [ ] Karta dokununca (düğmeler hariç) alttan pencere: her av ayrı satır, en yeni üstte; balık resmimiz, ad, boy, kilo, tarih ve saat, o anki puan. Aynı gün tutulanlar da ayrı satır. Satıra dokununca o avın raporu. Liste uzunsa pencere içinde kayar. Avı olmayan merada pencere açılmaz.
 3. [ ] Kart ve pencere klavye/ekran okuyucuyla da açılır; geri tuşu pencereyi kapatır.
+4. [ ] Mera adı YALNIZ bir balık adı olamaz (taslak: `mera-adi-taslak.png`, ONAYLI): kutunun altında uyarı: "**“Barakuda” bir balık adı.** Avlarınla karışmasın diye yanına bir kelime ekler misin?" Hazır öneri düğmesi YOK. Uyarı varken Kaydet soluk ve çalışmaz; kelime eklenince uyarı kalkar.
+   - Balık adları ve öteki adları (`ALIAS`), Türkçe ve İngilizce; büyük-küçük harf, baştaki/sondaki boşluk ve noktalama fark etmez. "Barakuda koyu", "Kalkan iskelesi" serbest.
+   - Av ekle, haritadan mera kaydetme ve ad düzenleme. Eski meralar değişmez; yalnız adı düzenlenip kaydedilirken sorulur.
 
 ## 5. Balık adı kutuları (Av ekle, Balıklar)
 1. [ ] "mez" yazınca kutuda adın kalanı mavi tamamlanıyor; kullanıcı kutudaki bu YAZIYA dokununca o balık seçilir ve Av ekle'de boy kutusuna geçilir (Balıklar'da kart açılır). Tamamlanmış yazı yokken dokunma yalnız imleci koyar.
 2. [ ] Adı sonuna kadar yazınca kendiliğinden seçilme ve öneri satırına dokunma bugünkü gibi KALIR.
 
 3. [ ] "Seç" listesi (taslak: `balik-liste-taslak.png`, ONAYLI): telefonun tam ekran seçicisi yerine "Seç" kutusunun hemen altında açılan küçük liste (ekranın yarısını geçmez), içinde kayar. Satırda balık resmi (66x44, BELİRGİN) + ad (16 px, kalın, NET; soluk ya da üstü gölgeli satır yok). Boş yere dokununca ve geri tuşuyla kapanır. Tümü / Deniz / Tatlı su süzgecine uyar, seçili balık görünür yerde açılır. Klavye ve ekran okuyucuyla kullanılır. Resimler görünür oldukça yüklenir. Av ekle'deki balık listesi de aynı olur ("Diğer" satırı resimsiz kalır).
-4. [ ] Balık bilgi kartının kendisi DEĞİŞMEZ.
+4. [ ] Balık bilgi kartı DEĞİŞMEZ; yalnız zehir uyarısı (madde 7) ve su etiketi (madde 9) eklenir.
+5. [ ] Listenin satırlarında YALNIZ resim ve ad olur; adın altında açıklama, işaret ya da su türü YAZMAZ (`tatli-tuzlu-taslak.png`, 4. ekran).
+6. [ ] Ortak ad (`ALIAS`) ekleri, bugünkü kartlar için:
+   - Kum gridası: "ak lagos", "ak lahoz", "beyaz lagos", "beyaz grida" ("beyaz lahoz" zaten var). Bu adlar sonuna kadar yazılınca doğrudan Kum gridası seçilir.
+   - Çizgili lahoz - Plaka gridası: "lagos". Böylece yalnız "lagos" yazınca Kum gridası ve Çizgili lahoz birlikte listelenir, kendiliğinden seçilmez.
+   - İstavrit: "eşek istavriti".
 
 ## 6. Bu sürümde ayrıca
 - [ ] İngilizcede mera adı çevrilmesin ("Barakuda" adlı mera "Yellowmouth barracuda" oluyor): kullanıcının yazdığı ad hiçbir yerde çevrilmez. (Özcan onayladı.)
 - [ ] `testler/test_v97.py` + eski testlerin hepsi. Kural ve sunucu işlevi değişir: yayın sırası kural → işlev → uygulama; Özcan'ın yapacağı adımlar ayrıca yazılır.
+
+## 7. Zehir uyarısı (taslak: `zehir-uyarisi-taslak.png`, ONAYLI)
+1. Balık kartında ad ve Latince adın hemen altında yalnız BAŞLIK satırı görünür (üçgen ünlem, ad, sağda ▾). Dokununca altında açıklama ve ilk yardım açılır, tekrar dokununca kapanır. Kart her açılışta kapalı gelir. Dokunma alanı en az 44 px, `aria-expanded` doğru.
+2. KIRMIZI "Dikenleri zehirli": İskorpit, Lipsöz. Bu iki kartın "İpucu" metnindeki zehir cümlesi (Türkçe ve İngilizce) silinir, ipucunun kalanı durur.
+   - Açıklama: "Sırt yüzgecindeki dikenler zehirlidir. Ölü balık da sokabilir. Çıplak elle tutma; iğneyi penseyle çıkar."
+   - Ara başlık: "Batarsa ne yapmalı?"
+     1) "Yarayı temizle, görünen dikeni çıkar."
+     2) "Batan yeri, haşlamayacak sıcaklıkta suya sok (en fazla 45 °C), 30–90 dakika tut. Suyu önce başka biri denesin."
+     3) "Yarayı kesme, emme; amonyak ya da idrar dökme."
+     4) "Nefes darlığı, yüzde şişme, bayılma ya da göğüs ağrısı olursa hemen acil servisi ara (Türkiye’de 112)."
+     5) "Ağrı geçmezse ya da yara kötüleşirse doktora git."
+3. SARI "Yumurtası yenmez": Maya, Fırat turnası. Açıklama: "Bu balığın akrabalarında yumurta (havyar) kusma ve ishal yapıyor. Temizlerken yumurtasını ayır ve at." İlk yardım bölümü yok.
+4. SARI "Nadiren zehirleyebilir": Sarpa. Açıklama: "Çok nadir de olsa yiyende halüsinasyon görülmüştür. İç organlarını ve başını yeme." İlk yardım bölümü yok.
+5. Kırmızı metin açık temada #C0271D; koyu temalarda okunur bir kırmızı kullanılsın. Bütün metinlerin İngilizcesi eklenir.
+6. Uyarılar tek bir veri tablosundan gelsin (tür → renk, başlık, metin); sürüm 98'de yeni türler (Trakonya, Sokar, Vatoz, balon balıkları vb.) bu tabloya eklenecek. Bu sürümde yalnız yukarıdaki beş kart.
+
+## 8. Balık listesi ülkeye göre (taslak: `balik-ulke-taslak.png`, ONAYLI) — BU SÜRÜMDE KODLANMAZ, sürüm 98
+Bugünkü 68 kartın hepsi Türkiye'de de bulunduğu için düğme şimdi bir şey değiştirmez; yeni kartlar ve tür → ülke tablosuyla birlikte gelecek. "Seç" listesi (madde 5.3) sonradan başlık ve alt düğme eklenebilecek biçimde yazılsın.
+1. "Seç" listesinin (madde 5.3) başında "Türkiye suları", altında hep duran "Tüm dünyayı göster" düğmesi. Basınca başlık "Tüm dünya", düğme "Yalnız Türkiye suları". Her ülkede ülkenin kendi adıyla ("Fransa suları", "Yalnız Fransa suları").
+2. Ülke: uygulamada seçili konumun ülkesi; konum yoksa telefonun bölge ayarı. Ülke değişince liste değişir. Tür listesi olmayan ülkede "Tüm dünya" açık gelir.
+3. Arama süzülmez: listede olmayan tür de adıyla bulunur; o ülkede yasaksa altında kırmızı "Türkiye’de avı yasak".
+4. Tümü / Deniz / Tatlı su süzgeçleri aynen çalışır. Av ekle'deki balık listesi de aynı düzende.
+5. Tür → ülke tablosu ayrıca verilecek.
+
+## 9. Tuzlu su / tatlı su etiketi (taslak: `tatli-tuzlu-taslak.png`, ONAYLI)
+1. [ ] Bugün yalnız tatlı su balıklarında duran "Tatlı su" etiketi (`.fwt`) HER kartta, aynı yerde ve aynı renkte olur; solunda küçük çizgi simge:
+   - dalga simgesi + "Tuzlu su"
+   - damla simgesi + "Tatlı su"
+   - iki simge + "Tuzlu ve tatlı su"
+2. [ ] "Tuzlu ve tatlı su" olanlar (ayrı liste, `BOTH`): Levrek, Kefal, Karadeniz alabalığı. `FRESH` listesindekiler "Tatlı su", geri kalanlar "Tuzlu su".
+3. [ ] `BOTH` türleri hem "Deniz" hem "Tatlı su" süzgecinde çıkar (Balıklar ve Av ekle'deki liste). Yasal sınır, aktivite puanı ve öteki hesaplarda bugünkü gibi deniz balığı sayılırlar; yalnız süzgeç ve etiket değişir.
+4. [ ] Etiket yalnız kartın içinde. "Seç" listesinde ve önerilerde yazmaz.
+5. [ ] İngilizcesi: "Saltwater", "Freshwater", "Salt and freshwater". Koyu ve açık tema.
