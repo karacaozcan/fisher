@@ -11,7 +11,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();hesap('me')
     chk(len(FISH)==68 and len(set(FISH))==68,f'68 balık {len(FISH)}');chk(set(FF)==set(FISH) and all(v.startswith('local:img/') for v in FF.values()),f'hepsi kendi resmimize bağlı {[n for n in FISH if not FF.get(n,"").startswith("local:")]}')
     YL={n:FF[n][10:].split('?')[0] for n in FISH};chk(len(set(YL.values()))==68,'her kartın resmi ayrı')
-    chk(all(FF[n]==f'local:img/{f}.jpg'+('?2' if f in ESKI2 else '') for f,n in YENI.items()),'11 yeni resim doğru karta bağlı, yenilenen üçünde ?2');chk(all(oku(OK,f+'.jpg')==oku(IM,f+'.jpg') for f in YENI),'11 resim onaylı dosyanın aynısı')
+    chk(all(re.fullmatch(rf'local:img/{f}\.jpg'+(r'\?[2-9]' if f in ESKI2 else ''),FF[n]) for f,n in YENI.items()),'11 yeni resim doğru karta bağlı, yenilenen üçünde ?2 ya da sonrası');chk(all(oku(OK,f+'.jpg')==oku(IM,f+'.jpg') for f in YENI),'11 resim onaylı dosyanın aynısı')
     chk(all(f"'img/{y}'" in sw for y in YL.values()),'68 resim çevrimdışı da duruyor')
     # v94'ten gelen telefon: yenilenenlerin eski çizimi, ötekilerin Commons fotoğrafı saklı
     ek={n:{'file':v,'crop':'','a':'','l':'','local':1} for n,v in FF.items() if n not in YENI.values()}

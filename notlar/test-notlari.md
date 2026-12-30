@@ -266,3 +266,11 @@
 - Kılıç balığı dışındaki yeni kartlardan Zargana, Trança ve Karadeniz alabalığı onaylandı; Kılıç yeniden çizildi (Sürüm 96).
 - DENENMEDİ: av ve ekipman silip hemen kapatma (yalnız mera denendi); haritadan mera kaydederken yakın mera uyarısı; yeni hesaba 20 kanca ve uygulama kapalıyken arkadaşlık isteği bildirimi.
 - Testte çıkan istekler: bekleyen-isler.md › Sürüm 96.
+
+## v96 telefon testi (yayından sonra yapılacak)
+- [ ] Meralarım › "Haritada göster": gerçek Google haritasında mera ortada ve seçili; geri tuşu listede aynı yere dönüyor (testte harita sahteydi).
+- [ ] Minekop artık Barakuda merasında çıkmıyor.
+- [ ] Yakın mera kartı: "... merasına ekle", "Ayrı mera olarak kaydet", "Vazgeç"; adsız yerin yanında da soruyor.
+- [ ] Meralar en yeni üstte; "Meralarımdan paylaş" da aynı.
+- [ ] Balıklar ve Av ekle: telefon klavyesiyle "zargana" yazınca kendiliğinden seçiliyor, "kefal" yazınca öneriler açık kalıyor.
+- [ ] Kılıç balığı kartında yeni çizim.
