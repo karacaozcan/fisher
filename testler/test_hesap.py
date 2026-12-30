@@ -1,5 +1,5 @@
 # Hesap değişince verilerin ayrılması testi: python3 testler/test_hesap.py
-import os, threading, functools, http.server
+import os, sys, threading, functools, http.server
 from playwright.sync_api import sync_playwright
 KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','deneme')
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -16,7 +16,7 @@ def chk(c,m):
     global ok
     print(('✅ ' if c else '❌ ')+m); ok=ok and c
 with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page();pg.route('**/*',route)
+    b=p.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']);pg=b.new_page();pg.route('**/*',route)
     pg.add_init_script("""if(!sessionStorage.getItem('seeded')){sessionStorage.setItem('seeded',1);localStorage.clear();
      localStorage.setItem('bit_onb','1');localStorage.setItem('bit_accq','1');localStorage.setItem('bit_set',JSON.stringify({age:'adult',lang:'tr'}));
      localStorage.setItem('bit_catches',JSON.stringify([{id:'100',fish:'Levrek',date:'1 Ara'}]));localStorage.setItem('bit_gear',JSON.stringify({rod:[{id:'r1',brand:'Daiwa'}]}));localStorage.setItem('bit_kanca',JSON.stringify({k:500}));localStorage.setItem('bit_wl',JSON.stringify({b:500,t:500}))}""")
@@ -51,4 +51,4 @@ with sync_playwright() as p:
     nav("__bh.acOn({uid:'B'})")
     chk(sorted(E("__bh.S.catches.map(c=>c.id)"))==['200','300'],'misafirken eklenen av, girince hesaba eklendi')
     b.close()
-print('SONUC',ok)
+print('SONUC',ok);sys.exit(0 if ok else 1)

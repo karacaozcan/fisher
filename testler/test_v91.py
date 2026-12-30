@@ -114,7 +114,7 @@ if len(sys.argv)<2:
     for q in P:print(q.communicate()[0],end='');k|=q.returncode
     print('SONUC',not k);sys.exit(k)
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=p.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
     def yeni(w=400,h=860,dil='tr'):
         cx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,has_touch=True);pg=cx.new_page();pg.set_default_timeout(8000);pg.E=[]
         pg.on('pageerror',lambda e:pg.E.append(str(e)));pg.route('**/*',yol)

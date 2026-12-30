@@ -289,7 +289,7 @@ def main():
     adres = 'http://127.0.0.1:%d/index.html' % srv.server_port
     satir, kalan = [], 0
     with sync_playwright() as pw:
-        b = pw.chromium.launch()
+        b = pw.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
         for t in TESTLER:
             try:
                 t(b, adres)

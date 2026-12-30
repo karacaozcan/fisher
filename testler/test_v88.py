@@ -38,7 +38,7 @@ KUR="""(()=>{const F=__bh.FR,W=window.__W=[],D=window.__D={},DEL={};
  F.nt=[{id:'tp_p1_me',f:'cl',n:'Claude',u:'claude',k:'tp',pid:'p1',col:'posts',im:U('dik1'),ts:n-12e4,x:''},{id:'ts_s1_me',f:'cl',n:'Claude',u:'claude',k:'ts',sid:'s1',fr:false,im:U('dik1'),ts:n-36e5,x:''},{id:'rp_c1',f:'ce',n:'Cem Aydın',u:'cemaydin',k:'rp',pid:'p1',col:'posts',im:'',ts:n-5e5,x:'sağol abi'}];
  window.__bekle=ms=>new Promise(r=>setTimeout(r,ms));__bh.showTab('comm')})()"""
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=p.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
     def yeni(w=400,h=860,dil='tr',yas='adult'):
         cx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,has_touch=True);pg=cx.new_page();pg.E=[]
         pg.on('pageerror',lambda e:pg.E.append(str(e)));pg.route('**/*',yol)

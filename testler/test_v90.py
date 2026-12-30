@@ -135,7 +135,7 @@ def eposta(yeni):
         chk('E-posta adresimle bulunabileyim' in t and not E("document.querySelector('#emSw').classList.contains('on')"),'anahtar var, başta kapalı');chk(E("document.querySelector('#emSw').closest('.zc').nextElementSibling.innerText.toUpperCase().includes('ENGELLENENLER')"),'Engellenenler kutusunun üstünde')
         E("__W.length=0;__bh.FB.auth={currentUser:{emailVerified:false}}");pg.click('#emSw');y=any(W(50)or 'Önce e-postanı doğrula.' in E("document.body.innerText") for _ in range(100));w=E("JSON.stringify(__W.filter(x=>x[1]!=='pub/me'))") # 10 saniyede bir yazılan açık profil araya girebilir
         chk(y and w=='[]',f'doğrulanmamış e-postada açılmıyor {"" if y and w=="[]" else (y,w)}');E("__bh.FB.auth.currentUser.emailVerified=true")
-        pg.click('#emSw');W(100);w=E("__W.pop()");chk(w[1]=='prefs/me' and w[2]['em'] is True and set(w[2])=={'em','ts'} and E("__bh.FR.em"),f'açınca yalnız em yazılıyor {w[:2]}');E("__bh.openSet()");W(200);chk(E("document.querySelectorAll('#emSw').length===1&&document.querySelector('#emSw').classList.contains('on')"),'yeniden açılınca açık, tek kutu')
+        pg.click('#emSw');W(100);w=E("(()=>{const i=__W.map(x=>x[1]).lastIndexOf('prefs/me');return i<0?['','',{}]:__W.splice(i,1)[0]})()");chk(w[1]=='prefs/me' and w[2].get('em') is True and set(w[2])=={'em','ts'} and E("__bh.FR.em"),f'açınca yalnız em yazılıyor {w[:2]}');E("__bh.openSet()");W(200);chk(E("document.querySelectorAll('#emSw').length===1&&document.querySelector('#emSw').classList.contains('on')"),'yeniden açılınca açık, tek kutu')
         E("window.__RED='prefs'");pg.click('#emSw');W(200);chk(E("document.querySelector('#emSw').classList.contains('on')&&__bh.FR.em"),'kaydedilemezse eski haline dönüyor');E("window.__RED='';__bh.frStop()");chk(E("__bh.FR.em")==False,'hesap değişince sıfırlanıyor');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
 def ingilizce(yeni):
     pg=yeni(400,860,'en');E=pg.evaluate;W=pg.wait_for_timeout;sc=lambda n:pg.screenshot(path=f'{EK}/{n}.png');g=E(FOTO%'minekop')
@@ -151,7 +151,7 @@ if len(sys.argv)<2:
     for q in P:print(q.communicate()[0],end='');k|=q.returncode
     print('SONUC',not k);sys.exit(k)
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=p.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
     def yeni(w=400,h=860,dil='tr'):
         cx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,has_touch=True);pg=cx.new_page();pg.set_default_timeout(8000);pg.E=[]
         pg.on('pageerror',lambda e:pg.E.append(str(e)));pg.route('**/*',yol)

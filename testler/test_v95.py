@@ -8,7 +8,7 @@ ESKI2=('kilic','tranca','karadeniz') # aynı adla yenilenenler
 src=oku(BU,'..','deneme','index.html').decode('utf8');sw=oku(BU,'..','deneme','sw.js').decode('utf8')
 FISH=re.findall(r"'([^']+)'",re.search(r'const FISH0=\[(.*?)\]',src,re.S)[1]);FF=dict(re.findall(r"'([^']+)':'([^']+)'",re.search(r'const FIMG_F=\{(.*?)\};',src)[1]))
 with sync_playwright() as p:
-    b=p.chromium.launch();hesap('me')
+    b=p.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']);hesap('me')
     chk(len(FISH)==68 and len(set(FISH))==68,f'68 balık {len(FISH)}');chk(set(FF)==set(FISH) and all(v.startswith('local:img/') for v in FF.values()),f'hepsi kendi resmimize bağlı {[n for n in FISH if not FF.get(n,"").startswith("local:")]}')
     YL={n:FF[n][10:].split('?')[0] for n in FISH};chk(len(set(YL.values()))==68,'her kartın resmi ayrı')
     chk(all(re.fullmatch(rf'local:img/{f}\.jpg'+(r'\?[2-9]' if f in ESKI2 else ''),FF[n]) for f,n in YENI.items()),'11 yeni resim doğru karta bağlı, yenilenen üçünde ?2 ya da sonrası');chk(all(oku(OK,f+'.jpg')==oku(IM,f+'.jpg') for f in YENI),'11 resim onaylı dosyanın aynısı')

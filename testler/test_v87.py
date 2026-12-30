@@ -1,5 +1,5 @@
 # v87 · 27 Ara karşılıklı test düzeltmeleri: python3 testler/test_v87.py
-import os, functools, http.server, threading
+import os, sys, functools, http.server, threading
 from playwright.sync_api import sync_playwright
 KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','deneme')
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -10,7 +10,7 @@ ok=True
 def chk(c,m):
     global ok;print(('✅ ' if c else '❌ ')+m);ok=ok and c
 with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page(viewport={'width':400,'height':860},device_scale_factor=2)
+    b=p.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']);pg=b.new_page(viewport={'width':400,'height':860},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort())
     pg.add_init_script("""localStorage.setItem('bit_onb','1');localStorage.setItem('bit_accq','1');localStorage.setItem('bit_set',JSON.stringify({age:'adult',lang:'tr'}));""")
@@ -67,4 +67,4 @@ with sync_playwright() as p:
     chk('İnternet' in E("__bh.bhErrMsg('unavailable')"),'bağlantı hatasında internet uyarısı')
     chk(not errs,'sayfa hatası yok '+str(errs[:2]))
     b.close()
-print('SONUC',ok)
+print('SONUC',ok);sys.exit(0 if ok else 1)

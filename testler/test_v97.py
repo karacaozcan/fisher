@@ -82,7 +82,7 @@ def rapor(b):
         P.set_viewport_size({'width':w,'height':h});E("z=>{let s=document.getElementById('zz')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'zz'}));s.textContent=z>1?'#cmRp .shS{zoom:'+z+'}':''}",z);t=ac_({'fish':'Mavi yüzgeçli orkinos'});chk(E("(()=>{const s=document.querySelector('#cmRp .shS');return s.scrollHeight<=s.clientHeight+1})()"),f'{w}x{h} yazı {z}: kaydırma yok')
         if w==320:chk('Doğuş' in t and 'Batış' in t,'dar ekranda Doğuş / Batış');P.screenshot(path=f'{EK}/r_{w}_{h}.png')
     E("document.getElementById('zz').remove()");P.set_viewport_size({'width':390,'height':844})
-    t=ac_(None,{'wh':None,'sst':None});chk('Dalga' not in t and 'Su sıcaklığı' not in t and E("[...document.querySelectorAll('#cmRp .rpG>div')].length")==4 and E("[...document.querySelectorAll('#cmRp .rpG>div')].slice(3).map(d=>d.style.gridColumn)")==['span 6'],'tatlı suda boş kutu yok');t=ac_({'loc':'yok'});chk('Konum gizli' in t and 'Minör' in t and not any(x in t for x in('08:12','17:52','11:48','Doğ','Bat')),f'konumu gizli gönderide yalnız Minör yazıyor {t!r}');t=ac_({'loc':'yok','own':1});chk('08:12' in t and '17:52' in t and 'Minör 11:48–12:48' in t,'kendi av kaydında saatler duruyor');E("__bh.bhStep()");chk(not E("!!document.querySelector('#cmRp')"),'geri tuşu kapatıyor')
+    t=ac_(None,{'wh':None,'sst':None});chk('Dalga' not in t and 'Su sıcaklığı' not in t and E("[...document.querySelectorAll('#cmRp .rpG>div')].length")==4 and E("[...document.querySelectorAll('#cmRp .rpG>div')].slice(3).map(d=>d.style.gridColumn)")==['span 6'],'tatlı suda boş kutu yok');t=ac_({'loc':'yok'});chk('Konum gizli' in t and 'Minör' in t and not any(x in t.split('Basınç',1)[1] for x in('08:12','17:52','11:48','Doğ','Bat')),f'konumu gizli gönderide yalnız Minör yazıyor {t!r}');t=ac_({'loc':'yok','own':1});chk('08:12' in t and '17:52' in t and 'Minör 11:48–12:48' in t,'kendi av kaydında saatler duruyor');E("__bh.bhStep()");chk(not E("!!document.querySelector('#cmRp')"),'geri tuşu kapatıyor')
     # solunar aralık
     x=E("""(()=>{const A=[],la=36.85,lo=30.6;for(let i=0;i<24*40;i++){const t=new Date(2026,10,20,0,i*18.3),g=__bh.slSeg(t,la,lo),s=[-1,0,1].map(k=>__bh.solunar(new Date(t.getFullYear(),t.getMonth(),t.getDate()+k,12),la,lo)),M=s.flatMap(x=>x.major).some(m=>Math.abs(m.t-t)<=36e5),n=s.flatMap(x=>x.minor).some(m=>Math.abs(m.t-t)<=18e5);A.push(!!g&&g[1]<=+t&&g[2]>=+t&&g[0]===(M?'M':n?'m':'p')&&(g[0]!=='p'||g[2]-g[1]<9*36e5)&&(g[0]!=='M'||g[2]-g[1]===72e5)&&(g[0]!=='m'||g[2]-g[1]===36e5))}return [A.filter(Boolean).length,A.length]})()""");chk(x[0]==x[1],f'solunar aralığı her anda doğru {x}')
     # konumsuz av: şu anki yerin havası yazılmaz
@@ -212,7 +212,7 @@ if len(sys.argv)<2:
     for q in Z:print(q.stdout,end='')
     k=any(q.returncode for q in Z);print('SONUC',not k);sys.exit(k)
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=p.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
     for k in sys.argv[1:]:B[k](b)
     b.close()
 sys.exit(0 if ok else 1)

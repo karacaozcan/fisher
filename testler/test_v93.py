@@ -189,7 +189,7 @@ if len(sys.argv)<2:
     for q in P:print(q.communicate()[0],end='');k|=q.returncode
     print('SONUC',not k);sys.exit(k)
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=p.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
     for k in sys.argv[1:]:B[k](b)
     b.close()
 sys.exit(0 if ok else 1)
