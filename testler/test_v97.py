@@ -202,7 +202,7 @@ def bozuk(b):
         chk(not P.E,f'{dil}: sayfa hatası yok {P.E[:2]}');P.context.close()
 def surum(b):
     KOK=os.path.join(os.path.dirname(_f),'..','deneme');oku=lambda *a:open(os.path.join(*a),'rb').read()
-    x=oku(KOK,'index.html').decode();s=oku(KOK,'sw.js').decode();chk('<span class="vtag">v97</span>' in x and 'Bluehook · sürüm 97 · DENEME' in x and 'var BH_V=97;' in x and 'bit-deneme-v97' in s,'sürüm numarası dört yerde 97')
+    x=oku(KOK,'index.html').decode();s=oku(KOK,'sw.js').decode();n=re.search(r'var BH_V=(\d+);',x)[1];chk(int(n)>=97 and f'<span class="vtag">v{n}</span>' in x and f'Bluehook · sürüm {n} · DENEME' in x and f'bit-deneme-v{n}' in s,f'sürüm numarası dört yerde aynı ({n})')
     kur();D['hab/me']=HD({'a':HL('Minekop','cemaydin',8,84)});P=ac(b);P.wait_for_function("__bh.HB.d&&__bh.HB.d.L");chkB(P,lambda:'cemaydin' in (P.evaluate("localStorage.getItem('bit_hab')")or''),'takip listesi telefonda da duruyor');P.evaluate("__bh.fbSignOut()");chkB(P,lambda:'cemaydin' not in (P.evaluate("localStorage.getItem('bit_hab')")or''),'çıkışta öteki hesaba kalmıyor');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
 B={'kes':kes,'pro':pro,'rapor':rapor,'haber':haber,'isaret':isaret,'mera':mera,'balik':balik,'en':en,'bozuk':bozuk,'gizli':gizli,'surum':surum}
 if len(sys.argv)<2:

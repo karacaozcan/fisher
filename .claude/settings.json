@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if grep -qE 'git[^&|;]*[[:space:]]push'; then bash \"$CLAUDE_PROJECT_DIR/testler/surum_kontrol.sh\" >&2 || exit 2; fi",
+            "timeout": 20,
+            "statusMessage": "Sürüm numarası kontrol ediliyor"
+          }
+        ]
+      }
+    ]
+  }
+}

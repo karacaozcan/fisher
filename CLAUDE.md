@@ -33,7 +33,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - Testlerde sayfa 127.0.0.1'den açılır; bu durumda `window.__bh` test kancası açılır (canlıda yok).
 
 ## Sürüm çıkarma kuralları
-1. Sürüm numarası 4 yerde birlikte artar: `index.html` içinde `<span class="vtag">vNN</span>`, `Bluehook · sürüm NN · DENEME`, `var BH_V=NN;` ve `sw.js` içinde `bit-deneme-vNN`.
+1. Sürüm numarası 4 yerde birlikte artar: `index.html` içinde `<span class="vtag">vNN</span>`, `Bluehook · sürüm NN · DENEME`, `var BH_V=NN;` ve `sw.js` içinde `bit-deneme-vNN`. `testler/surum_kontrol.sh` denetler (GitHub testinde ve her `git push` öncesinde kendiliğinden). Yeni sürüm `/surum` ile çıkarılır.
 2. Önce tüm testler geçmeli. Bir yeri yaparken başka yer bozulmamalı.
 3. Özcan "düzelt" ya da "güncelle" demeden düzeltme/yayın yapılmaz; notlar biriktirilir, tek seferde yapılır.
 4. Arayüz değişikliği önce resim olarak gösterilir. Taslaklar mevcut ekranlardan başlar, var olan kısımlar izinsiz değiştirilmez.
