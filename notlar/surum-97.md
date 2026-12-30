@@ -68,6 +68,9 @@
 1. [ ] "mez" yazınca kutuda adın kalanı mavi tamamlanıyor; kullanıcı kutudaki bu YAZIYA dokununca o balık seçilir ve Av ekle'de boy kutusuna geçilir (Balıklar'da kart açılır). Tamamlanmış yazı yokken dokunma yalnız imleci koyar.
 2. [ ] Adı sonuna kadar yazınca kendiliğinden seçilme ve öneri satırına dokunma bugünkü gibi KALIR.
 
+3. [ ] "Seç" listesi (taslak: `balik-liste-taslak.png`, ONAYLI): telefonun tam ekran seçicisi yerine "Seç" kutusunun hemen altında açılan küçük liste (ekranın yarısını geçmez), içinde kayar. Satırda balık resmi (66x44, BELİRGİN) + ad (16 px, kalın, NET; soluk ya da üstü gölgeli satır yok). Boş yere dokununca ve geri tuşuyla kapanır. Tümü / Deniz / Tatlı su süzgecine uyar, seçili balık görünür yerde açılır. Klavye ve ekran okuyucuyla kullanılır. Resimler görünür oldukça yüklenir. Av ekle'deki balık listesi de aynı olur ("Diğer" satırı resimsiz kalır).
+4. [ ] Balık bilgi kartının kendisi DEĞİŞMEZ.
+
 ## 6. Bu sürümde ayrıca
 - [ ] İngilizcede mera adı çevrilmesin ("Barakuda" adlı mera "Yellowmouth barracuda" oluyor): kullanıcının yazdığı ad hiçbir yerde çevrilmez. (Özcan'a soruldu.)
 - [ ] `testler/test_v97.py` + eski testlerin hepsi. Kural ve sunucu işlevi değişir: yayın sırası kural → işlev → uygulama; Özcan'ın yapacağı adımlar ayrıca yazılır.
