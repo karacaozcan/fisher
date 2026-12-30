@@ -153,11 +153,20 @@ E2=lambda P:P.evaluate("document.querySelector('.fwt').innerText")
 def en(b):
     kur();D['hab/me']=HD({'a':HL('Minekop','cemaydin',8,84)});P=ac(b,dil='en',bit_meras=[MRA('m1',36.85,'Koy',9)]);E=P.evaluate;W=P.wait_for_timeout;TRK=re.compile('[ğışİŞĞçöü]')
     P.click('nav.tabs [data-t=comm]');P.wait_for_selector('[data-kp="f:p1"]');W(1200);t=E("[...document.querySelectorAll('#kpTp h1,.kpRb,.kpLn,.kpTi,.kpUn small')].map(x=>x.innerText).join('|')");chk(not TRK.search(t) and 'Catch report' in t,f'Keşfet {t[:200]!r}');P.click('[data-kp="f:p1"] [data-rp]');W(400);t=E("(()=>{const c=document.querySelector('#cmRp').cloneNode(true);c.querySelectorAll('[translate=no],.rpU').forEach(x=>x.remove());return c.textContent})()");chk(not TRK.search(t) and 'Notify me' in t and 'Solunar time' in t,f'rapor {t!r}');P.screenshot(path=EK+'/en1.png');E("__bh.bhStep()");P.click('[data-kp="f:p1"] [data-kps]');W(300);t=E("document.querySelector('#kpSs .btn').innerText");chk(t=='Send','Gönder İngilizce');E("__bh.bhStep()");E("__bh.hbList()");W(200);t=P.inner_text('#hbLs');chk('days left' in t and not re.search('[ğışİŞĞ]',t),f'takip listesi {t!r}');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
+def bozuk(b):
+    # kötü niyetli gönderi: nesnelerin hazır adları balık, arka fon, yem ya da yer olarak yazılırsa akış ve pencereler çalışmaya devam etmeli
+    for dil in('tr','en'):
+        kur()
+        for i,n in enumerate(('constructor','__proto__','toString','hasOwnProperty')):D[f'posts/z{i}']=P_('cemaydin',fish=n,bait=n,bg=n,reg=n,ph=F('dik') if i%2 else '',s=.1,cx={**CX,'ds':n})
+        P=ac(b,dil=dil);E=P.evaluate;P.click('nav.tabs [data-t=comm]');P.wait_for_selector('[data-kp="f:p1"]');P.wait_for_timeout(800);x=E("[document.querySelectorAll('.kpP').length,[...document.querySelectorAll('.kpP')].filter(s=>!s.querySelector('.kpBr')).length]");chk(x[0]>=10 and x[1]==0,f'{dil}: bozuk gönderi akışı durdurmuyor {x}')
+        for i in range(4):
+            E("i=>{const p=__bh.KSF.pub.find(p=>p.id==='z'+i);__bh.cmReport(p)}",i);P.wait_for_timeout(100);chk(E("!!document.querySelector('#cmRp .rpT')"),f'{dil}: raporu açılıyor {i}');E("__bh.bhStep()");E("i=>__bh.pvOpen(__bh.KSF.pub.find(p=>p.id==='z'+i))",i);chk(E("!!document.querySelector('#pvv .kpBr')"),f'{dil}: tek gönderi açılıyor {i}');E("__bh.bhStep()")
+        chk(not P.E,f'{dil}: sayfa hatası yok {P.E[:2]}');P.context.close()
 def surum(b):
     KOK=os.path.join(os.path.dirname(_f),'..','deneme');oku=lambda *a:open(os.path.join(*a),'rb').read()
     x=oku(KOK,'index.html').decode();s=oku(KOK,'sw.js').decode();chk('<span class="vtag">v97</span>' in x and 'Bluehook · sürüm 97 · DENEME' in x and 'var BH_V=97;' in x and 'bit-deneme-v97' in s,'sürüm numarası dört yerde 97')
     kur();D['hab/me']=HD({'a':HL('Minekop','cemaydin',8,84)});P=ac(b);P.wait_for_function("__bh.HB.d&&__bh.HB.d.L");chkB(P,lambda:'cemaydin' in (P.evaluate("localStorage.getItem('bit_hab')")or''),'takip listesi telefonda da duruyor');P.evaluate("__bh.fbSignOut()");chkB(P,lambda:'cemaydin' not in (P.evaluate("localStorage.getItem('bit_hab')")or''),'çıkışta öteki hesaba kalmıyor');chk(not P.E,f'sayfa hatası yok {P.E[:2]}')
-B={'kes':kes,'pro':pro,'rapor':rapor,'haber':haber,'isaret':isaret,'mera':mera,'balik':balik,'en':en,'surum':surum}
+B={'kes':kes,'pro':pro,'rapor':rapor,'haber':haber,'isaret':isaret,'mera':mera,'balik':balik,'en':en,'bozuk':bozuk,'surum':surum}
 if len(sys.argv)<2:
     import subprocess
     from concurrent.futures import ThreadPoolExecutor

@@ -5305,7 +5305,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 /* ---------- "Seç" listesi: kutunun altında açılan resimli küçük liste ----------
    Asıl select yerinde durur (değer ve onchange onda). Sonradan başlık ve alt düğme için: .fpL'nin önüne / arkasına eklenir. */
-const fImg=n=>{const f=FIMG_F[n];return f&&f.startsWith('local:')?f.slice(6):''};
+const fImg=n=>{const f=Object.prototype.hasOwnProperty.call(FIMG_F,n)?FIMG_F[n]:'';return typeof f==='string'&&f.startsWith('local:')?f.slice(6):''};
 function fpBtn(n){return '<button type="button" class="in fpB" aria-haspopup="listbox" aria-expanded="false" aria-label="'+T('Listeden seç')+(n?': '+T(n):'')+'"><span>'+(n?esc(n):T('Seç'))+'</span><i aria-hidden="true">▾</i></button>'}
 function fpBind(sel){const b=sel&&sel.parentNode.querySelector('.fpB');if(!b)return;const open=()=>fpOpen(sel,b);b.onclick=open;b.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();open()}}}
 function fpOpen(sel,btn){let d=document.getElementById('fpv');if(d)d.remove();
@@ -5491,13 +5491,15 @@ function kpFill(root){(root||document).querySelectorAll('[data-cut]').forEach(i=
 function kpHide(off){KP.off=!!off;const t=$('#kpTp'),c=$('#tab-comm');if(!t||!c)return;t.classList.toggle('off',KP.off);c.style.setProperty('--kpt',KP.off?'calc(12px + env(safe-area-inset-top,0px))':(t.offsetHeight+6)+'px')}
 kpTop=function(){const c=S.tab==='comm',t=$('#topAll'),m=document.querySelector('meta[name=theme-color]');document.body.classList.toggle('kpD',c);if(t){t.style.transform='';t.style.visibility='';if(c)t.hidden=true}
   if(m){if(c){if(m.content!=='#0B1F33')KP.tc=m.content;m.content='#0B1F33'}else if(KP.tc){m.content=KP.tc;KP.tc=''}}};
+/* bozuk tek bir gönderi bütün akışı durdurmasın */
+function kpSafe(p){try{return kpCard(p)}catch(e){console.warn('kart',e);return '<div class="kpC"></div>'}}
 renderComm=function(){const el=$('#tab-comm'),ob=$('#kpB'),cur=ob&&ob.scrollTop>20?KP.cur:'',off=cur&&KP.off;cmSync();const L=kpList();KP.sig=kpSig(L);KP.pend=0;
   const ib=(a,ic,b)=>'<button type="button" class="kpIb" '+a+'>'+ic+(b?'<span class="bdg" hidden></span>':'')+'</button>';
   const head='<div id="kpTp"><div class="kpHd"><h1>'+T('Keşfet')+'</h1>'+ib('id="cmShare" aria-label="'+T('Avını paylaş')+'"','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>')+
       ib('data-bell aria-label="'+T('Bildirimler')+'"',BELL('currentColor',20),1)+ib('data-msg aria-label="'+T('Mesajlar')+'"','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',1)+'</div>'+stRow()+
       (KSF.on?'':'<div class="kpEx"><b>'+T('Örnek paylaşımlar.')+'</b> '+T('Gerçek akışı görmek için Profil › Hesabım’dan giriş yap ve kullanıcı adı al.')+'</div>')+'</div>';
   const no=KSF.on&&!KSF.loaded?'<div class="kpEm"><div class="spin"></div><p>'+T('Yükleniyor…')+'</p></div>':'<div class="kpEm"><div style="font-size:34px">🎣</div><b>'+T('Henüz paylaşım yok')+'</b><p>'+T('İlk avını sen paylaş; arkadaşların ve takipçilerin burada görür.')+'</p></div>';
-  el.innerHTML='<div id="kpB">'+(L.length?L.map(p=>'<section class="kpP" data-kp="'+esc(cmKey(p))+'">'+kpCard(p)+'</section>').join(''):'<section class="kpP">'+no+'</section>')+'</div>'+head;
+  el.innerHTML='<div id="kpB">'+(L.length?L.map(p=>'<section class="kpP" data-kp="'+esc(cmKey(p))+'">'+kpSafe(p)+'</section>').join(''):'<section class="kpP">'+no+'</section>')+'</div>'+head;
   const b=$('#kpB');kpFit();if(cur)kpGo(cur);else KP.cur='';kpTop();kpHide(off);kpFill(b);let tm=0,ly=b.scrollTop;const see=()=>kpLkGo(L.find(p=>cmKey(p)===kpNow()));see();
   b.addEventListener('scroll',()=>{const y=b.scrollTop,dy=y-ly;if(y<=20){if(KP.off)kpHide(0);ly=y}else if(Math.abs(dy)>8){if((dy>0)!==!!KP.off)kpHide(dy>0);ly=y}
     KP.mv=1;clearTimeout(tm);tm=setTimeout(()=>{KP.mv=0;KP.cur=kpNow();see();if(KP.pend)csRender()},180)},{passive:true});
