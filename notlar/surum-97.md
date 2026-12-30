@@ -1,6 +1,6 @@
 # Sürüm 97: yeni Keşfet, tek ekran Av raporu, "Haber ver" (30 Ara)
 
-**Durum:** kodlanmadı. Özcan "sürüm 97'yi kodla" deyince başlanır; yayın için ayrıca "yayınla" beklenir. 96 yayında; telefon testi 30 Ara'da geçti (Haritada göster ve geri dönüş, balık adının kendiliğinden seçilmesi, yakın mera kartı, meraya ekleme, ayrı mera, en yeni üstte, Kılıç resmi).
+**Durum:** kapsam tamam, bütün taslaklar ONAYLI; kodlanmadı. Özcan "sürüm 97'yi kodla" deyince başlanır; yayın için ayrıca "yayınla" beklenir. 96 yayında; telefon testi 30 Ara'da geçti (Haritada göster ve geri dönüş, balık adının kendiliğinden seçilmesi, yakın mera kartı, meraya ekleme, ayrı mera, en yeni üstte, Kılıç resmi).
 **Kural:** taslaklar bağlayıcı. Taslakta olmayan ekranlar değişmez. Yeni yazıların İngilizcesi de eklenir.
 
 ## 1. Keşfet (taslak: `kesfet-gizlenen-hikaye-taslak.png`, ONAYLI; `kesfet-diger-haller-taslak.png`, ONAYLI: "bu halde görelim, gerekirse yeni sürümde düzeltiriz")
@@ -47,12 +47,12 @@
    Deniz avı yalnız deniz meralarıyla, tatlı su avı yalnız tatlı su meralarıyla karşılaştırılır.
 3. [ ] Puan sunucuda da uygulamadaki `hourScore` ile AYNI çıkmalı: aynı girdilerle ikisini karşılaştıran test yazılır. Hava kaynağı da aynı.
 4. [ ] İki bildirim: 1 gün önce ve 12 saat önce. İkincisinden önce yeniden bakılır, şartlar bozulduysa gitmez.
-5. [ ] Gece kuralı (Claude ekledi, ONAY BEKLİYOR): bildirim saati 22:00-08:00 arasına denk gelirse aynı akşam 21:00'de gider.
+5. [ ] Gece kuralı (Özcan onayladı): bildirim saati 23:00-07:30 arasına denk gelirse aynı akşam 21:00'de gider (kullanıcının yerel saati). YALNIZ bu bildirim için; mesaj, beğeni, yorum, takip ve sert hava bildirimleri her saatte bugünkü gibi gider.
 6. [ ] Aynı gün birden çok merada oluşursa TEK bildirim: "Yarın 2 meranda benzer şartlar var". Tek merada: "Mendirek ucu: yarın 06:00–09:00 benzer şartlar bekleniyor".
 7. [ ] Dokununca: tek mera → o meranın tahmini, o saat seçili. Birden çok → Meralarım.
 8. [ ] Meralarım'da işaret (taslak `mera-isaret-taslak.png`, ÖRNEK 2 ONAYLI): üstte "Yarın 2 meranda benzer şartlar var" + hangi avdan geldiği; o meralar en üstte, kartta sarı saat etiketi. Saat geçince kendiliğinden kalkar.
-9. [ ] Meranın tahmininde karşılaştırma: "Rüzgâr: avda 14, yarın 13 km/s" (görünümü için önce taslak gösterilecek).
-10. [ ] En çok 5 av bekler; altıncıda "En çok 5 av bekleyebilir" denir ve listeden biri kaldırılabilir. 60 GÜNDE oluşmazsa kapanır ve haber verilir. Beklerken: "Takip ediliyor, şartlar henüz oluşmadı".
+9. [ ] Karşılaştırma (taslak `haber-ver-taslak.png` 1, ONAYLI): meranın tahmini penceresinin üstünde "Yarın 06:00–09:00 benzer şartlar" + hangi avdan geldiği + Avda / Yarın sütunları (rüzgâr, dalga, su, basınç, aktivite puanı; tatlı suda hava sıcaklığı). Altındaki bugünkü tahmin aynen kalır.
+10. [ ] Takip listesi (taslak `haber-ver-taslak.png` 2 ve 3, ONAYLI): Meralarım'ın üstünde "2 av takip ediliyor ›"; dokununca "Takip ettiğin avlar" penceresi, kalan gün ve "Kaldır". Bekleyen yoksa satır çıkmaz. En çok 5 av bekler; altıncıda "En çok 5 av bekleyebilir" denir ve listeden biri kaldırılabilir. 60 GÜNDE oluşmazsa kapanır ve haber verilir. Beklerken: "Takip ediliyor, şartlar henüz oluşmadı".
 11. [ ] Merası yoksa: "Önce bir mera kaydet" → harita açılır.
 12. [ ] Pro biterse bekleyenler durur, yeniden Pro olunca sürer. Paylaşan gönderiyi silse de bekleme sürer (şartlar kaydın içinde). Hesap silinince hepsi silinir. Telefon bildirimi kapalıysa basınca izin istenir.
 13. [ ] Kayıt kullanıcının kendi hesabında durur, başkası okuyamaz; kural + kural testi. Hava istekleri meraları toplu sorar, aynı yer bir kez istenir.
@@ -72,5 +72,5 @@
 4. [ ] Balık bilgi kartının kendisi DEĞİŞMEZ.
 
 ## 6. Bu sürümde ayrıca
-- [ ] İngilizcede mera adı çevrilmesin ("Barakuda" adlı mera "Yellowmouth barracuda" oluyor): kullanıcının yazdığı ad hiçbir yerde çevrilmez. (Özcan'a soruldu.)
+- [ ] İngilizcede mera adı çevrilmesin ("Barakuda" adlı mera "Yellowmouth barracuda" oluyor): kullanıcının yazdığı ad hiçbir yerde çevrilmez. (Özcan onayladı.)
 - [ ] `testler/test_v97.py` + eski testlerin hepsi. Kural ve sunucu işlevi değişir: yayın sırası kural → işlev → uygulama; Özcan'ın yapacağı adımlar ayrıca yazılır.
