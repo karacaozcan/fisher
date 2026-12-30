@@ -1,13 +1,13 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 94 yayında (30 Ara 2026); kural, sunucu işlevi ve APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). v93 testinin çoğu geçti; sırada v94 telefon testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 95 yayında (30 Ara 2026); kural, sunucu işlevi ve APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). v93 testinin çoğu geçti; sırada v94 telefon testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
 - Kalan: bildirimden açılış gecikmesi (APK), hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 
 ## Sürüm 95 (30 Ara): son 11 balık kartı resmi
-**Durum:** kodlandı, YAYINDA DEĞİL; Özcan "yayınla" deyince `main`'e alınır. Yalnız uygulama değişti: kural, sunucu işlevi ve APK gerekmez.
+**Durum:** YAYINDA. Yalnız uygulama değişti: kural, sunucu işlevi ve APK gerekmez.
 - [x] (v95) 11 resim kartlarına bağlandı; Kılıç balığı, Trança ve Karadeniz alabalığında `?2`.
 - [x] (v95) 68 kartın hepsi kendi resmimizi gösteriyor, internetten (Commons) resim çekilmiyor. Trança ve Kılıç balığının eski fotoğraf kaynağı kaydı da silindi.
 
