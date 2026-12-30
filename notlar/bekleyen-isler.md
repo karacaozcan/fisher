@@ -1,13 +1,13 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 95 yayında (30 Ara 2026); kural, sunucu işlevi ve APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). v93 testinin çoğu geçti; v94 ve v95 telefon testleri geçti (30 Ara); sürüm 96 kodlandı, yayın onayı bekliyor. Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
+Güncel durum: deneme sürüm 96 yayında (30 Ara 2026); kural, sunucu işlevi ve APK gerekmedi. APK 1.8 Özcan'ın telefonunda kurulu. v92 telefon testi büyük ölçüde geçti (test-notlari.md). v93 testinin çoğu geçti; v94 ve v95 telefon testleri geçti (30 Ara); sırada v96 telefon testi (test-notlari.md). Yayındaki sürümü söylemeden önce siteden kontrol et. Biten sürümler için surum-arsivi.md.
 
 ## Toplu güncelleme notları (Özcan "güncelle" deyince hepsi tek seferde)
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
 - Kalan: bildirimden açılış gecikmesi (APK), hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 
-## Sürüm 96 (30 Ara, v95 telefon testinden sonra; Özcan "kodlanacak" dedi, yayın için ayrıca "yayınla" beklenir)
-**Durum (30 Ara):** kodlandı, bütün testler geçti; YAYINDA DEĞİL, Özcan'ın "yayınla" demesi bekleniyor. Yalnız uygulama değişti.
+## Sürüm 96 (30 Ara, v95 telefon testinden sonra)
+**Durum (30 Ara):** YAYINDA. Yalnız uygulama değişti: kural, sunucu işlevi ve APK gerekmez.
 Kodlarken alınan kararlar (Özcan görsün):
 - "Yalnız o balık eşleşiyorsa" kuralı yüzünden Kefal (İnci kefali), Barbun (Tekir'in "kaya barbunu" adı) ve Karagöz (İstavrit'in "karagöz istavrit" adı) yazınca kendiliğinden seçilmez, öneriler açık kalır.
 - "kılıç", "kalkan", "dil" gibi yarım adlarda "balığı" yazılana kadar beklenir.

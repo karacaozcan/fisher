@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 30 Ara 2026, sürüm 95).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code'da işi sürdürmek için yazıldı (son güncelleme 30 Ara 2026, sürüm 96).
 
 ## Notlar (her oturumda okunur)
 Bu klasördeki notlar Özcan'ın kararlarının tamamıdır; bir şey unutulmasın diye her oturumda otomatik yüklenir. Yeni bir karar, kural ya da yapılacak iş çıkınca ilgili nota hemen ekle ve aynı commit'te gönder; biten işi bekleyen-isler.md'den silip surum-arsivi.md'ye yaz.
@@ -81,7 +81,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
   - Firestore isteği `fsW` ile beklenir (15 sn; bağlantı ölüyse yenilenir).
   - Paylaşım sırası: IndexedDB `kv/shq`, kod `SQ`, `sqFlush`, `poPublish`; bekleyen kancada (`bit_wlp`) `q:1` = henüz gönderilmedi.
 
-- **v96 (30 Ara, kodlandı; yayın onayı bekliyor):**
+- **v96 (30 Ara, deneme sitesinde):**
   - Avda `mr`: avın bağlandığı meranın kimliği; yoksa ya da mera silindiyse `mpMeras` 100 metre (`MR_M`) içindeki en yakına bağlar. Mera listeleri yalnız `mpMeras` ile alınır, sıra (en yeni üstte) oradan gelir.
 
 ## Google Play öncesi eksikler (özet; ayrıntı notlar/magaza-oncesi.md)
