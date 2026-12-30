@@ -26,7 +26,7 @@ m_=lambda d:d/111195 # metre → enlem
 AV=lambda i,la,lo=30.62,**k:{'id':str(i),'fish':'Levrek','len':'50','w':1000,'bait':'Karides','date':'1 Aralık 2026','time':'06:00','cx':{'t':'06:00','p':1012,'ta':15},'score':70,'photo':'','lat':la,'lon':lo,'coord':'x','place':'','priv':True,**k}
 MRA=lambda i,la,nm,at,lo=30.62:{'id':i,'lat':la,'lon':lo,'nm':nm,'nt':'','at':at}
 GRP="__bh.mpMeras().map(M=>[M.nm||'',M.c.map(c=>c.id)])"
-ADLAR="[...document.querySelectorAll('.mrc b')].map(b=>b.textContent.trim())"
+ADLAR="[...document.querySelectorAll('.mrc b')].map(b=>b.textContent.trim()).filter(x=>/^[⭐📍]/u.test(x))"
 def grup(b):
     # Minekop'un Barakuda merasında çıkması: 300 m uzaktaki av ayrı yer olmalı
     L=36.858;hesap('me');P=tel(b,ek={'bit_meras':[MRA('a',L,'Barakuda',1000),MRA('b',L+m_(150),'İkinci',2000)],'bit_catches':[AV(1,L+m_(300)),AV(2,L+m_(95)),AV(3,L+m_(40)),AV(4,L-m_(97)),AV(5,L-m_(103)),AV(6,L-m_(130))]});E=P.evaluate

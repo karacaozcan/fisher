@@ -48,28 +48,29 @@ with sync_playwright() as p:
     # --- Keşfet
     for (w,h) in [(400,860),(320,568),(360,640),(412,915)]:
         pg.set_viewport_size({'width':w,'height':h});W(150);E("__bh.showTab('today');__bh.showTab('comm')");W(200)
-        r=E("""(()=>{const b=document.querySelector('#kpB'),H=b.clientHeight,n=document.querySelector('nav.tabs').getBoundingClientRect().top;return {H,n,b:b.getBoundingClientRect().bottom,o:[...b.children].map(s=>{const a=s.querySelector('.pcA').getBoundingClientRect(),i=s.querySelector('.kpI').getBoundingClientRect(),q=s.getBoundingClientRect();return [Math.round(q.height),Math.round(q.bottom-a.bottom),Math.round(i.height)]})}})()""")
+        r=E("""(()=>{const b=document.querySelector('#kpB'),H=b.clientHeight,n=document.querySelector('nav.tabs').getBoundingClientRect().top;return {H,n,b:b.getBoundingClientRect().bottom,o:[...b.children].map(s=>{const a=s.querySelector('.kpBr').getBoundingClientRect(),i=s.querySelector('.kpI').getBoundingClientRect(),q=s.getBoundingClientRect();return [Math.round(q.height),Math.round(q.bottom-a.bottom),Math.round(i.height)]})}})()""")
         chk(all(x[0]==r['H'] for x in r['o']) and abs(r['b']-r['n'])<=1,f'{w}x{h}: her gönderi tam bir ekran, alt menünün üstünde bitiyor {r["H"]}')
         chk(all(x[1]>=0 and x[2]>=84 for x in r['o']),f'{w}x{h}: beğeni/yorum/av raporu aynı ekranda, fotoğraf alanı {[x[2] for x in r["o"]]}')
         sc(f'kesfet_{w}')
     pg.set_viewport_size({'width':400,'height':860});W(200);E("__bh.showTab('today');__bh.showTab('comm')");W(300)
     pg.mouse.move(200,400);pg.mouse.wheel(0,400);W(900)
     y=E("(()=>{const b=document.querySelector('#kpB');return [b.scrollTop,b.clientHeight]})()");chk(y[0]==y[1],f'bir kaydırma = bir gönderi {y}');sc('kesfet_2')
-    chk(E("getComputedStyle(document.querySelector('#topAll')).visibility")=='hidden','ikinci gönderide üst simgeler yok')
+    chk(E("getComputedStyle(document.querySelector('#kpTp')).visibility")=='hidden','ikinci gönderide üst bölüm yok')
     E("__bh.KSF.pub[0].lk=9;__bh.csRender()");chk(E("document.querySelector('#kpB').scrollTop")==y[0] and '9' in E("document.querySelector('[data-kp=\"f:p1\"] .pcN').textContent"),'yeni beğeni gelince ekran zıplamıyor, sayı tazeleniyor')
     E("__bh.KSF.pub.unshift(__P('p0','de','denizakin',{ts:Date.now()}));__bh.csRender()");W(200);chk(E("__bh.KP.cur")=='f:p2' and E("(()=>{const b=document.querySelector('#kpB');return b.scrollTop/b.clientHeight})()")==2,'üste yeni gönderi gelince okunan gönderide kalıyor');E("__bh.KSF.pub.shift();__bh.csRender()")
     pg.mouse.wheel(0,400);W(900);sc('kesfet_3')
     t=lambda k:E(f"document.querySelector('[data-kp=\"f:{k}\"]').innerText")
     chk('Mesaj yaz' in t('p1') and 'Takip et' not in t('p1'),'arkadaşın gönderisinde Mesaj yaz var, Takip et yok');chk('Mesaj yaz' in t('p5'),'takip edilende Mesaj yaz');chk('Takip et' in t('p2'),'takip edilmeyende Takip et')
     chk('Rüzg' not in t('p3') and 'Dalga' not in t('p3') and 'Av raporu' in t('p3'),'kartta hava bilgisi yok, Av raporu düğmesi var')
-    chk('Hikayene ekle' in t('p1') and '@bluefisher' in t('p1') and 'Hikayene ekle' not in t('p2'),'etiketlendiğim gönderide Hikayene ekle')
+    mn=lambda k:(pg.locator(f'[data-kp="f:{k}"] [data-pm]').click(),W(300),E("document.querySelector('#frUm').innerText"),E("document.querySelector('#frUm').remove()"))[2]
+    chk('@bluefisher' in t('p1') and 'Hikayene ekle' in mn('p1') and 'Hikayene ekle' not in mn('p2'),'etiketlendiğim gönderide Hikayene ekle (üç nokta)')
     pg.locator('[data-kp="f:p3"] [data-rp]').click();W(300);chk(E("!!document.querySelector('#cmRp')"),'Av raporu açılıyor');E("document.querySelector('#cmRp').remove()")
     # yorum penceresi
     E("__bh.KSF.cm['p3']=[{id:'c1',uid:'cl',u:'claude',x:'Helal olsun',ts:Date.now()-6e4}];__bh.csRender()");pg.locator('[data-kp="f:p3"] [data-cmc]').click();W(400)
     chk('Helal olsun' in E("document.querySelector('#cmtS').innerText"),'yorumlar alttan açılıyor');sc('yorum');pg.fill('#cmtS .cmIn','Eline sağlık');pg.click('#cmtS .cmGo');W(300)
     chk(E("__W.some(w=>w[0]==='set'&&w[1].startsWith('posts/p3/cmts'))"),'yorum gönderiliyor');pg.click('#cmtS .shX')
     # --- hikaye görüntüleme
-    pg.click('[data-stme]');W(500);chk('Hikayen' in E("document.querySelector('#stv').innerText"),'kendi hikayem açılıyor')
+    E("document.querySelector('#kpB').scrollTop=0");W(600);pg.click('[data-stme]');W(500);chk('Hikayen' in E("document.querySelector('#stv').innerText"),'kendi hikayem açılıyor')
     W(5200);chk('claude' in E("(document.querySelector('#stv')||{}).innerText||''"),'kendi hikayem bitince ilk arkadaşın hikayesine geçiyor');sc('hikaye_gor')
     chk(all(x in E("document.querySelector('#stv').innerText") for x in ['Sabahın ilk atışı','Muratpaşa','@bluefisher','Hikayene ekle']),'yazı, konum, etiket ve Hikayene ekle görünüyor')
     pg.touchscreen.tap(60,430);W(400);chk('Hikayen' in E("document.querySelector('#stv').innerText") and 'claude' not in E("document.querySelector('#stv b[translate]').textContent"),'geri dokununca kendi hikayeme dönüyor')
@@ -116,7 +117,7 @@ with sync_playwright() as p:
     pg.click('#pfA');W(200);pg.click('[data-pa="k1"]');W(200);t2=E("document.querySelector('#pfL').innerText");chk('Yok' in t2 and 'Konya' not in t2,'av seçilince konumu kendiliğinden eklenmiyor')
     E("document.querySelector('#pocp').remove();document.querySelector('#poed').remove()");E("__bh.poStart({c:__bh.S.catches.find(c=>c.id==='k1'),to:'fr',loc:'bolge'})");W(300);pg.click('#peN');W(300);t2=E("document.querySelector('#pocp').innerText");chk('Konyaaltı' in t2 and 'Sadece arkadaşlar' in t2 and '61' in t2,'günlükten paylaşımda bilgiler dolu geliyor');pg.click('#pfV');W(300);sc('po_av2');pg.click('#pvX');E("document.querySelector('#pocp').remove();document.querySelector('#poed').remove();document.body.style.overflow=''")
     # --- Hikayene ekle
-    E("__bh.showTab('today');__bh.showTab('comm')");W(200);pg.click('[data-kp="f:p1"] .kpAd');W(500);chk(E("!!document.querySelector('#sted .ovp')") and 'claude' in E("document.querySelector('#sted .ovp').innerText"),'Hikayene ekle: asıl sahibin adıyla kart');sc('ekle')
+    E("__bh.showTab('today');__bh.showTab('comm')");W(200);E("document.querySelector('[data-kp=\"f:p1\"] [data-pm]').click()");W(300);pg.click('#umAd');W(500);chk(E("!!document.querySelector('#sted .ovp')") and 'claude' in E("document.querySelector('#sted .ovp').innerText"),'Hikayene ekle: asıl sahibin adıyla kart');sc('ekle')
     E("__W.length=0");pg.click('#seG');W(500);w=E("__W.find(w=>w[0]==='set'&&w[1].startsWith('stories/'))");chk(w and w[2]['sh']=={'k':'p','id':'p1','uid':'cl','u':'claude'} and not E("__W.some(w=>w[0]==='foto')"),'paylaşılan hikaye asıl gönderiye bağlı')
     E("__bh.openNotif()");W(300);t2=E("document.querySelector('#ntv').innerText");chk('seni bir gönderide etiketledi' in t2 and 'seni hikayesinde etiketledi' in t2 and 'yorumuna yanıt verdi: sağol abi' in t2 and t2.count('Hikayene ekle')==2,'Bildirimler: etiketler, yorum yanıtı, Hikayene ekle');sc('bildirim')
     pg.click('[data-adn="ts_s1_me"]');W(500);chk(E("!!document.querySelector('#sted .ovM .ovt')"),'hikayede etiketlenen: hikaye kartı yazılarıyla');sc('ekle2');E("__W.length=0");pg.click('#seG');W(700);w=E("__W.find(w=>w[0]==='set'&&w[1].startsWith('stories/'))");chk(w and w[2]['sh']['k']=='s' and E("__W.some(w=>w[0]==='foto')"),'hikaye fotoğrafı kopyalanıyor')
@@ -142,6 +143,6 @@ with sync_playwright() as p:
     chk(not pg.E,'sayfa hatası yok '+str(pg.E[:3]));pg.context.close()
     # --- 18 yaş altı ve İngilizce
     pg=yeni(yas='minor');E=pg.evaluate;E("document.querySelector('[data-msg]').click()");pg.wait_for_timeout(200);chk(E("!!document.querySelector('#mnN')") and not E("(d=>d&&!d.hidden)(document.querySelector('#msgv'))"),'18 yaş altı Mesajlar’ı açamıyor');E("document.querySelector('#mnN').remove();__bh.frChat('cl')");chk(E("document.querySelector('.chI').hidden"),'18 yaş altı mesaj yazamıyor');chk(not pg.E,'hata yok '+str(pg.E[:2]));pg.context.close()
-    pg=yeni(dil='en');E=pg.evaluate;t2=E("document.querySelector('#kpB').innerText");print(t2[:700]) if 'Mesaj' in t2 else 0;chk('Message' in t2 and 'Add to your story' in t2 and 'Mesaj' not in t2,'İngilizce Keşfet');pg.screenshot(path=EK+'/en.png');chk(not pg.E,'hata yok '+str(pg.E[:2]))
+    pg=yeni(dil='en');E=pg.evaluate;t2=E("document.querySelector('#kpB').innerText");print(t2[:700]) if 'Mesaj' in t2 else 0;E("document.querySelector('[data-kp=\"f:p1\"] [data-pm]').click()");pg.wait_for_timeout(300);chk('Message' in t2 and 'Add to your story' in E("document.querySelector('#frUm').innerText") and 'Mesaj' not in t2,'İngilizce Keşfet');pg.screenshot(path=EK+'/en.png');chk(not pg.E,'hata yok '+str(pg.E[:2]))
     b.close()
 print('SONUC',ok);sys.exit(0 if ok else 1)

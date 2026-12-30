@@ -59,9 +59,9 @@ async function haber(st) {
   st('gece kuralı', gd(12, 22, 59) === '12 22:59' && gd(12, 23) === '12 21:00' && gd(13, 2) === '12 21:00' && gd(13, 7, 29) === '12 21:00' && gd(13, 7, 30) === '13 07:30');
 
   /* sahte hava: rüzgâr yalnız G günü 06-09 arasında avdaki gibi, öteki saatlerde sert */
-  const SC = require(path.join(__dirname, '..', 'functions', 'score.js')), G = 13; let NOW = 0, WS = () => 14, KES = false, GOL = [];
+  const SC = require(path.join(__dirname, '..', 'functions', 'score.js')), G = 13; let NOW = 0, WS = () => 14, KES = false, BOZ = false, GOL = [];
   global.fetch = async u => {
-    FT.push(u); if (KES) return { ok: false, status: 429 }; const q = new URL(u), la = q.searchParams.get('latitude').split(','), n = la.length, ok = v => ({ ok: true, status: 200, json: async () => v });
+    FT.push(u); if (BOZ && (u.includes('forecast?') || u.includes('marine?')) && new URL(u).searchParams.get('longitude').includes('31.6')) return { ok: false, status: 400 }; if (KES) return { ok: false, status: 429 }; const q = new URL(u), la = q.searchParams.get('latitude').split(','), n = la.length, ok = v => ({ ok: true, status: 200, json: async () => v });
     if (u.includes('/elevation')) return ok({ elevation: la.map((_, i) => i % 48 < 24 ? 12 : 0) });
     if (u.includes('flood')) return ok(la.map(() => ({ daily: { time: [], river_discharge: [] } })));
     const l0 = Math.floor((NOW + 3 * 36e5) / 864e5) * 864e5 - 864e5, T = [...Array(96)].map((_, i) => new Date(l0 + i * 36e5).toISOString().slice(0, 16)), V = f => T.map(t => f(+t.slice(8, 10), +t.slice(11, 13), t));
@@ -92,6 +92,8 @@ async function haber(st) {
   D['hab/me'].lang = 'en'; kur({ x: av() }); D['hab/me'].lang = 'en'; await ge(yer(12, 18), yer(12, 19)); st('İngilizce', sent[0][1] === 'Similar conditions' && sent[0][2] === 'Mendirek ucu: similar conditions expected tomorrow 06:00–09:00');
   /* aynı yer iki kullanıcıda bir kez istenir */
   kur({ x: av() }, { 'hab/iki': { pr: true, pu: 0, tz: TZ, lang: 'tr', up: 1, L: { x: av() } }, 'tokens/iki': { t: 'iki', lang: 'tr' }, 'users/iki/meras/z': { lat: 36.85, lon: 30.6, nm: 'Aynı yer' } }); await ge(yer(12, 18), yer(12, 19)); st('aynı yer bir kez istenir, ikisine de gider', sent.length === 2 && FT.filter(u => u.includes('/v1/forecast')).length === 1 && new URL(FT.find(u => u.includes('/v1/forecast'))).searchParams.get('latitude') === '36.85');
+  kur({ x: av() }, { 'users/me/meras/b': { lat: 36, lon: 31.6, nm: 'Bozuk' } }); BOZ = true; await ge(yer(12, 18), yer(12, 19)); BOZ = false; st('bozuk yer ötekileri durdurmaz', sent.length === 1 && sent[0][3].startsWith('hb:m1:'));
+  { kur({ x: av() }); const f0 = global.fetch; global.fetch = u => { delete D['hab/me']; return f0(u); }; NOW = yer(12, 18, 8); await F.habRun(NOW); global.fetch = f0; st('iş sürerken silinen hesaba kayıt ve bildirim yok', !D['habs/me'] && !D['hab/me'] && !sent.length); }
   /* 60 gün */
   WS = () => 25; kur({ x: av({ at: yer(12, 12) - 60 * 864e5 }), y: av() }); WS = () => 25; R = await ge(yer(12, 0), yer(12, 20)); st('60 günde oluşmayan kapanır ve haber verilir ' + JSON.stringify(R), R.length === 1 && R[0][0] === '12 12:08' && R[0][2] === 'Takip süresi doldu' && R[0][3] === 'cemaydin, Minekop avındaki şartlar 60 günde oluşmadı' && !D['hab/me'].L.x && D['hab/me'].L.y && D['hab/me'].R.x[0].f === 'Minekop');
   kur({ x: av({ at: yer(13, 12) - 60 * 864e5 }) }); R = await ge(yer(11, 12), yer(14, 12)); st('oluşmuş olan sessizce kapanır', R.length === 2 && !Object.keys(D['hab/me'].L).length && !D['hab/me'].R.x.length);

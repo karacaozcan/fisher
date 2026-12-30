@@ -667,19 +667,27 @@ async function hbWeather(P) {
     hbJson('https://api.open-meteo.com/v1/forecast?' + q + '&hourly=pressure_msl,wind_speed_10m,wind_direction_10m,temperature_2m,cloud_cover&past_days=1&forecast_days=3&timezone=auto&wind_speed_unit=kmh'),
     hbJson('https://marine-api.open-meteo.com/v1/marine?' + q + '&hourly=wave_height,wave_direction,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&past_days=1&forecast_days=3&timezone=auto')]);
   if (F.length !== P.length || S.length !== P.length) throw new Error('open-meteo eksik yanıt');
-  return Promise.all(P.map(async (p, i) => {
+  /* bir yerin hatası yalnız o yeri düşürür */
+  return Promise.all(P.map((p, i) => (async () => {
     const f = F[i].hourly, m = S[i] && S[i].hourly, H = {}; let sea = false; if (!f) throw new Error('open-meteo boş');
     f.time.forEach((t, k) => { H[t] = { p: f.pressure_msl[k], ws: f.wind_speed_10m[k], wd: f.wind_direction_10m[k], t: f.temperature_2m[k], cc: f.cloud_cover[k] }; });
     if (m) m.time.forEach((t, k) => { const o = H[t]; if (!o) return; o.wh = m.wave_height[k]; o.sst = m.sea_surface_temperature[k]; o.cv = m.ocean_current_velocity[k]; o.cd = m.ocean_current_direction[k]; o.wvd = m.wave_direction[k]; if (o.sst != null) sea = true; });
     const D = { H, sea, RD: {}, fetch: null, off: F[i].utc_offset_seconds || 0, times: f.time };
     if (!sea) {
-      const la = [], lo = []; [-.05, 0, .05].forEach(a => [-.05, 0, .05].forEach(b => { la.push((p.lat + a).toFixed(3)); lo.push((p.lon + b).toFixed(3)); }));
+      const la = [], lo = []; [-.05, 0, .05].forEach(a => [-.05, 0, .05].forEach(b => { la.push(Math.max(-90, Math.min(90, p.lat + a)).toFixed(3)); lo.push(((p.lon + b + 540) % 360 - 180).toFixed(3)); }));
       let bm = -1, bx = null; (await hbJson('https://flood-api.open-meteo.com/v1/flood?latitude=' + la.join(',') + '&longitude=' + lo.join(',') + '&daily=river_discharge&past_days=7&forecast_days=7')).forEach(x => {
         const v = (x && x.daily && x.daily.river_discharge || []).filter(y => y != null), mn = v.length ? v.reduce((a, b) => a + b, 0) / v.length : -1; if (mn > bm) { bm = mn; bx = x; } });
       if (bx && bx.daily) bx.daily.time.forEach((t, k) => { const v = bx.daily.river_discharge[k]; if (v != null) D.RD[t] = v; });
     }
     return D;
-  }));
+  })().catch(e => { console.warn('haber yer', e.message); return null; })));
+}
+/* toplu istek reddedilirse yerler tek tek denenir: bozuk bir yer ötekileri durdurmasın */
+async function hbWeatherAll(P) {
+  try { return await hbWeather(P); } catch (e) {
+    console.warn('haber hava', e.message); if (P.length < 2 || /429|5\d\d/.test(e.message)) return P.map(() => null);
+    const R = []; for (const p of P) R.push((await hbWeather([p]).catch(() => [null]))[0]); return R;
+  }
 }
 const hbPt = m => m.lat.toFixed(4) + ',' + m.lon.toFixed(4);
 /* kıyı yönü / göl açıklığı değişmez: mera başına bir kez sorulur, habs'ta saklanır */
@@ -722,6 +730,8 @@ function hbLook(E, M, st, tz, t) {
   return false;
 }
 exports.hbLook = hbLook;
+/* iş sürerken hesap silindiyse kayıt yeniden oluşturulmaz (onUserDel ikisini de siler) */
+const hbSave = (uid, st) => db.runTransaction(async x => { const g = await x.get(db.doc('hab/' + uid)); if (!g.exists) return false; x.set(db.doc('habs/' + uid), st); return true; });
 
 /* t: şimdiki an. WX: aynı saatte aynı yer ikinci kez istenmesin diye bütün kullanıcılar için ortak */
 async function habRun(t) {
@@ -730,26 +740,26 @@ async function habRun(t) {
     try {
       const h = d.data(); if (h.pu && h.pu < t) continue; const uid = d.id, tz = h.tz, T = L(h.lang);
       let E = {}; Object.keys(h.L || {}).forEach(k => { const e = h.L[k]; if (e && e.cx && typeof e.cx.hr === 'number') E[k] = e; });
-      const sr = db.doc('habs/' + uid), s0 = await sr.get(), st = s0.exists ? { ...s0.data() } : {}; st.g = { ...st.g }; st.s = { ...st.s }; st.o = { ...st.o };
+      const s0 = await db.doc('habs/' + uid).get(), st = s0.exists ? { ...s0.data() } : {}; st.g = { ...st.g }; st.s = { ...st.s }; st.o = { ...st.o };
       /* 60 gün dolunca kapanır; hiç oluşmadıysa haber verilir */
       const old = quiet(t, tz) ? [] : Object.keys(E).filter(k => E[k].at + HB_DAY * 864e5 <= t);
       if (old.length) {
-        const no = old.filter(k => !st.o[k]), R = { L: ((h.R || {}).L || []).filter(w => !old.includes(w.e)), x: [...((h.R || {}).x || []), ...no.map(k => ({ f: String(E[k].f || '').slice(0, 40), u: String(E[k].u || '').slice(0, 20), t }))].slice(-5) };
+        const no = old.filter(k => !st.o[k]), R = { L: ((h.R || {}).L || []).filter(w => !old.includes(w.e)), x: [...((h.R || {}).x || []), ...no.map(k => ({ k, f: String(E[k].f || '').slice(0, 40), u: String(E[k].u || '').slice(0, 20), t }))].slice(-5) };
         await db.runTransaction(async x => { const g = await x.get(db.doc('hab/' + uid)); if (!g.exists) return; const N = { ...(g.data().L || {}) }; old.forEach(k => delete N[k]); x.update(db.doc('hab/' + uid), { L: N, R }); });
-        h.R = R; for (const k of no) await push(uid, T.hx, T.hxB(E[k]), 'hbx' + k, 'hb'); old.forEach(k => { delete E[k]; delete st.o[k]; }); await sr.set(st);
+        h.R = R; for (const k of no) await push(uid, T.hx, T.hxB(E[k]), 'hbx' + k, 'hb'); old.forEach(k => { delete E[k]; delete st.o[k]; }); if (!await hbSave(uid, st)) continue;
       }
       if (!Object.keys(E).length) { if (h.R && h.R.L && h.R.L.length) await db.doc('hab/' + uid).update({ R: { ...h.R, L: [] } }); continue; }
-      const M = (await db.collection('users/' + uid + '/meras').get()).docs.map(x => ({ id: x.id, ...x.data() })).filter(m => !m.del && typeof m.lat === 'number' && typeof m.lon === 'number').slice(0, 60);
+      const M = (await db.collection('users/' + uid + '/meras').get()).docs.map(x => ({ id: x.id, ...x.data() })).filter(m => !m.del && Math.abs(m.lat) <= 90 && Math.abs(m.lon) <= 180).slice(0, 60);
       if (!hbLook(E, M, st, tz, t)) continue;
-      M.forEach(m => { WX[hbPt(m)] = null; }); J.push({ uid, h, tz, T, E, M, st, sr });
+      M.forEach(m => { WX[hbPt(m)] = null; }); J.push({ uid, h, tz, T, E, M, st });
     } catch (e) { console.warn('haber', d.id, e.message); }
   }
   const K = Object.keys(WX);
   for (let i = 0; i < K.length; i += 50) {
     const P = K.slice(i, i + 50).map(k => { const [a, b] = k.split(',').map(Number); return { lat: a, lon: b }; });
-    try { (await hbWeather(P)).forEach((x, n) => { WX[K[i + n]] = x; }); } catch (e) { console.warn('haber hava', e.message); }
+    (await hbWeatherAll(P)).forEach((x, n) => { WX[K[i + n]] = x; });
   }
-  for (const { uid, h, tz, T, E, M, st, sr } of J) {
+  for (const { uid, h, tz, T, E, M, st } of J) {
     try {
       let W = [], bad = false; const g = {};
       for (const m of M) { const D = WX[hbPt(m)]; if (!D) { bad = true; continue; }
@@ -768,7 +778,7 @@ async function habRun(t) {
       const RL = [...keep, ...vis].slice(0, 60), R0 = h.R || {}; if (JSON.stringify(R0.L || []) !== JSON.stringify(RL)) await db.doc('hab/' + uid).update({ R: { ...R0, L: RL } });
       const lim = new Date(t - 3 * 864e5).toISOString().slice(0, 10); Object.keys(st.s).forEach(y => { if (y < lim) delete st.s[y]; }); Object.keys(st.o).forEach(k => { if (!E[k]) delete st.o[k]; });
       if (!bad) st.c = t;
-      await sr.set(st); /* önce kayıt: iş yarıda kesilirse aynı bildirim ikinci kez gitmesin */
+      if (!await hbSave(uid, st)) continue; /* önce kayıt: iş yarıda kesilirse aynı bildirim ikinci kez gitmesin */
       for (const D of send) { const n = new Set(D.map(w => w.m)).size, w = D[0], d = hbWhen(w, T, t);
         await push(uid, T.hb, n > 1 ? T.hbN(d, n) : T.hb1(w.nm || '⭐', d, hbSpan(w)), 'hb' + hbDayOf(w), n > 1 ? 'hb' : 'hb:' + w.m + ':' + w.a); }
     } catch (e) { console.warn('haber', uid, e.message); }
