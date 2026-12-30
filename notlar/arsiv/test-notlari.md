@@ -1,7 +1,5 @@
 # Test notları
 
-Özcan ile Claude sohbetinde yapılan canlı testlerin bulguları. Yeni test bulguları bu dosyaya eklenir. Özcan "düzelt/güncelle" demeden kod değişmez; düzeltilen madde [x] yapılır ve sürümü yazılır.
-
 ## v86 karşılıklı test — 27 Ara 2026 (Claude = @claude web, Özcan = @bluefisher telefon)
 
 ### Özet liste (adım · beklenen · olan · hata)
@@ -26,7 +24,6 @@
 - [x] Engelde iki taraf birbirinin gönderi ve yorumlarını görmesin. — v87
 - [x] Yorumdaki kişi adı ve "@ad" etiketi tıklanınca profil açılsın. — v87
 - [x] Profil ⋯ menüsüne "Arkadaşlıktan çıkar" eklensin. — v87
-- [ ] Bildirimden açılışta ilk ekranı atlayıp doğrudan hedef sayfa açılsın (1–2 sn gecikme).
 
 ### Hatalar
 (v87 notu: yoruma yanıtın Bildirimler listesine düşmesi sunucu işi; bildirimden açılış gecikmesi APK işi; Arkadaş bul canlı güncelleme v87'de birlikte denenecek.)
@@ -110,7 +107,6 @@
 - Bildirimler ve Ayarlar açılıyor; "Şimdilik bildirim yok" yazısı bildirimle birlikte çıkmıyor ✓
 - Konsol: hata yok (hikaye permission-denied uyarıları kalktı) ✓
 - Firebase: Firestore ve Storage kurallarında hikaye blokları duruyor ✓
-- Gözlem: Claude'un hikaye ilerleme çubuğu 2 parça gösteriyor; tek hikaye paylaşılmıştı. Sabah kontrol edilecek (eski/boş bir kayıt olabilir).
 
 ## 28 Ara sabah: v87 karşılıklı test (Özcan + Claude)
 - Hikaye: paylaşma, görme, görenler listesi, beğeni, yanıt, bildirimler (uygulama kapalıyken de), ayarlar, bağlantı, "Gönderi olarak paylaş", silme ✓
@@ -186,7 +182,6 @@
 - [x] "Mesaj istekleri" ekranı ve arkadaştan arkadaşa hikaye geçişi (v90, üçüncü hesap @asopran).
 - [x] Yazı renkleri: telefonda klavye açıkken renk satırı görünüyor (v90, Özcan denedi).
 - [x] Bildirimler › "Tümünü sil"; Pro sürümde günde 3'ten fazla paylaşım (v90).
-- [ ] İkinci hikayede "Hikayene ekle".
 
 ## v90 telefon testi (28 Ara, Özcan)
 - [x] Hikayede yazı renkleri klavyenin hemen üstünde.
@@ -215,7 +210,6 @@
 
 ### v91 kodlanırken görülenler
 - [x] HATA: Hikaye ve gönderide yazı ekranı açıkken telefonun geri tuşu yalnız yazı ekranını değil, arkadaki bütün düzenlemeyi kapatıyor; hazırlanan hikaye gidiyor (v90'da da var). Neden: `edTx` klavyeye sığarken `inset` değişiyor, `bhTopOv` onu en üstteki pencere saymıyor. — v91
-- [ ] İngilizcede Ayarlar'da "Mera puanı bildirimi (Pro)" satırı yarım çevrilmiş ("Spots puanı bildirimi (Pro)"). (Özcan 28 Ara: sonra yapılacak.)
 
 ## v91 telefon testi (28 Ara, Özcan)
 - [x] Profil fotoğrafı görünüyor.
@@ -224,7 +218,6 @@
 - [ ] Bildirimler'de dokunulmayan satır çıkıp girince de "Yeni" altında kalıyor.
 - [ ] Sohbette üstteki ada dokununca profil açılıyor, geri tuşu sohbete dönüyor.
 - [ ] Kabul edilen mesaj isteği listeden kalkıyor.
-- [ ] E-postayla arama: anahtar sonradan açılınca sayfa yenilenmeden bulunuyor.
 - [ ] "Dosyadan geri yükle" tek satır ve ortalı.
 
 ### Yapılacaklar (v91 sonrası; Özcan "güncelle" deyince)
@@ -240,15 +233,12 @@
 - [x] Yorum yazınca ve silince sayı doğru. KARAR: yorum gönderilince yorum sayfası açık kalır.
 - [x] İspanya ve Fransa: 38 bölge ve 28 "Yasak bölge olabilir" yeri doğru yerde, doğru metinle.
 - [x] 13 yeni çizim kartlarda; İskatarya yeniden çizilecek.
-- [ ] Üçüncü kişiyle yazışma: kabul edilen mesaj isteği listeden kalkıyor mu (üçüncü hesap gerekir, sonra).
 - [ ] E-posta araması sayfa yenilemeden doğru mu.
 
 ## v93 telefon testi (yapılacak)
-- [ ] Meralar ve ekipmanlar öteki telefonda / web'de görünüyor; birinde silinen ötekinde de kalkıyor.
 - [ ] İnternet kapalıyken eklenen mera, bağlanınca gidiyor.
 - [ ] İnternet kapalıyken av kaydedince eski avlar yerinde duruyor.
 - [ ] Av paylaşınca Profil'de "+10 kanca bekliyor", sonra sayı artıyor; aynı av ikinci kez kazandırmıyor.
-- [ ] Yeni açılan hesaba 20 kanca geliyor.
 - [ ] 21 balık kartının resmi yeni (İskatarya dahil); "Tatlı su" etiketi okunuyor.
 
 ### v93 telefon testi sonuçları (29 Ara akşam)
@@ -266,20 +256,3 @@
 - Kılıç balığı dışındaki yeni kartlardan Zargana, Trança ve Karadeniz alabalığı onaylandı; Kılıç yeniden çizildi (Sürüm 96).
 - DENENMEDİ: av ve ekipman silip hemen kapatma (yalnız mera denendi); haritadan mera kaydederken yakın mera uyarısı; yeni hesaba 20 kanca ve uygulama kapalıyken arkadaşlık isteği bildirimi.
 - Testte çıkan istekler: bekleyen-isler.md › Sürüm 96.
-
-## v96 telefon testi (yapılacak)
-- [ ] Meralarım › "Haritada göster": gerçek Google haritasında mera ortada ve seçili; geri tuşu listede aynı yere dönüyor (testte harita sahteydi).
-- [ ] Minekop artık Barakuda merasında çıkmıyor.
-- [ ] Yakın mera kartı: "... merasına ekle", "Ayrı mera olarak kaydet", "Vazgeç"; adsız yerin yanında da soruyor.
-- [ ] Meralar en yeni üstte; "Meralarımdan paylaş" da aynı.
-- [ ] Balıklar ve Av ekle: telefon klavyesiyle "zargana" yazınca kendiliğinden seçiliyor, "kefal" yazınca öneriler açık kalıyor.
-- [ ] Kılıç balığı kartında yeni çizim.
-
-## v97 telefon testi (yapılacak)
-- [ ] Keşfet: aşağı kaydırınca üst bölüm kayboluyor, yukarı kaydırınca geliyor; dikey ve yatay fotoğraf düzgün.
-- [ ] Av raporu tek ekranda, kaydırma yok; konumu gizli avda yalnız Majör / Minör / Pasif yazıyor, kendi av kaydında saatler duruyor.
-- [ ] "Gönder": arkadaşa gidiyor, sohbette resimli kutu, dokununca gönderi açılıyor; telefon bildirimi "Gönderi paylaştı".
-- [ ] "Haber ver" → "✓ Haber verilecek"; Meralarım'da "1 av takip ediliyor".
-- [ ] Şartlar oluşunca bildirim, sarı işaret ve karşılaştırma (gerçek havayla; günler sürebilir).
-- [ ] Mera kartına dokununca avlar; ada yalnız balık adı yazınca uyarı.
-- [ ] "Seç" listesi, tamamlanan yazıya dokunma, zehir uyarısı, su etiketi.
