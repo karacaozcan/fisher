@@ -165,8 +165,18 @@ def gizli(b):
         while not G(c) and time.time()-t0<15:W(100)
         return G(c)[0] if G(c) else ('',{'cx':{}})
     def temiz(v):x=v['cx'];return 'sr' not in x and 'ss' not in x and x.get('sl')=='M' and [k for k,z in x.items() if k!='t' and isinstance(z,str) and SA.search(z)]==[] and x.get('p')==1012.6
-    for c,l,to,r,ad in(('g1','yok','all','','konumsuz'),('g1','yok','fr','','konumsuz, sadece arkadaşlar'),('g2','yok','all','','konumu gizli av'),('g3','yok','all','','konumsuz kaydedilen av'),('g2','bolge','all','Muğla civarı','gizli av, elle bölge')):k,v=pay(c,l,to,r);chk(k and v.get('loc')==l and temiz(v),f'{ad}: kayıtta saat yok {v["cx"]}')
+    for c,l,to,r,ad in(('g1','yok','all','','konumsuz'),('g1','yok','fr','','konumsuz, sadece arkadaşlar'),('g2','yok','all','','konumu gizli av'),('g3','yok','all','','konumsuz kaydedilen av'),('g2','bolge','all','Muğla civarı','gizli av, elle bölge'),('g1','bolge','all','Muğla civarı','konumu açık av, elle başka bölge')):k,v=pay(c,l,to,r);chk(k and v.get('loc')==l and temiz(v),f'{ad}: kayıtta saat yok {v["cx"]}')
     k,v=pay('g1','bolge');chk((v['cx'].get('sr'),v['cx'].get('ss'),v['cx'].get('sl'))==('08:12','17:52','M08:30–10:30'),f'konumu görünen gönderide saatler yazılıyor {v["cx"]}')
+    # yayındaki gönderinin bölgesi sonradan elle değiştirilir; sonra av yeniden seçilince de saat yazılmaz
+    duz=lambda v:[v['cx'].pop(a[3:],None) if z is None else v['cx'].__setitem__(a[3:],z) for a,z in [(a,v.pop(a)) for a in list(v) if a.startswith('cx.')]]
+    def elle(k):
+        i=k.split('/')[1];P.wait_for_function("i=>__bh.KSF.pub.some(p=>p.id===i)",arg=i);E("i=>__bh.poOpen(__bh.KSF.pub.find(p=>p.id===i))",i)
+    def kay(k,f):
+        P.click('#pfG');P.wait_for_function("!document.querySelector('#pocp')");t0=time.time()
+        while not f(D[k]) and time.time()-t0<15:W(100)
+    elle(k);P.click('#pfL');P.click('#plE');P.wait_for_timeout(300);P.screenshot(path=EK+'/bolge.png');P.fill('#elQ','Muğla');P.click('#elL [data-r="Muğla"]');kay(k,lambda v:'Muğla' in v.get('reg',''));duz(D[k]);chk('Muğla' in D[k]['reg'] and D[k]['loc']=='bolge' and temiz(D[k]),f'bölge sonradan elle değişince saatler siliniyor {D[k]["reg"]} {D[k]["cx"]}')
+    P.reload();P.wait_for_function("__bh.KSF.on&&__bh.S.catches.length>=3");elle(k);P.click('#pfA');P.click('[data-pa=g1]');D[k]['w']=-1;kay(k,lambda v:v.get('w')!=-1);chk('Muğla' in D[k]['reg'] and temiz(D[k]),f'av yeniden seçilince de saat yazılmıyor {D[k]["cx"]}')
+    k,v=pay('g1','bolge')
     # yayındaki gönderinin konumu sonradan gizlenir
     pid=k.split('/')[1];P.wait_for_function("i=>__bh.KSF.pub.some(p=>p.id===i)",arg=pid);E("i=>__bh.poOpen(__bh.KSF.pub.find(p=>p.id===i))",pid);P.click('#pfL');P.click('#plN');P.click('#pfG');P.wait_for_function("!document.querySelector('#pocp')");t0=time.time()
     while D[k].get('loc')!='yok' and time.time()-t0<15:W(100)
