@@ -6,6 +6,12 @@ Güncel durum: deneme sürüm 94 yayında (30 Ara 2026); kural, sunucu işlevi v
 - **v88** (28 Ara, Claude sohbetinden yüklendi): hikaye ve gönderi düzenleme, Hikayene ekle, tek sayfa Keşfet, mesaj istekleri, otomatik takip, yeni kişi profili. Ayrıntı: surum-arsivi.md. Kurallar: `kurallar/firestore.txt` (tam dosya; konsoldakiyle aynı tutulur). Testler: `testler/test_v88.py`, `node testler/test_bildirim.js`, kurallar için `testler/kural_testi.js` (Firestore benzeticisi ister).
 - Kalan: bildirimden açılış gecikmesi (APK), hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 
+## Sürüm 95'e eklenecek balık kartı resimleri (30 Ara, onaylı)
+- [ ] `cizim/onayli/` içindeki son 11 resim, öncekiler gibi `deneme/img/` altına konur ve kartlarına `local:img/...` ile bağlanır; kesmeden, renk değiştirmeden. Hepsi 1000x667, sola bakar, aynı lacivert fon.
+  - Yeni: sabut=Şabut, tatli-su-turnasi=Tatlı su turnası, tekir=Tekir, uskumru=Uskumru, yayin=Yayın, yazili-orkinos=Yazılı orkinos, zargana=Zargana, zuber=Züber - Şeytan.
+  - Aynı adla yenilenen (eskisinin yerine geçer, `?2` kuralı uygulanır): kilic=Kılıç balığı, tranca=Trança, karadeniz=Karadeniz alabalığı.
+- [ ] Kontrol: 68 kartın hepsi `local:` resimli olmalı; internetten (Commons) çekilen kart resmi kalmamalı.
+
 ## Sürüm 90 kapsamı (Özcan 28 Ara'da "yeni versiyona geçelim" dedi: kodlanır, yayın için ayrıca "yayınla" onayı beklenir)
 1. test-notlari.md › "v89 karşılıklı test" › Yapılacaklar'ın hepsi.
 2. Aşağıdaki "v89 testinde" kararı: Arkadaş bul'da görünen ad ve tam e-posta ile arama.
@@ -64,7 +70,7 @@ Ayrıca: 🪝 işareti eski Windows ve Android'de boş kutu çıkıyor; Profil v
 ### Sürüm 93: küçük düzeltmeler (29 Ara)
 - [x] (v93) Kişi menüsü, "Arkadaşlıktan çıkar" (#umUnf): 👋 yerine kırmızı (#E5533D) çizgili "kişi eksi" simgesi, 18px, stroke-width 2.9, yazı koyu kalır. "Çıkarmak için tekrar dokun" halinde de aynı simge. Menünün geri kalanı aynı.
   SVG (viewBox 24): <circle cx="9" cy="8" r="4"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6M16 10h6"/>
-- Çizimi kalan türler: Şabut, Tatlı su turnası, Tekir, Uskumru, Yayın, Yazılı orkinos, Zargana, Züber - Şeytan.
+- Çizimi kalan tür yok (30 Ara): son 11 resim "Sürüm 95" bölümünde.
 - [x] (v93) İskatarya yeniden çizildi: gövde kambur, kuyruk tarafı bükük duruyor; Karagöz'ün pozuna göre (tam yandan, gövde düz).
 - KURAL (tüm balık kartları): duruş örneği karagoz.jpg — tam yandan, gövde düz, sola bakar, yüzgeçler açık, aynı lacivert fon. Karagöz yalnız duruş kuralıdır: duruş yazıyla anlatılır, resmi referans olarak verilmez.
 - [x] (v93) Harita bölge kutusunun başlığı (ör. "⛔ Illes Medes – kısmi deniz rezervi") açık temada soluk somon renkte, beyaz üstünde zor okunuyor: koyu kırmızıya (#C8452F gibi, kontrast ≥4,5) çekilsin.
