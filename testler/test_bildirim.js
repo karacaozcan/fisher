@@ -39,6 +39,64 @@ async function run(ad, uid, u, x, want, ek) {
   const g = JSON.stringify(sent.map(s => s.slice(0, 3))), w = JSON.stringify(want), iyi = g === w && sent.every(s => s[3] === 'cmt:p');
   console.log((iyi ? '✅ ' : '❌ ') + ad + (iyi ? '' : '\n   gelen ' + g + '\n   beklenen ' + w)); ok = ok && iyi;
 }
+/* --- v97: "Haber ver" --- */
+async function haber(st) {
+  const fs = require('fs'), A = fs.readFileSync(path.join(__dirname, '..', 'deneme', 'index.html'), 'utf8'), B = fs.readFileSync(path.join(__dirname, '..', 'functions', 'score.js'), 'utf8');
+  const al = (x, n) => { const i = x.search(new RegExp('(async )?function ' + n + '\\(')); if (i < 0) return n + '?'; let d = 0, j = x.indexOf('{', x.indexOf(')', i)); do { d += x[j] === '{' ? 1 : x[j] === '}' ? -1 : 0; j++; } while (d); return x.slice(i, j); };
+  for (const n of ['coastInfo', 'curEst', 'lakeFetch', 'lakeWave', 'WV', 'solunar', 'hourScore']) st('puan kodu uygulamadakiyle aynı: ' + n, al(A, n).length > 40 && al(A, n) === al(B, n));
+  const sun = x => x.slice(x.indexOf('(c) 2011-2015'), x.indexOf('window.SunCalc = SunCalc')); st('güneş ve ay kodu aynı', sun(A).length > 5000 && sun(A) === sun(B));
+
+  /* eşleşme sınırları: her ölçü tek başına bozunca eşleşmemeli */
+  const M0 = F.hbMatch, e0 = { sc: 80, cx: { hr: 7.6, ws: 14, wh: .6, sst: 18, p: 1013, dp: -1, ph: .25 } }, w0 = { hr: 7, ws: 14, wh: .6, sst: 18, ta: 20, p: 1013, dp: -1, ph: .25, sc: 80, sea: true }, W = o => M0(e0, { ...w0, ...o });
+  st('aynı şartlar eşleşir', W({})); st('ilk dördün = son dördün', W({ ph: .75 }));
+  for (const [ad, k, iyi, kotu] of [['rüzgâr 3', 'ws', [11, 17], [10.9, 17.1]], ['dalga 20 cm', 'wh', [.4, .8], [.39, .81]], ['su 2', 'sst', [16, 20], [15.9, 20.1]], ['basınç 2', 'p', [1011, 1015], [1010.9, 1015.1]], ['gidiş yönü', 'dp', [-.5, -5], [-.4, .5]], ['ay 3 gün', 'ph', [.25 + 2.9 / 29.53, .25 - 2.9 / 29.53], [.25 + 3.1 / 29.53, .25 - 3.1 / 29.53]], ['saat 1', 'hr', [6, 8], [5, 9]], ['puan 10', 'sc', [70, 90], [69, 91]]])
+    st('sınır: ' + ad, iyi.every(v => W({ [k]: v })) && !kotu.some(v => W({ [k]: v })) && !W({ [k]: null }));
+  st('deniz avı tatlı suyla eşleşmez', !W({ sea: false })); const e1 = { sc: 60, cx: { hr: 0, ws: 5, ta: 20, p: 1013, dp: 0, ph: .02 } }, w1 = { hr: 23, ws: 5, ta: 21, p: 1013, dp: .1, ph: .98, sc: 60, sea: false };
+  st('tatlı suda hava sıcaklığı, gece yarısını aşan saat', M0(e1, w1) && !M0(e1, { ...w1, ta: 22.1 }) && !M0(e1, { ...w1, sea: true, sst: 18, wh: .5 })); st('sıfır dalga da ölçüdür', !M0({ ...e0, cx: { ...e0.cx, wh: 0 } }, { ...w0, wh: .3 }));
+
+  /* gece kuralı */
+  const TZ = 'Europe/Istanbul', yer = (g, s, d = 0) => Date.UTC(2026, 10, g, s - 3, d), gd = (g, s, d) => { const x = new Date(F.hbDue(yer(g, s, d), TZ) + 3 * 36e5); return x.getUTCDate() + ' ' + x.toISOString().slice(11, 16); };
+  st('gece kuralı', gd(12, 22, 59) === '12 22:59' && gd(12, 23) === '12 21:00' && gd(13, 2) === '12 21:00' && gd(13, 7, 29) === '12 21:00' && gd(13, 7, 30) === '13 07:30');
+
+  /* sahte hava: rüzgâr yalnız G günü 06-09 arasında avdaki gibi, öteki saatlerde sert */
+  const SC = require(path.join(__dirname, '..', 'functions', 'score.js')), G = 13; let NOW = 0, WS = () => 14, KES = false, GOL = [];
+  global.fetch = async u => {
+    FT.push(u); if (KES) return { ok: false, status: 429 }; const q = new URL(u), la = q.searchParams.get('latitude').split(','), n = la.length, ok = v => ({ ok: true, status: 200, json: async () => v });
+    if (u.includes('/elevation')) return ok({ elevation: la.map((_, i) => i % 48 < 24 ? 12 : 0) });
+    if (u.includes('flood')) return ok(la.map(() => ({ daily: { time: [], river_discharge: [] } })));
+    const l0 = Math.floor((NOW + 3 * 36e5) / 864e5) * 864e5 - 864e5, T = [...Array(96)].map((_, i) => new Date(l0 + i * 36e5).toISOString().slice(0, 16)), V = f => T.map(t => f(+t.slice(8, 10), +t.slice(11, 13), t));
+    const one = i => u.includes('marine') ? { hourly: { time: T, wave_height: V(() => GOL[i] ? null : .5), wave_direction: V(() => 180), sea_surface_temperature: V(() => GOL[i] ? null : 18), ocean_current_velocity: V(() => GOL[i] ? null : .5), ocean_current_direction: V(() => 90) } }
+      : { utc_offset_seconds: 10800, hourly: { time: T, pressure_msl: V((g, s) => 1030 - ((g * 24 + s) % 48) * .4), wind_speed_10m: V((g, s) => g === G && s >= 6 && s < 9 ? WS(i) : 27), wind_direction_10m: V(() => 200), temperature_2m: V(() => 18), cloud_cover: V(() => 20) } };
+    return ok(n > 1 ? la.map((_, i) => one(i)) : one(0));
+  };
+  /* avın şartları: sahte havanın G günü 07:00'deki değerleri, puanı aynı kodla */
+  const mera = (id, la, nm, o) => ({ ['users/me/meras/' + id]: { id, lat: la, lon: 30.6, nm, ...o } });
+  const kur = (L, ek) => { D = { 'tokens/me': { t: 'me', lang: 'tr' }, 'hab/me': { pr: true, pu: 0, tz: TZ, lang: 'tr', up: 1, L }, ...mera('m1', 36.85, 'Mendirek ucu'), ...ek }; sent = []; FT = []; KES = false; GOL = []; WS = () => 14; };
+  const ge = async (a, b) => { const R = []; for (let t = a + 8 * 6e4; t <= b; t += 36e5) { NOW = t; const n = sent.length; await F.habRun(t); sent.slice(n).forEach(x => R.push([new Date(t + 3 * 36e5).getUTCDate() + ' ' + new Date(t + 3 * 36e5).toISOString().slice(11, 16), ...x])); } return R; };
+  kur({}); NOW = yer(12, 12); D['hab/me'].L = { x: { f: 'Minekop', l: 50, u: 'cem', at: yer(1, 12), sc: 1, cx: { hr: 7.4 } } }; let P0;
+  { const real = SC.hourScore; SC.hourScore = (d, X, la, lo) => { const r = real(d, X, la, lo); if (d.getDate() === G && d.getHours() === 7) P0 = { r, ph: SC.solunar(d, la, lo).ill.phase }; return r; }; await F.habRun(NOW); SC.hourScore = real; }
+  st('puan hesaplanıyor', P0 && P0.r.score > 5 && P0.r.dp < -1); const av = o => ({ f: 'Minekop', l: 50, u: 'cemaydin', at: yer(9, 12), sc: P0.r.score, cx: { hr: 7.4, p: P0.r.o.p, dp: P0.r.dp, ws: 14, wh: .5, sst: 18, ph: P0.ph }, ...o });
+  kur({ x: av() }); let R = await ge(yer(10, 0), yer(14, 12));
+  st('iki bildirim: bir gün önce (gece kuralıyla 21:00) ve 12 saat önce ' + JSON.stringify(R), R.length === 2 && R[0][0] === '11 21:08' && R[1][0] === '12 18:08' && R[0][3] === 'Mendirek ucu: cuma 06:00–09:00 benzer şartlar bekleniyor' && R[1][3] === 'Mendirek ucu: yarın 06:00–09:00 benzer şartlar bekleniyor' && R[1][2] === 'Benzer şartlar' && R[1][4] === 'hb:m1:' + yer(13, 6));
+  const hv = FT.filter(u => u.includes('/v1/forecast')).length; st('hava saat başı değil, gerektikçe istenir ' + hv, hv > 4 && hv <= 34); st('kıyı yönü bir kez sorulur', FT.filter(u => u.includes('elevation')).length === 1); st('saat geçince işaret kalkar', !D['hab/me'].R.L.length);
+  kur({ x: av() }); await ge(yer(12, 18), yer(12, 19)); let w = D['hab/me'].R.L[0]; st('sonuç kaydı karşılaştırmaya yetiyor', w && w.e === 'x' && w.m === 'm1' && w.a === yer(13, 6) && w.b === yer(13, 9) && w.off === 10800 && w.ws === 14 && w.wh === .5 && w.sst === 18 && w.sc === P0.r.score && w.dp < -1 && w.nm === 'Mendirek ucu'); st('geç bulunan tek bildirim', sent.length === 1);
+  kur({ x: av() }); R = await ge(yer(11, 12), yer(12, 10)); WS = () => 25; R.push(...await ge(yer(12, 11), yer(13, 12))); st('şartlar bozulursa ikincisi gitmez, işaret kalkar', R.length === 1 && !D['hab/me'].R.L.length);
+  kur({ x: av() }, mera('m2', 36.95, 'Kayalık')); R = await ge(yer(11, 12), yer(13, 12)); st('iki merada tek bildirim ' + JSON.stringify(R.map(x => x.slice(3))), R.length === 2 && R[1][3] === 'Yarın 2 meranda benzer şartlar var' && R[1][4] === 'hb'); st('meralar tek istekte', FT.filter(u => u.includes('/v1/forecast')).every(u => new URL(u).searchParams.get('latitude').split(',').length === 2));
+  kur({ x: av(), y: av({ f: 'Levrek' }) }); R = await ge(yer(11, 12), yer(13, 12)); st('iki av aynı saatte: tek bildirim', R.length === 2 && R[1][4].startsWith('hb:m1:'));
+  kur({ x: av() }, { ...mera('m1', 36.85, 'x', { del: true }) }); st('silinen meraya bakılmaz', !(await ge(yer(11, 12), yer(13, 12))).length);
+  kur({ x: av() }); D['hab/me'].pr = false; st('Pro değilse durur', !(await ge(yer(11, 12), yer(13, 12))).length && !FT.length); D['hab/me'].pr = true; st('yeniden Pro olunca sürer', D['hab/me'].L.x && !(D['hab/me'].R || {}).L);
+  kur({ x: av() }); D['hab/me'].pu = yer(11, 0); st('süresi geçmiş Pro durur', !(await ge(yer(11, 12), yer(13, 12))).length);
+  kur({ x: av() }); GOL = [1]; st('deniz avı gölde eşleşmez', !(await ge(yer(11, 12), yer(13, 12))).length);
+  kur({ x: av() }); KES = true; await ge(yer(11, 12), yer(12, 20)); KES = false; R = await ge(yer(12, 21), yer(13, 12)); st('hava alınamadıysa sonraki saat yeniden bakılır ' + JSON.stringify(R.map(x => x[0])), R.length === 1 && R[0][0] === '12 21:08');
+  kur({ x: av({ at: yer(12, 23, 30) }) }); R = await ge(yer(13, 0), yer(13, 5)); st('gece eklenen: işaret var, gece bildirim yok', !R.length && D['hab/me'].R.L.length === 1);
+  D['hab/me'].lang = 'en'; kur({ x: av() }); D['hab/me'].lang = 'en'; await ge(yer(12, 18), yer(12, 19)); st('İngilizce', sent[0][1] === 'Similar conditions' && sent[0][2] === 'Mendirek ucu: similar conditions expected tomorrow 06:00–09:00');
+  /* aynı yer iki kullanıcıda bir kez istenir */
+  kur({ x: av() }, { 'hab/iki': { pr: true, pu: 0, tz: TZ, lang: 'tr', up: 1, L: { x: av() } }, 'tokens/iki': { t: 'iki', lang: 'tr' }, 'users/iki/meras/z': { lat: 36.85, lon: 30.6, nm: 'Aynı yer' } }); await ge(yer(12, 18), yer(12, 19)); st('aynı yer bir kez istenir, ikisine de gider', sent.length === 2 && FT.filter(u => u.includes('/v1/forecast')).length === 1 && new URL(FT.find(u => u.includes('/v1/forecast'))).searchParams.get('latitude') === '36.85');
+  /* 60 gün */
+  WS = () => 25; kur({ x: av({ at: yer(12, 12) - 60 * 864e5 }), y: av() }); WS = () => 25; R = await ge(yer(12, 0), yer(12, 20)); st('60 günde oluşmayan kapanır ve haber verilir ' + JSON.stringify(R), R.length === 1 && R[0][0] === '12 12:08' && R[0][2] === 'Takip süresi doldu' && R[0][3] === 'cemaydin, Minekop avındaki şartlar 60 günde oluşmadı' && !D['hab/me'].L.x && D['hab/me'].L.y && D['hab/me'].R.x[0].f === 'Minekop');
+  kur({ x: av({ at: yer(13, 12) - 60 * 864e5 }) }); R = await ge(yer(11, 12), yer(14, 12)); st('oluşmuş olan sessizce kapanır', R.length === 2 && !Object.keys(D['hab/me'].L).length && !D['hab/me'].R.x.length);
+  D['users/me'] = {}; delete D['users/me']; await F.onUserDel({ params: { uid: 'me' } }); st('hesap silinince takip kayıtları da silinir', !D['hab/me'] && !D['habs/me']);
+}
 const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna cevap', b];
 (async () => {
   await run('düz yorum yalnız gönderi sahibine', 'can', 'can', 'Süper', [cm('can: Süper')]);
@@ -197,5 +255,10 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   st('Pro hediyesi kapalı', await F.giveGift('can', 'pro') === 0 && D['wallet/can'].b === 20); D['cfg/kanca'] = { proOn: true }; st('açılınca bir kez 40', await F.giveGift('can', 'pro') === 40 && await F.giveGift('can', 'pro') === 0 && D['wallet/can'].b === 60 && D['wallet/can'].t === 60);
   yk({ 'wallet/ali': { b: 5, t: 120 } }); await F.onPubUpd({ params: { uid: 'ali' }, data: { before: { data: () => ({ ts: 1 }) }, after: { data: () => ({ ...D['pub/ali'], ts: 1 }) } } }); st('uydurulan unvan düzeltilir, unvan toplama göre', D['pub/ali'].k === 120);
   D = {}; await F.stClean(); st('kanca ayarı bir kez oluşur', D['cfg/kanca'].all === 10 && D['cfg/kanca'].proOn === false); D['cfg/kanca'].all = 8; await F.stClean(); st('konsoldaki değer ezilmez', D['cfg/kanca'].all === 8);
+  /* --- v97: gönderi mesajı --- */
+  D = { 'tokens/ali': { t: 'ali', lang: 'tr' }, 'tokens/en': { t: 'en', lang: 'en' }, 'pub/can': { uname: 'can_x' }, 'freq/can_ali': { st: 'a' }, 'freq/can_en': { st: 'a' } }; sent = [];
+  for (const t of ['ali', 'en']) await F.onMsg({ data: { data: () => ({ f: 'can', t, p: 'can_' + t, k: 'post', x: 'Levrek', pid: 'p', pc: 'posts' }) } });
+  st('gönderi mesajının bildirimi', sent[0][2] === 'Gönderi paylaştı · Levrek' && sent[1][2] === 'Shared a post · Levrek');
+  await haber(st);
   console.log('SONUC', ok); process.exit(ok ? 0 : 1);
 })();
