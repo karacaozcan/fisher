@@ -40,7 +40,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [x] (31 Ara) "Seç" listesi resimli açılıyor ve kayıyor; İskorpit kartında "Dikenleri zehirli" ve ilk yardım bölümü açılıyor.
 - [x] (31 Ara) Su etiketi: Levrek "Tuzlu ve tatlı su".
 - [ ] Tamamlanan yazıya dokunma.
-- [ ] İngilizcede mera adı çevrilmiyor (ör. "Barakuda koyu" aynen kalıyor).
+- [x] (31 Ara) İngilizcede mera adı çevrilmiyor (ör. "Barakuda koyu" aynen kalıyor).
 
 ## v97 testinde verilen kararlar (sonraki "güncelle"de, sürüm 98)
 - KARAR (31 Ara, Özcan): Meralarım'ın üstündeki "1 av takip ediliyor" satırı değişecek: küçük hap biçiminde (yazısı kadar geniş, yazı 13 px, yükseklik 36), KURUMSAL MAVİ zemin, beyaz yazı, içi DOLU sarı zil. Yeni yazısı: "1 avın şartları meralarında aranıyor ›" (iki av varsa "2 avın…"; EN: "Watching your spots for 1 catch's conditions" / "2 catches' conditions"). Anlamı: şartlar bir av raporundan (çoğunlukla başkasının avı) gelir, kullanıcının BÜTÜN kayıtlı meralarında aranır; belirli bir merada beklenmez. Bu yüzden sayı AV sayısıdır (önceki "1 merada benzer şartlar bekleniyor" kararı GEÇERSİZ).
