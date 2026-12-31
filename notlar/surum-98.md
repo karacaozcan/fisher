@@ -2,7 +2,7 @@
 
 Özcan 31 Ara'da "yeni versiyon yayınlamak istiyorum, koda verelim" dedi. Sonra "Sekiz çizim hariç diğerlerini atalım yeni sürüme" ve taslaklar için "Gerek yok. Ekle." dedi. Ayrıntı ve metinler `bekleyen-isler.md` içinde "v97 testinde verilen kararlar" ve "v97 testinde bulunan hatalar" başlıklarındadır; burada kapsam ve sıra yazar.
 
-**Durum (31 Ara):** 15 madde kodlandı, bütün testler geçti, YAYINDA DEĞİL. Sıra: 1) kurallar, 2) functions, 3) Özcan "yayında" deyince uygulama, 4) APK 1.9. Çıkarmadan önce `yeni-kartlar.json` yeniden alınır ve `python3 araclar/kartlar.py` çalıştırılır.
+**Durum (31 Ara):** 17 madde kodlandı, bütün testler geçti, YAYINDA DEĞİL. Sıra: 1) kurallar, 2) functions, 3) Özcan "yayında" deyince uygulama, 4) APK 1.9. Çıkarmadan önce `yeni-kartlar.json` yeniden alınır ve `python3 araclar/kartlar.py` çalıştırılır.
 
 ## Kapsam
 1. [x] **Av ekle eski değerleri taşımasın** (en önemlisi). Kaydetmeden çıkınca da, kaydettikten sonra da form baştan başlar; saat o anki saat, konum o anki yer. "Haritadan seç"e gidip dönünce ve "Vazgeç" deyince yazılanlar silinmez. "Konumu gizli tut" da kapalı başlar.
@@ -27,8 +27,8 @@
 14. [x] **Ülkeye göre balık listesi:** `surum-97.md` madde 8. Tür → ülke tablosu yerine `tr` alanı yeter: `tr:1` olanlar ve eski 68 kart "Türkiye suları" listesidir. Öteki ülkelerin listesi henüz yok, orada "Tüm dünya" açık gelir. `tr:0` ama `yasakTR:1` olan tür aramada bulununca "Türkiye'de avı yasak" yazar.
 15. [x] **Türkiye sınırları yalnız Türkiye'de:** ülke Türkiye değilse karttaki Türkiye boy/adet/yasak bilgisi, Av ekle uyarısı ve paylaşım engeli çalışmaz; kartta "Bu ülkenin kuralını resmî kaynaktan kontrol et" yazar. Ülke bilinmiyorsa Türkiye sayılmaz.
 
-16. [ ] **Yenilenen 8 çizim de bu sürümde** (31 Ara, Özcan): Sarı tral, Sivriburun karagöz, Hamsi, Köpekbalığı - Dikburun, Çekiç, Küçük çekiç, Kum, İpeksi. Yalnız `yeni-kartlar.json` içinde olanlar eklenir (dosyadakiler onaylıdır). "tral" yazınca Tral ve Sarı tral; "sivriburun" yazınca Sivriburun karagöz, Kefal ve Köpekbalığı - Mako listelenir; "sargoz" yazınca Sargoz seçilir, Sivriburun karagöz altında öneri kalır; "çekiç" yazınca Çekiç ve Küçük çekiç.
-17. [ ] **Türkiye sınırı:** karasuları Ege'de 6 mil, Karadeniz ve Akdeniz'de 12 mil (Marmara'nın tamamı Türkiye). Kart sınırı, Av ekle uyarısı ve paylaşım engeli buna göre çalışır.
+16. [x] **Yenilenen 8 çizim de bu sürümde** (31 Ara, Özcan): Sarı tral, Sivriburun karagöz, Hamsi, Köpekbalığı - Dikburun, Çekiç, Küçük çekiç, Kum, İpeksi. Yalnız `yeni-kartlar.json` içinde olanlar eklenir (dosyadakiler onaylıdır). "tral" yazınca Tral ve Sarı tral; "sivriburun" yazınca Sivriburun karagöz, Kefal ve Köpekbalığı - Mako listelenir; "sargoz" yazınca Sargoz seçilir, Sivriburun karagöz altında öneri kalır; "çekiç" yazınca Çekiç ve Küçük çekiç.
+17. [x] **Türkiye sınırı:** karasuları Ege'de 6 mil, Karadeniz ve Akdeniz'de 12 mil (Marmara'nın tamamı Türkiye). Kart sınırı, Av ekle uyarısı ve paylaşım engeli buna göre çalışır.
 
 Yasal kontrol (31 Ara): kaya balığı (Gobius) Tebliğin yasak listesinde yok. Sardalya, tirsi ve gümüş için ayrı satır gerekmez; 12 cm'ye kadar yemlik balık sayılır (kovada en çok 30 adet, madde 7), daha büyüğü "Diğer türler". Yer, derinlik, dönem ve yem bilgilerinin bir bölümü genel bilgiden yazıldı; Claude sohbeti kaynakla kontrol edecek, düzeltme çıkarsa `yeni-kartlar.json` güncellenir. Yayından önce dosyanın son hâli alınır.
 
@@ -38,12 +38,13 @@ Yasal kontrol (31 Ara): kaya balığı (Gobius) Tebliğin yasak listesinde yok. 
 ## Yayın sırası
 Bütün testler geçer → Claude sohbeti Firestore kuralını, sonra functions'ı yayınlar → Özcan "yayında" deyince uygulama `/surum` ile, ardından yeni APK çıkar.
 
-## Kodlarken alınan kararlar (Özcan'a söylenir)
+## Kodlarken alınan kararlar (31 Ara, Özcan onayladı)
+- (sonradan, Özcan henüz görmedi) Ege ile Akdeniz ayrımı Marmaris-Rodos hattı (28,27° D).
 - Form açıkken alt çubuktaki "+"ya yeniden basmak yazılanı silmez (formdan çıkılmadı).
 - Yeni av, tahmin için başka yer seçilmiş olsa da kullanıcının o anki yeriyle başlar; konum izni yoksa eskisi gibi seçili yer.
-- Avın Türkiye'de olup olmadığına telefondaki sınır verisiyle bakılır (internet gerekmez). Kıyıdan 12 mil içi, Yunan adalarının tarafı hariç; açık deniz Türkiye sayılmaz. KKTC Türkiye sayılmaz, orada da "resmî kaynaktan kontrol et" yazar.
+- Avın Türkiye'de olup olmadığına telefondaki sınır verisiyle bakılır (internet gerekmez). Karasuları içi (madde 17), Yunan adalarının tarafı hariç; açık deniz Türkiye sayılmaz. KKTC Türkiye sayılmaz, orada da "resmî kaynaktan kontrol et" yazar.
 - Başka ülkede kart metnindeki Türkiye kuralları da (yasak dönemi, günlük adet) yazılmaz.
-- "tral" kendiliğinden Tral kartını seçer: bu sürümde o ada uyan tek kart var (Sarı tral yok). "domuz" ve "peygamber" yazınca tek öneri çıkar, "balığı" yazılınca seçilir (Kılıç, Kalkan kuralı).
+- "domuz" ve "peygamber" yazınca tek öneri çıkar, "balığı" yazılınca seçilir (Kılıç, Kalkan kuralı).
 - Balık adı olup yer adı da olabilen kelimeler (Fener, Aslan, Zurna, Gümüş…) mera adı olarak serbest.
 - Seçili tür Türkiye listesinde değilse liste "Tüm dünya" açılır.
 - Düzenlerken eklenen fotoğraf, fotoğrafı olmayan ava da eklenir.

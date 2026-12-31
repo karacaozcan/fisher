@@ -1,5 +1,6 @@
 # Türkiye ve kıyı sularının sınırını üretir (deneme/index.html içindeki TR_SU): python3 araclar/turkiye_siniri.py countries-10m.json
-# Kaynak: Natural Earth 1:10m (kamu malı), npm "world-atlas" paketi. Denizde: en yakın kara Türkiye ise ve kıyıya 12 deniz milinden yakınsa Türkiye.
+# Kaynak: Natural Earth 1:10m (kamu malı), npm "world-atlas" paketi. Denizde: en yakın kara Türkiye ise ve kıyıya karasuyu genişliğinden yakınsa Türkiye:
+# Ege'de 6, Karadeniz ve Akdeniz'de 12 deniz mili; Marmara'nın tamamı. Ege-Akdeniz ayrımı Marmaris-Rodos hattı (28,27 D).
 import json, sys, math
 from shapely.geometry import shape, Polygon, MultiPolygon, MultiPoint, Point
 from shapely.ops import unary_union, voronoi_diagram
@@ -26,7 +27,8 @@ for g in d['objects']['countries']['geometries']:
         (tr if g['properties']['name']=='Turkey' else ot).append(s.intersection(box))
 # haritada bulunmayan küçük Yunan adaları: enlem, boylam, yarıçap (km)
 ADA=[(36.143,29.583,2.2),(36.125,29.51,.6),(37.29,27.09,1.6),(37.46,26.97,2.2),(36.935,27.14,2.4),(38.52,26.23,2.6),(37.065,27.08,1),(37.38,26.735,1.6)]
-TR=unary_union(tr);R=22.2/111.2;Z=TR.buffer(R,8);ot+=[a for a in (Point(o*K,e).buffer(r/111.2,4) for e,o,r in ADA)]
+TR=unary_union(tr);R=22.224/111.2;EGE=Polygon([(x*K,y) for x,y in [(22,34),(28.27,34),(28.27,39),(27.5,39.9),(26.2,40.0),(26.35,40.25),(26.75,40.5),(27.0,40.75),(26.5,41),(22,41)]])
+Z=unary_union([TR.buffer(R/2,8),TR.buffer(R,8).difference(EGE)]);ot+=[a for a in (Point(o*K,e).buffer(r/111.2,4) for e,o,r in ADA)]
 OT=unary_union([o.intersection(Z.envelope.buffer(R)) for o in ot]);YK=Z.buffer(R,8)
 def pts(g):
     o=[]
