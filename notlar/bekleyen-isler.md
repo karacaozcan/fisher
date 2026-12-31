@@ -28,7 +28,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [ ] Keşfet: dikey ve yatay fotoğraf düzgün.
 - [ ] Av raporu tek ekranda, kaydırma yok; konumu gizli avda yalnız Majör / Minör / Pasif yazıyor, kendi av kaydında saatler duruyor.
 - [x] (31 Ara) "Gönder": arkadaşa gidiyor, sohbette resimli kutu, dokununca gönderi açılıyor. Bildirime dokununca sohbet açılıyor.
-- [ ] "Gönder" telefon bildirimi "Gönderi paylaştı" (bildirimler telefonda kapalıyken denendi, yeniden bakılacak).
+- [x] (31 Ara) "Gönder" telefon bildirimi "Gönderi paylaştı": uygulama kapalı ve ekran kilitliyken geldi, dokununca sohbet açıldı.
 - [x] (31 Ara) "Haber ver" → "✓ Haber verilecek"; Meralarım'da "1 av takip ediliyor" çıktı (yazısı ve görünümü değişecek, aşağıda). Dokununca pencere, kalan gün ve "Kaldır" görünüyor. "Kaldır" satırı kaldırıyor, raporda düğme yeniden mavi "Haber ver" oluyor.
 - [x] (31 Ara) Mera kartında tek özet satırı; karta dokununca avlar resmi, boyu, tarihi, saati ve puanıyla; avdan açılan av raporu tek ekrana sığıyor.
 - [ ] Şartlar oluşunca bildirim, sarı işaret ve karşılaştırma (gerçek havayla; günler sürebilir).
