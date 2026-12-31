@@ -22,7 +22,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [ ] Meralar en yeni üstte; "Meralarımdan paylaş" da aynı.
 - [x] (31 Ara) Balıklar: "levrek" yazınca kendiliğinden seçiliyor, "kefal" yazınca Kefal ve İnci kefali öneri olarak kalıyor.
 - [x] (31 Ara) Ortak ad: "sarıkulak" yazınca Kefal kartı çıkıyor.
-- [ ] Aynısı Av ekle'de.
+- [x] (31 Ara) Av ekle: "zargana" yazınca kendiliğinden seçilip boya geçiyor.
 - [ ] Kılıç balığı kartında yeni çizim.
 
 ## v97 telefon testi (yapılacak)
