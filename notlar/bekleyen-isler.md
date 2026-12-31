@@ -24,7 +24,11 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 - [ ] **Balık kartı derinlikleri** (31 Ara): 74 yeni kartın derinliği FishBase ile karşılaştırıldı, 35 kart `yeni-kartlar.json` içinde düzeltildi (TR ve EN). v98'den SONRA değişti: sonraki sürümde ya da `deneme/`, `testler/` ilk değiştiğinde `python3 araclar/kartlar.py` çalıştırılır; yoksa test_v98 "kart verisi aynı" kontrolü geçmez. Dönem ve yem bilgileri henüz kaynakla karşılaştırılmadı. Kaynağı eksik ya da kaynaktan ayrılıp bırakılanlar: Iskaroz (FishBase 20–50 m), Yaladerma (50–200 m yazıyor ama metni sığ su diyor), Çatal balığı ve tatlı su türlerinin bir bölümü (derinlik yok).
 
 - [ ] **Almanya iç suları** (31 Ara, Özcan: "çok önemli, titiz davran, bir sonraki sürüm için hazır hale getir"): 16 eyaletin boy, dönem ve yasak tür verisi hazır (`notlar/ulkeler/oku.md`). Kart sınırı, Av ekle uyarısı ve paylaşım engeli avın yapıldığı eyaletin kuralını kullanır.
-  - Ücretli göletler (Özcan: "hepsi dikkate alınmalı"): Av ekle'ye kullanıcının işaretlediği "Ücretli gölet" kutusu Özcan'ın içine sinmedi (31 Ara: "güveni sarsmamak lazım"; doğal gölde yasak avlayan da işaretleyip engeli aşabilir). KODLANMAZ. Yeni öneri, karar bekliyor: kutu yok; yalnız bizim doğruladığımız göletler listesi konumdan tanınır, listede olmayan gölet bildirilir ve onaylanınca eklenir.
+  - KARAR (31 Ara, Özcan ONAYLADI): Ücretli göletler (Almanya). Kullanıcının işaretlediği kutu YOK. Yalnız bizim doğruladığımız gölet listesi kullanılır; Özcan: "özenle belirle".
+    - Listeye yalnız işletmesinin kendi sitesinden ya da resmî kaynaktan doğrulanan gölet girer (yeri, ücretli olta göleti olduğu, hâlâ açık olduğu). Şüpheli olan girmez, aday kalır.
+    - Av göletin sınırları içindeyse VE telefonun konumu o an göletteyse eyaletin gölet kuralı (`golet`) uygulanır; av raporunda göletin adı yazar. Haritadan elle seçilen yerde uygulanmaz.
+    - Listede olmayan gölette normal eyalet kuralı geçer: av günlüğe kaydedilir, yasaksa paylaşılamaz. "Bu gölet listede yok" ile bildirilir; doğrulanıp eklenince paylaşılabilir (yönetici paneline bağlanır).
+    - Ekranlar kodlanmadan önce taslak olarak gösterilir.
   - Kartı olmayan önemli Alman türleri: Äsche, Rapfen, Quappe, Seesaibling, Bachsaibling, Seeforelle, Meerforelle, Felchen, Nase, Aland, Huchen (kart yapılıp yapılmayacağına Özcan karar verir).
 
 ## Ertelenenler
