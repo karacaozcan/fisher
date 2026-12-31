@@ -1,14 +1,14 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonunda APK 1.8 kurulu. Sırada v96 ve v97 telefon testi. Yayındaki sürümü söylemeden önce siteden kontrol et.
+Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özcan’ın telefonunda APK 1.8 kurulu, 1.9 kurulacak. Sırada v98 telefon testi ile v96 ve v97’den kalanlar. Yayındaki sürümü söylemeden önce siteden kontrol et.
 
 ## Sürüm 97 (30 Ara)
 **Durum:** YAYINDA. Kapsam ve kararlar: surum-97.md. Yeni balık kartları, yeni resimler ve ülkeye göre balık listesi sürüm 98'de.
 
 ## Sürüm 98 (31 Ara)
-**Durum:** kodlandı, testler geçti, YAYINDA DEĞİL. Sıra: 1) `kurallar/firestore.txt` (fotoğrafsız gönderiye fotoğraf: `edPhOk`), 2) functions (`onMsg`), 3) Özcan "yayında" deyince uygulama, 4) APK 1.9. Kapsam ve kararlar: surum-98.md.
+**Durum:** YAYINDA (kurallar, functions, uygulama ve APK 1.9). Kapsam ve kararlar: surum-98.md.
 
-## v98 telefon testi (yayından sonra)
+## v98 telefon testi (yapılacak)
 - [ ] Av ekle: doldurup kaydetmeden çık, yeniden aç: boş, saat ve yer o anki. Kayıttan sonra da.
 - [ ] "Haritadan seç"e gidip dön: yazılanlar duruyor, düğme "Haritadan seçildi".
 - [ ] Düz mesajın telefon bildiriminde mesajın kendisi yazıyor.

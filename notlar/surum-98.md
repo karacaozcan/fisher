@@ -2,7 +2,7 @@
 
 Özcan 31 Ara'da "yeni versiyon yayınlamak istiyorum, koda verelim" dedi. Sonra "Sekiz çizim hariç diğerlerini atalım yeni sürüme" ve taslaklar için "Gerek yok. Ekle." dedi. Ayrıntı ve metinler `bekleyen-isler.md` içinde "v97 testinde verilen kararlar" ve "v97 testinde bulunan hatalar" başlıklarındadır; burada kapsam ve sıra yazar.
 
-**Durum (31 Ara):** 17 madde kodlandı, bütün testler geçti, YAYINDA DEĞİL. Sıra: 1) kurallar, 2) functions, 3) Özcan "yayında" deyince uygulama, 4) APK 1.9. Çıkarmadan önce `yeni-kartlar.json` yeniden alınır ve `python3 araclar/kartlar.py` çalıştırılır.
+**Durum (31 Ara):** 17 madde YAYINDA (kurallar, functions, uygulama, APK 1.9).
 
 ## Kapsam
 1. [x] **Av ekle eski değerleri taşımasın** (en önemlisi). Kaydetmeden çıkınca da, kaydettikten sonra da form baştan başlar; saat o anki saat, konum o anki yer. "Haritadan seç"e gidip dönünce ve "Vazgeç" deyince yazılanlar silinmez. "Konumu gizli tut" da kapalı başlar.
@@ -39,7 +39,7 @@ Yasal kontrol (31 Ara): kaya balığı (Gobius) Tebliğin yasak listesinde yok. 
 Bütün testler geçer → Claude sohbeti Firestore kuralını, sonra functions'ı yayınlar → Özcan "yayında" deyince uygulama `/surum` ile, ardından yeni APK çıkar.
 
 ## Kodlarken alınan kararlar (31 Ara, Özcan onayladı)
-- (sonradan, Özcan henüz görmedi) Ege ile Akdeniz ayrımı Marmaris-Rodos hattı (28,27° D).
+- (sonradan, Özcan onayladı) Ege ile Akdeniz ayrımı Marmaris-Rodos hattı (28,27° D).
 - Form açıkken alt çubuktaki "+"ya yeniden basmak yazılanı silmez (formdan çıkılmadı).
 - Yeni av, tahmin için başka yer seçilmiş olsa da kullanıcının o anki yeriyle başlar; konum izni yoksa eskisi gibi seçili yer.
 - Avın Türkiye'de olup olmadığına telefondaki sınır verisiyle bakılır (internet gerekmez). Karasuları içi (madde 17), Yunan adalarının tarafı hariç; açık deniz Türkiye sayılmaz. KKTC Türkiye sayılmaz, orada da "resmî kaynaktan kontrol et" yazar.
@@ -49,4 +49,4 @@ Bütün testler geçer → Claude sohbeti Firestore kuralını, sonra functions'
 - Seçili tür Türkiye listesinde değilse liste "Tüm dünya" açılır.
 - Düzenlerken eklenen fotoğraf, fotoğrafı olmayan ava da eklenir.
 
-**Yayın durumu (31 Ara):** Firestore kuralları 13:11'de, functions 13:18'de yayında (31 işlevin hepsi güncellendi). Sırada uygulama ve APK.
+**Yayın durumu (31 Ara):** Firestore kuralları 13:11'de, functions 13:18'de yayında (31 işlevin hepsi güncellendi). Ardından uygulama ve APK 1.9.

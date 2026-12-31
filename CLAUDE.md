@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code’da işi sürdürmek için yazıldı (deneme sürüm 97 yayında, 30 Ara 2026).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code’da işi sürdürmek için yazıldı (deneme sürüm 98 yayında, 31 Ara 2026).
 
 ## Notlar (her oturumda okunur)
 Aşağıdaki `@` ile başlayan notlar her oturumda kendiliğinden yüklenir. Yeni karar, kural ya da iş çıkınca ilgili nota hemen ekle ve aynı commit’te gönder. Biten iş bekleyen-isler.md’den `notlar/arsiv/`e taşınır (silinmez); içindeki kalıcı karar calisma-kurallari.md’ye, teknik bilgi teknik.md’ye yazılır.
@@ -13,7 +13,7 @@ Aşağıdaki `@` ile başlayan notlar her oturumda kendiliğinden yüklenir. Yen
 **Kendiliğinden yüklenmeyenler (gerekince oku):**
 - `notlar/teknik.md`: veri alanları, sunucu kayıtları, kod kuralları, test dosyaları. `deneme/`, `functions/`, `kurallar/` ya da `testler/` içinde kod değiştirmeden önce MUTLAKA okunur.
 - `notlar/surum-97.md`: sürüm 97’nin kapsamı ve kararları. Keşfet, Av raporu, "Haber ver", Meralarım penceresi ya da "Seç" listesi değişirken ve sürüm 98 (balık listesi, madde 8) yapılırken.
-- `notlar/surum-98.md`: sürüm 98’in kapsamı ve kararları (v97 testinin düzeltmeleri, yeni balık kartları, ülkeye göre liste ve sınırlar). Kodlandı, yayın bekliyor.
+- `notlar/surum-98.md`: sürüm 98’in kapsamı ve kararları (v97 testinin düzeltmeleri, yeni balık kartları, ülkeye göre liste ve sınırlar). Yayında.
 - `notlar/arsiv/surum-arsivi.md`: hangi sürümde ne yapıldı; yeni sürüm bitince buraya bir satır eklenir.
 - `notlar/arsiv/bekleyen-isler-biten.md`, `test-notlari.md`, `claude-md-eski.md`, `degisen-satirlar.md`: eski bir kararın ayrıntısı, ilk metni ya da eski bir hatanın geçmişi sorulunca.
 
