@@ -3,7 +3,7 @@
 Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonunda APK 1.8 kurulu. Sırada v96 ve v97 telefon testi. Yayındaki sürümü söylemeden önce siteden kontrol et.
 
 ## Sürüm 97 (30 Ara)
-**Durum:** YAYINDA. Kapsam ve kararlar: surum-97.md. Yeni balık kartları, yeni resimler ve ülkeye göre balık listesi sürüm 98'de.
+**Durum:** YAYINDA. Kapsam ve kararlar: surum-97.md. Yeni balık kartları, yeni resimler ve ülkeye göre balık listesi sürüm 99'de.
 
 ## Ertelenenler
 - Hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
@@ -43,7 +43,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [x] (31 Ara) Tamamlanan yazıya dokunma: "zarg" yazıp tamamlanan yazıya dokununca Zargana seçiliyor, boya geçiyor.
 - [x] (31 Ara) İngilizcede mera adı çevrilmiyor (ör. "Barakuda koyu" aynen kalıyor).
 
-## v97 testinde verilen kararlar (sonraki "güncelle"de, sürüm 98)
+## v97 testinde verilen kararlar (kapsam: surum-98.md)
 - KARAR (31 Ara, Özcan): Meralarım'ın üstündeki "1 av takip ediliyor" satırı değişecek: küçük hap biçiminde (yazısı kadar geniş, yazı 13 px, yükseklik 36), KURUMSAL MAVİ zemin, beyaz yazı, içi DOLU sarı zil. Yeni yazısı: "1 avın şartları meralarında aranıyor ›" (iki av varsa "2 avın…"; EN: "Watching your spots for 1 catch's conditions" / "2 catches' conditions"). Anlamı: şartlar bir av raporundan (çoğunlukla başkasının avı) gelir, kullanıcının BÜTÜN kayıtlı meralarında aranır; belirli bir merada beklenmez. Bu yüzden sayı AV sayısıdır (önceki "1 merada benzer şartlar bekleniyor" kararı GEÇERSİZ).
 - İSTEK (31 Ara, Özcan): takip penceresindeki "60 gün kaldı", şartlar 60 gün sonra gelecekmiş gibi anlaşılıyor; gün sayısı yerine takibin bitiş tarihi yazılacak ("Takip 1 Mart'a kadar sürüyor"; ay adına göre ek değişir; EN: "Tracking until 1 Mar"). "Takip ediliyor, şartlar henüz oluşmadı" cümlesiyle aynı yerde kullanılan bütün "gün kaldı" yazıları buna çevrilir.
 - KARAR (31 Ara, Özcan ONAYLADI): Av raporundaki soru "Meranda benzer şartlar oluşunca haber almak ister misin?" yerine "Bu şartlar meralarından birinde oluşunca haber verelim mi?" olacak; eskisi yalnız o merada aranacakmış gibi anlaşılıyordu. EN: "Notify you when these conditions occur at one of your spots?"
@@ -51,7 +51,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - KARAR (31 Ara, Özcan): Av ekle'nin konum bölümünde yer haritadan gelmişse (haritadaki "Av kaydet" ya da "Haritadan seç" ile) düğmenin yazısı "Haritadan seç" yerine "Haritadan seçildi" olur, dolgulu kalır; dokununca yine harita açılır. Yer haritadan gelmemişse yazı "Haritadan seç" kalır. EN: "Picked on map".
 - İSTEK (31 Ara, Özcan): "Gönderiyi düzenle"de fotoğraf eklenebilsin. Fotoğrafsız paylaşılan avda (şu an kartın çizimi görünüyor) düzenlerken kendi fotoğrafını ekler. Fotoğrafı olan gönderide fotoğraf eskisi gibi değişmez (kalıcı karar). Beğeni ve yorumlar kalır, kanca yeniden verilmez. Firestore kuralı düzenlemede fotoğraf alanına izin vermeli, önce kural. Önce taslak.
 
-## v97 testinde bulunan hatalar (sonraki "güncelle"de)
+## v97 testinde bulunan hatalar (kapsam: surum-98.md)
 - HATA (31 Ara, SUNUCU): düz yazı mesajının telefon bildiriminde yazı yerine "Fotoğraf gönderdi" çıkıyor. Neden: `functions/index.js` `onMsg` içinde `m.p ? T.photo : m.x`; `m.p` fotoğraf değil, iki kişinin eşleşme anahtarı (`frPair`) ve her mesajda dolu. Düzeltme: gövde `m.x` olmalı (sohbette fotoğraf mesajı yok). `test_bildirim.js`'e gerçek alanlarla (p dolu) düz mesaj testi eklenir.
 - KARAR (31 Ara, Özcan): sohbete girince klavye kendiliğinden AÇILMASIN; altta "Mesaj yaz" kutusu dursun, klavye yalnız kutuya dokununca açılsın.
 - HATA (31 Ara, Claude gördü): sohbet açılınca en son mesaja tam inmiyor; son mesaj yazı kutusunun altında yarım kalıyor (gönderi kutusunun resmi sonradan yüklenince).

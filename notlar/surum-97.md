@@ -14,7 +14,7 @@ Kodlarken alınan kararlar (Özcan görsün):
 - "Gönder" ile giden gönderi günlük 20 mesaj sınırına sayılır; 18 yaş altı gönderemez ve alamaz (mesaj kuralı).
 - Dar ekranda ya da büyük yazıda Av raporu kaydırılmaz, içindekiler küçülür.
 Bilinen eksik: Pro bilgisi `hab.pr` içinde telefondan geliyor; ödeme sistemi olmadığı için sunucu doğrulayamıyor. Google Play aboneliği gelince sunucu doğrulayacak (magaza-oncesi.md).
-**Bu sürümde YOK:** yeni balık kartları, yeni balık resimleri ve ülkeye göre balık listesi. Resimler onaylanınca hepsi birlikte sürüm 98'de gelecek (bkz. madde 8).
+**Bu sürümde YOK:** yeni balık kartları, yeni balık resimleri ve ülkeye göre balık listesi. Resimler onaylanınca hepsi birlikte sürüm 99'de gelecek (bkz. madde 8).
 **Kural:** taslaklar bağlayıcı. Taslakta olmayan ekranlar değişmez. Yeni yazıların İngilizcesi de eklenir.
 
 ## 1. Keşfet (taslak: `kesfet-gizlenen-hikaye-taslak.png`, ONAYLI; `kesfet-diger-haller-taslak.png`, ONAYLI: "bu halde görelim, gerekirse yeni sürümde düzeltiriz")
@@ -110,9 +110,9 @@ Bilinen eksik: Pro bilgisi `hab.pr` içinde telefondan geliyor; ödeme sistemi o
 3. SARI "Yumurtası yenmez": Maya, Fırat turnası. Açıklama: "Bu balığın akrabalarında yumurta (havyar) kusma ve ishal yapıyor. Temizlerken yumurtasını ayır ve at." İlk yardım bölümü yok.
 4. SARI "Nadiren zehirleyebilir": Sarpa. Açıklama: "Çok nadir de olsa yiyende halüsinasyon görülmüştür. İç organlarını ve başını yeme." İlk yardım bölümü yok.
 5. Kırmızı metin açık temada #C0271D; koyu temalarda okunur bir kırmızı kullanılsın. Bütün metinlerin İngilizcesi eklenir.
-6. Uyarılar tek bir veri tablosundan gelsin (tür → renk, başlık, metin); sürüm 98'de yeni türler (Trakonya, Sokar, Vatoz, balon balıkları vb.) bu tabloya eklenecek. Bu sürümde yalnız yukarıdaki beş kart.
+6. Uyarılar tek bir veri tablosundan gelsin (tür → renk, başlık, metin); sürüm 99'de yeni türler (Trakonya, Sokar, Vatoz, balon balıkları vb.) bu tabloya eklenecek. Bu sürümde yalnız yukarıdaki beş kart.
 
-## 8. Balık listesi ülkeye göre (taslak: `balik-ulke-taslak.png`, ONAYLI) — BU SÜRÜMDE KODLANMAZ, sürüm 98
+## 8. Balık listesi ülkeye göre (taslak: `balik-ulke-taslak.png`, ONAYLI) — BU SÜRÜMDE KODLANMAZ, sürüm 99
 Bugünkü 68 kartın hepsi Türkiye'de de bulunduğu için düğme şimdi bir şey değiştirmez; yeni kartlar ve tür → ülke tablosuyla birlikte gelecek. "Seç" listesi (madde 5.3) sonradan başlık ve alt düğme eklenebilecek biçimde yazılsın.
 1. "Seç" listesinin (madde 5.3) başında "Türkiye suları", altında hep duran "Tüm dünyayı göster" düğmesi. Basınca başlık "Tüm dünya", düğme "Yalnız Türkiye suları". Her ülkede ülkenin kendi adıyla ("Fransa suları", "Yalnız Fransa suları").
 2. Ülke: uygulamada seçili konumun ülkesi; konum yoksa telefonun bölge ayarı. Ülke değişince liste değişir. Tür listesi olmayan ülkede "Tüm dünya" açık gelir.
