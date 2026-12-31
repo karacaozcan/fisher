@@ -37,7 +37,7 @@ const TX = {
     tp: 'Bir gönderide etiketlendin', tpB: n => n + ' seni bir gönderide etiketledi',
     ts: 'Bir hikayede etiketlendin', tsB: n => n + ' seni hikayesinde etiketledi',
     rq: 'Yeni mesaj isteği', rqB: n => n + ' sana mesaj göndermek istiyor',
-    post: 'Gönderi paylaştı', mera: 'Mera paylaştı', photo: 'Fotoğraf gönderdi', someone: 'Bir kullanıcı',
+    post: 'Gönderi paylaştı', mera: 'Mera paylaştı', someone: 'Bir kullanıcı',
     wx: 'Sert hava uyarısı', today: 'Bugün', tomorrow: 'Yarın',
     here: 'bulunduğun bölgede', atMera: m => m + ' merasında',
     expect: (w, where, what) => w + ' ' + where + ' ' + what + ' bekleniyor',
@@ -64,7 +64,7 @@ const TX = {
     tp: 'You were tagged in a post', tpB: n => n + ' tagged you in a post',
     ts: 'You were tagged in a story', tsB: n => n + ' tagged you in their story',
     rq: 'New message request', rqB: n => n + ' wants to send you a message',
-    post: 'Shared a post', mera: 'Shared a spot', photo: 'Sent a photo', someone: 'Someone',
+    post: 'Shared a post', mera: 'Shared a spot', someone: 'Someone',
     wx: 'Severe weather warning', today: 'Today', tomorrow: 'Tomorrow',
     here: 'in your area', atMera: m => 'at ' + m,
     expect: (w, where, what) => w + ' ' + what + ' expected ' + where,
@@ -153,7 +153,7 @@ exports.onMsg = onDocumentCreated('msgs/{id}', async ev => {
   const tk = await tokenOf(m.t); if (!tk) return; const T = L(tk.lang);
   const who = await nameOf(m.f) || T.someone;
   if (m.k !== 'st' && await isReq(m.f, m.t)) { await social(m.t, m.f, T.rq, T.rqB(who), 'msg' + m.f, 'msg:' + m.f); return; }
-  const body = m.k === 'st' ? T.srB(m.x) : m.k ? (m.k === 'post' ? T.post : T.mera) + (m.x ? ' · ' + m.x : '') : m.p ? T.photo : m.x;
+  const body = m.k === 'st' ? T.srB(m.x) : m.k ? (m.k === 'post' ? T.post : T.mera) + (m.x ? ' · ' + m.x : '') : m.x;
   await social(m.t, m.f, who, body, 'msg' + m.f, 'msg:' + m.f);
 });
 

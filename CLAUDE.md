@@ -13,7 +13,7 @@ Aşağıdaki `@` ile başlayan notlar her oturumda kendiliğinden yüklenir. Yen
 **Kendiliğinden yüklenmeyenler (gerekince oku):**
 - `notlar/teknik.md`: veri alanları, sunucu kayıtları, kod kuralları, test dosyaları. `deneme/`, `functions/`, `kurallar/` ya da `testler/` içinde kod değiştirmeden önce MUTLAKA okunur.
 - `notlar/surum-97.md`: sürüm 97’nin kapsamı ve kararları. Keşfet, Av raporu, "Haber ver", Meralarım penceresi ya da "Seç" listesi değişirken ve sürüm 98 (balık listesi, madde 8) yapılırken.
-- `notlar/surum-98.md`: sürüm 98’in kapsamı (v97 testinin düzeltmeleri, yeni balık kartları).
+- `notlar/surum-98.md`: sürüm 98’in kapsamı ve kararları (v97 testinin düzeltmeleri, yeni balık kartları, ülkeye göre liste ve sınırlar). Kodlandı, yayın bekliyor.
 - `notlar/arsiv/surum-arsivi.md`: hangi sürümde ne yapıldı; yeni sürüm bitince buraya bir satır eklenir.
 - `notlar/arsiv/bekleyen-isler-biten.md`, `test-notlari.md`, `claude-md-eski.md`, `degisen-satirlar.md`: eski bir kararın ayrıntısı, ilk metni ya da eski bir hatanın geçmişi sorulunca.
 
@@ -33,6 +33,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - `android/` — APK sarmalayıcı (Bluehook / Bluehook Pro / Deneme). Release: `apk-deneme`.
 - `kurallar/firestore.txt` — konsoldaki Firestore kurallarının tam kopyası; kural değişince ikisi birlikte güncellenir. `hikaye-storage.txt` Storage kuralının hikaye bölümü.
 - `testler/hepsi.sh`: bütün testler (yeni test dosyası kendiliğinden katılır; kural testi Java 25 ister). GitHub'da uygulama, sunucu, kural ya da test değişince aynı betik çalışır (`deneme-test.yml`). Tarayıcı testlerde dışarıya kapalıdır (`--host-resolver-rules`): sayfadaki engel çevrimdışı katmanı (sw.js) kapsamaz, gerçek Firebase'e gidebilir.
+- `araclar/`: `kartlar.py` (`notlar/yeni-kartlar.json` → uygulama; balık kartı değişince çalıştırılır), `turkiye_siniri.py` (Türkiye suları sınırı).
 - `etiket.sh` her sürüme `deneme-vNN` etiketi koyar.
 - Testlerde sayfa 127.0.0.1'den açılır; bu durumda `window.__bh` test kancası açılır (canlıda yok).
 

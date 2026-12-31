@@ -83,7 +83,7 @@ def kart(b):
     for dil,tema in(('tr','acik'),('en','gece')):
         hesap('me');en=dil=='en';P=tel(b,dil=dil,ek={'bit_th73':1,'bit_set':{'age':'adult','lang':dil,'th':tema},'bit_meras':[MRA('u',L+m_(60),'Uzakça',5),MRA('k',L+m_(1),'Barakuda',9)]});E=P.evaluate;W=P.wait_for_timeout;Q=P.query_selector;KY=lambda:E("__bh.S.catches.length");M=lambda:E("__bh.meraList()");SON=lambda:E("__bh.S.catches[__bh.S.catches.length-1]");TEK=lambda a:E("a=>{__bh.S.catches.forEach(c=>__bh.csDel(c.id));__bh.S.catches=[a];__bh.saveCatches(false)}",a)
         def form(la,ad='Yeni yer'):
-            E("la=>{const g=__bh.S.log;g.lat=la;g.lon=30.62;g.src='gps';g.sp='Akya';g.noloc=false;g.priv=true;__bh.S.lfOpen=true;__bh.showTab('log')}",la);P.wait_for_selector('#lms');P.fill('#llen','50');P.check('#lms');W(120);P.fill('#lmn',ad)
+            E("la=>{__bh.S.lfPt={lat:la,lon:30.62,src:'gps',sp:'Akya',priv:true};__bh.S.lfLive=0;__bh.S.lfOpen=true;__bh.showTab('log')}",la);P.wait_for_selector('#lms');P.fill('#llen','50');P.check('#lms');W(120);P.fill('#lmn',ad)
         def kay():P.click('#lf [type=submit]')
         def bitir():P.click('#bhYes');P.wait_for_function("__bh.S.lfOpen===false",timeout=20000);W(500);E("document.querySelector('#shFl')&&document.querySelector('#shFl').remove()")
         BT=lambda:[x.strip() for x in E("[...document.querySelectorAll('#mrNr button')].map(b=>b.textContent)")]

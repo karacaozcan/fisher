@@ -145,6 +145,8 @@ const cm = b => ['sahip', 'Gönderine yorum', b], rp = (k, b) => [k, 'Yorumuna c
   st('kabul edilmiş istek: doğrudan', await msj(M0, { 'prefs/ali': { acp: ['can'] } }) === 'can_x');
   st('önce kendisi yazdıysa: doğrudan', await msj(M0, { 'msgs/o': { f: 'ali', t: 'can', p: 'ali_can', ts: 0 } }) === 'can_x');
   await msj({ ...M0, x: '', k: 'mera', nm: 'Koy' }, { 'freq/ali_can': { st: 'a' } }); st('mera mesajında gönderenin adı', sent[0][1] === 'can_x' && sent[0][2] === 'Mera paylaştı');
+  await msj(M0, { 'freq/ali_can': { st: 'a' } }); st('v98: düz mesajın bildiriminde yazının kendisi (p dolu)', sent[0][1] === 'can_x' && sent[0][2] === 'selam');
+  await msj({ ...M0, k: 'st', x: 'güzel av' }, { 'freq/ali_can': { st: 'a' } }); st('v98: hikaye yanıtı bozulmadı', /güzel av/.test(sent[0][2]));
   D = {}; sent = []; tk('ali', 'can');
   await F.onFreqAcc({ params: { id: 'ali_can' }, data: { before: { data: () => ({ st: 'p' }) }, after: { data: () => ({ f: 'ali', t: 'can', fu: 'ali_x', tu: 'can_x', st: 'a' }) } } });
   st('arkadaş olunca karşılıklı takip', D['follows/ali_can'] && D['follows/can_ali'] && D['follows/can_ali'].tu === 'ali_x');

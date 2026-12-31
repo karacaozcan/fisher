@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.Intent;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Base64;
 import android.util.Log;
 import android.widget.Toast;
@@ -37,15 +38,32 @@ public class MainActivity extends Activity {
   public class Bridge {
     @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
     @JavascriptInterface public void share(String text, String b64, String mime, String name) { Log.i("Bluehook", "share called len=" + (b64 == null ? 0 : b64.length())); runOnUiThread(() -> doShare(text, b64, mime, name)); }
-    @JavascriptInterface public String ver() { return "1.8"; }
+    @JavascriptInterface public String ver() { return "1.9"; }
     @JavascriptInterface public String fcmToken() { return getSharedPreferences("bh", MODE_PRIVATE).getString("fcm", ""); }
     @JavascriptInterface public void notify(String t, String b, String tag) { runOnUiThread(() -> showNote(t, b, tag)); }
     /* uygulamada görülen ya da silinen bildirimler çubuktan kalkar: etiket listesi (JSON), "*" hepsi */
     @JavascriptInterface public void clearNotes(String tags) { runOnUiThread(() -> clearNote(tags)); }
     @JavascriptInterface public void askNotify() { runOnUiThread(MainActivity.this::askNote); }
+    /* telefonda bildirim açık mı (izin, uygulama anahtarı ve mesaj kanalı) */
+    @JavascriptInterface public boolean noteOk() {
+      if (!NotificationManagerCompat.from(MainActivity.this).areNotificationsEnabled()) return false;
+      if (Build.VERSION.SDK_INT < 26) return true;
+      NotificationChannel c = getSystemService(NotificationManager.class).getNotificationChannel(BhMsgService.CH);
+      return c == null || c.getImportance() != NotificationManager.IMPORTANCE_NONE;
+    }
+    @JavascriptInterface public void noteSet() { runOnUiThread(MainActivity.this::openNoteSet); }
     @JavascriptInterface public String plan() { return BuildConfig.PLAN; }
     @JavascriptInterface public void exit() { runOnUiThread(MainActivity.this::finish); }
   }
+  void openNoteSet() {
+    try {
+      Intent i = Build.VERSION.SDK_INT >= 26 ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())
+        : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
+      startActivity(i);
+    } catch (Exception e) { Log.w("Bluehook", "bildirim ayarı", e); }
+  }
+  /* ayardan dönünce sayfadaki "Bildirimlerin kapalı" satırı tazelenir */
+  @Override protected void onResume() { super.onResume(); if (w != null) js("window.__bhNote&&__bhNote()"); }
   void js(String code) { runOnUiThread(() -> w.evaluateJavascript(code, null)); }
   void fail(String c) { js("window.__bhGoogleErr&&window.__bhGoogleErr(" + JSONObject.quote(c) + ")"); }
   void google() {
