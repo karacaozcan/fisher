@@ -20,7 +20,8 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [ ] Minekop artık Barakuda merasında çıkmıyor.
 - [ ] Yakın mera kartı: "... merasına ekle", "Ayrı mera olarak kaydet", "Vazgeç"; adsız yerin yanında da soruyor.
 - [ ] Meralar en yeni üstte; "Meralarımdan paylaş" da aynı.
-- [ ] Balıklar ve Av ekle: telefon klavyesiyle "zargana" yazınca kendiliğinden seçiliyor, "kefal" yazınca öneriler açık kalıyor.
+- [x] (31 Ara) Balıklar: "levrek" yazınca kendiliğinden seçiliyor, "kefal" yazınca Kefal ve İnci kefali öneri olarak kalıyor.
+- [ ] Aynısı Av ekle'de.
 - [ ] Kılıç balığı kartında yeni çizim.
 
 ## v97 telefon testi (yapılacak)
@@ -34,7 +35,8 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [ ] Şartlar oluşunca bildirim, sarı işaret ve karşılaştırma (gerçek havayla; günler sürebilir).
 - [ ] Mera kartına dokununca avlar; ada yalnız balık adı yazınca uyarı.
 - [x] (31 Ara) "Seç" listesi resimli açılıyor ve kayıyor; İskorpit kartında "Dikenleri zehirli" ve ilk yardım bölümü açılıyor.
-- [ ] Tamamlanan yazıya dokunma, su etiketi.
+- [x] (31 Ara) Su etiketi: Levrek "Tuzlu ve tatlı su".
+- [ ] Tamamlanan yazıya dokunma.
 - [ ] İngilizcede mera adı çevrilmiyor (ör. "Barakuda koyu" aynen kalıyor).
 
 ## v97 testinde verilen kararlar (sonraki "güncelle"de, sürüm 98)
