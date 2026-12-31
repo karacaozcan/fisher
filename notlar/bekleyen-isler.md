@@ -39,7 +39,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [x] (31 Ara) Mera kartına dokununca avlar; ada yalnız balık adı yazınca uyarı çıkıyor, Kaydet soluk ve çalışmıyor.
 - [x] (31 Ara) "Seç" listesi resimli açılıyor ve kayıyor; İskorpit kartında "Dikenleri zehirli" ve ilk yardım bölümü açılıyor.
 - [x] (31 Ara) Su etiketi: Levrek "Tuzlu ve tatlı su".
-- [ ] Tamamlanan yazıya dokunma.
+- [x] (31 Ara) Tamamlanan yazıya dokunma: "zarg" yazıp tamamlanan yazıya dokununca Zargana seçiliyor, boya geçiyor.
 - [x] (31 Ara) İngilizcede mera adı çevrilmiyor (ör. "Barakuda koyu" aynen kalıyor).
 
 ## v97 testinde verilen kararlar (sonraki "güncelle"de, sürüm 98)
