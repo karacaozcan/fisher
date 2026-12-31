@@ -3,7 +3,7 @@
 Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonunda APK 1.8 kurulu. Sırada v96 ve v97 telefon testi. Yayındaki sürümü söylemeden önce siteden kontrol et.
 
 ## Sürüm 97 (30 Ara)
-**Durum:** YAYINDA. Kapsam ve kararlar: surum-97.md. Yeni balık kartları, yeni resimler ve ülkeye göre balık listesi sürüm 99'de.
+**Durum:** YAYINDA. Kapsam ve kararlar: surum-97.md. Yeni balık kartları, yeni resimler ve ülkeye göre balık listesi sürüm 98'de.
 
 ## Ertelenenler
 - Hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
@@ -49,13 +49,13 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - KARAR (31 Ara, Özcan ONAYLADI): Av raporundaki soru "Meranda benzer şartlar oluşunca haber almak ister misin?" yerine "Bu şartlar meralarından birinde oluşunca haber verelim mi?" olacak; eskisi yalnız o merada aranacakmış gibi anlaşılıyordu. EN: "Notify you when these conditions occur at one of your spots?"
 - KARAR (31 Ara, Özcan): balık kartındaki zehir uyarısı açıkken ekranın başka bir yerine dokununca da kapanacak (şimdi yalnız kendi satırından kapanıyor). Açıklamanın içine dokunmak ve sayfayı kaydırmak kapatmaz; geri tuşu önce uyarıyı kapatır.
 - KARAR (31 Ara, Özcan): Av ekle'nin konum bölümünde yer haritadan gelmişse (haritadaki "Av kaydet" ya da "Haritadan seç" ile) düğmenin yazısı "Haritadan seç" yerine "Haritadan seçildi" olur, dolgulu kalır; dokununca yine harita açılır. Yer haritadan gelmemişse yazı "Haritadan seç" kalır. EN: "Picked on map".
-- İSTEK (31 Ara, Özcan): "Gönderiyi düzenle"de fotoğraf eklenebilsin. Fotoğrafsız paylaşılan avda (şu an kartın çizimi görünüyor) düzenlerken kendi fotoğrafını ekler. Fotoğrafı olan gönderide fotoğraf eskisi gibi değişmez (kalıcı karar). Beğeni ve yorumlar kalır, kanca yeniden verilmez. Firestore kuralı düzenlemede fotoğraf alanına izin vermeli, önce kural. Önce taslak.
+- İSTEK (31 Ara, Özcan): "Gönderiyi düzenle"de fotoğraf eklenebilsin. Fotoğrafsız paylaşılan avda (şu an kartın çizimi görünüyor) düzenlerken kendi fotoğrafını ekler. Fotoğrafı olan gönderide fotoğraf eskisi gibi değişmez (kalıcı karar). Beğeni ve yorumlar kalır, kanca yeniden verilmez. Taslak istenmedi, sürüm 98 madde 11.
 
 ## v97 testinde bulunan hatalar (kapsam: surum-98.md)
 - HATA (31 Ara, SUNUCU): düz yazı mesajının telefon bildiriminde yazı yerine "Fotoğraf gönderdi" çıkıyor. Neden: `functions/index.js` `onMsg` içinde `m.p ? T.photo : m.x`; `m.p` fotoğraf değil, iki kişinin eşleşme anahtarı (`frPair`) ve her mesajda dolu. Düzeltme: gövde `m.x` olmalı (sohbette fotoğraf mesajı yok). `test_bildirim.js`'e gerçek alanlarla (p dolu) düz mesaj testi eklenir.
 - KARAR (31 Ara, Özcan): sohbete girince klavye kendiliğinden AÇILMASIN; altta "Mesaj yaz" kutusu dursun, klavye yalnız kutuya dokununca açılsın.
 - HATA (31 Ara, Claude gördü): sohbet açılınca en son mesaja tam inmiyor; son mesaj yazı kutusunun altında yarım kalıyor (gönderi kutusunun resmi sonradan yüklenince).
-- EKSİK (31 Ara): telefonda bildirim izni kapalıysa uygulama bunu hiç söylemiyor; kullanıcı bildirimleri kaçırıyor (Özcan'ın Bluehook Pro'sunda kapalıydı). APK izni yalnız bir kez soruyor (`askedNote`). Öneri: Bildirimler sayfasında ve "Haber ver"e basınca "Bildirimlerin kapalı · Aç" satırı, dokununca telefonun ayarı açılır. APK'da izin durumunu bildiren yeni köprü gerekir; önce taslak.
+- EKSİK (31 Ara): telefonda bildirim izni kapalıysa uygulama bunu hiç söylemiyor; kullanıcı bildirimleri kaçırıyor (Özcan'ın Bluehook Pro'sunda kapalıydı). APK izni yalnız bir kez soruyor (`askedNote`). Öneri: Bildirimler sayfasında ve "Haber ver"e basınca "Bildirimlerin kapalı · Aç" satırı, dokununca telefonun ayarı açılır. APK'da izin durumunu bildiren yeni köprü gerekir. Taslak istenmedi, sürüm 98 madde 12.
 - HATA (31 Ara): Av ekle, kaydedilmeden çıkılan formdaki değerleri sonraki ava taşıyor (Özcan 11:29'da kaydetti, av 09:21 göründü). Yerelde denendi:
   - Kaydetmeden çıkınca kalan: saat, balık türü, haritadan seçilen konum, "Konumu gizli tut", "Meralarıma da kaydet". Boy, kilo, not, av disiplini, mera adı ve gün de, formda ekranı yenileyen bir düğmeye basılmışsa kalıyor; basılmamışsa siliniyor (tutarsız). Aynı `keep()` yem, ekipman ve set alanlarını da saklıyor; onlar da denenir.
   - Av KAYDEDİLDİKTEN sonra da kalan: haritadan seçilen konum, balık türü, "Konumu gizli tut". Haritada başka yerde kaydedilen avdan sonra yeni av da kendiliğinden o eski yere yazılıyor.

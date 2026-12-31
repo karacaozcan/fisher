@@ -1,0 +1,1908 @@
+{
+ "aciklama": "bilgi sırası: yer, derinlik, dönem, yem, ipucu. su: tuzlu/tatli/ikisi. tr: Türkiye suları listesinde. yasakTR: Türkiye’de avı tamamen yasak.",
+ "kartlar": [
+  {
+   "ad": "Trakonya",
+   "en": "Greater weever",
+   "img": "trakonya",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "çarpan",
+    "çarpan balığı",
+    "ejder",
+    "dragonya",
+    "edrekene"
+   ],
+   "latince": "Trachinus draco",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler; kuma gömülüp bekler",
+    "Kıyıdan 150 m’ye kadar; yazın sığda",
+    "Mayıs–Ekim",
+    "Karides, kurt, balık fleto",
+    "Dip takımına gelir. Oltadan çıkarırken pense kullan, elle tutma."
+   ],
+   "info": [
+    "Sandy and muddy bottoms, where it lies buried",
+    "From the shore down to 150 m; shallower in summer",
+    "May–October",
+    "Shrimp, worms, fish strips",
+    "Taken on bottom rigs. Unhook it with pliers, never by hand."
+   ],
+   "uyari": "trakonya"
+  },
+  {
+   "ad": "Sokar",
+   "en": "Rabbitfish",
+   "img": "sokar",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "sokkan",
+    "sokarca",
+    "sokan"
+   ],
+   "latince": "Siganus rivulatus, Siganus luridus",
+   "bilgi": [
+    "Sığ, korunaklı kıyılar; yosunlu taşlar ve deniz çayırları",
+    "1–30 m",
+    "Mayıs–Kasım",
+    "Ekmek / hamur, yosun",
+    "Otçuldur, sürü hâlinde gezer. Beyaz ve esmer sokar bu kartta birliktedir. Kızıldeniz’den gelmiştir."
+   ],
+   "info": [
+    "Shallow, sheltered shores; weedy rocks and seagrass",
+    "1–30 m",
+    "May–November",
+    "Bread / dough, seaweed",
+    "A plant eater that swims in schools. This card covers both the marbled and the dusky species. It arrived from the Red Sea."
+   ],
+   "uyari": "sokar"
+  },
+  {
+   "ad": "Vatoz",
+   "en": "Ray",
+   "img": "vatoz",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "dikenli vatoz",
+    "rina",
+    "iğneli vatoz",
+    "kazıkkuyruk"
+   ],
+   "latince": "Raja clavata, Dasyatis pastinaca, Gymnura altavela",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler",
+    "Kıyıdan 200 m’ye kadar",
+    "Yıl boyu; yazın kıyıya yakın",
+    "Balık fleto, karides, yengeç, kalamar ve sübye",
+    "Vatoz birkaç türün ortak adıdır. Kazıkkuyruk ve manta türlerinin avı Türkiye’de tamamen yasaktır; yakalanırsa suya bırak. Dikenli vatoz ve rina yasak listesinde değildir."
+   ],
+   "info": [
+    "Sandy and muddy bottoms",
+    "From the shore down to 200 m",
+    "All year; close to shore in summer",
+    "Fish strips, shrimp, crab, squid and cuttlefish",
+    "\"Ray\" covers several species here. Butterfly rays and mantas are fully protected in Türkiye; release them. Thornback ray and common stingray are not on the banned list."
+   ],
+   "uyari": "vatoz"
+  },
+  {
+   "ad": "Kemane - Sapan",
+   "en": "Guitarfish",
+   "img": "kemane",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 1,
+   "takma": [
+    "insan yüzlü balık",
+    "uzun kemane"
+   ],
+   "latince": "Glaucostegus cemiculus, Rhinobatos rhinobatos",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler",
+    "Kıyıdan 100 m’ye kadar",
+    "—",
+    "Avlanması yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Sandy and muddy bottoms",
+    "From the shore down to 100 m",
+    "—",
+    "No bait information, because fishing for it is banned.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Aslan balığı",
+   "en": "Lionfish",
+   "img": "aslan",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "aslan"
+   ],
+   "latince": "Pterois miles",
+   "bilgi": [
+    "Kayalık kıyılar, kovuklar, batıklar; gündüz saklanır",
+    "0–85 m",
+    "Yıl boyu; yazın sığda",
+    "Küçük canlı balık, karides",
+    "Oltaya az gelir. Eti yenir. Kızıldeniz’den gelen istilacı bir türdür."
+   ],
+   "info": [
+    "Rocky shores, holes and wrecks; hides by day",
+    "0–85 m",
+    "All year; shallower in summer",
+    "Small live fish, shrimp",
+    "Rarely takes a hook. Good to eat. An invasive species from the Red Sea."
+   ],
+   "uyari": "aslan"
+  },
+  {
+   "ad": "Barbun - Paşa (sarı çizgili)",
+   "en": "Goldband goatfish",
+   "img": "pasa-barbunu",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "paşa barbunu",
+    "nil barbunu",
+    "altın çizgili barbun",
+    "sarı çizgili barbun",
+    "barbun sarı çizgili",
+    "sarı çizgili"
+   ],
+   "latince": "Upeneus moluccensis",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler",
+    "10–120 m",
+    "Yıl boyu",
+    "Kurt, karides, boru kurdu",
+    "Yanında boydan boya sarı bir çizgi vardır. İnce takım ve küçük iğneyle avlanır. Kızıldeniz’den gelmiştir."
+   ],
+   "info": [
+    "Sandy and muddy bottoms",
+    "10–120 m",
+    "All year",
+    "Worms, shrimp, lugworm",
+    "A yellow stripe runs along its side. Use light tackle and small hooks. It arrived from the Red Sea."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kedi balığı",
+   "en": "Small-spotted catshark",
+   "img": "kedi",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "kedi köpekbalığı",
+    "benekli kedi balığı",
+    "lekeli kedi balığı"
+   ],
+   "latince": "Scyliorhinus canicula",
+   "bilgi": [
+    "Kumlu, çakıllı ve çamurlu dipler",
+    "10–400 m",
+    "Yıl boyu",
+    "Karides, kalamar ve sübye, balık fleto",
+    "Gece beslenir. Derisi zımpara gibidir, tutarken dikkat et. Büyük lekeli kedi balığı da bu karttadır."
+   ],
+   "info": [
+    "Sandy, gravelly and muddy bottoms",
+    "10–400 m",
+    "All year",
+    "Shrimp, squid and cuttlefish, fish strips",
+    "Feeds at night. Its skin is like sandpaper, so handle with care. This card also covers the nursehound."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Adi",
+   "en": "Smooth-hound",
+   "img": "adi",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "öz köpekbalığı",
+    "asıl köpekbalığı",
+    "adi köpek",
+    "düz camgöz"
+   ],
+   "latince": "Mustelus mustelus",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler",
+    "5–50 m; daha derinde de bulunur",
+    "Yıl boyu",
+    "Yengeç, karides, kalamar ve sübye, balık fleto",
+    "Dipte beslenir. Nesli tehlikededir; canlı bırakılması iyi olur."
+   ],
+   "info": [
+    "Sandy and muddy bottoms",
+    "5–50 m; also found deeper",
+    "All year",
+    "Crab, shrimp, squid and cuttlefish, fish strips",
+    "Feeds on the bottom. It is endangered, so releasing it alive is a good choice."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Camgöz",
+   "en": "Tope shark",
+   "img": "camgoz",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 1,
+   "takma": [
+    "camgöz köpekbalığı",
+    "camgöz"
+   ],
+   "latince": "Galeorhinus galeus",
+   "bilgi": [
+    "Kıyı ve açık sular, dibe yakın",
+    "Kıyıdan 200 m’ye kadar",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Coastal and offshore waters, near the bottom",
+    "From the shore down to 200 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Camgöz (mahmuzlu)",
+   "en": "Spiny dogfish",
+   "img": "mahmuz",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 1,
+   "takma": [
+    "mahmuzlu camgöz",
+    "dikenli camgöz",
+    "katran balığı",
+    "dikenli köpekbalığı"
+   ],
+   "latince": "Squalus acanthias, Squalus blainville",
+   "bilgi": [
+    "Çamurlu ve kumlu dipler",
+    "10–200 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Muddy and sandy bottoms",
+    "10–200 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": "mahmuz"
+  },
+  {
+   "ad": "Balon balığı - Benekli",
+   "en": "Silver-cheeked toadfish",
+   "img": "benekli",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "benekli balon"
+   ],
+   "latince": "Lagocephalus sceleratus",
+   "bilgi": [
+    "Kumlu dipler ve kayalık çevresi",
+    "Kıyıya yakın sular",
+    "—",
+    "Yenmediği için yem bilgisi verilmez.",
+    "Dişleri çok güçlüdür; misinayı ve iğneyi keser, parmağı yaralar."
+   ],
+   "info": [
+    "Sandy bottoms and around rocks",
+    "Coastal waters",
+    "—",
+    "No bait information, because it must not be eaten.",
+    "Its teeth are very strong: they cut line and hooks and can injure fingers."
+   ],
+   "uyari": "balon"
+  },
+  {
+   "ad": "Balon balığı - Süveyş",
+   "en": "Suez puffer",
+   "img": "suveys",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "süveyş balonu"
+   ],
+   "latince": "Lagocephalus suezensis",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler",
+    "Kıyıya yakın sular",
+    "—",
+    "Yenmediği için yem bilgisi verilmez.",
+    "Dişleri çok güçlüdür; misinayı ve iğneyi keser, parmağı yaralar."
+   ],
+   "info": [
+    "Sandy and muddy bottoms",
+    "Coastal waters",
+    "—",
+    "No bait information, because it must not be eaten.",
+    "Its teeth are very strong: they cut line and hooks and can injure fingers."
+   ],
+   "uyari": "balon"
+  },
+  {
+   "ad": "Balon balığı - Cüce",
+   "en": "Yellow-spotted puffer",
+   "img": "cuce",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "cüce balon"
+   ],
+   "latince": "Torquigener flavimaculosus",
+   "bilgi": [
+    "Sığ, kumlu dipler ve deniz çayırları",
+    "Kıyıya yakın sular",
+    "—",
+    "Yenmediği için yem bilgisi verilmez.",
+    "Dişleri çok güçlüdür; misinayı ve iğneyi keser, parmağı yaralar."
+   ],
+   "info": [
+    "Shallow sandy bottoms and seagrass",
+    "Coastal waters",
+    "—",
+    "No bait information, because it must not be eaten.",
+    "Its teeth are very strong: they cut line and hooks and can injure fingers."
+   ],
+   "uyari": "balon"
+  },
+  {
+   "ad": "Balon balığı - Kaplan",
+   "en": "Tiger puffer",
+   "img": "kaplanb",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "fugu",
+    "torafugu"
+   ],
+   "latince": "Takifugu rubripes",
+   "bilgi": [
+    "Kuzeybatı Pasifik kıyıları",
+    "Kıyıya yakın sular",
+    "—",
+    "Yenmediği için yem bilgisi verilmez.",
+    "Dişleri çok güçlüdür; misinayı ve iğneyi keser, parmağı yaralar."
+   ],
+   "info": [
+    "Coasts of the northwest Pacific",
+    "Coastal waters",
+    "—",
+    "No bait information, because it must not be eaten.",
+    "Its teeth are very strong: they cut line and hooks and can injure fingers."
+   ],
+   "uyari": "balon"
+  },
+  {
+   "ad": "Mercan - Kılkuyruk",
+   "en": "Threadfin bream",
+   "img": "kilkuyruk",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "kılkuyruk",
+    "kırmızıgöz mercan",
+    "kırmızı göz",
+    "kırmızıgöz"
+   ],
+   "latince": "Nemipterus randalli",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler",
+    "30–80 m",
+    "Yıl boyu",
+    "Karides, kurt, kalamar ve sübye",
+    "Kuyruğunun üst ucunda ince bir iplik uzar. Kızıldeniz’den gelmiştir."
+   ],
+   "info": [
+    "Sandy and muddy bottoms",
+    "30–80 m",
+    "All year",
+    "Shrimp, worms, squid and cuttlefish",
+    "A thin filament trails from the top of its tail. It arrived from the Red Sea."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Ceylan balığı",
+   "en": "Narrow-barred Spanish mackerel",
+   "img": "ceylan",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "ceylan palamutu",
+    "ceylan"
+   ],
+   "latince": "Scomberomorus commerson",
+   "bilgi": [
+    "Kıyıya yakın açık sular, burunlar",
+    "10–70 m; yüzeye yakın avlanır",
+    "Yaz–sonbahar",
+    "Canlı balık; maket balık, kaşık, jig",
+    "Çok hızlıdır, dişleri misinayı keser; çelik ya da kalın köstek kullan."
+   ],
+   "info": [
+    "Open water near the coast, headlands",
+    "10–70 m; hunts near the surface",
+    "Summer–autumn",
+    "Live fish; lures, spoons, jigs",
+    "Very fast, and its teeth cut line: use a wire or heavy leader."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Lokum - Zurna",
+   "en": "Brushtooth lizardfish",
+   "img": "zurna",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "zurna",
+    "zurna balığı",
+    "ıskarmoz"
+   ],
+   "latince": "Saurida lessepsianus",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler",
+    "20–100 m",
+    "Yıl boyu",
+    "Balık fleto, karides, küçük canlı balık",
+    "Ağzı ince dişlerle doludur, iğneyi penseyle çıkar. Kızıldeniz’den gelmiştir."
+   ],
+   "info": [
+    "Sandy and muddy bottoms",
+    "20–100 m",
+    "All year",
+    "Fish strips, shrimp, small live fish",
+    "Its mouth is full of fine teeth, so unhook it with pliers. It arrived from the Red Sea."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "İbikli",
+   "en": "Halfbeak",
+   "img": "ibikli",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "yarımgaga",
+    "çomak balığı",
+    "ibikli çomak"
+   ],
+   "latince": "Hemiramphus far",
+   "bilgi": [
+    "Kıyıya yakın sular, yüzey",
+    "0–5 m",
+    "Yaz–sonbahar",
+    "Ekmek / hamur, küçük karides, kurt",
+    "Alt çenesi uzundur. Yüzeyde, küçük iğne ve şamandırayla avlanır."
+   ],
+   "info": [
+    "Coastal waters, at the surface",
+    "0–5 m",
+    "Summer–autumn",
+    "Bread / dough, small shrimp, worms",
+    "Its lower jaw is long. Fished at the surface with a small hook and a float."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tral",
+   "en": "Blue runner",
+   "img": "tral",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "trakun",
+    "kara tral"
+   ],
+   "latince": "Caranx crysos",
+   "bilgi": [
+    "Kıyı ve açık sular; sürü hâlinde",
+    "0–100 m",
+    "Yaz–sonbahar",
+    "Küçük canlı balık; kaşık, jig, maket balık",
+    "Güçlü çeker; sürü yakındayken arka arkaya gelir."
+   ],
+   "info": [
+    "Coastal and open waters, in schools",
+    "0–100 m",
+    "Summer–autumn",
+    "Small live fish; spoons, jigs, lures",
+    "Pulls hard; expect several in a row while the school is near."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Çatal balığı",
+   "en": "Shrimp scad",
+   "img": "catal",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Alepes djedaba",
+   "bilgi": [
+    "Kıyıya yakın sular; sürü hâlinde",
+    "Yüzey ve orta su",
+    "Yaz–sonbahar",
+    "Karides, kurt; çapari, küçük jig",
+    "Kuyruğu sarıdır. Kızıldeniz’den gelmiştir."
+   ],
+   "info": [
+    "Coastal waters, in schools",
+    "Surface and mid-water",
+    "Summer–autumn",
+    "Shrimp, worms; sabiki rigs, small jigs",
+    "Its tail is yellow. It arrived from the Red Sea."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Ateş balığı",
+   "en": "Redcoat squirrelfish",
+   "img": "ates",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "naylon balığı",
+    "asker balığı"
+   ],
+   "latince": "Sargocentron rubrum",
+   "bilgi": [
+    "Kayalıklar, kovuklar, mağaralar",
+    "1–40 m",
+    "Yıl boyu",
+    "Karides, kurt",
+    "Gece beslenir. Yanağındaki diken ve sert pulları eli yaralar, dikkatli tut. Kızıldeniz’den gelmiştir."
+   ],
+   "info": [
+    "Rocks, holes and caves",
+    "1–40 m",
+    "All year",
+    "Shrimp, worms",
+    "Feeds at night. The spine on its cheek and its rough scales can cut you, so handle with care. It arrived from the Red Sea."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Domuz balığı",
+   "en": "Grey triggerfish",
+   "img": "domuz",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "çütre",
+    "dikenli çütre"
+   ],
+   "latince": "Balistes capriscus",
+   "bilgi": [
+    "Kayalık dipler, batıklar, iskele çevresi",
+    "0–100 m",
+    "Mayıs–Kasım",
+    "Karides, kalamar ve sübye, midye, yengeç",
+    "Ağzı küçük, dişleri güçlüdür; küçük ve sağlam iğne kullan."
+   ],
+   "info": [
+    "Rocky bottoms, wrecks, around piers",
+    "0–100 m",
+    "May–November",
+    "Shrimp, squid and cuttlefish, mussel, crab",
+    "Small mouth, strong teeth: use a small, sturdy hook."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Dülger",
+   "en": "John Dory",
+   "img": "dulger",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "peygamber",
+    "peygamber balığı"
+   ],
+   "latince": "Zeus faber",
+   "bilgi": [
+    "Kumlu ve kayalık dipler",
+    "5–400 m; genelde 50–150 m",
+    "Yıl boyu",
+    "Küçük canlı balık, kalamar ve sübye",
+    "Yavaş yüzer, avına sokulup yutar; canlı yem ağır ağır gezdirilir. Sırt dikenleri serttir."
+   ],
+   "info": [
+    "Sandy and rocky bottoms",
+    "5–400 m; usually 50–150 m",
+    "All year",
+    "Small live fish, squid and cuttlefish",
+    "A slow swimmer that stalks its prey, so move live bait slowly. Its back spines are sharp."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Papağan balığı",
+   "en": "Parrotfish",
+   "img": "papagan",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "papağan",
+    "ıskaroz"
+   ],
+   "latince": "Scarus ghobban",
+   "bilgi": [
+    "Kayalık ve mercanlı dipler",
+    "1–30 m",
+    "Yaz–sonbahar",
+    "Yosun, ekmek / hamur, karides",
+    "Gagaya benzeyen dişleriyle kayadan yosun kazır. Kızıldeniz’den gelmiştir."
+   ],
+   "info": [
+    "Rocky and coral bottoms",
+    "1–30 m",
+    "Summer–autumn",
+    "Seaweed, bread / dough, shrimp",
+    "Scrapes algae from rocks with its beak-like teeth. It arrived from the Red Sea."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Lagos - Portakal benekli",
+   "en": "Orange-spotted grouper",
+   "img": "lagos",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "portakal benekli lagos",
+    "portakal benekli",
+    "lahoz"
+   ],
+   "latince": "Epinephelus coioides",
+   "bilgi": [
+    "Kayalık ve çamurlu dipler, nehir ağızları",
+    "1–100 m",
+    "Yıl boyu; Türkiye’de 1 Haziran–31 Ağustos arası yasak",
+    "Canlı balık, kalamar ve sübye, karides",
+    "Turuncu beneklidir. Kızıldeniz’den gelmiştir."
+   ],
+   "info": [
+    "Rocky and muddy bottoms, river mouths",
+    "1–100 m",
+    "All year; closed in Türkiye from 1 June to 31 August",
+    "Live fish, squid and cuttlefish, shrimp",
+    "It has orange spots. It arrived from the Red Sea."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Iskaroz",
+   "en": "Mediterranean parrotfish",
+   "img": "iskaroz",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "iskaroz",
+    "girit balığı",
+    "papağan"
+   ],
+   "latince": "Sparisoma cretense",
+   "bilgi": [
+    "Kayalık, yosunlu dipler",
+    "1–50 m",
+    "Mayıs–Kasım",
+    "Yosun, ekmek / hamur, karides, yengeç",
+    "Dişisi kırmızı, erkeği gridir. Akdeniz’in yerli papağan balığıdır."
+   ],
+   "info": [
+    "Rocky, weedy bottoms",
+    "1–50 m",
+    "May–November",
+    "Seaweed, bread / dough, shrimp, crab",
+    "Females are red, males are grey. It is the native parrotfish of the Mediterranean."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "İskender balığı",
+   "en": "Alexandria pompano",
+   "img": "iskender",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "deve balığı",
+    "iskender"
+   ],
+   "latince": "Alectis alexandrina",
+   "bilgi": [
+    "Kıyıya yakın sular, burunlar",
+    "0–70 m",
+    "Yaz–sonbahar",
+    "Küçük canlı balık, kalamar ve sübye, karides; jig",
+    "Yandan basık ve yüksek gövdelidir; gençlerinin yüzgeçleri iplik gibi uzar."
+   ],
+   "info": [
+    "Coastal waters, headlands",
+    "0–70 m",
+    "Summer–autumn",
+    "Small live fish, squid and cuttlefish, shrimp; jigs",
+    "Deep, flattened body; the fins of young fish trail like threads."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Hani",
+   "en": "Comber",
+   "img": "hani",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "hannoz",
+    "hanoz"
+   ],
+   "latince": "Serranus cabrilla",
+   "bilgi": [
+    "Kayalık ve çakıllı dipler, deniz çayırları",
+    "5–500 m; oltada genelde 10–80 m",
+    "Yıl boyu",
+    "Karides, kurt, balık fleto",
+    "Küçük ama iştahlıdır; dip takımına çabuk gelir."
+   ],
+   "info": [
+    "Rocky and gravelly bottoms, seagrass",
+    "5–500 m; usually caught at 10–80 m",
+    "All year",
+    "Shrimp, worms, fish strips",
+    "Small but greedy; quick to take a bottom rig."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Yazılı hani",
+   "en": "Painted comber",
+   "img": "yazili",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "ali bereket"
+   ],
+   "latince": "Serranus scriba",
+   "bilgi": [
+    "Kayalık dipler ve deniz çayırları",
+    "5–150 m; genelde kıyıya yakın",
+    "Yıl boyu",
+    "Karides, kurt, balık fleto",
+    "Başındaki yazıya benzer çizgilerden adını alır."
+   ],
+   "info": [
+    "Rocky bottoms and seagrass",
+    "5–150 m; usually close to shore",
+    "All year",
+    "Shrimp, worms, fish strips",
+    "Named after the script-like lines on its head."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kaya balığı",
+   "en": "Goby",
+   "img": "kaya",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "kömürcü kayası",
+    "karakaya",
+    "kocabaş"
+   ],
+   "latince": "Gobius niger ve benzer türler",
+   "bilgi": [
+    "Kayalık, kumlu ve çamurlu dipler; liman içleri",
+    "1–75 m",
+    "Yıl boyu",
+    "Kurt, karides, midye",
+    "Dipte yaşar; küçük iğneyle kıyıdan kolay avlanır."
+   ],
+   "info": [
+    "Rocky, sandy and muddy bottoms; harbours",
+    "1–75 m",
+    "All year",
+    "Worms, shrimp, mussel",
+    "Lives on the bottom; easy to catch from shore with a small hook."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Lapin",
+   "en": "Wrasse",
+   "img": "lapin",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "lapina",
+    "kikla",
+    "ot balığı",
+    "çırçır",
+    "çil balığı"
+   ],
+   "latince": "Labrus ve Symphodus türleri",
+   "bilgi": [
+    "Kayalık, yosunlu dipler ve deniz çayırları",
+    "1–50 m",
+    "Nisan–Kasım",
+    "Kurt, karides, midye, yengeç",
+    "Birkaç türün ortak adıdır. Ağzı küçük, dudakları kalındır; küçük iğne kullan."
+   ],
+   "info": [
+    "Rocky, weedy bottoms and seagrass",
+    "1–50 m",
+    "April–November",
+    "Worms, shrimp, mussel, crab",
+    "The card covers several species. Small mouth, thick lips: use a small hook."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Gün balığı",
+   "en": "Rainbow wrasse",
+   "img": "gun",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "gelin balığı",
+    "güneş balığı"
+   ],
+   "latince": "Coris julis, Thalassoma pavo",
+   "bilgi": [
+    "Kayalık dipler ve deniz çayırları",
+    "1–120 m; genelde 1–10 m",
+    "Nisan–Kasım",
+    "Kurt, karides, midye",
+    "Küçük ve renklidir; gece kuma gömülür, gündüz avlanır."
+   ],
+   "info": [
+    "Rocky bottoms and seagrass",
+    "1–120 m; usually 1–10 m",
+    "April–November",
+    "Worms, shrimp, mussel",
+    "Small and colourful; buries itself in sand at night, so fish by day."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Mandagöz mercan",
+   "en": "Blackspot sea bream",
+   "img": "mandagoz",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "mandagöz",
+    "lekeli mercan",
+    "patlakgöz mercan"
+   ],
+   "latince": "Pagellus bogaraveo",
+   "bilgi": [
+    "Kayalık ve kumlu dipler",
+    "Gençleri sığda, büyükleri 100–400 m",
+    "Yıl boyu",
+    "Balık fleto, kalamar ve sübye, karides",
+    "Gözü büyüktür, omzunda koyu bir leke vardır. Derin dip takımıyla avlanır."
+   ],
+   "info": [
+    "Rocky and sandy bottoms",
+    "Young fish in the shallows, adults at 100–400 m",
+    "All year",
+    "Fish strips, squid and cuttlefish, shrimp",
+    "Large eyes and a dark spot on the shoulder. Fished with deep bottom rigs."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Yaladerma",
+   "en": "Pompano",
+   "img": "yalader",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "yalandırma"
+   ],
+   "latince": "Trachinotus ovatus",
+   "bilgi": [
+    "Kumsallar, köpüklü sığ kıyılar",
+    "0–20 m",
+    "Mayıs–Kasım",
+    "Küçük canlı balık, karides; küçük kaşık, micro jig",
+    "Sürü hâlinde, kıyıya çok yakın gezer; hızlı sarım sever."
+   ],
+   "info": [
+    "Beaches and shallow, foamy shores",
+    "0–20 m",
+    "May–November",
+    "Small live fish, shrimp; small spoons, micro jigs",
+    "Swims in schools very close to shore; likes a fast retrieve."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Mığrı",
+   "en": "Conger eel",
+   "img": "migri",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Conger conger",
+   "bilgi": [
+    "Kaya kovukları, batıklar, mendirekler",
+    "Kıyıdan 500 m’ye kadar",
+    "Yıl boyu; geceleri",
+    "Balık fleto, kalamar ve sübye, küçük balık",
+    "Gece avlanır ve çok güçlüdür; kovuğa girmeden kaldırmak için sağlam takım gerekir."
+   ],
+   "info": [
+    "Rock holes, wrecks, breakwaters",
+    "From the shore down to 500 m",
+    "All year; at night",
+    "Fish strips, squid and cuttlefish, small fish",
+    "Hunts at night and is very strong; use sturdy tackle to lift it before it reaches its hole."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Müren",
+   "en": "Moray eel",
+   "img": "muren",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "merina"
+   ],
+   "latince": "Muraena helena",
+   "bilgi": [
+    "Kaya kovukları ve yarıklar",
+    "1–100 m",
+    "Yıl boyu; geceleri",
+    "Balık fleto, kalamar ve sübye, ahtapot",
+    "Gece avlanır, kovuğundan pek uzaklaşmaz. Sağlam köstek kullan."
+   ],
+   "info": [
+    "Rock holes and crevices",
+    "1–100 m",
+    "All year; at night",
+    "Fish strips, squid and cuttlefish, octopus",
+    "Hunts at night and stays close to its hole. Use a strong leader."
+   ],
+   "uyari": "muren"
+  },
+  {
+   "ad": "Gırtgırt",
+   "en": "Striped piggy",
+   "img": "girt",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "çizgili gargur",
+    "gıtgıt",
+    "gıt gıt"
+   ],
+   "latince": "Pomadasys stridens",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler, kıyıya yakın",
+    "1–50 m",
+    "Yıl boyu",
+    "Karides, kurt, balık fleto",
+    "Sudan çıkınca gırtlaktan ses çıkarır. Küçük iğneyle avlanır. Kızıldeniz’den gelmiştir."
+   ],
+   "info": [
+    "Sandy and muddy bottoms, close to shore",
+    "1–50 m",
+    "All year",
+    "Shrimp, worms, fish strips",
+    "Grunts when taken out of the water. Use a small hook. It arrived from the Red Sea."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Gelincik",
+   "en": "Shore rockling",
+   "img": "gelincik",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "kaya gelinciği"
+   ],
+   "latince": "Gaidropsarus mediterraneus",
+   "bilgi": [
+    "Kayalık kıyılar, taş araları",
+    "1–60 m",
+    "Yıl boyu; geceleri",
+    "Kurt, karides, balık fleto",
+    "Gece beslenir. Zehirsizdir; gece trakonya ile karıştırmamaya dikkat et. Gelinciğin üç bıyığı vardır."
+   ],
+   "info": [
+    "Rocky shores, between stones",
+    "1–60 m",
+    "All year; at night",
+    "Worms, shrimp, fish strips",
+    "Feeds at night. Harmless, but do not confuse it with a weever in the dark. A rockling has three barbels."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Sardalya",
+   "en": "European pilchard",
+   "img": "sardalya",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "sardalye"
+   ],
+   "latince": "Sardina pilchardus",
+   "bilgi": [
+    "Kıyı ve açık sular; büyük sürüler hâlinde",
+    "10–100 m; gece yüzeye çıkar",
+    "Yaz–sonbahar",
+    "Çapari, küçük iğnede balık fleto ya da ekmek / hamur",
+    "Gece ışığa gelir. Büyük balıklar için iyi bir yemdir."
+   ],
+   "info": [
+    "Coastal and open waters, in large schools",
+    "10–100 m; rises to the surface at night",
+    "Summer–autumn",
+    "Sabiki rigs, fish strips or bread / dough on a small hook",
+    "Comes to lights at night. A good bait for bigger fish."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tirsi",
+   "en": "Twaite shad",
+   "img": "tirsi",
+   "su": "ikisi",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Alosa fallax",
+   "bilgi": [
+    "Kıyı suları, nehir ağızları; üremek için nehre girer",
+    "0–100 m",
+    "İlkbahar–sonbahar",
+    "Çapari, küçük kaşık, micro jig",
+    "Ağzı yumuşaktır, yavaşça çek. Yanında sıra sıra koyu benekler vardır."
+   ],
+   "info": [
+    "Coastal waters and river mouths; enters rivers to spawn",
+    "0–100 m",
+    "Spring–autumn",
+    "Sabiki rigs, small spoons, micro jigs",
+    "Soft mouth, so reel in gently. A row of dark spots runs along its side."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Gümüş balığı",
+   "en": "Sand smelt",
+   "img": "gumus",
+   "su": "ikisi",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "gümüş",
+    "aterina",
+    "çamuka"
+   ],
+   "latince": "Atherina boyeri",
+   "bilgi": [
+    "Sığ kıyılar, liman içleri, lagünler; bazı göller",
+    "0–5 m",
+    "Yıl boyu",
+    "Ekmek / hamur, küçük kurt; en küçük iğneler",
+    "Küçük bir sürü balığıdır, canlı yem olarak çok kullanılır."
+   ],
+   "info": [
+    "Shallow shores, harbours, lagoons; some lakes",
+    "0–5 m",
+    "All year",
+    "Bread / dough, small worms; the smallest hooks",
+    "A small schooling fish, widely used as live bait."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Fener balığı",
+   "en": "Anglerfish",
+   "img": "fener",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "fener"
+   ],
+   "latince": "Lophius piscatorius, Lophius budegassa",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler",
+    "20–500 m",
+    "Yıl boyu",
+    "Balık fleto, küçük canlı balık, kalamar ve sübye",
+    "Başındaki uzantıyı yem gibi oynatıp avını çeker. Dişleri çok keskindir."
+   ],
+   "info": [
+    "Sandy and muddy bottoms",
+    "20–500 m",
+    "All year",
+    "Fish strips, small live fish, squid and cuttlefish",
+    "Lures prey by waving the filament on its head. Its teeth are very sharp."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Elektrik balığı",
+   "en": "Marbled electric ray",
+   "img": "elektrik",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "torpil",
+    "elektrikli vatoz"
+   ],
+   "latince": "Torpedo marmorata",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler, deniz çayırları",
+    "Kıyıdan 100 m’ye kadar",
+    "Yıl boyu",
+    "Küçük canlı balık, karides",
+    "Kuma gömülür, avını elektrikle çarpar. Oltaya gelirse misinayı keserek bırak."
+   ],
+   "info": [
+    "Sandy and muddy bottoms, seagrass",
+    "From the shore down to 100 m",
+    "All year",
+    "Small live fish, shrimp",
+    "Buries itself in sand and stuns prey with electricity. If you hook one, cut the line to release it."
+   ],
+   "uyari": "elektrik"
+  },
+  {
+   "ad": "Yılan balığı",
+   "en": "European eel",
+   "img": "yilan",
+   "su": "ikisi",
+   "tr": 1,
+   "yasakTR": 1,
+   "takma": [],
+   "latince": "Anguilla anguilla",
+   "bilgi": [
+    "Göller, nehirler, lagünler; üremek için denize göçer",
+    "Sığ sular; dipte",
+    "—",
+    "Avlanması yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Lakes, rivers and lagoons; migrates to the sea to spawn",
+    "Shallow water, on the bottom",
+    "—",
+    "No bait information, because fishing for it is banned.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Çapak",
+   "en": "Common bream",
+   "img": "capak",
+   "su": "tatli",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "tahta balığı"
+   ],
+   "latince": "Abramis brama",
+   "bilgi": [
+    "Durgun ve yavaş akan sular, çamurlu dipler",
+    "1–10 m",
+    "Nisan–Ekim",
+    "Solucan, kurt, mısır, ekmek / hamur",
+    "Sürü hâlinde dipte beslenir; yemleme işe yarar."
+   ],
+   "info": [
+    "Still and slow-moving water, muddy bottoms",
+    "1–10 m",
+    "April–October",
+    "Earthworms, maggots, corn, bread / dough",
+    "Feeds on the bottom in schools; groundbaiting helps."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kızılkanat",
+   "en": "Rudd",
+   "img": "kizilkanat",
+   "su": "tatli",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Scardinius erythrophthalmus",
+   "bilgi": [
+    "Bitkili, durgun sular",
+    "0–3 m; yüzeye yakın",
+    "Nisan–Ekim",
+    "Ekmek / hamur, kurt, mısır",
+    "Yüzeye yakın beslenir; ağzı yukarı bakar. Hafif şamandıra takımıyla avlanır."
+   ],
+   "info": [
+    "Weedy, still water",
+    "0–3 m; near the surface",
+    "April–October",
+    "Bread / dough, maggots, corn",
+    "Feeds near the surface with its upturned mouth. Fish it with light float tackle."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kızılgöz",
+   "en": "Roach",
+   "img": "kizilgoz",
+   "su": "tatli",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Rutilus rutilus",
+   "bilgi": [
+    "Göller ve yavaş akan nehirler",
+    "1–6 m",
+    "Yıl boyu",
+    "Kurt, ekmek / hamur, mısır, solucan",
+    "Gözü kırmızımsıdır; ağzı aşağı bakar. İnce misina ve küçük iğne ister."
+   ],
+   "info": [
+    "Lakes and slow rivers",
+    "1–6 m",
+    "All year",
+    "Maggots, bread / dough, corn, earthworms",
+    "Reddish eyes and a slightly downturned mouth. Needs fine line and small hooks."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tilapya",
+   "en": "Tilapia",
+   "img": "tilapya",
+   "su": "tatli",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "israil sazanı",
+    "tilapia"
+   ],
+   "latince": "Oreochromis ve Coptodon türleri",
+   "bilgi": [
+    "Ilık göller, barajlar ve yavaş nehirler",
+    "0–5 m",
+    "Mayıs–Ekim",
+    "Ekmek / hamur, mısır, solucan, yosun",
+    "Sıcak suyu sever, soğukta beslenmez. Başka sulara taşınmamalıdır."
+   ],
+   "info": [
+    "Warm lakes, reservoirs and slow rivers",
+    "0–5 m",
+    "May–October",
+    "Bread / dough, corn, earthworms, algae",
+    "Loves warm water and stops feeding in the cold. Must not be moved to other waters."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Güneş levreği",
+   "en": "Pumpkinseed",
+   "img": "gunes",
+   "su": "tatli",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "güneş balığı"
+   ],
+   "latince": "Lepomis gibbosus",
+   "bilgi": [
+    "Sığ, bitkili ve durgun sular",
+    "0–4 m",
+    "Nisan–Ekim",
+    "Solucan, kurt; küçük silikon",
+    "Kuzey Amerika’dan gelen istilacı bir türdür; başka sulara taşımak yasaktır."
+   ],
+   "info": [
+    "Shallow, weedy, still water",
+    "0–4 m",
+    "April–October",
+    "Earthworms, maggots; small soft lures",
+    "An invasive species from North America; moving it to other waters is banned in Türkiye."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Bıyıklı balık",
+   "en": "Barbel",
+   "img": "biyikli",
+   "su": "tatli",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "murze"
+   ],
+   "latince": "Barbus türleri",
+   "bilgi": [
+    "Akıntılı, çakıllı nehirler",
+    "0,5–5 m",
+    "Nisan–Ekim",
+    "Solucan, kurt, mısır, peynir",
+    "Dipte beslenir, güçlü çeker."
+   ],
+   "info": [
+    "Fast-flowing, gravelly rivers",
+    "0.5–5 m",
+    "April–October",
+    "Earthworms, maggots, corn, cheese",
+    "Feeds on the bottom and fights hard."
+   ],
+   "uyari": "yumurta"
+  },
+  {
+   "ad": "Ot sazanı",
+   "en": "Grass carp",
+   "img": "otsazan",
+   "su": "tatli",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "çim sazanı",
+    "çayır sazanı",
+    "amur",
+    "ot balığı"
+   ],
+   "latince": "Ctenopharyngodon idella",
+   "bilgi": [
+    "Bitkili göller, barajlar ve kanallar",
+    "0–5 m",
+    "Mayıs–Ekim",
+    "Mısır, ekmek / hamur, boili, ot",
+    "Otçuldur, çok büyür. Ürkektir; sessiz yaklaş."
+   ],
+   "info": [
+    "Weedy lakes, reservoirs and canals",
+    "0–5 m",
+    "May–October",
+    "Corn, bread / dough, boilies, grass",
+    "A plant eater that grows very large. Easily spooked, so approach quietly."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tetik balığı - Kraliçe",
+   "en": "Queen triggerfish",
+   "img": "kralice",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Balistes vetula",
+   "bilgi": [
+    "Kayalık ve mercanlı dipler; Batı Atlantik ve Karayipler",
+    "2–275 m; genelde 3–30 m",
+    "Yıl boyu",
+    "Karides, kalamar ve sübye, yengeç",
+    "Ağzı küçük, dişleri güçlüdür; küçük ve sağlam iğne kullan."
+   ],
+   "info": [
+    "Rocky and coral bottoms; western Atlantic and Caribbean",
+    "2–275 m; usually 3–30 m",
+    "All year",
+    "Shrimp, squid and cuttlefish, crab",
+    "Small mouth, strong teeth: use a small, sturdy hook."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tetik balığı - Titan",
+   "en": "Titan triggerfish",
+   "img": "titan",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Balistoides viridescens",
+   "bilgi": [
+    "Mercan resifleri; Hint ve Pasifik Okyanusu, Kızıldeniz",
+    "1–50 m",
+    "Yıl boyu",
+    "Yengeç, karides, kalamar ve sübye",
+    "Yuvasını korurken insana saldırabilir ve ısırır."
+   ],
+   "info": [
+    "Coral reefs; Indian and Pacific Oceans, Red Sea",
+    "1–50 m",
+    "All year",
+    "Crab, shrimp, squid and cuttlefish",
+    "It may attack and bite people while guarding its nest."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tetik balığı - Okyanus",
+   "en": "Ocean triggerfish",
+   "img": "okyanus",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Canthidermis sufflamen",
+   "bilgi": [
+    "Açık su ve resif kenarları; Atlantik",
+    "5–60 m",
+    "Yıl boyu",
+    "Karides, kalamar ve sübye, balık fleto",
+    "Orta suda ve yüzen cisimlerin çevresinde gezer."
+   ],
+   "info": [
+    "Open water and reef edges; Atlantic",
+    "5–60 m",
+    "All year",
+    "Shrimp, squid and cuttlefish, fish strips",
+    "Roams mid-water and around floating objects."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Mavi",
+   "en": "Blue shark",
+   "img": "mavi",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [],
+   "latince": "Prionace glauca",
+   "bilgi": [
+    "Açık deniz",
+    "0–350 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Open sea",
+    "0–350 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Mako (Sivriburun)",
+   "en": "Shortfin mako",
+   "img": "mako",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "mako",
+    "sivriburun köpekbalığı",
+    "sivriburun harharyas"
+   ],
+   "latince": "Isurus oxyrinchus",
+   "bilgi": [
+    "Açık deniz",
+    "0–500 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Open sea",
+    "0–500 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Büyük beyaz",
+   "en": "Great white shark",
+   "img": "beyaz",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "beyaz köpekbalığı"
+   ],
+   "latince": "Carcharodon carcharias",
+   "bilgi": [
+    "Kıyı ve açık deniz",
+    "0–1.200 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Coastal and open sea",
+    "0–1,200 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Bozcamgöz",
+   "en": "Bluntnose sixgill shark",
+   "img": "boz",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "altı yarıklı bozcamgöz",
+    "camgöz"
+   ],
+   "latince": "Hexanchus griseus",
+   "bilgi": [
+    "Derin sular, dibe yakın",
+    "Genelde 200–1.000 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Deep water, near the bottom",
+    "Usually 200–1,000 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Keler",
+   "en": "Angelshark",
+   "img": "keler",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "keler balığı"
+   ],
+   "latince": "Squatina squatina, S. oculata, S. aculeata",
+   "bilgi": [
+    "Kumlu ve çamurlu dipler; kuma gömülür",
+    "5–150 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Sandy and muddy bottoms, buried in the sand",
+    "5–150 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Sapan",
+   "en": "Thresher shark",
+   "img": "sapan",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "sapan balığı",
+    "tilki balığı",
+    "saban balığı",
+    "sapan köpekbalığı"
+   ],
+   "latince": "Alopias vulpinus",
+   "bilgi": [
+    "Açık deniz ve kıyıya yakın sular",
+    "0–550 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Open sea and coastal waters",
+    "0–550 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Boğa",
+   "en": "Bull shark",
+   "img": "boga",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Carcharhinus leucas",
+   "bilgi": [
+    "Sıcak kıyı suları, nehir ağızları; nehirlere de girer",
+    "0–150 m; genelde 30 m’den sığ",
+    "Yaz ayları",
+    "Balık fleto, küçük canlı balık",
+    "Büyük köpekbalığıdır, sudan çıkarmadan bırakmak en güvenlisidir. Birçok ülkede avı kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
+   ],
+   "info": [
+    "Warm coastal waters and river mouths; also enters rivers",
+    "0–150 m; usually above 30 m",
+    "Summer months",
+    "Fish strips, small live fish",
+    "A large shark; releasing it without lifting it from the water is safest. Many countries regulate this fishery, so check the official rules where you are."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Kaplan",
+   "en": "Tiger shark",
+   "img": "kaplan",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "kaplan köpekbalığı"
+   ],
+   "latince": "Galeocerdo cuvier",
+   "bilgi": [
+    "Sıcak denizlerde kıyı ve açık sular",
+    "0–350 m",
+    "Yaz ayları",
+    "Balık fleto, küçük canlı balık",
+    "Büyük köpekbalığıdır, sudan çıkarmadan bırakmak en güvenlisidir. Birçok ülkede avı kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
+   ],
+   "info": [
+    "Coastal and open waters in warm seas",
+    "0–350 m",
+    "Summer months",
+    "Fish strips, small live fish",
+    "A large shark; releasing it without lifting it from the water is safest. Many countries regulate this fishery, so check the official rules where you are."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Karayüzgeç",
+   "en": "Blacktip shark",
+   "img": "karayuz",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Carcharhinus limbatus",
+   "bilgi": [
+    "Sıcak denizlerde kıyı suları",
+    "0–30 m",
+    "Yaz ayları",
+    "Balık fleto, küçük canlı balık",
+    "Avı birçok ülkede kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
+   ],
+   "info": [
+    "Coastal waters in warm seas",
+    "0–30 m",
+    "Summer months",
+    "Fish strips, small live fish",
+    "Many countries regulate this fishery, so check the official rules where you are."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Limon",
+   "en": "Lemon shark",
+   "img": "limon",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Negaprion brevirostris",
+   "bilgi": [
+    "Sığ kıyılar, mangrovlar; Amerika ve Batı Afrika",
+    "0–90 m",
+    "Yaz ayları",
+    "Balık fleto, küçük canlı balık",
+    "Büyük köpekbalığıdır, sudan çıkarmadan bırakmak en güvenlisidir. Birçok ülkede avı kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
+   ],
+   "info": [
+    "Shallow shores and mangroves; Americas and West Africa",
+    "0–90 m",
+    "Summer months",
+    "Fish strips, small live fish",
+    "A large shark; releasing it without lifting it from the water is safest. Many countries regulate this fishery, so check the official rules where you are."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Hemşire",
+   "en": "Nurse shark",
+   "img": "hemsire",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Ginglymostoma cirratum",
+   "bilgi": [
+    "Resifler ve kumlu sığ dipler; Atlantik",
+    "0–75 m",
+    "Yaz ayları",
+    "Balık fleto, küçük canlı balık",
+    "Avı birçok ülkede kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
+   ],
+   "info": [
+    "Reefs and shallow sandy bottoms; Atlantic",
+    "0–75 m",
+    "Summer months",
+    "Fish strips, small live fish",
+    "Many countries regulate this fishery, so check the official rules where you are."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Atlantik sivriburun",
+   "en": "Atlantic sharpnose shark",
+   "img": "atlantik",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Rhizoprionodon terraenovae",
+   "bilgi": [
+    "Kıyı suları, koylar; Batı Atlantik",
+    "0–280 m; genelde 10 m’den sığ",
+    "Yaz ayları",
+    "Balık fleto, küçük canlı balık",
+    "Avı birçok ülkede kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
+   ],
+   "info": [
+    "Coastal waters and bays; western Atlantic",
+    "0–280 m; usually above 10 m",
+    "Summer months",
+    "Fish strips, small live fish",
+    "Many countries regulate this fishery, so check the official rules where you are."
+   ],
+   "uyari": null
+  }
+ ],
+ "uyarilar": {
+  "trakonya": {
+   "renk": "kırmızı",
+   "baslik": "Dikenleri zehirli",
+   "en_baslik": "Venomous spines",
+   "metin": "Sırtındaki ilk dikenler ve solungaç kapağındaki diken zehirlidir. Ölü balık da sokabilir. Çıplak elle tutma; iğneyi penseyle çıkar.",
+   "en": "The first spines on its back and the spine on its gill cover are venomous. Even a dead fish can sting. Do not hold it with bare hands; unhook it with pliers.",
+   "ilkyardim": "ortak"
+  },
+  "sokar": {
+   "renk": "kırmızı",
+   "baslik": "Dikenleri zehirli",
+   "en_baslik": "Venomous spines",
+   "metin": "Yüzgeçlerindeki dikenler zehirlidir. Ölü balık da sokabilir. Çıplak elle tutma; iğneyi penseyle çıkar.",
+   "en": "The spines in its fins are venomous. Even a dead fish can sting. Do not hold it with bare hands; unhook it with pliers.",
+   "ilkyardim": "ortak"
+  },
+  "aslan": {
+   "renk": "kırmızı",
+   "baslik": "Dikenleri zehirli",
+   "en_baslik": "Venomous spines",
+   "metin": "Sırt, karın ve anüs yüzgeçlerindeki dikenlerin hepsi zehirlidir. Ölü balık da sokar. Çıplak elle tutma; dikenleri kalın eldiven ve makasla kes.",
+   "en": "All the spines in its dorsal, pelvic and anal fins are venomous. Even a dead fish can sting. Do not hold it with bare hands; cut the spines off with thick gloves and scissors.",
+   "ilkyardim": "ortak"
+  },
+  "mahmuz": {
+   "renk": "kırmızı",
+   "baslik": "Dikenleri zehirli",
+   "en_baslik": "Venomous spines",
+   "metin": "İki sırt yüzgecinin önündeki dikenler hafif zehirlidir. Tutarken dikenlerden uzak dur.",
+   "en": "The spines in front of its two dorsal fins are mildly venomous. Keep clear of them when handling it.",
+   "ilkyardim": "ortak"
+  },
+  "vatoz": {
+   "renk": "kırmızı",
+   "baslik": "Kuyruk iğnesi zehirli",
+   "en_baslik": "Venomous tail spine",
+   "metin": "Rina ve kazıkkuyruğun kuyruğundaki iğne zehirlidir ve derin yara açar. Kuyruğundan uzak dur; misinayı keserek bırak.",
+   "en": "The spine on the tail of stingrays and butterfly rays is venomous and makes deep wounds. Keep away from the tail and cut the line to release it.",
+   "ilkyardim": "ortak",
+   "ilk_ek": "Göğse, karna ya da boyna saplanan iğneyi çıkarma, hemen acil servisi ara (Türkiye’de 112).",
+   "ilk_ek_en": "If the spine is stuck in the chest, belly or neck, do not pull it out; call emergency services at once (112 in Türkiye)."
+  },
+  "balon": {
+   "renk": "kırmızı",
+   "baslik": "Yenmez, öldürücü zehirli",
+   "en_baslik": "Do not eat: deadly poisonous",
+   "metin": "Eti ve iç organları öldürücü zehir (tetrodotoksin) taşıyabilir. Pişirmek zehri yok etmez, panzehiri yoktur. Hiçbir yerini yeme, kimseye verme, evcil hayvana da yedirme.",
+   "en": "Its flesh and organs can carry a deadly poison (tetrodotoxin). Cooking does not destroy it and there is no antidote. Do not eat any part, give it away or feed it to pets.",
+   "ilk_baslik": "Yenirse ne yapmalı?",
+   "ilk_baslik_en": "If someone eats it",
+   "ilkyardim": [
+    "Belirti beklemeden hemen acil servisi ara (Türkiye’de 112).",
+    "İlk belirtiler dudakta ve dilde uyuşma, kusma ve güçsüzlüktür; nefes durabilir."
+   ],
+   "ilkyardim_en": [
+    "Call emergency services at once, without waiting for symptoms (112 in Türkiye).",
+    "Early signs are numb lips and tongue, vomiting and weakness; breathing can stop."
+   ]
+  },
+  "elektrik": {
+   "renk": "sarı",
+   "baslik": "Elektrik çarpar",
+   "en_baslik": "Gives electric shocks",
+   "metin": "Dokununca güçlü elektrik çarpar. Islak elle ya da çıplak elle tutma, üstüne basma.",
+   "en": "Touching it gives a strong electric shock. Do not handle it with wet or bare hands, and do not step on it."
+  },
+  "muren": {
+   "renk": "sarı",
+   "baslik": "Isırığına dikkat",
+   "en_baslik": "Beware of its bite",
+   "metin": "Güçlü ısırır ve yarası kolay mikrop kapar. Ağzından uzak dur. Isırırsa yarayı bol su ve sabunla yıka, doktora git.",
+   "en": "It bites hard and the wound is easily infected. Keep away from its mouth. If bitten, wash the wound well with soap and water and see a doctor."
+  },
+  "yumurta": {
+   "renk": "sarı",
+   "ayni": "Maya kartındaki \"Yumurtası yenmez\" uyarısı",
+   "baslik": "Yumurtası yenmez",
+   "en_baslik": "Do not eat the roe",
+   "metin": "Yumurtası (havyarı) kusma ve ishal yapar. Temizlerken yumurtasını ayır ve at.",
+   "en": "Its roe causes vomiting and diarrhoea. Remove and discard it when cleaning the fish."
+  }
+ }
+}

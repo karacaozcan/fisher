@@ -1,6 +1,6 @@
-# Sürüm 98: v97 testinin düzeltmeleri
+# Sürüm 98: v97 testinin düzeltmeleri ve yeni balık kartları
 
-Özcan 31 Ara'da "yeni versiyon yayınlamak istiyorum, koda verelim" dedi. Küçük düzeltme sürümüdür. Ayrıntı ve metinler `bekleyen-isler.md` içinde "v97 testinde verilen kararlar" ve "v97 testinde bulunan hatalar" başlıklarındadır; burada kapsam ve sıra yazar.
+Özcan 31 Ara'da "yeni versiyon yayınlamak istiyorum, koda verelim" dedi. Sonra "Sekiz çizim hariç diğerlerini atalım yeni sürüme" ve taslaklar için "Gerek yok. Ekle." dedi. Ayrıntı ve metinler `bekleyen-isler.md` içinde "v97 testinde verilen kararlar" ve "v97 testinde bulunan hatalar" başlıklarındadır; burada kapsam ve sıra yazar.
 
 ## Kapsam
 1. [ ] **Av ekle eski değerleri taşımasın** (en önemlisi). Kaydetmeden çıkınca da, kaydettikten sonra da form baştan başlar; saat o anki saat, konum o anki yer. "Haritadan seç"e gidip dönünce ve "Vazgeç" deyince yazılanlar silinmez. "Konumu gizli tut" da kapalı başlar.
@@ -14,10 +14,22 @@
 9. [ ] Av ekle'de yer haritadan gelmişse düğmede "Haritadan seçildi" yazar.
 10. [ ] İngilizcede Ayarlar'daki "Mera puanı bildirimi (Pro)" satırı tam çevrilir.
 
+11. [ ] **Fotoğrafsız gönderiye sonradan fotoğraf.** Özcan taslak istemedi ("Gerek yok. Ekle."). Fotoğrafsız paylaşılmış gönderide "Gönderiyi düzenle" açılınca, kart çiziminin olduğu yerde uygulamadaki var olan "Fotoğraf ekle" düğmesi çıkar; fotoğraf seçilir, kırpma ekranı Yeni gönderi'deki gibi açılır, Kaydet'le gönderiye girer. Fotoğrafı olan gönderide fotoğraf değişmez. Beğeni ve yorumlar kalır, kanca yeniden verilmez, bildirim gitmez. Fotoğraf gönderi av kaydından geldiyse avda da fotoğraf yoksa ona da eklenir. Firestore kuralı (`edOk`) yalnız fotoğrafı BOŞ olan kendi gönderisine fotoğraf eklemeye izin verir; kural testi eklenir. Fotoğrafın konum bilgisi her zamanki gibi silinir.
+12. [ ] **"Bildirimlerin kapalı" satırı.** Taslak istenmedi. Telefonda bildirim izni kapalıysa Bildirimler sayfasının üstünde ve "Haber ver"e basınca tek satır: "Bildirimlerin kapalı · Aç" (EN: "Notifications are off · Turn on"). "Aç" telefonun Bluehook bildirim ayarını açar; izin verilip dönülünce satır kalkar. Kurumsal görünüm, var olan satır biçimi. APK'da izin durumunu okuyan ve ayarı açan köprü gerekir (yeni APK sürümü); köprü olmayan eski APK'da satır hiç çıkmaz. Tarayıcıda `Notification.permission` "denied" ise yalnız bilgi satırı çıkar, "Aç" yazmaz.
+13. [ ] **66 yeni balık kartı.** Metinler, ortak adlar, su türü, yasak bilgisi ve zehir uyarıları `notlar/yeni-kartlar.json` içinde (TR ve EN). Resimler `cizim/onayli/<img>.jpg`; kesmeden, renk değiştirmeden `deneme/img/` altına.
+   - `su`: tuzlu / tatli (`FRESH`) / ikisi (`BOTH`). `yasakTR:1` olanlar Orfoz gibi `banned:true`. `uyari` → `PZ` tablosu; `ilkyardim:"ortak"` var olan İskorpit adımlarıdır, vatozda başa `ilk_ek` satırı eklenir.
+   - Türkiye sınırları: Lagos - Portakal benekli günde 1 adet, 1 Haziran-31 Ağustos yasak (Epinephelus kuralı; 50 cm sınırı bu türe uygulanmaz). Ötekiler "Diğer türler".
+   - Eski "Lokum" kartının adı "Lokum - Gümüş" olur; "Lokum" diye kayıtlı eski avlar, gönderiler, favoriler ve bildirim takipleri kaybolmaz, yeni adla görünür.
+   - Birden çok karta uyan ad kendiliğinden seçilmez, hepsi listelenir: lokum, barbun, mercan, hani, tral, sapan, balon, köpekbalığı, camgöz, lagos, ıskaroz, papağan, "ot balığı", "güneş balığı". "ıskarmoz" yazınca Iskarmoz ve Lokum - Zurna; "domuz" ve "çütre" → Domuz balığı; "peygamber" → Dülger.
+   - `acFull` ve eski ad testleri yeni listeyle yeniden geçmeli.
+14. [ ] **Ülkeye göre balık listesi:** `surum-97.md` madde 8. Tür → ülke tablosu yerine `tr` alanı yeter: `tr:1` olanlar ve eski 68 kart "Türkiye suları" listesidir. Öteki ülkelerin listesi henüz yok, orada "Tüm dünya" açık gelir. `tr:0` ama `yasakTR:1` olan tür aramada bulununca "Türkiye'de avı yasak" yazar.
+15. [ ] **Türkiye sınırları yalnız Türkiye'de:** ülke Türkiye değilse karttaki Türkiye boy/adet/yasak bilgisi, Av ekle uyarısı ve paylaşım engeli çalışmaz; kartta "Bu ülkenin kuralını resmî kaynaktan kontrol et" yazar. Ülke bilinmiyorsa Türkiye sayılmaz.
+
+Karta dair iki açık nokta (yayını durdurmaz, Claude sohbeti bakacak): kocabaş kaya balığının ayrıca yasak olup olmadığı; Sardalya, Tirsi ve Gümüş için Tebliğdeki yemlik balık adedi.
+
 ## Bu sürümde YOK
-- Fotoğrafsız gönderiye düzenlerken fotoğraf ekleme ve "Bildirimlerin kapalı · Aç" uyarısı: önce taslak gösterilecek.
-- Yeni balık kartları, yeni resimler, ülkeye göre balık listesi ve sınırlar (8 çizim yenileniyor): sürüm 99.
-- ABD ve Almanya yasak bölgeleri: doğrulama bitince.
+- 8 çizim yenileniyor, kartları da sonra: Sarı tral, Sivriburun karagöz, Hamsi, Köpekbalığı - Dikburun, Çekiç, Küçük çekiç, Kum, İpeksi.
+- ABD ve Almanya yasak bölgeleri: doğrulama bitince. Öteki ülkelerin boy sınırları da sonra.
 
 ## Yayın sırası
-Bütün testler geçer → Claude sohbeti functions'ı yayınlar → Özcan "yayında" deyince uygulama `/surum` ile çıkar. Firestore kuralı değişmez.
+Bütün testler geçer → Claude sohbeti Firestore kuralını, sonra functions'ı yayınlar → Özcan "yayında" deyince uygulama `/surum` ile, ardından yeni APK çıkar.
