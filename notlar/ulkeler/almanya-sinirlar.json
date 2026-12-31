@@ -1,0 +1,2563 @@
+{
+ "aciklama": "Almanya iç suları, eyalet eyalet. Biçim uygulamadaki LIMITS ile aynı (cm en az, max en çok, ban [ay,gün,ay,gün], banned). kartsiz: uygulamada kartı olmayan türler (Almanca adıyla). genel: bütün türleri ilgilendiren yasaklar. golet: ücretli gölet. kaynak R: resmî metinden, 2: ikinci el. Üreten: almanya_yap.py",
+ "tarih": "2026-12-31",
+ "izin": "Su sahibinin izin belgesi (Erlaubnisschein) daha sıkı olabilir; o geçerlidir.",
+ "eyalet": {
+  "SH": {
+   "ad": "Schleswig-Holstein",
+   "kaynak": "R",
+   "metin": "BiFVO; bakanlık bilgi notu, Şubat 2026",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 45,
+     "ban": [
+      [
+       2,
+       15,
+       4,
+       15
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 45,
+     "ban": [
+      [
+       3,
+       15,
+       5,
+       15
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Bıyıklı balık": {
+     "banned": true
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 35,
+     "ban": [
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Rapfen": {
+     "cm": 50
+    },
+    "Quappe": {
+     "cm": 35,
+     "ban": [
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Meerforelle": {
+     "cm": 40,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Lachs": {
+     "cm": 60,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Große Maräne": {
+     "cm": 30
+    }
+   },
+   "genel": [],
+   "golet": {
+    "kanun": 1,
+    "belge": 0,
+    "kaynak": "2",
+    "not": "Ticari gölette belge gerekmez; işletme gözetmen bulundurur, boy ve kapanışa uyulur"
+   }
+  },
+  "MV": {
+   "ad": "Mecklenburg-Vorpommern",
+   "kaynak": "R",
+   "metin": "BiFVO M-V",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 45,
+     "not": "kapanışı su sahibi belirler"
+    },
+    "Sudak": {
+     "cm": 45,
+     "not": "kapanışı su sahibi belirler"
+    },
+    "Perch": {
+     "cm": 17
+    },
+    "Alabalık (doğal)": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50,
+     "ban": [
+      [
+       12,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Pullu sazan": {
+     "cm": 40
+    },
+    "Aynalı sazan": {
+     "cm": 40
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Yayın": {
+     "cm": 70,
+     "ban": [
+      [
+       5,
+       1,
+       6,
+       30
+      ]
+     ]
+    },
+    "Bıyıklı balık": {
+     "banned": true
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30
+    },
+    "Rapfen": {
+     "cm": 35
+    },
+    "Quappe": {
+     "cm": 30,
+     "ban": [
+      [
+       1,
+       1,
+       2,
+       15
+      ]
+     ]
+    },
+    "Meerforelle": {
+     "cm": 45,
+     "ban": [
+      [
+       9,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Lachs": {
+     "cm": 60,
+     "ban": [
+      [
+       9,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Große Maräne": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ]
+     ]
+    },
+    "Aland": {
+     "cm": 25
+    },
+    "Nase": {
+     "banned": true
+    }
+   },
+   "genel": [],
+   "golet": {
+    "kanun": null,
+    "belge": 1,
+    "kaynak": "2",
+    "not": ""
+   }
+  },
+  "NI": {
+   "ad": "Niedersachsen",
+   "kaynak": "R",
+   "metin": "Binnenfischereiordnung (LAVES resmî metni)",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 40,
+     "ban": [
+      [
+       2,
+       1,
+       4,
+       15
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 35,
+     "ban": [
+      [
+       3,
+       15,
+       4,
+       30
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       15
+      ]
+     ]
+    },
+    "Gökkuşağı alabalığı": {
+     "cm": 25
+    },
+    "Yılan balığı": {
+     "cm": 35,
+     "not": "Leer, Aurich, Friesland, Wittmund, Ammerland, Wesermarsch, Cuxhaven, Stade, Emden ve Wilhelmshaven'da 28 cm"
+    },
+    "Yayın": {
+     "cm": 50
+    },
+    "Bıyıklı balık": {
+     "cm": 35
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30,
+     "ban": [
+      [
+       3,
+       1,
+       5,
+       15
+      ]
+     ]
+    },
+    "Quappe": {
+     "cm": 35
+    },
+    "Rapfen": {
+     "banned": true,
+     "not": "yalnız aşılandığı suda, en az 40 cm"
+    },
+    "Nase": {
+     "banned": true,
+     "not": "yalnız aşılandığı suda, en az 25 cm"
+    },
+    "Lachs": {
+     "banned": true,
+     "not": "yalnız aşılandığı suda, en az 50 cm, 15 Eki-15 Mar kapalı"
+    },
+    "Meerforelle": {
+     "banned": true,
+     "not": "yalnız aşılandığı suda, en az 40 cm, 15 Eki-15 Şub kapalı"
+    }
+   },
+   "genel": [],
+   "golet": {
+    "kanun": 1,
+    "belge": 0,
+    "kaynak": "R",
+    "not": "Eyalet göletlere boy, kapanış ve yasak tür kurallarını uygular; belge şart değil, bilgisi olmayan gözetim altında avlanır"
+   }
+  },
+  "HB": {
+   "ad": "Bremen",
+   "kaynak": "R",
+   "metin": "Bremische Binnenfischereiverordnung, 30 Eyl 2011",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 60,
+     "ban": [
+      [
+       2,
+       1,
+       5,
+       15
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 40,
+     "ban": [
+      [
+       2,
+       1,
+       5,
+       15
+      ]
+     ]
+    },
+    "Perch": {
+     "cm": 15,
+     "ban": [
+      [
+       2,
+       1,
+       5,
+       15
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ],
+     "not": "yalnız aşılanmış sularda"
+    },
+    "Yılan balığı": {
+     "cm": 45
+    },
+    "Kasna": {
+     "cm": 30
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "ban": [
+      [
+       3,
+       1,
+       5,
+       15
+      ]
+     ],
+     "not": "resmî metinde boy \"35 m\" diye yanlış basılmış"
+    },
+    "Rapfen": {
+     "cm": 40
+    },
+    "Quappe": {
+     "cm": 35
+    },
+    "Meerforelle": {
+     "cm": 50,
+     "ban": [
+      [
+       10,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ]
+    },
+    "Lachs": {
+     "cm": 60,
+     "ban": [
+      [
+       10,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ]
+    }
+   },
+   "genel": [
+    "1 Şub-15 May: sahte yem ve balık yemi yasak"
+   ],
+   "golet": {
+    "kanun": null,
+    "belge": 1,
+    "kaynak": "2",
+    "not": ""
+   }
+  },
+  "HH": {
+   "ad": "Hamburg",
+   "kaynak": "R",
+   "metin": "HmbFAnGDVO, Anlage 1 ve 2",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 45,
+     "max": 75,
+     "ban": [
+      [
+       2,
+       1,
+       5,
+       31
+      ]
+     ],
+     "not": "günde 2"
+    },
+    "Sudak": {
+     "cm": 45,
+     "max": 75,
+     "ban": [
+      [
+       2,
+       1,
+       5,
+       31
+      ]
+     ],
+     "not": "günde 2"
+    },
+    "Perch": {
+     "cm": 10,
+     "max": 35
+    },
+    "Alabalık (doğal)": {
+     "cm": 20,
+     "max": 40,
+     "ban": [
+      [
+       10,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       15
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 45,
+     "max": 75,
+     "not": "günde 3"
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25,
+     "max": 45
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "ban": [
+      [
+       1,
+       1,
+       5,
+       15
+      ]
+     ]
+    },
+    "Rapfen": {
+     "cm": 50,
+     "max": 70,
+     "not": "günde 1"
+    },
+    "Quappe": {
+     "cm": 30,
+     "max": 50,
+     "not": "günde 3"
+    },
+    "Meerforelle": {
+     "cm": 40,
+     "max": 65,
+     "ban": [
+      [
+       10,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       15
+      ]
+     ],
+     "not": "günde 2"
+    },
+    "Lachs": {
+     "banned": true
+    }
+   },
+   "genel": [
+    "1 Şub-31 May: sahte yem ve ölü balık yemi yasak (yapay sinek; Elbe ana akıntısı; Bille ve Alster'in yukarısı hariç)",
+    "Kleine Alster, Stadtparksee, Eppendorfer Mühlenteich ve § 9'daki öteki sularda yıl boyu av yasak"
+   ],
+   "golet": {
+    "kanun": null,
+    "belge": 1,
+    "kaynak": "2",
+    "not": "Alabalık kapanışı ticari balık çiftliğinde uygulanmaz"
+   }
+  },
+  "BE": {
+   "ad": "Berlin",
+   "kaynak": "R",
+   "metin": "LFischO Anlage 1, 21 Kas 2025",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 45,
+     "ban": [
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 45,
+     "ban": [
+      [
+       1,
+       1,
+       5,
+       31
+      ]
+     ],
+     "not": "yılan balığı ile toplam günde 3"
+    },
+    "Alabalık (doğal)": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Gökkuşağı alabalığı": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50,
+     "not": "sudak ile toplam günde 3"
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Yayın": {
+     "cm": 75
+    },
+    "Kasna": {
+     "cm": 30
+    },
+    "Bıyıklı balık": {
+     "banned": true
+    },
+    "Karabalık": {
+     "banned": true
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30,
+     "ban": [
+      [
+       12,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Rapfen": {
+     "cm": 40,
+     "ban": [
+      [
+       4,
+       1,
+       6,
+       30
+      ]
+     ]
+    },
+    "Quappe": {
+     "cm": 30
+    },
+    "Bachsaibling": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Seeforelle": {
+     "cm": 60,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Aland": {
+     "cm": 30
+    },
+    "Hasel": {
+     "cm": 15
+    },
+    "Zope": {
+     "cm": 20,
+     "ban": [
+      [
+       3,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Große Maräne": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ]
+     ],
+     "not": "akarsuda yıl boyu yasak"
+    },
+    "Kleine Maräne": {
+     "cm": 15
+    },
+    "Nase": {
+     "banned": true
+    },
+    "Meerforelle": {
+     "banned": true
+    },
+    "Lachs": {
+     "banned": true
+    },
+    "Gründling": {
+     "banned": true
+    }
+   },
+   "genel": [
+    "1 Oca-30 Nis: yırtıcı balık yemi yasak"
+   ],
+   "golet": {
+    "kanun": null,
+    "belge": null,
+    "kaynak": "2",
+    "not": "Çelişkili kaynak; işletmeye sorulur"
+   }
+  },
+  "BB": {
+   "ad": "Brandenburg",
+   "kaynak": "R",
+   "metin": "BbgFischO, 24 Ağu 2026",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 45,
+     "ban": [
+      [
+       2,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 45,
+     "ban": [
+      [
+       4,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       16,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       15
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50,
+     "not": "günde 3"
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Bıyıklı balık": {
+     "cm": 40,
+     "ban": [
+      [
+       5,
+       1,
+       7,
+       31
+      ]
+     ]
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30,
+     "ban": [
+      [
+       12,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Rapfen": {
+     "cm": 40,
+     "ban": [
+      [
+       4,
+       1,
+       6,
+       30
+      ]
+     ]
+    },
+    "Quappe": {
+     "cm": 30
+    },
+    "Aland": {
+     "cm": 30
+    },
+    "Nase": {
+     "banned": true
+    },
+    "Lachs": {
+     "banned": true,
+     "not": "aşılanmış balık en az 60 cm, 16 Eki-15 Nis kapalı"
+    },
+    "Meerforelle": {
+     "banned": true,
+     "not": "aşılanmış balık en az 60 cm, 16 Eki-15 Nis kapalı"
+    },
+    "Seeforelle": {
+     "banned": true,
+     "not": "aşılanmış balık en az 60 cm, 16 Eki-15 Nis kapalı"
+    },
+    "Gründling": {
+     "banned": true
+    }
+   },
+   "genel": [
+    "Ortak kullanılan sularda gece avı yasak (gün batımından 1 saat sonra, gün doğumundan 1 saat önceye kadar)"
+   ],
+   "golet": {
+    "kanun": 0,
+    "belge": null,
+    "kaynak": "R",
+    "not": "Eyalet broşürü 2026: ticari göletlerde boy ve kapanış uygulanmaz; yırtıcı balık avında belge aranabilir"
+   }
+  },
+  "ST": {
+   "ad": "Sachsen-Anhalt",
+   "kaynak": "R",
+   "metin": "FischO LSA, 6 Mar 2013 (31 Ara 2026 itibarıyla geçerli son metin)",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       15,
+       4,
+       30
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       15,
+       5,
+       31
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 25,
+     "ban": [
+      [
+       9,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Gökkuşağı alabalığı": {
+     "cm": 25
+    },
+    "Yılan balığı": {
+     "cm": 50
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Bıyıklı balık": {
+     "cm": 45,
+     "ban": [
+      [
+       4,
+       1,
+       6,
+       30
+      ]
+     ]
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30,
+     "ban": [
+      [
+       12,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       5,
+       15
+      ]
+     ]
+    },
+    "Rapfen": {
+     "cm": 40
+    },
+    "Quappe": {
+     "cm": 30
+    },
+    "Zährte": {
+     "cm": 30
+    },
+    "Große Maräne": {
+     "cm": 30
+    },
+    "Kleine Maräne": {
+     "cm": 12
+    },
+    "Nase": {
+     "banned": true
+    },
+    "Meerforelle": {
+     "banned": true
+    },
+    "Lachs": {
+     "banned": true
+    }
+   },
+   "genel": [
+    "30 hektardan küçük suda sırtı avı yasak"
+   ],
+   "golet": {
+    "kanun": 0,
+    "belge": 1,
+    "kaynak": "R",
+    "not": "FischO LSA § 24: balığı sahipli kapalı özel göletlerde boy ve kapanış uygulanmaz"
+   }
+  },
+  "SN": {
+   "ad": "Sachsen",
+   "kaynak": "R",
+   "metin": "SächsFischVO, 22 Nis 2022",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 28,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Gökkuşağı alabalığı": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ],
+     "not": "kapanış yalnız akarsuda"
+    },
+    "Yılan balığı": {
+     "cm": 50
+    },
+    "Pullu sazan": {
+     "cm": 40
+    },
+    "Aynalı sazan": {
+     "cm": 40
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Kızılkanat": {
+     "cm": 20,
+     "not": "yalnız akarsuda"
+    },
+    "Karabalık": {
+     "cm": 15,
+     "ban": [
+      [
+       2,
+       1,
+       6,
+       30
+      ]
+     ]
+    },
+    "Bıyıklı balık": {
+     "cm": 50,
+     "ban": [
+      [
+       4,
+       15,
+       6,
+       30
+      ]
+     ]
+    }
+   },
+   "kartsiz": {
+    "Seesaibling": {
+     "cm": 28,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Große Maräne": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ]
+     ]
+    },
+    "Äsche": {
+     "cm": 35,
+     "ban": [
+      [
+       1,
+       1,
+       6,
+       15
+      ]
+     ]
+    },
+    "Rapfen": {
+     "cm": 40,
+     "ban": [
+      [
+       1,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Quappe": {
+     "banned": true,
+     "not": "Elbe, birleşik Mulde ve Weiße Elster'de en az 30 cm, 1 Oca-31 Mar kapalı"
+    },
+    "Bachsaibling": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Seeforelle": {
+     "cm": 60,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Meerforelle": {
+     "cm": 60,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Lachs": {
+     "cm": 60,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Aland": {
+     "cm": 20
+    },
+    "Nase": {
+     "banned": true,
+     "not": "Elbe'de en az 40 cm, 1 Oca-15 Haz kapalı"
+    }
+   },
+   "genel": [],
+   "golet": {
+    "kanun": null,
+    "belge": 0,
+    "kaynak": "2",
+    "not": "İdareye bildirilmiş, gözetimli tesiste belge gerekmez"
+   }
+  },
+  "TH": {
+   "ad": "Thüringen",
+   "kaynak": "R",
+   "metin": "ThürFischAVO, 11 Ağu 2020",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       15,
+       4,
+       30
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 45,
+     "ban": [
+      [
+       4,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50,
+     "ban": [
+      [
+       11,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Yayın": {
+     "cm": 50
+    },
+    "Kasna": {
+     "cm": 20
+    },
+    "Kızılkanat": {
+     "cm": 15
+    },
+    "Bıyıklı balık": {
+     "cm": 40,
+     "ban": [
+      [
+       4,
+       1,
+       8,
+       31
+      ]
+     ]
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 35,
+     "ban": [
+      [
+       2,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Quappe": {
+     "cm": 30,
+     "ban": [
+      [
+       11,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Rapfen": {
+     "banned": true
+    },
+    "Aland": {
+     "banned": true
+    },
+    "Nase": {
+     "banned": true
+    },
+    "Meerforelle": {
+     "banned": true
+    },
+    "Lachs": {
+     "banned": true
+    }
+   },
+   "genel": [],
+   "golet": {
+    "kanun": null,
+    "belge": 1,
+    "kaynak": "2",
+    "not": ""
+   }
+  },
+  "NW": {
+   "ad": "Nordrhein-Westfalen",
+   "kaynak": "R",
+   "metin": "LFischVO, 3 Tem 2026",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 45,
+     "ban": [
+      [
+       2,
+       15,
+       4,
+       30
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 40,
+     "ban": [
+      [
+       4,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       20,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50,
+     "not": "Ren ana kolunda 1 Eki-1 Mar kapalı"
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Bıyıklı balık": {
+     "cm": 35,
+     "ban": [
+      [
+       5,
+       15,
+       6,
+       15
+      ]
+     ]
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30,
+     "ban": [
+      [
+       3,
+       1,
+       4,
+       30
+      ]
+     ],
+     "not": "bazı akarsu bölümlerinde yıl boyu yasak"
+    },
+    "Nase": {
+     "cm": 30,
+     "ban": [
+      [
+       3,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Seeforelle": {
+     "cm": 50,
+     "ban": [
+      [
+       10,
+       20,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ]
+    },
+    "Seesaibling": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       20,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ]
+    },
+    "Aland": {
+     "cm": 25
+    },
+    "Quappe": {
+     "banned": true
+    },
+    "Meerforelle": {
+     "banned": true
+    },
+    "Lachs": {
+     "banned": true
+    }
+   },
+   "genel": [],
+   "golet": {
+    "kanun": 1,
+    "belge": 1,
+    "kaynak": "2",
+    "not": "Olta avı yapılan gölet kanun kapsamında"
+   }
+  },
+  "HE": {
+   "ad": "Hessen",
+   "kaynak": "R",
+   "metin": "HFischV, 14 Nis 2023 (Aralık 2025 değişikliği bunlara dokunmuyor)",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 50,
+     "max": 90,
+     "ban": [
+      [
+       2,
+       1,
+       4,
+       15
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 50
+    },
+    "Alabalık (doğal)": {
+     "cm": 25,
+     "max": 60,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50,
+     "max": 70,
+     "ban": [
+      [
+       9,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       1
+      ]
+     ]
+    },
+    "Pullu sazan": {
+     "cm": 45,
+     "max": 60,
+     "ban": [
+      [
+       3,
+       15,
+       5,
+       31
+      ]
+     ],
+     "not": "yalnız yabani sazan"
+    },
+    "Kadife": {
+     "cm": 25,
+     "max": 45,
+     "ban": [
+      [
+       5,
+       1,
+       6,
+       30
+      ]
+     ]
+    },
+    "Kızılkanat": {
+     "cm": 20,
+     "max": 30,
+     "ban": [
+      [
+       3,
+       15,
+       5,
+       31
+      ]
+     ]
+    },
+    "Bıyıklı balık": {
+     "cm": 40,
+     "max": 60,
+     "ban": [
+      [
+       5,
+       1,
+       6,
+       30
+      ]
+     ]
+    },
+    "Karabalık": {
+     "banned": true
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30,
+     "max": 45,
+     "ban": [
+      [
+       3,
+       1,
+       5,
+       15
+      ]
+     ]
+    },
+    "Nase": {
+     "cm": 25,
+     "max": 40,
+     "ban": [
+      [
+       3,
+       15,
+       4,
+       30
+      ]
+     ]
+    },
+    "Meerforelle": {
+     "cm": 25,
+     "max": 60,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Seeforelle": {
+     "cm": 25,
+     "max": 60,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Quappe": {
+     "banned": true
+    },
+    "Lachs": {
+     "banned": true
+    }
+   },
+   "genel": [
+    "Bütün balıkları geri bırakarak yapılan av (catch and release) yasak"
+   ],
+   "golet": {
+    "kanun": null,
+    "belge": 1,
+    "kaynak": "R",
+    "not": "HFischV § 15: ticari tesis yalnız olta avı için değilse muaf; yalnız olta göletinde kural uygulanır"
+   }
+  },
+  "RP": {
+   "ad": "Rheinland-Pfalz",
+   "kaynak": "R",
+   "metin": "LFischO, 11 Şub 2026 (31 Ara 2026 itibarıyla geçerli son metin)",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 45,
+     "ban": [
+      [
+       3,
+       15,
+       5,
+       15
+      ]
+     ],
+     "not": "Lahn'da 1 Nis-31 May"
+    },
+    "Alabalık (doğal)": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Kızılkanat": {
+     "cm": 15
+    },
+    "Kızılgöz": {
+     "cm": 15
+    },
+    "Bıyıklı balık": {
+     "cm": 35,
+     "ban": [
+      [
+       5,
+       1,
+       6,
+       15
+      ]
+     ]
+    },
+    "Karabalık": {
+     "banned": true
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30,
+     "ban": [
+      [
+       2,
+       15,
+       4,
+       30
+      ]
+     ]
+    },
+    "Nase": {
+     "cm": 30,
+     "ban": [
+      [
+       3,
+       15,
+       4,
+       30
+      ]
+     ],
+     "not": "Ren, Mosel ve Lahn'da kapanış yok"
+    },
+    "Seeforelle": {
+     "cm": 60
+    },
+    "Blaufelchen": {
+     "cm": 25
+    },
+    "Hasel": {
+     "cm": 15
+    },
+    "Güster": {
+     "cm": 15
+    },
+    "Quappe": {
+     "banned": true
+    },
+    "Aland": {
+     "banned": true
+    },
+    "Meerforelle": {
+     "banned": true
+    },
+    "Lachs": {
+     "banned": true
+    }
+   },
+   "genel": [
+    "15 Eki-15 Mar: § 18 bahar listesinde olmayan bütün açık sularda (küçük dere ve ırmaklar) her türlü av yasak",
+    "15 Nis-31 May: Ren, Mosel, Lahn, Nahe, Saar, Sieg ve § 18'deki öteki sularda sahte yem yasak (yapay sinek serbest)",
+    "Lüksemburg sınırındaki Mosel, Sauer ve Our ayrı (Grenzfischereiverordnung): Mosel ve Sauer 1 Mar-14 Haz, Our 1 Oca-31 Mar her türlü av yasak; turna (50 cm) ve sudak (45 cm) 1 Oca-14 Haz kapalı; günde en çok 3 alabalık türü ve 1 turna"
+   ],
+   "golet": {
+    "kanun": null,
+    "belge": 1,
+    "kaynak": "2",
+    "not": ""
+   }
+  },
+  "SL": {
+   "ad": "Saarland",
+   "kaynak": "R",
+   "metin": "LFO, 27 Şub 2020",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       15,
+       5,
+       31
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 45,
+     "ban": [
+      [
+       2,
+       15,
+       5,
+       31
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25
+    },
+    "Bıyıklı balık": {
+     "cm": 40,
+     "ban": [
+      [
+       3,
+       15,
+       6,
+       15
+      ]
+     ]
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30,
+     "ban": [
+      [
+       3,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Nase": {
+     "cm": 35,
+     "ban": [
+      [
+       3,
+       15,
+       6,
+       15
+      ]
+     ]
+    },
+    "Quappe": {
+     "banned": true
+    },
+    "Meerforelle": {
+     "banned": true
+    },
+    "Lachs": {
+     "banned": true
+    }
+   },
+   "genel": [
+    "Lüksemburg sınırındaki Mosel, Sauer ve Our ayrı (Grenzfischereiverordnung): Mosel ve Sauer 1 Mar-14 Haz, Our 1 Oca-31 Mar her türlü av yasak; turna (50 cm) ve sudak (45 cm) 1 Oca-14 Haz kapalı; günde en çok 3 alabalık türü ve 1 turna"
+   ],
+   "golet": {
+    "kanun": null,
+    "belge": 1,
+    "kaynak": "2",
+    "not": ""
+   }
+  },
+  "BW": {
+   "ad": "Baden-Württemberg",
+   "kaynak": "R",
+   "metin": "LFischVO, 2022 metni",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       15,
+       5,
+       15
+      ]
+     ],
+     "not": "Main'de 1 Şub-30 Nis"
+    },
+    "Sudak": {
+     "cm": 45,
+     "ban": [
+      [
+       4,
+       1,
+       5,
+       15
+      ]
+     ],
+     "not": "Main'de en az 50 cm, 1 Şub-30 Nis"
+    },
+    "Alabalık (doğal)": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ],
+     "not": "800 m üstünde 20 cm, Hochrhein'da 35 cm"
+    },
+    "Gökkuşağı alabalığı": {
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50,
+     "ban": [
+      [
+       9,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       1
+      ]
+     ],
+     "not": "yalnız Ren havzasında"
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 25,
+     "ban": [
+      [
+       5,
+       15,
+       6,
+       30
+      ]
+     ]
+    },
+    "Bıyıklı balık": {
+     "cm": 40,
+     "ban": [
+      [
+       5,
+       1,
+       6,
+       15
+      ]
+     ]
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 30,
+     "ban": [
+      [
+       2,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Rapfen": {
+     "cm": 40,
+     "ban": [
+      [
+       3,
+       1,
+       5,
+       31
+      ]
+     ],
+     "not": "yalnız Tuna havzasında"
+    },
+    "Quappe": {
+     "cm": 30,
+     "ban": [
+      [
+       11,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Seeforelle": {
+     "cm": 50,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Seesaibling": {
+     "cm": 25,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Bachsaibling": {
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       2,
+       28
+      ]
+     ]
+    },
+    "Felchen": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       1,
+       10
+      ]
+     ]
+    },
+    "Huchen": {
+     "cm": 70,
+     "ban": [
+      [
+       2,
+       1,
+       5,
+       31
+      ]
+     ],
+     "not": "yalnız Tuna havzasında"
+    },
+    "Nase": {
+     "cm": 35,
+     "ban": [
+      [
+       3,
+       15,
+       5,
+       31
+      ]
+     ]
+    },
+    "Aland": {
+     "cm": 25,
+     "ban": [
+      [
+       4,
+       1,
+       5,
+       31
+      ]
+     ]
+    },
+    "Meerforelle": {
+     "banned": true
+    },
+    "Lachs": {
+     "banned": true
+    }
+   },
+   "genel": [],
+   "golet": {
+    "kanun": 0,
+    "belge": 0,
+    "kaynak": "R",
+    "not": "LFischVO § 23: balık çiftliği sayılan tesiste boy ve kapanış uygulanmaz; tesis sayılmayan göletlerde uygulanır"
+   }
+  },
+  "BY": {
+   "ad": "Bayern",
+   "kaynak": "R",
+   "metin": "AVBayFiG eki, 1 Haz 2025; ilçe (Bezirk) kuralı daha sıkı olabilir",
+   "tur": {
+    "Tatlı su turnası": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       15,
+       4,
+       30
+      ]
+     ]
+    },
+    "Sudak": {
+     "cm": 50,
+     "ban": [
+      [
+       2,
+       15,
+       4,
+       30
+      ]
+     ]
+    },
+    "Alabalık (doğal)": {
+     "cm": 26,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ]
+    },
+    "Gökkuşağı alabalığı": {
+     "cm": 26,
+     "ban": [
+      [
+       12,
+       15,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ]
+    },
+    "Yılan balığı": {
+     "cm": 50,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ]
+     ]
+    },
+    "Pullu sazan": {
+     "cm": 35
+    },
+    "Aynalı sazan": {
+     "cm": 35
+    },
+    "Kadife": {
+     "cm": 26,
+     "ban": [
+      [
+       5,
+       1,
+       6,
+       30
+      ]
+     ]
+    },
+    "Bıyıklı balık": {
+     "cm": 40,
+     "ban": [
+      [
+       5,
+       1,
+       6,
+       30
+      ]
+     ]
+    },
+    "Karabalık": {
+     "banned": true
+    }
+   },
+   "kartsiz": {
+    "Äsche": {
+     "cm": 35,
+     "ban": [
+      [
+       1,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Rapfen": {
+     "cm": 40,
+     "ban": [
+      [
+       3,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Quappe": {
+     "cm": 40
+    },
+    "Huchen": {
+     "cm": 90,
+     "ban": [
+      [
+       2,
+       15,
+       6,
+       30
+      ]
+     ]
+    },
+    "Renke": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       15,
+       12,
+       31
+      ]
+     ]
+    },
+    "Seeforelle": {
+     "cm": 60,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       15
+      ]
+     ]
+    },
+    "Seesaibling": {
+     "cm": 30,
+     "ban": [
+      [
+       10,
+       1,
+       12,
+       31
+      ]
+     ]
+    },
+    "Nase": {
+     "cm": 30,
+     "ban": [
+      [
+       3,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Aland": {
+     "cm": 30,
+     "ban": [
+      [
+       3,
+       1,
+       4,
+       30
+      ]
+     ]
+    },
+    "Meerforelle": {
+     "banned": true,
+     "not": "Elbe, Ren ve Weser havzası"
+    },
+    "Lachs": {
+     "banned": true,
+     "not": "Elbe, Ren ve Weser havzası"
+    }
+   },
+   "genel": [
+    "Kapanış saat 12:00'de başlar ve biter",
+    "Ölçüsü tutan balık nedensiz geri bırakılamaz"
+   ],
+   "golet": {
+    "kanun": null,
+    "belge": 1,
+    "kaynak": "2",
+    "not": "Yalnız balık yetiştirilen kapalı sular muaf; olta göleti için işletmeye sorulur"
+   }
+  }
+ }
+}
