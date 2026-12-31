@@ -20,6 +20,9 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 - [ ] Yeni kartlar; "Seç" listesinde "Türkiye suları" ve "Tüm dünyayı göster".
 - [ ] Eski "Lokum" avları "Lokum - Gümüş" adıyla duruyor.
 
+## Sonraki sürüme girecek veri
+- [ ] **Balık kartı derinlikleri** (31 Ara): 74 yeni kartın derinliği FishBase ile karşılaştırıldı, 35 kart `yeni-kartlar.json` içinde düzeltildi (TR ve EN). v98'den SONRA değişti: sonraki sürümde ya da `deneme/`, `testler/` ilk değiştiğinde `python3 araclar/kartlar.py` çalıştırılır; yoksa test_v98 "kart verisi aynı" kontrolü geçmez. Dönem ve yem bilgileri henüz kaynakla karşılaştırılmadı. Kaynağı eksik ya da kaynaktan ayrılıp bırakılanlar: Iskaroz (FishBase 20–50 m), Yaladerma (50–200 m yazıyor ama metni sığ su diyor), Çatal balığı ve tatlı su türlerinin bir bölümü (derinlik yok).
+
 ## Ertelenenler
 - Hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 

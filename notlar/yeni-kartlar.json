@@ -193,14 +193,14 @@
    "latince": "Scyliorhinus canicula",
    "bilgi": [
     "Kumlu, çakıllı ve çamurlu dipler",
-    "10–400 m",
+    "10–780 m; genelde 80–100 m",
     "Yıl boyu",
     "Karides, kalamar ve sübye, balık fleto",
     "Gece beslenir. Derisi zımpara gibidir, tutarken dikkat et. Büyük lekeli kedi balığı da bu karttadır."
    ],
    "info": [
     "Sandy, gravelly and muddy bottoms",
-    "10–400 m",
+    "10–780 m; usually 80–100 m",
     "All year",
     "Shrimp, squid and cuttlefish, fish strips",
     "Feeds at night. Its skin is like sandpaper, so handle with care. This card also covers the nursehound."
@@ -251,14 +251,14 @@
    "latince": "Galeorhinus galeus",
    "bilgi": [
     "Kıyı ve açık sular, dibe yakın",
-    "Kıyıdan 200 m’ye kadar",
+    "Kıyıdan 550 m’ye kadar",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Coastal and offshore waters, near the bottom",
-    "From the shore down to 200 m",
+    "From the shore down to 550 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -281,14 +281,14 @@
    "latince": "Squalus acanthias, Squalus blainville",
    "bilgi": [
     "Çamurlu ve kumlu dipler",
-    "10–200 m",
+    "Genelde 50–300 m; daha derinde de bulunur",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Muddy and sandy bottoms",
-    "10–200 m",
+    "Usually 50–300 m; also found deeper",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -477,14 +477,14 @@
    "latince": "Saurida lessepsianus",
    "bilgi": [
     "Kumlu ve çamurlu dipler",
-    "20–100 m",
+    "20–200 m; genelde 20–30 m",
     "Yıl boyu",
     "Balık fleto, karides, küçük canlı balık",
     "Ağzı ince dişlerle doludur, iğneyi penseyle çıkar. Kızıldeniz’den gelmiştir."
    ],
    "info": [
     "Sandy and muddy bottoms",
-    "20–100 m",
+    "20–200 m; usually 20–30 m",
     "All year",
     "Fish strips, shrimp, small live fish",
     "Its mouth is full of fine teeth, so unhook it with pliers. It arrived from the Red Sea."
@@ -587,14 +587,14 @@
    "latince": "Sargocentron rubrum",
    "bilgi": [
     "Kayalıklar, kovuklar, mağaralar",
-    "1–40 m",
+    "1–84 m",
     "Yıl boyu",
     "Karides, kurt",
     "Gece beslenir. Yanağındaki diken ve sert pulları eli yaralar, dikkatli tut. Kızıldeniz’den gelmiştir."
    ],
    "info": [
     "Rocks, holes and caves",
-    "1–40 m",
+    "1–84 m",
     "All year",
     "Shrimp, worms",
     "Feeds at night. The spine on its cheek and its rough scales can cut you, so handle with care. It arrived from the Red Sea."
@@ -615,14 +615,14 @@
    "latince": "Balistes capriscus",
    "bilgi": [
     "Kayalık dipler, batıklar, iskele çevresi",
-    "0–100 m",
+    "0–100 m; genelde 55 m’den sığ",
     "Mayıs–Kasım",
     "Karides, kalamar ve sübye, midye, yengeç",
     "Ağzı küçük, dişleri güçlüdür; küçük ve sağlam iğne kullan."
    ],
    "info": [
     "Rocky bottoms, wrecks, around piers",
-    "0–100 m",
+    "0–100 m; usually above 55 m",
     "May–November",
     "Shrimp, squid and cuttlefish, mussel, crab",
     "Small mouth, strong teeth: use a small, sturdy hook."
@@ -671,14 +671,14 @@
    "latince": "Scarus ghobban",
    "bilgi": [
     "Kayalık ve mercanlı dipler",
-    "1–30 m",
+    "1–90 m",
     "Yaz–sonbahar",
     "Yosun, ekmek / hamur, karides",
     "Gagaya benzeyen dişleriyle kayadan yosun kazır. Kızıldeniz’den gelmiştir."
    ],
    "info": [
     "Rocky and coral bottoms",
-    "1–30 m",
+    "1–90 m",
     "Summer–autumn",
     "Seaweed, bread / dough, shrimp",
     "Scrapes algae from rocks with its beak-like teeth. It arrived from the Red Sea."
@@ -841,14 +841,14 @@
    "latince": "Gobius niger ve benzer türler",
    "bilgi": [
     "Kayalık, kumlu ve çamurlu dipler; liman içleri",
-    "1–75 m",
+    "1–96 m; genelde 50 m’den sığ",
     "Yıl boyu",
     "Kurt, karides, midye",
     "Dipte yaşar; küçük iğneyle kıyıdan kolay avlanır."
    ],
    "info": [
     "Rocky, sandy and muddy bottoms; harbours",
-    "1–75 m",
+    "1–96 m; usually above 50 m",
     "All year",
     "Worms, shrimp, mussel",
     "Lives on the bottom; easy to catch from shore with a small hook."
@@ -900,14 +900,14 @@
    "latince": "Coris julis, Thalassoma pavo",
    "bilgi": [
     "Kayalık dipler ve deniz çayırları",
-    "1–120 m; genelde 1–10 m",
+    "1–150 m; genelde 50 m’den sığ",
     "Nisan–Kasım",
     "Kurt, karides, midye",
     "Küçük ve renklidir; gece kuma gömülür, gündüz avlanır."
    ],
    "info": [
     "Rocky bottoms and seagrass",
-    "1–120 m; usually 1–10 m",
+    "1–150 m; usually above 50 m",
     "April–November",
     "Worms, shrimp, mussel",
     "Small and colourful; buries itself in sand at night, so fish by day."
@@ -929,14 +929,14 @@
    "latince": "Pagellus bogaraveo",
    "bilgi": [
     "Kayalık ve kumlu dipler",
-    "Gençleri sığda, büyükleri 100–400 m",
+    "Gençleri kıyıda, büyükleri genelde 150–300 m",
     "Yıl boyu",
     "Balık fleto, kalamar ve sübye, karides",
     "Gözü büyüktür, omzunda koyu bir leke vardır. Derin dip takımıyla avlanır."
    ],
    "info": [
     "Rocky and sandy bottoms",
-    "Young fish in the shallows, adults at 100–400 m",
+    "Young fish near the coast, adults usually at 150–300 m",
     "All year",
     "Fish strips, squid and cuttlefish, shrimp",
     "Large eyes and a dark spot on the shoulder. Fished with deep bottom rigs."
@@ -1008,14 +1008,14 @@
    "latince": "Muraena helena",
    "bilgi": [
     "Kaya kovukları ve yarıklar",
-    "1–100 m",
+    "1–100 m; daha derinde de bulunur",
     "Yıl boyu; geceleri",
     "Balık fleto, kalamar ve sübye, ahtapot",
     "Gece avlanır, kovuğundan pek uzaklaşmaz. Sağlam köstek kullan."
    ],
    "info": [
     "Rock holes and crevices",
-    "1–100 m",
+    "1–100 m; also found deeper",
     "All year; at night",
     "Fish strips, squid and cuttlefish, octopus",
     "Hunts at night and stays close to its hole. Use a strong leader."
@@ -1037,14 +1037,14 @@
    "latince": "Pomadasys stridens",
    "bilgi": [
     "Kumlu ve çamurlu dipler, kıyıya yakın",
-    "1–50 m",
+    "1–68 m",
     "Yıl boyu",
     "Karides, kurt, balık fleto",
     "Sudan çıkınca gırtlaktan ses çıkarır. Küçük iğneyle avlanır. Kızıldeniz’den gelmiştir."
    ],
    "info": [
     "Sandy and muddy bottoms, close to shore",
-    "1–50 m",
+    "1–68 m",
     "All year",
     "Shrimp, worms, fish strips",
     "Grunts when taken out of the water. Use a small hook. It arrived from the Red Sea."
@@ -1116,14 +1116,14 @@
    "latince": "Alosa fallax",
    "bilgi": [
     "Kıyı suları, nehir ağızları; üremek için nehre girer",
-    "0–100 m",
+    "10–400 m",
     "İlkbahar–sonbahar",
     "Çapari, küçük kaşık, micro jig",
     "Ağzı yumuşaktır, yavaşça çek. Yanında sıra sıra koyu benekler vardır."
    ],
    "info": [
     "Coastal waters and river mouths; enters rivers to spawn",
-    "0–100 m",
+    "10–400 m",
     "Spring–autumn",
     "Sabiki rigs, small spoons, micro jigs",
     "Soft mouth, so reel in gently. A row of dark spots runs along its side."
@@ -1172,14 +1172,14 @@
    "latince": "Lophius piscatorius, Lophius budegassa",
    "bilgi": [
     "Kumlu ve çamurlu dipler",
-    "20–500 m",
+    "20–1.000 m",
     "Yıl boyu",
     "Balık fleto, küçük canlı balık, kalamar ve sübye",
     "Başındaki uzantıyı yem gibi oynatıp avını çeker. Dişleri çok keskindir."
    ],
    "info": [
     "Sandy and muddy bottoms",
-    "20–500 m",
+    "20–1,000 m",
     "All year",
     "Fish strips, small live fish, squid and cuttlefish",
     "Lures prey by waving the filament on its head. Its teeth are very sharp."
@@ -1200,14 +1200,14 @@
    "latince": "Torpedo marmorata",
    "bilgi": [
     "Kumlu ve çamurlu dipler, deniz çayırları",
-    "Kıyıdan 100 m’ye kadar",
+    "2–370 m",
     "Yıl boyu",
     "Küçük canlı balık, karides",
     "Kuma gömülür, avını elektrikle çarpar. Oltaya gelirse misinayı keserek bırak."
    ],
    "info": [
     "Sandy and muddy bottoms, seagrass",
-    "From the shore down to 100 m",
+    "2–370 m",
     "All year",
     "Small live fish, shrimp",
     "Buries itself in sand and stuns prey with electricity. If you hook one, cut the line to release it."
@@ -1330,14 +1330,14 @@
    "latince": "Oreochromis ve Coptodon türleri",
    "bilgi": [
     "Ilık göller, barajlar ve yavaş nehirler",
-    "0–5 m",
+    "0–20 m",
     "Mayıs–Ekim",
     "Ekmek / hamur, mısır, solucan, yosun",
     "Sıcak suyu sever, soğukta beslenmez. Başka sulara taşınmamalıdır."
    ],
    "info": [
     "Warm lakes, reservoirs and slow rivers",
-    "0–5 m",
+    "0–20 m",
     "May–October",
     "Bread / dough, corn, earthworms, algae",
     "Loves warm water and stops feeding in the cold. Must not be moved to other waters."
@@ -1357,14 +1357,14 @@
    "latince": "Lepomis gibbosus",
    "bilgi": [
     "Sığ, bitkili ve durgun sular",
-    "0–4 m",
+    "Sığ sular; en çok 41 m",
     "Nisan–Ekim",
     "Solucan, kurt; küçük silikon",
     "Kuzey Amerika’dan gelen istilacı bir türdür; başka sulara taşımak yasaktır."
    ],
    "info": [
     "Shallow, weedy, still water",
-    "0–4 m",
+    "Shallow water; down to 41 m",
     "April–October",
     "Earthworms, maggots; small soft lures",
     "An invasive species from North America; moving it to other waters is banned in Türkiye."
@@ -1414,14 +1414,14 @@
    "latince": "Ctenopharyngodon idella",
    "bilgi": [
     "Bitkili göller, barajlar ve kanallar",
-    "0–5 m",
+    "0–30 m",
     "Mayıs–Ekim",
     "Mısır, ekmek / hamur, boili, ot",
     "Otçuldur, çok büyür. Ürkektir; sessiz yaklaş."
    ],
    "info": [
     "Weedy lakes, reservoirs and canals",
-    "0–5 m",
+    "0–30 m",
     "May–October",
     "Corn, bread / dough, boilies, grass",
     "A plant eater that grows very large. Easily spooked, so approach quietly."
@@ -1464,14 +1464,14 @@
    "latince": "Balistoides viridescens",
    "bilgi": [
     "Mercan resifleri; Hint ve Pasifik Okyanusu, Kızıldeniz",
-    "1–50 m",
+    "0–60 m",
     "Yıl boyu",
     "Yengeç, karides, kalamar ve sübye",
     "Yuvasını korurken insana saldırabilir ve ısırır."
    ],
    "info": [
     "Coral reefs; Indian and Pacific Oceans, Red Sea",
-    "1–50 m",
+    "0–60 m",
     "All year",
     "Crab, shrimp, squid and cuttlefish",
     "It may attack and bite people while guarding its nest."
@@ -1489,14 +1489,14 @@
    "latince": "Canthidermis sufflamen",
    "bilgi": [
     "Açık su ve resif kenarları; Atlantik",
-    "5–60 m",
+    "5–60 m; genelde 5–30 m",
     "Yıl boyu",
     "Karides, kalamar ve sübye, balık fleto",
     "Orta suda ve yüzen cisimlerin çevresinde gezer."
    ],
    "info": [
     "Open water and reef edges; Atlantic",
-    "5–60 m",
+    "5–60 m; usually 5–30 m",
     "All year",
     "Shrimp, squid and cuttlefish, fish strips",
     "Roams mid-water and around floating objects."
@@ -1514,14 +1514,14 @@
    "latince": "Prionace glauca",
    "bilgi": [
     "Açık deniz",
-    "0–350 m",
+    "0–1.082 m; genelde 220 m’den sığ",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Open sea",
-    "0–350 m",
+    "0–1,082 m; usually above 220 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -1543,14 +1543,14 @@
    "latince": "Isurus oxyrinchus",
    "bilgi": [
     "Açık deniz",
-    "0–500 m",
+    "0–888 m; genelde 100–150 m",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Open sea",
-    "0–500 m",
+    "0–888 m; usually 100–150 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -1570,14 +1570,14 @@
    "latince": "Carcharodon carcharias",
    "bilgi": [
     "Kıyı ve açık deniz",
-    "0–1.200 m",
+    "0–1.280 m; genelde 250 m’den sığ",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Coastal and open sea",
-    "0–1,200 m",
+    "0–1,280 m; usually above 250 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -1598,14 +1598,14 @@
    "latince": "Hexanchus griseus",
    "bilgi": [
     "Derin sular, dibe yakın",
-    "Genelde 200–1.000 m",
+    "0–2.500 m; genelde 180–1.100 m",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Deep water, near the bottom",
-    "Usually 200–1,000 m",
+    "0–2,500 m; usually 180–1,100 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -1625,14 +1625,14 @@
    "latince": "Squatina squatina, S. oculata, S. aculeata",
    "bilgi": [
     "Kumlu ve çamurlu dipler; kuma gömülür",
-    "5–150 m",
+    "5–500 m",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Sandy and muddy bottoms, buried in the sand",
-    "5–150 m",
+    "5–500 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -1655,14 +1655,14 @@
    "latince": "Alopias vulpinus",
    "bilgi": [
     "Açık deniz ve kıyıya yakın sular",
-    "0–550 m",
+    "0–650 m; genelde 200 m’den sığ",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Open sea and coastal waters",
-    "0–550 m",
+    "0–650 m; usually above 200 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -1680,14 +1680,14 @@
    "latince": "Carcharhinus leucas",
    "bilgi": [
     "Sıcak kıyı suları, nehir ağızları; nehirlere de girer",
-    "0–150 m; genelde 30 m’den sığ",
+    "1–164 m; genelde 30 m’den sığ",
     "Yaz ayları",
     "Balık fleto, küçük canlı balık",
     "Büyük köpekbalığıdır, sudan çıkarmadan bırakmak en güvenlisidir. Birçok ülkede avı kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
    ],
    "info": [
     "Warm coastal waters and river mouths; also enters rivers",
-    "0–150 m; usually above 30 m",
+    "1–164 m; usually above 30 m",
     "Summer months",
     "Fish strips, small live fish",
     "A large shark; releasing it without lifting it from the water is safest. Many countries regulate this fishery, so check the official rules where you are."
@@ -1707,14 +1707,14 @@
    "latince": "Galeocerdo cuvier",
    "bilgi": [
     "Sıcak denizlerde kıyı ve açık sular",
-    "0–350 m",
+    "0–800 m; genelde 140 m’den sığ",
     "Yaz ayları",
     "Balık fleto, küçük canlı balık",
     "Büyük köpekbalığıdır, sudan çıkarmadan bırakmak en güvenlisidir. Birçok ülkede avı kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
    ],
    "info": [
     "Coastal and open waters in warm seas",
-    "0–350 m",
+    "0–800 m; usually above 140 m",
     "Summer months",
     "Fish strips, small live fish",
     "A large shark; releasing it without lifting it from the water is safest. Many countries regulate this fishery, so check the official rules where you are."
@@ -1732,14 +1732,14 @@
    "latince": "Carcharhinus limbatus",
    "bilgi": [
     "Sıcak denizlerde kıyı suları",
-    "0–30 m",
+    "0–140 m; genelde 30 m’den sığ",
     "Yaz ayları",
     "Balık fleto, küçük canlı balık",
     "Avı birçok ülkede kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
    ],
    "info": [
     "Coastal waters in warm seas",
-    "0–30 m",
+    "0–140 m; usually above 30 m",
     "Summer months",
     "Fish strips, small live fish",
     "Many countries regulate this fishery, so check the official rules where you are."
@@ -1782,14 +1782,14 @@
    "latince": "Ginglymostoma cirratum",
    "bilgi": [
     "Resifler ve kumlu sığ dipler; Atlantik",
-    "0–75 m",
+    "0–130 m; genelde 35 m’den sığ",
     "Yaz ayları",
     "Balık fleto, küçük canlı balık",
     "Avı birçok ülkede kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
    ],
    "info": [
     "Reefs and shallow sandy bottoms; Atlantic",
-    "0–75 m",
+    "0–130 m; usually above 35 m",
     "Summer months",
     "Fish strips, small live fish",
     "Many countries regulate this fishery, so check the official rules where you are."
@@ -1835,14 +1835,14 @@
    "latince": "Pseudocaranx dentex",
    "bilgi": [
     "Kayalık kıyılar, burunlar ve açık sular; sürü hâlinde",
-    "Yüzeyden 80 m’ye kadar; büyükler daha derinde",
+    "10–238 m; genelde 10–25 m",
     "Yaz–sonbahar",
     "Küçük canlı balık, karides, kalamar ve sübye; jig, maket balık",
     "Güçlü çeker; dudağı yumuşaktır, kancayı zorlama."
    ],
    "info": [
     "Rocky shores, headlands and open water, in schools",
-    "From the surface to 80 m; larger fish go deeper",
+    "10–238 m; usually 10–25 m",
     "Summer–autumn",
     "Small live fish, shrimp, squid and cuttlefish; jigs, lures",
     "Pulls hard, but its lips are soft, so do not force the hook."
@@ -1888,14 +1888,14 @@
    "latince": "Engraulis encrasicolus",
    "bilgi": [
     "Kıyı ve açık sular; büyük sürüler hâlinde",
-    "0–100 m; kışın daha derinde",
+    "0–400 m; kışın daha derinde",
     "Karadeniz’de kasım–mart; öteki denizlerde yaz",
     "Çapari, en küçük iğneler",
     "Gece ışığa gelir. İyi bir yem balığıdır."
    ],
    "info": [
     "Coastal and open waters, in large schools",
-    "0–100 m; deeper in winter",
+    "0–400 m; deeper in winter",
     "November–March in the Black Sea; summer elsewhere",
     "Sabiki rigs, the smallest hooks",
     "Comes to lights at night. A good bait fish."
@@ -1916,14 +1916,14 @@
    "latince": "Lamna nasus",
    "bilgi": [
     "Serin denizlerde açık sular",
-    "0–700 m",
+    "0–1.360 m; genelde 300 m’den sığ",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Open water in cool seas",
-    "0–700 m",
+    "0–1,360 m; usually above 300 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -1998,14 +1998,14 @@
    "latince": "Carcharhinus plumbeus",
    "bilgi": [
     "Kumlu kıyı suları, koylar",
-    "0–280 m; genelde 20–65 m",
+    "0–500 m; genelde 20–65 m",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Sandy coastal waters and bays",
-    "0–280 m; usually 20–65 m",
+    "0–500 m; usually 20–65 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
@@ -2025,14 +2025,14 @@
    "latince": "Carcharhinus falciformis",
    "bilgi": [
     "Sıcak denizlerde açık sular",
-    "0–500 m",
+    "Genelde 0–500 m",
     "—",
     "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
     "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
    ],
    "info": [
     "Open water in warm seas",
-    "0–500 m",
+    "Usually 0–500 m",
     "—",
     "No bait information, because fishing for it is banned in many countries.",
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."

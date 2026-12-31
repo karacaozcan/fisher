@@ -1,6 +1,6 @@
 # Almanya – ülke kuralları (31 Aralık 2026'da kontrol edildi)
 Her eyaletin kuralı ayrı. Boylar cm, burundan kuyruk ucuna. "45–75" = yalnız bu aralık alınır. "yok" = eyalet kuralında yazmıyor. Su sahibinin izin belgesi (Erlaubnisschein) daha sıkı olabilir.
-İşaret: [R] resmî metinden okundu; [2] resmî yönetmeliği kaynak gösteren ikinci el sayfadan (yönetmelik sitesi araca kapalı).
+İşaret: [R] resmî metinden okundu; [2+] yönetmeliğin şimdiki metnini aktaran birkaç ayrı sayfa aynı değeri veriyor (31 Ara 2026); [2] tek ikinci el sayfadan.
 
 ## Tek satır lisans
 Balıkçılık belgesi (Fischereischein) ve suya ait av izni (Angelerlaubnis) gerekir; Schleswig-Holstein ve Mecklenburg-Vorpommern'de sınavsız süreli turist belgesi var (Mecklenburg'da 28 gün, yılda birden çok alınabilir).
@@ -32,27 +32,27 @@ turna 50, 15 Şub–30 Nis | sudak 50, 15 Şub–30 Nis | dere alabalığı 26, 
 turna 45, 1 Şub–31 Mar | sudak 45, 1 Nis–31 May | dere alabalığı 30, 16 Eki–15 Nis | sazan 35 | kadife 25 | yılan balığı 50, 3 | Rapfen 40, 1 Nis–30 Haz | Äsche 30, 1 Ara–31 May | Barbe 40, 1 May–31 Tem | Quappe 30
 ### Saksonya (SächsFischVO eki) [R]
 turna 50, 1 Şub–30 Nis | sudak 50, 1 Şub–31 May | dere alabalığı 28, 1 Eki–30 Nis | gökkuşağı 25, akarsuda 1 Eki–30 Nis | sazan 40 | kadife 25 | yılan balığı 50 | Rapfen 40, 1 Oca–31 May | Äsche 35, 1 Oca–15 Haz | Barbe 50, 15 Nis–30 Haz | Quappe 30, büyük nehirlerde 1 Oca–31 Mar
-### Berlin (LFischO, 27 Eki 2025) [2; yılan balığı 50 ve toplam 3 sınırı resmî gerekçe metninden R]
-turna 45, 1 Oca–30 Nis | sudak 45, 1 Oca–31 May | yılan balığı 50; yılan + sudak toplam 3 | dere alabalığı 30, 1 Eki–30 Nis | sazan 35 | yayın 75
-### Bremen (Binnenfischereiverordnung, 30 Eyl 2011) [R: turna, sudak, levrek]
-turna 60, 1 Şub–15 May | sudak 40, 1 Şub–15 May | levrek 1 Şub–15 May kapalı | Rapfen 40 | Quappe 35 | yılan balığı 45 [R] | dere alabalığı 30 [R], yalnız aşılanmış sularda, 15 Eki–15 Mar [2]
-### Hamburg (HmbFAnGDVO, 2022) [boylar ve günlük adet R; kapanışlar 2]
+### Berlin (LFischO, 27 Eki 2025) [2+; yılan + sudak toplam 3 sınırı ve yem yasağı Berlin Balıkçılık Dairesi sayfasından R]
+turna 45, 1 Oca–30 Nis | sudak 45, 1 Oca–31 May | yılan balığı 50; yılan + sudak toplam 3 | dere alabalığı 30, 1 Eki–30 Nis | sazan 35 | yayın 75, kapanış yok | kadife 25 | Quappe 30 | Rapfen 40, 1 Nis–30 Haz | Barbe, Nase ve somon yıl boyu yasak | 1 Oca–30 Nis yırtıcı balık yemi yasak
+### Bremen (Binnenfischereiverordnung, 30 Eyl 2011) [R]
+turna 60, 1 Şub–15 May | sudak 40, 1 Şub–15 May | levrek 15, 1 Şub–15 May | Rapfen 40 | Quappe 35 | yılan balığı 45 [R] | dere alabalığı 30 [R], yalnız aşılanmış sularda, 15 Eki–15 Mar | Äsche 35, 1 Mar–15 May | somon 60 ve deniz alabalığı 50, 15 Eki–15 Mar
+### Hamburg (HmbFAnGDVO, 2022) [boylar ve günlük adet R; kapanışlar 2+]
 turna 45–75, 2, 1 Şub–31 May | sudak 45–75, 2, 1 Şub–31 May (bu sürede sahte yem ve ölü balık yemi yasak; Elbe akıntısı hariç) | yılan balığı 45–75, 3 | levrek 10–35 | dere alabalığı 20–40, 15 Eki–15 Şub | deniz alabalığı 40–65, 2, 15 Eki–15 Şub | Rapfen 50–70, 1 | kadife 25–45 | Quappe 30–50, 3 | sazan 35 (günlük adet yalnız serbest sularda)
-### Aşağı Saksonya (BiFischO) [boylar R; kapanışlar 2]
+### Aşağı Saksonya (BiFischO) [boylar R; kapanışlar 2+]
 turna 40, 1 Şub–15 Nis | sudak 35, 15 Mar–30 Nis | dere alabalığı 25, 15 Eki–15 Şub | yılan balığı 35 (kuzeybatı ilçelerinde 28) | yayın 50 | gökkuşağı 25 | Quappe 35 | Barbe 35 | Äsche 30, 1 Mar–15 May
-### Kuzey Ren-Vestfalya (LFischVO, recht.nrw.de) [kapanışlar ve dere alabalığı boyu R; öteki boylar 2]
+### Kuzey Ren-Vestfalya (LFischVO, recht.nrw.de) (3 Tem 2026 metni) [R]
 turna 45, 15 Şub–30 Nis | sudak 40, 1 Nis–31 May | dere alabalığı 25, 20 Eki–15 Mar | yılan balığı 50, Ren ana kolunda 1 Eki–1 Mar | sazan 35 | kadife 25 | Barbe 35, 15 May–15 Haz | Äsche 30, 1 Mar–30 Nis
 ### Baden-Württemberg (LFischVO, 2022 metni) [R]
 turna 50, 15 Şub–15 May | sudak 45, 1 Nis–15 May | Main'de ikisi de 50, 1 Şub–30 Nis | dere alabalığı 25 (800 m üstü 20, Hochrhein 35), 1 Eki–28 Şub | yılan balığı 50, 15 Eyl–1 Mar (ikisi de yalnız Ren havzasında) | gökkuşağı boy yok, 1 Eki–28 Şub | göl alabalığı 50, 1 Eki–28 Şub | sazan 35 | kadife 25, 15 May–30 Haz | Barbe 40, 1 May–15 Haz | Äsche 30, 1 Şub–30 Nis | Quappe 30, 1 Kas–28 Şub | Felchen 30, 15 Eki–10 Oca | Konstanz Gölü'nün kuralı ayrı, aşağıda
-### Hessen (HFischV, 14 Nis 2023; 16 Ara 2025 değişikliği okunmadı) [R]
+### Hessen (HFischV, 14 Nis 2023; 16 Ara 2025 değişikliği boy ve kapanışlara dokunmuyor) [R]
 turna 50–90, 1 Şub–15 Nis | sudak 50, kapanış yok | dere, deniz ve göl alabalığı 25–60, 1 Eki–31 Mar | yılan balığı 50–70, 15 Eyl–1 Mar | sazan (yabani) 45–60, 15 Mar–31 May | kadife 25–45, 1 May–30 Haz | Barbe 40–60, 1 May–30 Haz | Äsche 30–45, 1 Mar–15 May
-### Rheinland-Pfalz (LFischO; okunan metin 2021–22) [R]
+### Rheinland-Pfalz (LFischO; okunan metin 2021–22; turna, sudak ve dere alabalığı 2026 sayfalarında aynı) [R]
 turna 50, 1 Şub–31 May | sudak 45, 15 Mar–15 May (Lahn 1 Nis–31 May) | dere alabalığı 25, 15 Eki–15 Mar | yılan balığı 50 | sazan 35 | kadife 25 | Barbe 35, 1 May–15 Haz | Äsche 30, 15 Şub–30 Nis
 ### Saarland (LFO, resmî gazete 27 Şub 2020) [R]
 turna 50, 15 Şub–31 May | sudak 45, 15 Şub–31 May | dere alabalığı 25, 1 Eki–31 Mar | yılan balığı 50 | sazan 35 | kadife 25 | Barbe 40, 15 Mar–15 Haz | Äsche 30, 1 Mar–30 Nis (sınır suları ayrı)
 ### Thüringen (ThürFischAVO, 11 Ağu 2020) [R]
 turna 50, 15 Şub–30 Nis | sudak 45, 1 Nis–31 May | dere alabalığı 30, 1 Eki–31 Mar | yılan balığı 50, 1 Kas–28 Şub | sazan 35 | kadife 25 | yayın 50 | Barbe 40, 1 Nis–31 Ağu | Äsche 35, 1 Şub–31 May | Quappe 30, 1 Kas–31 Mar
-### Saksonya-Anhalt (FischO LSA; okunan metin 2016, 2020 değişikliği okunmadı) [R]
+### Saksonya-Anhalt (FischO LSA; okunan metin 2016; turna, sudak ve dere alabalığı 2026 sayfalarında aynı) [R]
 turna 50, 15 Şub–30 Nis | sudak 50, 15 Şub–31 May | dere alabalığı 25, 15 Eyl–31 Mar | yılan balığı 50 | sazan 35 | kadife 25 | gökkuşağı 25 | Rapfen 40 | Quappe 30 | Barbe 45, 1 Nis–30 Haz | Äsche 30, 1 Ara–15 May
 ### Konstanz Gölü, Obersee (IBKF kararları, 23 Eyl 2026; eyalet hukukuna geçişi okunmadı) [R]
 turna: boy ve kapanış yok | sudak 40, 1 Nis–31 May | levrek 20 Nis–10 May kapalı, günde 30 | alabalık 60, 1 Kas–10 Oca | Seesaibling 1 Kas–31 Ara kapalı, günde 5 | Felchen 31 Ağu–1 May kapalı, günde 3 (2024–2026 tam yasağı bitiyor; Bavyera metninde hâlâ yıl boyu yasak) | Äsche 35, 1 Şub–30 Nis | sazan 25 | kadife 20 | yılan balığı 50. Günler saat 12:00'de başlar ve biter.
@@ -63,9 +63,9 @@ turna: boy ve kapanış yok | sudak 40, 1 Nis–31 May | levrek 20 Nis–10 May 
 Not konan (yasak ya da kısıt var, sınır koordinatı yok): Fehmarnbelt ve Pommersche Bucht–Rönnebank (federal yasak kesin, dış kenar AMB çizgisi), Boddenlandschaft, Helgoland, Sylt–Föhr arası kullanıma kapalı alan, Aşağı Saksonya sakin bölgeleri (olta yalnız izin verilen yol ve alanlardan), Hamburg Wadden parkı.
 
 ## KONTROL GEREK
-- [2] kalanlar: Berlin'in çoğu; Hamburg, Aşağı Saksonya tatlı su ve Bremen dere alabalığı kapanışları; Kuzey Ren-Vestfalya boyları (dere alabalığı hariç); Schleswig-Holstein kıyısında turna ve askıya alınan boylar; Bremen kıyısı. Resmî siteler (gesetze.berlin.de, landesrecht-hamburg, recht.nrw.de, eur-lex) araca kapalı.
+- [2] kalanlar: Schleswig-Holstein kıyısında turna ve 2027'de askıda kalan boylar; Bremen kıyısı (okunmadı).
 - ÇÖZÜLDÜ (31 Ara): Aşağı Saksonya kıyısında turnaya resmî kapanış yok; "1 Şub–15 Nis" iç suların kuralı.
-- Yeni değişiklikler okunmadı: Hessen 16 Ara 2025, Saksonya-Anhalt 27 Ağu 2020, Rheinland-Pfalz Şub 2026 (ikinci el: boy ve kapanışlara dokunmuyor).
+- ÇÖZÜLDÜ (31 Ara): Hessen 2025 değişikliği okundu, boy ve kapanış değişmiyor. Saksonya-Anhalt ve Rheinland-Pfalz değişikliklerinin kendisi okunmadı; turna, sudak ve dere alabalığı güncel sayfalarla uyuşuyor, öteki türler eski metinden.
 - (AB) 2026/2707'nin somon maddesi; Kuzey Denizi 2027 yönetmeliğinin yayımlanan son metni; Kuzey Denizi morinası.
 - Hohwachter Bucht yönetmelik metni resim olduğundan okunamadı; olta istisnası öteki iki alandan ve basından.
 - ÇÖZÜLDÜ (31 Ara): Gelting, Hohwacht ve Fehmarn sınırları Google uydu haritasında kontrol edildi; kıyı çizgisini izliyor, karaya taşmıyor (kaba olan elimizdeki kıyı verisiydi). Jasmund'un iç kenarı gerçek kıyıya çekildi (jas.py; yap_de.py'den sonra çalıştır).
