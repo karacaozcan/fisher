@@ -1820,6 +1820,224 @@
     "Many countries regulate this fishery, so check the official rules where you are."
    ],
    "uyari": null
+  },
+  {
+   "ad": "Sarı tral",
+   "en": "White trevally",
+   "img": "saritral",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "kral balığı",
+    "çatal kuyruk tral"
+   ],
+   "latince": "Pseudocaranx dentex",
+   "bilgi": [
+    "Kayalık kıyılar, burunlar ve açık sular; sürü hâlinde",
+    "Yüzeyden 80 m’ye kadar; büyükler daha derinde",
+    "Yaz–sonbahar",
+    "Küçük canlı balık, karides, kalamar ve sübye; jig, maket balık",
+    "Güçlü çeker; dudağı yumuşaktır, kancayı zorlama."
+   ],
+   "info": [
+    "Rocky shores, headlands and open water, in schools",
+    "From the surface to 80 m; larger fish go deeper",
+    "Summer–autumn",
+    "Small live fish, shrimp, squid and cuttlefish; jigs, lures",
+    "Pulls hard, but its lips are soft, so do not force the hook."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Sivriburun karagöz",
+   "en": "Sharpsnout seabream",
+   "img": "sivri",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "sivriburun",
+    "sargoz"
+   ],
+   "latince": "Diplodus puntazzo",
+   "bilgi": [
+    "Kayalık ve yosunlu kıyılar",
+    "0–60 m; genelde 15 m’den sığ",
+    "Eylül–Mart",
+    "Ekmek / hamur, karides, midye, kurt",
+    "Ağzı küçüktür, ürkek beslenir; küçük iğne ve ince misina kullan."
+   ],
+   "info": [
+    "Rocky, weedy shores",
+    "0–60 m; usually above 15 m",
+    "September–March",
+    "Bread / dough, shrimp, mussel, worms",
+    "Small mouth and a wary feeder: use small hooks and fine line."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Hamsi",
+   "en": "European anchovy",
+   "img": "hamsi",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Engraulis encrasicolus",
+   "bilgi": [
+    "Kıyı ve açık sular; büyük sürüler hâlinde",
+    "0–100 m; kışın daha derinde",
+    "Karadeniz’de kasım–mart; öteki denizlerde yaz",
+    "Çapari, en küçük iğneler",
+    "Gece ışığa gelir. İyi bir yem balığıdır."
+   ],
+   "info": [
+    "Coastal and open waters, in large schools",
+    "0–100 m; deeper in winter",
+    "November–March in the Black Sea; summer elsewhere",
+    "Sabiki rigs, the smallest hooks",
+    "Comes to lights at night. A good bait fish."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Dikburun",
+   "en": "Porbeagle",
+   "img": "dikburun",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "dikburun harharyas",
+    "dikburun"
+   ],
+   "latince": "Lamna nasus",
+   "bilgi": [
+    "Serin denizlerde açık sular",
+    "0–700 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Open water in cool seas",
+    "0–700 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Çekiç",
+   "en": "Smooth hammerhead",
+   "img": "cekic",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "çekiç balığı",
+    "çekiç"
+   ],
+   "latince": "Sphyrna zygaena",
+   "bilgi": [
+    "Kıyı ve açık sular",
+    "0–200 m; genelde 20 m’den sığ",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Coastal and open waters",
+    "0–200 m; usually above 20 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Küçük çekiç",
+   "en": "Bonnethead",
+   "img": "kucukcekic",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "küçük çekiç"
+   ],
+   "latince": "Sphyrna tiburo",
+   "bilgi": [
+    "Sığ koylar ve kumsallar; Amerika kıyıları",
+    "0–80 m; genelde 10–25 m",
+    "Yaz ayları",
+    "Karides, yengeç",
+    "Avı birçok ülkede kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
+   ],
+   "info": [
+    "Shallow bays and beaches; coasts of the Americas",
+    "0–80 m; usually 10–25 m",
+    "Summer months",
+    "Shrimp, crab",
+    "Many countries regulate this fishery, so check the official rules where you are."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Kum",
+   "en": "Sandbar shark",
+   "img": "kum",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "kum köpekbalığı"
+   ],
+   "latince": "Carcharhinus plumbeus",
+   "bilgi": [
+    "Kumlu kıyı suları, koylar",
+    "0–280 m; genelde 20–65 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Sandy coastal waters and bays",
+    "0–280 m; usually 20–65 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - İpeksi",
+   "en": "Silky shark",
+   "img": "ipeksi",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "ipeksi köpekbalığı"
+   ],
+   "latince": "Carcharhinus falciformis",
+   "bilgi": [
+    "Sıcak denizlerde açık sular",
+    "0–500 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Open water in warm seas",
+    "0–500 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
   }
  ],
  "uyarilar": {
@@ -1893,8 +2111,8 @@
    "renk": "sarı",
    "baslik": "Isırığına dikkat",
    "en_baslik": "Beware of its bite",
-   "metin": "Güçlü ısırır ve yarası kolay mikrop kapar. Ağzından uzak dur. Isırırsa yarayı bol su ve sabunla yıka, doktora git.",
-   "en": "It bites hard and the wound is easily infected. Keep away from its mouth. If bitten, wash the wound well with soap and water and see a doctor."
+   "metin": "Güçlü ısırır ve yarası kolay mikrop kapar. Ağzından uzak dur. Isırırsa yarayı bol su ve sabunla yıka, doktora git. Çiğ kanı zehirlidir: gözüne ve açık yarana değdirme, iyice pişirmeden yeme.",
+   "en": "It bites hard and the wound is easily infected. Keep away from its mouth. If bitten, wash the wound well with soap and water and see a doctor. Its raw blood is toxic: keep it away from your eyes and open cuts, and never eat it undercooked."
   },
   "yumurta": {
    "renk": "sarı",
