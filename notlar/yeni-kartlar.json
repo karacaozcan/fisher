@@ -1929,6 +1929,61 @@
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
    ],
    "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Çekiç",
+   "en": "Smooth hammerhead",
+   "img": "cekic",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "çekiç balığı",
+    "çekiç"
+   ],
+   "latince": "Sphyrna zygaena",
+   "bilgi": [
+    "Kıyı ve açık sular",
+    "0–200 m; genelde 20 m’den sığ",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Coastal and open waters",
+    "0–200 m; usually above 20 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Küçük çekiç",
+   "en": "Bonnethead",
+   "img": "kucukcekic",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "küçük çekiç"
+   ],
+   "latince": "Sphyrna tiburo",
+   "bilgi": [
+    "Sığ koylar ve kumsallar; Amerika kıyıları",
+    "0–80 m; genelde 10–25 m",
+    "Yaz ayları",
+    "Karides, yengeç",
+    "Avı birçok ülkede kurala bağlıdır; bulunduğun ülkenin resmî kuralına bak."
+   ],
+   "info": [
+    "Shallow bays and beaches; coasts of the Americas",
+    "0–80 m; usually 10–25 m",
+    "Summer months",
+    "Shrimp, crab",
+    "Many countries regulate this fishery, so check the official rules where you are."
+   ],
+   "uyari": null
   }
  ],
  "uyarilar": {

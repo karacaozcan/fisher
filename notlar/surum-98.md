@@ -25,10 +25,12 @@
 14. [ ] **Ülkeye göre balık listesi:** `surum-97.md` madde 8. Tür → ülke tablosu yerine `tr` alanı yeter: `tr:1` olanlar ve eski 68 kart "Türkiye suları" listesidir. Öteki ülkelerin listesi henüz yok, orada "Tüm dünya" açık gelir. `tr:0` ama `yasakTR:1` olan tür aramada bulununca "Türkiye'de avı yasak" yazar.
 15. [ ] **Türkiye sınırları yalnız Türkiye'de:** ülke Türkiye değilse karttaki Türkiye boy/adet/yasak bilgisi, Av ekle uyarısı ve paylaşım engeli çalışmaz; kartta "Bu ülkenin kuralını resmî kaynaktan kontrol et" yazar. Ülke bilinmiyorsa Türkiye sayılmaz.
 
+16. [ ] **Yenilenen 8 çizim de bu sürümde** (31 Ara, Özcan): Sarı tral, Sivriburun karagöz, Hamsi, Köpekbalığı - Dikburun, Çekiç, Küçük çekiç, Kum, İpeksi. Yalnız `yeni-kartlar.json` içinde olanlar eklenir (dosyadakiler onaylıdır). "tral" yazınca Tral ve Sarı tral; "sivriburun" yazınca Sivriburun karagöz, Kefal ve Köpekbalığı - Mako listelenir; "sargoz" yazınca Sargoz seçilir, Sivriburun karagöz altında öneri kalır; "çekiç" yazınca Çekiç ve Küçük çekiç.
+17. [ ] **Türkiye sınırı:** karasuları Ege'de 6 mil, Karadeniz ve Akdeniz'de 12 mil (Marmara'nın tamamı Türkiye). Kart sınırı, Av ekle uyarısı ve paylaşım engeli buna göre çalışır.
+
 Yasal kontrol (31 Ara): kaya balığı (Gobius) Tebliğin yasak listesinde yok. Sardalya, tirsi ve gümüş için ayrı satır gerekmez; 12 cm'ye kadar yemlik balık sayılır (kovada en çok 30 adet, madde 7), daha büyüğü "Diğer türler". Yer, derinlik, dönem ve yem bilgilerinin bir bölümü genel bilgiden yazıldı; Claude sohbeti kaynakla kontrol edecek, düzeltme çıkarsa `yeni-kartlar.json` güncellenir. Yayından önce dosyanın son hâli alınır.
 
 ## Bu sürümde YOK
-- 8 çizim yenileniyor, kartları da sonra: Sarı tral, Sivriburun karagöz, Hamsi, Köpekbalığı - Dikburun, Çekiç, Küçük çekiç, Kum, İpeksi.
 - ABD ve Almanya yasak bölgeleri: doğrulama bitince. Öteki ülkelerin boy sınırları da sonra.
 
 ## Yayın sırası
