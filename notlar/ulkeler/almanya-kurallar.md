@@ -64,7 +64,7 @@ Not konan (yasak ya da kısıt var, sınır koordinatı yok): Fehmarnbelt ve Pom
 - [2] işaretli eyaletler: resmî yönetmelik metninden doğrulanacak (siteler araca kapalı; tarayıcıyla açılır). Aşağı Saksonya kıyısında turna kapanışı kaynaklarda çelişiyor (bir kaynak 1 Şub–15 Nis diyor), yazılmadı.
 - (AB) 2026/2707 ve Kuzey Denizi 2027 yönetmeliğinin yayımlanmış son metni; Kuzey Denizi morinası.
 - Hohwachter Bucht yönetmelik metni resim olduğundan okunamadı; olta istisnası öteki iki alandan ve basından.
-- Gelting ve Hohwacht kıyı kenarı resmî çizgi; elimizdeki kaba kıyı çizgisiyle yer yer 100–300 m karada görünüyor, Google haritasında gözle bakılacak.
+- ÇÖZÜLDÜ (31 Ara): Gelting, Hohwacht ve Fehmarn sınırları Google uydu haritasında kontrol edildi; kıyı çizgisini izliyor, karaya taşmıyor (kaba olan elimizdeki kıyı verisiydi). Jasmund'un iç kenarı gerçek kıyıya çekildi (jas.py; yap_de.py'den sonra çalıştır).
 - Jasmund: koordinatlar "R/H" diye verilmiş, sistemi yazmıyor; S42/83 3. derece kuşağı alındı, kıyıya uzaklıkla uyuyor (öteki olası sistemle fark ~600 m).
 - Fehmarnbelt ve Rönnebank dış kenarı: BKG/BSH deniz sınırı verisi tarayıcıyla alınırsa çizilir. Notların merkezi yaklaşık.
 - Sagas-Bank, Stoller Grund ve Geltinger Bucht'ta duyurulan ek balıkçılık yasağı yürürlükte mi?
