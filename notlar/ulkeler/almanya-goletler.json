@@ -75,81 +75,146 @@
    "site": "https://www.angelnmachtspass.de/",
    "kanit": "işletme sitesi: 1 Kasım 2026'dan beri yalnız hafta sonu, belge gerekmez, balık geri bırakılmaz",
    "bakildi": "2026-12-31"
-  }
- ],
- "aday": [
+  },
+  {
+   "ad": "Angelpark Neue Mühle",
+   "eyalet": "BB",
+   "adres": "Neue Mühle 3, 14776 Brandenburg an der Havel",
+   "golet": 2,
+   "yaklasik": null,
+   "sinir": null,
+   "site": "https://www.angelpark-neue-muehle.de/",
+   "kanit": "işletme sitesi: ava açık 2 gölet (26.000 ve 6.000 m²), bilet fiyatı, kış arası 25 Şubat 2027'ye kadar; belge şart. İşletmenin kendi boy kuralı var (Teichordnung)",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Angelpark Weddendorf",
+   "eyalet": "ST",
+   "adres": "Wassensdorfer Straße 9, 39646 Oebisfelde-Weferlingen",
+   "golet": 1,
+   "yaklasik": [
+    52.4415,
+    11.0124
+   ],
+   "sinir": null,
+   "site": "https://angelpark-weddendorf.de/",
+   "kanit": "işletme sitesi (20 Aralık 2026): bilet fiyatı, saatler; belge şart",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Forellenhof Paschlewwer",
+   "eyalet": "ST",
+   "adres": "Trinumer Weg 4, 06386 Osternienburger Land-Großpaschleben",
+   "golet": null,
+   "yaklasik": [
+    51.7666,
+    11.9318
+   ],
+   "sinir": null,
+   "site": "https://freizeit-ferienhof.de/forellenteiche/",
+   "kanit": "işletme sitesi: yapay göletler (50 x 25 m), bilet fiyatı, kış saatleri",
+   "bakildi": "2026-12-31"
+  },
   {
    "ad": "Fischerei Weissenfels",
    "eyalet": "ST",
-   "neden": "işletme sitesinde 3 gölet var ama site 2021 tarihli; fiyat görülmedi"
-  },
-  {
-   "ad": "Forellenhof Buchholz, Gräfenhainichen",
-   "eyalet": "ST",
-   "neden": "işletme sitesi Ekim 2026; fiyat sayfası okunmadı"
-  },
-  {
-   "ad": "Forellenhof Paschlewwer, Großpaschleben",
-   "eyalet": "ST",
-   "neden": "işletme sitesinde gölet var; fiyat ve kural görülmedi"
-  },
-  {
-   "ad": "Forellensee Weddendorf",
-   "eyalet": "ST",
-   "neden": "yalnız rehberde"
-  },
-  {
-   "ad": "Angeln im Wurmbachtal Stecklenberg",
-   "eyalet": "ST",
-   "neden": "yalnız rehberde"
-  },
-  {
-   "ad": "Forellenhof Möllensdorf",
-   "eyalet": "ST",
-   "neden": "su azlığından av durdurulmuş"
+   "adres": "Weg nach der Marienmühle 8, 06667 Weißenfels",
+   "golet": 3,
+   "yaklasik": [
+    51.2091,
+    11.9482
+   ],
+   "sinir": null,
+   "site": "https://www.fischerei-weissenfels.de/aktuelles.htm",
+   "kanit": "işletme sitesi: 3 gölet, saatlik ve günlük bilet, Kasım-Aralık 2026 saatleri. Göletler eski Saale kolunun yanında: sınır yalnız göletleri alır",
+   "bakildi": "2026-12-31"
   },
   {
    "ad": "Forellenteich Obermarchtal",
    "eyalet": "BW",
-   "neden": "ücretli ve açık; kanunda \"tesis\" sayılıp sayılmadığı bilinmiyor"
+   "adres": "Datthausen 40, 89611 Obermarchtal",
+   "golet": 4,
+   "yaklasik": null,
+   "sinir": null,
+   "site": "https://forellenteich-obermarchtal.jimdofree.com/",
+   "kanit": "işletme sitesi: belgesiz av, kilo fiyatı, Aralık 2026 saatleri",
+   "bakildi": "2026-12-31"
   },
   {
-   "ad": "Fischhaus Letscher, Altensteig",
+   "ad": "Fischhaus Letscher",
    "eyalet": "BW",
-   "neden": "ücretli ve açık; tesis sayılıp sayılmadığı bilinmiyor"
-  },
-  {
-   "ad": "Belser Forellenzucht, Haigerloch-Gruol",
-   "eyalet": "BW",
-   "neden": "ücretli ve açık; tesis sayılıp sayılmadığı bilinmiyor"
-  },
-  {
-   "ad": "Forellenparadies Weinberger, Mainhardt",
-   "eyalet": "BW",
-   "neden": "fiyat görülmedi"
+   "adres": "Zinsbachwiesen 7, 72213 Altensteig",
+   "golet": 6,
+   "yaklasik": [
+    48.5814,
+    8.5739
+   ],
+   "sinir": null,
+   "site": "https://fischhaus-letscher.de/angelpark/",
+   "kanit": "işletme sitesi: aile balık çiftliği, kilo fiyatı, her gün açık; belge gerekmediği Schwarzwald turizm idaresinin sayfasında",
+   "bakildi": "2026-12-31"
   },
   {
    "ad": "Forellenpark Kleinenztal",
    "eyalet": "BW",
-   "neden": "adres ve fiyat görülmedi"
+   "adres": "Kleines Enztal 15, 75389 Neuweiler",
+   "golet": null,
+   "yaklasik": null,
+   "sinir": null,
+   "site": "https://www.forellenpark-kleinenztal.com/hinweise-fuer-angler/",
+   "kanit": "işletme sitesi: belge gerekmez, kilo fiyatı, balık geri bırakılmaz. Sınır yalnız gölü alır, Kleine Enz ırmağını almaz",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Forellenparadies Weinberger (yalnız Forellensee)",
+   "eyalet": "BW",
+   "adres": "Frohnfalls 51, 74535 Mainhardt",
+   "golet": 1,
+   "yaklasik": null,
+   "sinir": null,
+   "site": "https://www.forellenparadies.de/angeln/",
+   "kanit": "işletme sitesi: Forellensee'de belge gerekmez, kilo fiyatı; Palmiye Pazarı-1 Kasım arası açık. Yandaki Karpfensee alınmaz",
+   "bakildi": "2026-12-31"
+  }
+ ],
+ "aday": [
+  {
+   "ad": "Forellenhof Buchholz, Gräfenhainichen",
+   "eyalet": "ST",
+   "neden": "işletme sitesi açık ama fiyatı yalnız rehberde görüldü; sabit saati yok, randevuyla"
+  },
+  {
+   "ad": "Angelteich Stecklenberg, Thale",
+   "eyalet": "ST",
+   "neden": "işletme sitesi açılmadı; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Forellenhof Möllensdorf, Coswig",
+   "eyalet": "ST",
+   "neden": "yeniden açık (30 Aralık 2026 av günü) ama fiyat sitede yok; göletler dereden besleniyor, kapalı su sayılıp sayılmadığı belirsiz"
+  },
+  {
+   "ad": "Belser Forellenzucht, Haigerloch-Gruol",
+   "eyalet": "BW",
+   "neden": "ücretli ve açık, balık çiftliği; belge gerekip gerekmediği işletmenin sayfalarında yok"
   },
   {
    "ad": "Forellenhof Rottstock (25 Teiche)",
    "eyalet": "BB",
-   "neden": "işletme sitesi açılmadı"
-  },
-  {
-   "ad": "Mellenseer Teiche",
-   "eyalet": "BB",
    "neden": "işletme sitesi okunamadı"
-  },
-  {
-   "ad": "Angelpark Neue Mühle, Brandenburg/Havel",
-   "eyalet": "BB",
-   "neden": "yalnız rehberde"
   }
  ],
  "alinmaz": [
+  {
+   "ad": "Mellenseer Teiche",
+   "eyalet": "BB",
+   "neden": "halka açık av bitmiş (Brandenburg turizm sitesi)"
+  },
+  {
+   "ad": "Forellenparadies Weinberger, Karpfensee",
+   "eyalet": "BW",
+   "neden": "belge şart; tesis istisnası kesin değil"
+  },
   {
    "ad": "Angelteiche Kattenstieg",
    "eyalet": "BB",
