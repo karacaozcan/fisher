@@ -27,7 +27,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [ ] Keşfet: aşağı kaydırınca üst bölüm kayboluyor, yukarı kaydırınca geliyor; dikey ve yatay fotoğraf düzgün.
 - [ ] Av raporu tek ekranda, kaydırma yok; konumu gizli avda yalnız Majör / Minör / Pasif yazıyor, kendi av kaydında saatler duruyor.
 - [ ] "Gönder": arkadaşa gidiyor, sohbette resimli kutu, dokununca gönderi açılıyor; telefon bildirimi "Gönderi paylaştı".
-- [x] (31 Ara) "Haber ver" → "✓ Haber verilecek"; Meralarım'da "1 av takip ediliyor" çıktı (yazısı değişecek, aşağıda).
+- [x] (31 Ara) "Haber ver" → "✓ Haber verilecek"; Meralarım'da "1 av takip ediliyor" çıktı (yazısı ve görünümü değişecek, aşağıda). Dokununca pencere, kalan gün ve "Kaldır" görünüyor.
 - [x] (31 Ara) Mera kartında tek özet satırı; karta dokununca avlar resmi, boyu, tarihi, saati ve puanıyla; avdan açılan av raporu tek ekrana sığıyor.
 - [ ] Şartlar oluşunca bildirim, sarı işaret ve karşılaştırma (gerçek havayla; günler sürebilir).
 - [ ] Mera kartına dokununca avlar; ada yalnız balık adı yazınca uyarı.
@@ -35,7 +35,8 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [ ] İngilizcede mera adı çevrilmiyor (ör. "Barakuda koyu" aynen kalıyor).
 
 ## v97 testinde verilen kararlar (sonraki "güncelle"de, sürüm 98)
-- KARAR (31 Ara, Özcan): Meralarım'ın üstündeki "1 av takip ediliyor" yerine "1 merada benzer şartlar bekleniyor" yazacak (rapordaki "Meranda benzer şartlar oluşunca haber almak ister misin?" sorusuyla aynı kelimeler). Sayı av değil MERA sayısıdır: aynı merada iki av bekliyorsa 1 yazar. Dokununca pencerede bekleyen her av, merasıyla ayrı satırda; kalan gün ve "Kaldır" aynen kalır. EN: "Waiting for similar conditions at 1 spot" / "at 2 spots".
+- KARAR (31 Ara, Özcan): Meralarım'ın üstündeki "1 av takip ediliyor" satırı değişecek: küçük hap biçiminde (yazısı kadar geniş, yazı 13 px, yükseklik 36), KURUMSAL MAVİ zemin, beyaz yazı, içi DOLU sarı zil. Yeni yazısı SEÇİLİYOR. Anlamı: şartlar bir av raporundan (çoğunlukla başkasının avı) gelir, kullanıcının BÜTÜN kayıtlı meralarında aranır; belirli bir merada beklenmez. Bu yüzden sayı AV sayısıdır (önceki "1 merada benzer şartlar bekleniyor" kararı GEÇERSİZ).
+- İSTEK (31 Ara, Özcan): takip penceresindeki "60 gün kaldı", şartlar 60 gün sonra gelecekmiş gibi anlaşılıyor; gün sayısı yerine takibin bitiş tarihi yazılacak (öneri: "Takip 1 Mart'a kadar sürüyor"; yazı onayı bekliyor).
 
 ## Eski testlerden açık kalanlar
 - [ ] Bildirimden açılışta ilk ekranı atlayıp doğrudan hedef sayfa açılsın (1–2 sn gecikme).
