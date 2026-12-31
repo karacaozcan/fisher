@@ -17,7 +17,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 
 ## v96 telefon testi (yapılacak)
 - [x] (31 Ara, Özcan telefonda) Meralarım › "Haritada göster": gerçek Google haritasında mera ortada ve seçili; geri tuşu listede aynı yere dönüyor (testte harita sahteydi).
-- [ ] Minekop artık Barakuda merasında çıkmıyor.
+- [x] (31 Ara) Minekop (15 Ara) Barakuda merasında hâlâ görünüyor; Özcan: sorun yok, aynı yer. 100 m kuralına uygun.
 - [x] (31 Ara) Yakın mera kartı, av eklerken: "Test 2 merasına ekle", "Ayrı mera olarak kaydet", "Vazgeç" çıkıyor.
 - [ ] Yakın mera kartı adsız yerin yanında da soruyor.
 - [x] (31 Ara) Meralarım listesinde en yeni mera (Test 2) üstte; yakın mera uyarısında "Vazgeç" deyince mera kaydedilmiyor.
