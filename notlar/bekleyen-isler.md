@@ -34,7 +34,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [x] (31 Ara) "Haber ver" → "✓ Haber verilecek"; Meralarım'da "1 av takip ediliyor" çıktı (yazısı ve görünümü değişecek, aşağıda). Dokununca pencere, kalan gün ve "Kaldır" görünüyor. "Kaldır" satırı kaldırıyor, raporda düğme yeniden mavi "Haber ver" oluyor.
 - [x] (31 Ara) Mera kartında tek özet satırı; karta dokununca avlar resmi, boyu, tarihi, saati ve puanıyla; avdan açılan av raporu tek ekrana sığıyor.
 - [ ] Şartlar oluşunca bildirim, sarı işaret ve karşılaştırma (gerçek havayla; günler sürebilir).
-- [ ] Mera kartına dokununca avlar; ada yalnız balık adı yazınca uyarı.
+- [x] (31 Ara) Mera kartına dokununca avlar; ada yalnız balık adı yazınca uyarı çıkıyor, Kaydet soluk ve çalışmıyor.
 - [x] (31 Ara) "Seç" listesi resimli açılıyor ve kayıyor; İskorpit kartında "Dikenleri zehirli" ve ilk yardım bölümü açılıyor.
 - [x] (31 Ara) Su etiketi: Levrek "Tuzlu ve tatlı su".
 - [ ] Tamamlanan yazıya dokunma.
