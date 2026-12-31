@@ -29,7 +29,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 
 ## v97 telefon testi (yapılacak)
 - [x] (31 Ara) Keşfet: aşağı kaydırınca üst bölüm kayboluyor, yukarı kaydırınca geliyor; Av raporu ve puan halkası, ad, unvan, tek satır balık doğru.
-- [ ] Keşfet: dikey ve yatay fotoğraf düzgün.
+- [x] (31 Ara) Keşfet: dikey ve yatay fotoğraf düzgün.
 - [ ] Av raporu tek ekranda, kaydırma yok; konumu gizli avda yalnız Majör / Minör / Pasif yazıyor, kendi av kaydında saatler duruyor.
 - [x] (31 Ara) "Gönder": arkadaşa gidiyor, sohbette resimli kutu, dokununca gönderi açılıyor. Bildirime dokununca sohbet açılıyor.
 - [x] (31 Ara) "Gönder" telefon bildirimi "Gönderi paylaştı": uygulama kapalı ve ekran kilitliyken geldi, dokununca sohbet açıldı.
