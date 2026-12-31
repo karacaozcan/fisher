@@ -65,7 +65,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [ ] Uygulama kapalıyken arkadaşlık isteği bildirimi (yeni hesapla birlikte denenecek).
 - [ ] "Arkadaşlıktan çıkar" simgesi; haritada bölge kutusunun başlığı.
 - [ ] Av ve ekipman silip uygulamayı hemen kapatma (yalnız mera denendi).
-- [ ] Haritadan mera kaydederken yakın mera uyarısı.
+- [x] (31 Ara) Haritadan mera kaydederken yakın mera uyarısı: "Test 2 (2 m)" diye soruyor.
 - [ ] Yeni balık kartı resimlerine telefonda toplu bak.
 
 Özcan ile Claude sohbetinde yapılan canlı testlerin bulguları. Yeni test bulguları bu dosyaya eklenir. Özcan "düzelt/güncelle" demeden kod değişmez; düzeltilen madde [x] yapılır ve sürümü yazılır.
