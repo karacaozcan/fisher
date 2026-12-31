@@ -56,6 +56,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - KARAR (31 Ara, Özcan): sohbete girince klavye kendiliğinden AÇILMASIN; altta "Mesaj yaz" kutusu dursun, klavye yalnız kutuya dokununca açılsın.
 - HATA (31 Ara, Claude gördü): sohbet açılınca en son mesaja tam inmiyor; son mesaj yazı kutusunun altında yarım kalıyor (gönderi kutusunun resmi sonradan yüklenince).
 - EKSİK (31 Ara): telefonda bildirim izni kapalıysa uygulama bunu hiç söylemiyor; kullanıcı bildirimleri kaçırıyor (Özcan'ın Bluehook Pro'sunda kapalıydı). APK izni yalnız bir kez soruyor (`askedNote`). Öneri: Bildirimler sayfasında ve "Haber ver"e basınca "Bildirimlerin kapalı · Aç" satırı, dokununca telefonun ayarı açılır. APK'da izin durumunu bildiren yeni köprü gerekir; önce taslak.
+- HATA (31 Ara): Av ekle'de elle seçilen saat, av kaydedilmeden çıkılınca formda kalıyor; sonraki açılışta o anki saat yerine eski saat geliyor (Özcan 11:29'da kaydetti, av 09:21 göründü). Boy gibi öteki alanlar silindiği hâlde saat kalıyor. Yerelde yinelendi: `S.log.timeSet` yalnız kayıtta sıfırlanıyor. Olması gereken (Özcan): saat her açılışta kendiliğinden o anki saat gelir, kullanıcı değiştirebilir. Düzeltme: Av ekle yeniden açılınca `time`, `timeSet` ve seçilen gün (`day`) sıfırlanır; form içinden "Haritadan seç"e gidip dönünce kullanıcının seçtiği saat ve gün korunur. Test eklenir.
 
 ## Eski testlerden açık kalanlar
 - [ ] Bildirimden açılışta ilk ekranı atlayıp doğrudan hedef sayfa açılsın (1–2 sn gecikme).
