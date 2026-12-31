@@ -25,7 +25,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [x] (31 Ara) Balıklar: "levrek" yazınca kendiliğinden seçiliyor, "kefal" yazınca Kefal ve İnci kefali öneri olarak kalıyor.
 - [x] (31 Ara) Ortak ad: "sarıkulak" yazınca Kefal kartı çıkıyor.
 - [x] (31 Ara) Av ekle: "zargana" yazınca kendiliğinden seçilip boya geçiyor.
-- [ ] Kılıç balığı kartında yeni çizim.
+- [x] (31 Ara) Kılıç balığı kartında yeni çizim.
 
 ## v97 telefon testi (yapılacak)
 - [x] (31 Ara) Keşfet: aşağı kaydırınca üst bölüm kayboluyor, yukarı kaydırınca geliyor; Av raporu ve puan halkası, ad, unvan, tek satır balık doğru.
