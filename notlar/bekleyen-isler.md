@@ -16,7 +16,7 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - Av günlüğü sıralaması değişmeyecek: av tarihine göre kalır (Özcan, 29 Ara).
 
 ## v96 telefon testi (yapılacak)
-- [ ] Meralarım › "Haritada göster": gerçek Google haritasında mera ortada ve seçili; geri tuşu listede aynı yere dönüyor (testte harita sahteydi).
+- [x] (31 Ara, Özcan telefonda) Meralarım › "Haritada göster": gerçek Google haritasında mera ortada ve seçili; geri tuşu listede aynı yere dönüyor (testte harita sahteydi).
 - [ ] Minekop artık Barakuda merasında çıkmıyor.
 - [ ] Yakın mera kartı: "... merasına ekle", "Ayrı mera olarak kaydet", "Vazgeç"; adsız yerin yanında da soruyor.
 - [ ] Meralar en yeni üstte; "Meralarımdan paylaş" da aynı.
@@ -27,11 +27,15 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [ ] Keşfet: aşağı kaydırınca üst bölüm kayboluyor, yukarı kaydırınca geliyor; dikey ve yatay fotoğraf düzgün.
 - [ ] Av raporu tek ekranda, kaydırma yok; konumu gizli avda yalnız Majör / Minör / Pasif yazıyor, kendi av kaydında saatler duruyor.
 - [ ] "Gönder": arkadaşa gidiyor, sohbette resimli kutu, dokununca gönderi açılıyor; telefon bildirimi "Gönderi paylaştı".
-- [ ] "Haber ver" → "✓ Haber verilecek"; Meralarım'da "1 av takip ediliyor".
+- [x] (31 Ara) "Haber ver" → "✓ Haber verilecek"; Meralarım'da "1 av takip ediliyor" çıktı (yazısı değişecek, aşağıda).
+- [x] (31 Ara) Mera kartında tek özet satırı; karta dokununca avlar resmi, boyu, tarihi, saati ve puanıyla; avdan açılan av raporu tek ekrana sığıyor.
 - [ ] Şartlar oluşunca bildirim, sarı işaret ve karşılaştırma (gerçek havayla; günler sürebilir).
 - [ ] Mera kartına dokununca avlar; ada yalnız balık adı yazınca uyarı.
 - [ ] "Seç" listesi, tamamlanan yazıya dokunma, zehir uyarısı, su etiketi.
 - [ ] İngilizcede mera adı çevrilmiyor (ör. "Barakuda koyu" aynen kalıyor).
+
+## v97 testinde verilen kararlar (sonraki "güncelle"de, sürüm 98)
+- KARAR (31 Ara, Özcan): Meralarım'ın üstündeki "1 av takip ediliyor" yerine "1 merada benzer şartlar bekleniyor" yazacak (rapordaki "Meranda benzer şartlar oluşunca haber almak ister misin?" sorusuyla aynı kelimeler). Sayı av değil MERA sayısıdır: aynı merada iki av bekliyorsa 1 yazar. Dokununca pencerede bekleyen her av, merasıyla ayrı satırda; kalan gün ve "Kaldır" aynen kalır. EN: "Waiting for similar conditions at 1 spot" / "at 2 spots".
 
 ## Eski testlerden açık kalanlar
 - [ ] Bildirimden açılışta ilk ekranı atlayıp doğrudan hedef sayfa açılsın (1–2 sn gecikme).
