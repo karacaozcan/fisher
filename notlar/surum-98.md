@@ -25,7 +25,7 @@
 14. [ ] **Ülkeye göre balık listesi:** `surum-97.md` madde 8. Tür → ülke tablosu yerine `tr` alanı yeter: `tr:1` olanlar ve eski 68 kart "Türkiye suları" listesidir. Öteki ülkelerin listesi henüz yok, orada "Tüm dünya" açık gelir. `tr:0` ama `yasakTR:1` olan tür aramada bulununca "Türkiye'de avı yasak" yazar.
 15. [ ] **Türkiye sınırları yalnız Türkiye'de:** ülke Türkiye değilse karttaki Türkiye boy/adet/yasak bilgisi, Av ekle uyarısı ve paylaşım engeli çalışmaz; kartta "Bu ülkenin kuralını resmî kaynaktan kontrol et" yazar. Ülke bilinmiyorsa Türkiye sayılmaz.
 
-Karta dair iki açık nokta (yayını durdurmaz, Claude sohbeti bakacak): kocabaş kaya balığının ayrıca yasak olup olmadığı; Sardalya, Tirsi ve Gümüş için Tebliğdeki yemlik balık adedi.
+Yasal kontrol (31 Ara): kaya balığı (Gobius) Tebliğin yasak listesinde yok. Sardalya, tirsi ve gümüş için ayrı satır gerekmez; 12 cm'ye kadar yemlik balık sayılır (kovada en çok 30 adet, madde 7), daha büyüğü "Diğer türler". Yer, derinlik, dönem ve yem bilgilerinin bir bölümü genel bilgiden yazıldı; Claude sohbeti kaynakla kontrol edecek, düzeltme çıkarsa `yeni-kartlar.json` güncellenir. Yayından önce dosyanın son hâli alınır.
 
 ## Bu sürümde YOK
 - 8 çizim yenileniyor, kartları da sonra: Sarı tral, Sivriburun karagöz, Hamsi, Köpekbalığı - Dikburun, Çekiç, Küçük çekiç, Kum, İpeksi.
