@@ -20,7 +20,7 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 - [ ] Yeni kartlar; "Seç" listesinde "Türkiye suları" ve "Tüm dünyayı göster".
 - [ ] Eski "Lokum" avları "Lokum - Gümüş" adıyla duruyor.
 
-## Sonraki sürüme girecek veri
+## Sonraki sürüme girecek veri (kapsam: surum-99.md)
 - [ ] **Balık kartı derinlikleri** (31 Ara): 74 yeni kartın derinliği FishBase ile karşılaştırıldı, 35 kart `yeni-kartlar.json` içinde düzeltildi (TR ve EN). v98'den SONRA değişti: sonraki sürümde ya da `deneme/`, `testler/` ilk değiştiğinde `python3 araclar/kartlar.py` çalıştırılır; yoksa test_v98 "kart verisi aynı" kontrolü geçmez. Dönem ve yem bilgileri henüz kaynakla karşılaştırılmadı. Kaynağı eksik ya da kaynaktan ayrılıp bırakılanlar: Iskaroz (FishBase 20–50 m), Yaladerma (50–200 m yazıyor ama metni sığ su diyor), Çatal balığı ve tatlı su türlerinin bir bölümü (derinlik yok).
 
 - [ ] **Almanya iç suları** (31 Ara, Özcan: "çok önemli, titiz davran, bir sonraki sürüm için hazır hale getir"): 16 eyaletin boy, dönem ve yasak tür verisi hazır (`notlar/ulkeler/oku.md`). Kart sınırı, Av ekle uyarısı ve paylaşım engeli avın yapıldığı eyaletin kuralını kullanır.
@@ -29,6 +29,7 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
     - Av göletin sınırları içindeyse VE telefonun konumu o an göletteyse eyaletin gölet kuralı (`golet`) uygulanır; av raporunda göletin adı yazar. Haritadan elle seçilen yerde uygulanmaz.
     - Listede olmayan gölette normal eyalet kuralı geçer: av günlüğe kaydedilir, yasaksa paylaşılamaz. "Bu gölet listede yok" ile bildirilir; doğrulanıp eklenince paylaşılabilir (yönetici paneline bağlanır).
     - Ekranlar kodlanmadan önce taslak olarak gösterilir.
+    - Durum (31 Ara): 6 gölet işletmesinden doğrulandı, 14 aday, 5 elendi (`notlar/ulkeler/almanya-goletler.json`). Sınırlar henüz çizilmedi.
   - Kartı olmayan önemli Alman türleri: Äsche, Rapfen, Quappe, Seesaibling, Bachsaibling, Seeforelle, Meerforelle, Felchen, Nase, Aland, Huchen (kart yapılıp yapılmayacağına Özcan karar verir).
 
 ## Ertelenenler

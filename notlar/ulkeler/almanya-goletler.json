@@ -1,0 +1,179 @@
+{
+ "aciklama": "onayli: işletmesinin kendi sitesinden doğrulandı. sinir null oldukça uygulamada KULLANILMAZ (yaklasik nokta rehberden gelir, sınır değildir). aday: kanıt eksik. alinmaz: gölet kuralı uygulanmaz.",
+ "onayli": [
+  {
+   "ad": "Manne's Angelteich im Winkel",
+   "eyalet": "BB",
+   "adres": "Am Speicherbecken 1, 14641 Nauen-Markee",
+   "golet": 1,
+   "yaklasik": null,
+   "sinir": null,
+   "site": "https://www.angelteich-im-winkel.de/",
+   "kanit": "işletme sitesi: tek gölet, 28.000 m², belge gerekmez; fiyat ve saatler 2026 rehberlerinde. Sitede adres \"Im Speicherbecken 1\" yazıyor",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Angelteiche Werdermühle",
+   "eyalet": "BB",
+   "adres": "Niemegker Straße 3, 14823 Niemegk",
+   "golet": 6,
+   "yaklasik": [
+    52.0753,
+    12.6564
+   ],
+   "sinir": null,
+   "site": "https://www.flaemingforelle.de/standorte/niemegk-werdermuehle",
+   "kanit": "işletme sitesi: bilet ve kilo fiyatı, Aralık 2026 bayram saatleri",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Angelteich Märtensmühle",
+   "eyalet": "BB",
+   "adres": "Lindenallee, 14947 Trebbin-Märtensmühle",
+   "golet": null,
+   "yaklasik": [
+    52.1591,
+    13.1864
+   ],
+   "sinir": null,
+   "site": "http://angelteich-mmuehle.de/zeiten",
+   "kanit": "işletme sitesi: 1 Kasım 2026 saatleri; bilet fiyatı rehberden",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Fischerhof Gahrns",
+   "eyalet": "ST",
+   "adres": "Am Rottweg 1, 39638 Gardelegen",
+   "golet": null,
+   "yaklasik": [
+    52.5202,
+    11.3853
+   ],
+   "sinir": null,
+   "site": "https://fischerhof-gahrns.de/",
+   "kanit": "işletme sitesi (10 Kasım 2026): günlük bilet ve kilo fiyatı",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Ermstalfischerei Strobel",
+   "eyalet": "BW",
+   "adres": "Enge 1, 72574 Bad Urach-Seeburg",
+   "golet": null,
+   "yaklasik": null,
+   "sinir": null,
+   "site": "https://www.ermstalfischerei.de/",
+   "kanit": "işletme sitesi: kilo fiyatı, belge gerekmez (tesis sayıldığını gösterir), balık geri bırakılmaz",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Angelpark Ötisheim",
+   "eyalet": "BW",
+   "adres": "Im Röhrich 1, 75443 Ötisheim",
+   "golet": null,
+   "yaklasik": null,
+   "sinir": null,
+   "site": "https://www.angelnmachtspass.de/",
+   "kanit": "işletme sitesi: 1 Kasım 2026'dan beri yalnız hafta sonu, belge gerekmez, balık geri bırakılmaz",
+   "bakildi": "2026-12-31"
+  }
+ ],
+ "aday": [
+  {
+   "ad": "Fischerei Weissenfels",
+   "eyalet": "ST",
+   "neden": "işletme sitesinde 3 gölet var ama site 2021 tarihli; fiyat görülmedi"
+  },
+  {
+   "ad": "Forellenhof Buchholz, Gräfenhainichen",
+   "eyalet": "ST",
+   "neden": "işletme sitesi Ekim 2026; fiyat sayfası okunmadı"
+  },
+  {
+   "ad": "Forellenhof Paschlewwer, Großpaschleben",
+   "eyalet": "ST",
+   "neden": "işletme sitesinde gölet var; fiyat ve kural görülmedi"
+  },
+  {
+   "ad": "Forellensee Weddendorf",
+   "eyalet": "ST",
+   "neden": "yalnız rehberde"
+  },
+  {
+   "ad": "Angeln im Wurmbachtal Stecklenberg",
+   "eyalet": "ST",
+   "neden": "yalnız rehberde"
+  },
+  {
+   "ad": "Forellenhof Möllensdorf",
+   "eyalet": "ST",
+   "neden": "su azlığından av durdurulmuş"
+  },
+  {
+   "ad": "Forellenteich Obermarchtal",
+   "eyalet": "BW",
+   "neden": "ücretli ve açık; kanunda \"tesis\" sayılıp sayılmadığı bilinmiyor"
+  },
+  {
+   "ad": "Fischhaus Letscher, Altensteig",
+   "eyalet": "BW",
+   "neden": "ücretli ve açık; tesis sayılıp sayılmadığı bilinmiyor"
+  },
+  {
+   "ad": "Belser Forellenzucht, Haigerloch-Gruol",
+   "eyalet": "BW",
+   "neden": "ücretli ve açık; tesis sayılıp sayılmadığı bilinmiyor"
+  },
+  {
+   "ad": "Forellenparadies Weinberger, Mainhardt",
+   "eyalet": "BW",
+   "neden": "fiyat görülmedi"
+  },
+  {
+   "ad": "Forellenpark Kleinenztal",
+   "eyalet": "BW",
+   "neden": "adres ve fiyat görülmedi"
+  },
+  {
+   "ad": "Forellenhof Rottstock (25 Teiche)",
+   "eyalet": "BB",
+   "neden": "işletme sitesi açılmadı"
+  },
+  {
+   "ad": "Mellenseer Teiche",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı"
+  },
+  {
+   "ad": "Angelpark Neue Mühle, Brandenburg/Havel",
+   "eyalet": "BB",
+   "neden": "yalnız rehberde"
+  }
+ ],
+ "alinmaz": [
+  {
+   "ad": "Angelteiche Kattenstieg",
+   "eyalet": "BB",
+   "neden": "ücretli ama eyalet dernek suyu numarası da var (P08-107): istisna kesin değil, yazılı cevap gerekir"
+  },
+  {
+   "ad": "Zielfinger Angelseen",
+   "eyalet": "BW",
+   "neden": "iki büyük göl, tesis değil; belge şart"
+  },
+  {
+   "ad": "Hirschfeldsee, Oedheim",
+   "eyalet": "BW",
+   "neden": "kamp alanı gölü, belge şart"
+  },
+  {
+   "ad": "Bernau (Staubecken der Panke)",
+   "eyalet": "BB",
+   "neden": "dere üstü baraj, dernek suyu"
+  },
+  {
+   "ad": "Forellenhof Ittertal",
+   "eyalet": "HE",
+   "neden": "rehberler Baden-Württemberg yazıyor, gölet Hessen'de (Sensbachtal)"
+  }
+ ]
+}
