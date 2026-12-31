@@ -20,7 +20,8 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 - [ ] Minekop artık Barakuda merasında çıkmıyor.
 - [x] (31 Ara) Yakın mera kartı, av eklerken: "Test 2 merasına ekle", "Ayrı mera olarak kaydet", "Vazgeç" çıkıyor.
 - [ ] Yakın mera kartı adsız yerin yanında da soruyor.
-- [ ] Meralar en yeni üstte; "Meralarımdan paylaş" da aynı.
+- [x] (31 Ara) Meralarım listesinde en yeni mera (Test 2) üstte; yakın mera uyarısında "Vazgeç" deyince mera kaydedilmiyor.
+- [ ] "Meralarımdan paylaş" listesinde de en yeni üstte.
 - [x] (31 Ara) Balıklar: "levrek" yazınca kendiliğinden seçiliyor, "kefal" yazınca Kefal ve İnci kefali öneri olarak kalıyor.
 - [x] (31 Ara) Ortak ad: "sarıkulak" yazınca Kefal kartı çıkıyor.
 - [x] (31 Ara) Av ekle: "zargana" yazınca kendiliğinden seçilip boya geçiyor.
