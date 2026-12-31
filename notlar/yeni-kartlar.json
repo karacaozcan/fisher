@@ -1984,6 +1984,60 @@
     "Many countries regulate this fishery, so check the official rules where you are."
    ],
    "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - Kum",
+   "en": "Sandbar shark",
+   "img": "kum",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "kum köpekbalığı"
+   ],
+   "latince": "Carcharhinus plumbeus",
+   "bilgi": [
+    "Kumlu kıyı suları, koylar",
+    "0–280 m; genelde 20–65 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Sandy coastal waters and bays",
+    "0–280 m; usually 20–65 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Köpekbalığı - İpeksi",
+   "en": "Silky shark",
+   "img": "ipeksi",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 1,
+   "takma": [
+    "ipeksi köpekbalığı"
+   ],
+   "latince": "Carcharhinus falciformis",
+   "bilgi": [
+    "Sıcak denizlerde açık sular",
+    "0–500 m",
+    "—",
+    "Avı birçok ülkede yasak olduğu için yem bilgisi verilmez.",
+    "Koruma altındadır: Türkiye’de avlanması tamamen yasaktır. Yakalanırsa zarar vermeden suya bırak."
+   ],
+   "info": [
+    "Open water in warm seas",
+    "0–500 m",
+    "—",
+    "No bait information, because fishing for it is banned in many countries.",
+    "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
+   ],
+   "uyari": null
   }
  ],
  "uyarilar": {
