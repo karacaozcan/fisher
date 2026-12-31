@@ -1893,8 +1893,8 @@
    "renk": "sarı",
    "baslik": "Isırığına dikkat",
    "en_baslik": "Beware of its bite",
-   "metin": "Güçlü ısırır ve yarası kolay mikrop kapar. Ağzından uzak dur. Isırırsa yarayı bol su ve sabunla yıka, doktora git.",
-   "en": "It bites hard and the wound is easily infected. Keep away from its mouth. If bitten, wash the wound well with soap and water and see a doctor."
+   "metin": "Güçlü ısırır ve yarası kolay mikrop kapar. Ağzından uzak dur. Isırırsa yarayı bol su ve sabunla yıka, doktora git. Çiğ kanı zehirlidir: gözüne ve açık yarana değdirme, iyice pişirmeden yeme.",
+   "en": "It bites hard and the wound is easily infected. Keep away from its mouth. If bitten, wash the wound well with soap and water and see a doctor. Its raw blood is toxic: keep it away from your eyes and open cuts, and never eat it undercooked."
   },
   "yumurta": {
    "renk": "sarı",
