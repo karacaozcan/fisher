@@ -90,6 +90,16 @@ let ok = true; const chk = async (ad, p) => { try { await p; console.log('✅ ' 
   await chk('v97: konum gizlenince saatler silinebilir', E(ed('a', { loc: 'yok', 'cx.sr': deleteField(), 'cx.ss': deleteField(), 'cx.sl': 'm' })));
   const gx = (await getDoc(doc(D('a'), 'posts/ed'))).data().cx; await chk('v97: kayıtta yalnız Minör kalır', JSON.stringify(gx) === JSON.stringify({ p: 1012, sl: 'm' }) ? Promise.resolve() : Promise.reject(new Error(JSON.stringify(gx))));
   await chk('av kimliğiyle gönderi', E(setDoc(doc(D('a'), 'posts/ci'), G({ cid: '1766900000000' })))); await chk('aşırı uzun av kimliği yok', H(setDoc(doc(D('a'), 'posts/ci2'), G({ cid: 'x'.repeat(41) }))));
+  // v98: fotoğrafsız gönderiye sonradan fotoğraf
+  for (const [c, x] of [['posts', {}], ['fposts', { rd: ['a', 'b'] }]]) {
+    await srv(async d => { for (const [i, o] of [['f1', { ph: '' }], ['f2', {}], ['f3', { ph: 'x' }], ['f4', { ph: '', k: 'm', mn: 'Koy' }], ['f5', { ph: '' }]]) await setDoc(doc(d, c + '/' + i), { uid: 'a', u: 'a', lk: 3, cm: 1, k: 'c', fish: 'Levrek', note: '', ...x, ...o }); });
+    const f = (u, i, o) => updateDoc(doc(D(u), c + '/' + i), o);
+    await chk('v98 ' + c + ': başkası fotoğraf ekleyemez', H(f('b', 'f1', { ph: 'https://x/y.jpg' }))); await chk('v98 ' + c + ': fotoğrafla beğeni değişmez', H(f('a', 'f1', { ph: 'https://x/y.jpg', lk: 9 })));
+    await chk('v98 ' + c + ': fotoğrafla sahibi değişmez', H(f('a', 'f1', { ph: 'https://x/y.jpg', uid: 'b' }))); await chk('v98 ' + c + ': aşırı uzun adres yok', H(f('a', 'f1', { ph: 'x'.repeat(1001) })));
+    await chk('v98 ' + c + ': fotoğrafsız gönderiye fotoğraf', E(f('a', 'f1', { ph: 'https://x/y.jpg', bg: 'mavi', note: 'yeni' }))); await chk('v98 ' + c + ': ph alanı hiç yoksa da', E(f('a', 'f2', { ph: 'https://x/y.jpg' })));
+    await chk('v98 ' + c + ': eklenen fotoğraf sonra değişmez', H(f('a', 'f1', { ph: 'https://x/z.jpg' }))); await chk('v98 ' + c + ': fotoğraf silinemez', H(f('a', 'f3', { ph: '' }))); await chk('v98 ' + c + ': fotoğraflı gönderide arka plan değişmez', H(f('a', 'f3', { bg: 'mavi' })));
+    await chk('v98 ' + c + ': mera gönderisine fotoğraf yok', H(f('a', 'f4', { ph: 'https://x/y.jpg' }))); await chk('v98 ' + c + ': fotoğrafsız yalnız arka plan yok', H(f('a', 'f5', { bg: 'mavi' })));
+  }
   await chk('sahibi açıklama ve etiketi değiştirir', E(ed('a', { note: 'yeni', tg: ['b'], tu: ['b'] }))); await chk('etiketler boşaltılabilir', E(ed('a', { note: '', tg: [], tu: [] })));
   await chk('sahibi konum ve av bilgisini değiştirir', E(ed('a', { loc: 'yok', reg: 'Bölge', rg: deleteField(), lat: deleteField(), lon: deleteField(), fish: 'Çipura', len: 32, w: 0, bait: '—', sc: null, cd: null, cx: {}, cid: 'k3' }))); await chk('arkadaş gönderisi de düzenlenir', E(ed('a', { note: 'yeni' }, 'fposts')));
   await chk('başkası düzenleyemez', H(ed('b', { note: 'x' }))); await chk('okuyan arkadaş düzenleyemez', H(ed('b', { note: 'x' }, 'fposts')));

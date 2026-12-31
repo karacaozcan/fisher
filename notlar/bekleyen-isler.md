@@ -5,6 +5,21 @@ Güncel durum: deneme sürüm 97 yayında (30 Ara 2026). Özcan’ın telefonund
 ## Sürüm 97 (30 Ara)
 **Durum:** YAYINDA. Kapsam ve kararlar: surum-97.md. Yeni balık kartları, yeni resimler ve ülkeye göre balık listesi sürüm 98'de.
 
+## Sürüm 98 (31 Ara)
+**Durum:** kodlandı, testler geçti, YAYINDA DEĞİL. Sıra: 1) `kurallar/firestore.txt` (fotoğrafsız gönderiye fotoğraf: `edPhOk`), 2) functions (`onMsg`), 3) Özcan "yayında" deyince uygulama, 4) APK 1.9. Kapsam ve kararlar: surum-98.md.
+
+## v98 telefon testi (yayından sonra)
+- [ ] Av ekle: doldurup kaydetmeden çık, yeniden aç: boş, saat ve yer o anki. Kayıttan sonra da.
+- [ ] "Haritadan seç"e gidip dön: yazılanlar duruyor, düğme "Haritadan seçildi".
+- [ ] Düz mesajın telefon bildiriminde mesajın kendisi yazıyor.
+- [ ] Sohbet açılınca klavye çıkmıyor, son mesaj tam görünüyor.
+- [ ] Meralarım'da mavi hap; takip penceresinde bitiş tarihi.
+- [ ] Zehir uyarısı dışarı dokununca ve geri tuşuyla kapanıyor.
+- [ ] Fotoğrafsız gönderiye düzenlerken fotoğraf ekleme.
+- [ ] APK 1.9: bildirim iznini kapat, Bildirimler'de "Bildirimlerin kapalı · Aç"; "Aç" telefonun ayarını açıyor, dönünce satır kalkıyor.
+- [ ] Yeni kartlar; "Seç" listesinde "Türkiye suları" ve "Tüm dünyayı göster".
+- [ ] Eski "Lokum" avları "Lokum - Gümüş" adıyla duruyor.
+
 ## Ertelenenler
 - Hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
 

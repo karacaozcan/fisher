@@ -49,6 +49,12 @@ Uygulama, sunucu ya da kural kodu değişmeden önce okunur; kendiliğinden yük
   - `hab/{uid}` ("Haber ver"): `pr` `pu` `tz` `lang` `up` `L` (takip edilen avlar, en çok 5) uygulama yazar; `R` (`L` oluşan aralıklar, `x` süresi dolanlar) yalnız sunucu. `habs/{uid}` yalnız sunucu (gönderilen aşamalar, kıyı yönü). Telefonda `bit_hab`. Eşleşme sınırları `HB` (functions/index.js).
   - Av şartlarında (`cx`) `sr` `ss` gün doğumu ve batımı, `sl` solunar aralık (`M`/`m`/`p` + saatler). Konumu gizli, konumsuz ya da bölgesi elle yazılmış gönderiye `sr` `ss` yazılmaz, `sl` yalnız harftir; gönderinin `cx` alanı hep `cxPub(av, loc, bölge)` ile hazırlanır. Mesajda `k:'post'`, `pid`, `pc`. Mera penceresi `mrWin`, takip listesi `hbList`, `bhGo` hedefleri `hb` ve `hb:<mera>:<başlangıç>`.
 
+- **v98 (31 Ara, yayın bekliyor):** kod "v98" bloğunda; küçükler yerinde.
+  - Yeni kartlar `YK`/`YU` satırıdır, `araclar/kartlar.py` yazar, elle değiştirilmez. `YKM[n][4]` Türkiye listesinde, `inTR(n)`. Adı değişen kart `FREN` tablosuna eklenir (`fixFish`, `fNm`).
+  - Yasal sınır doğrudan `LIMITS`'ten okunmaz: `LM(tür, enlem, boylam)`; yer verilmezse seçili konum, o da yoksa telefonun bölge ayarı (`bhTR`). Sınır verisi `TR_SU` (`araclar/turkiye_siniri.py`, Natural Earth). `noLaw` kart metninden Türkiye kurallarını ayıklar.
+  - Av ekle: başlangıç hâli `lfZero()`; `S.lfLive` form yaşıyor, `S.lfPt` yeni formun hazır değerleri (haritadaki "Av kaydet"). Forma yeni alan eklenirse `lfZero`'dan geçer, `test_v98.py form` listesine de eklenir.
+  - Köprü (APK 1.9): `noteOk()`, `noteSet()`; `onResume` → `window.__bhNote()`.
+
 ## Notlardan taşınan teknik kurallar
 - Avda seçilen meranın kimliği: `mr`.
 - `findMail` uygulamadan çağrılabilmeli: Cloud Run'da herkese açık çağrı izni olmalı (`firebase deploy` kendisi verir). Giriş ve doğrulanmış e-posta şartını işlev kendisi denetler.
