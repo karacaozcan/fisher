@@ -175,6 +175,62 @@
    "site": "https://www.forellenparadies.de/angeln/",
    "kanit": "işletme sitesi: Forellensee'de belge gerekmez, kilo fiyatı; Palmiye Pazarı-1 Kasım arası açık. Yandaki Karpfensee alınmaz",
    "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Forellenanlage Klein Wall",
+   "eyalet": "BB",
+   "adres": "Klein Wall, 15537 Grünheide (Mark)",
+   "golet": null,
+   "yaklasik": [
+    52.416,
+    13.8701
+   ],
+   "sinir": null,
+   "site": "https://klein-wall.de/preise/",
+   "kanit": "işletme sitesi: günlük bilet ve kilo fiyatı, tutulan balık geri bırakılmaz, 25 Ocak-26 Şubat 2027 arası kapalı. Sınır yalnız göletleri alır, Löcknitz deresini almaz",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Fischerhof Berner",
+   "eyalet": "BB",
+   "adres": "Phöbener Chaussee 5a, 14542 Werder (Havel)",
+   "golet": 1,
+   "yaklasik": [
+    52.4141,
+    12.9106
+   ],
+   "sinir": null,
+   "site": "http://www.raeucherfisch-werder.de/",
+   "kanit": "işletme sitesi (Kasım 2026): belge gerekmez, bilet çiftlik dükkânından, yıl sonu saatleri. Sitedeki bilet fiyatlarının gölete mi Havel'e mi ait olduğu yazmıyor. Sınır yalnız göleti alır, Havel'i almaz",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Fischzucht Zippelsförde",
+   "eyalet": "BB",
+   "adres": "Rheinshagener Weg 10, 16816 Neuruppin-Zippelsförde",
+   "golet": null,
+   "yaklasik": [
+    52.9931,
+    12.8983
+   ],
+   "sinir": null,
+   "site": "https://www.fz-zippelsfoerde.de/index.php/angelpark",
+   "kanit": "işletme sitesi: giriş ve kilo fiyatı, Aralık 2026 saatleri; adres Brandenburg turizm sitesinden. Sınır yalnız göletleri alır, Rhin deresini almaz",
+   "bakildi": "2026-12-31"
+  },
+  {
+   "ad": "Angelteiche Stolpe",
+   "eyalet": "BB",
+   "adres": "Am Süßen Grund, 16278 Angermünde-Stolpe",
+   "golet": null,
+   "yaklasik": [
+    52.9797,
+    14.1052
+   ],
+   "sinir": null,
+   "site": "https://www.fischerei-angermuende.de/angelteiche/",
+   "kanit": "işletme sitesi: giriş ücretsiz, tutulan balık satın alınır, belge gerekmez; 2026 mevsimi 2 Nisan'da başladı, Paskalya-Ekim sonu arası açık",
+   "bakildi": "2026-12-31"
   }
  ],
  "aday": [
@@ -202,6 +258,186 @@
    "ad": "Forellenhof Rottstock (25 Teiche)",
    "eyalet": "BB",
    "neden": "işletme sitesi okunamadı"
+  },
+  {
+   "ad": "Angelsee Zordel, Neuenbürg",
+   "eyalet": "BW",
+   "neden": "balık çiftliği açık; gölette av koşulu ve belge bilgisi işletme sayfasında yok, turizm idaresine göre istek üzerine açılıyor"
+  },
+  {
+   "ad": "Angelpark Diersheim, Rheinau",
+   "eyalet": "BW",
+   "neden": "turizm idaresine göre belge gerekmez (Şubat 2026); işletme sitesi bulunamadı"
+  },
+  {
+   "ad": "Waldsieversdorf göletleri (Rinast)",
+   "eyalet": "BB",
+   "neden": "yalnız Brandenburg turizm sitesinde, tarihsiz; açık olup olmadığı bilinmiyor"
+  },
+  {
+   "ad": "Komthurmühle, Planetal-Dahnsdorf",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Fischzucht Jamlitz",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Forellenteich Gandow, Lenzen",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Angelteiche am Stadion, Pritzwalk",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Teichwirtschaft Stradow",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Teichwirtschaft Thalberg",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Peitzer Edelfisch, Peitz",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Fischerei Altfriedland",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Fischerei am Kaniswall",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Wuggelmühle, Friedland",
+   "eyalet": "BB",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Forellenhof Möllendorf, Mansfeld",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Fischereibetrieb Riedel, Elbe-Parey (doğal su olabilir)",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Bodetal-Forellenzucht Zordel, Altenbrak",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Fischereibetrieb Marx, Wüstenjerichow",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Kernersee, Seeburg (yalnız balık satışı olabilir)",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Forellenparadies Crüchern",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Teichwirtschaft Lochow, Möckern",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Teichwirtschaft Veckenstedt",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Teichwirtschaft Timmenrode",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Ahlumer See (doğal su olabilir)",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Rohrberger See (doğal su olabilir)",
+   "eyalet": "ST",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Fischzucht Brünner, Esslingen",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Forellenteich Lellwangen",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Fischteiche Konrad",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Zachersmühle",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Forellenzucht Lurz, Nußloch",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Böllstrichseen, Neulingen",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Sonne Hüsle",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Fischzucht Neumühle, Gschwend",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Kannen, Mosbach",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Angelanlage Hirnbachtal, Ruppertshofen",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Angelteiche Probst, Ühlingen",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
+  },
+  {
+   "ad": "Forellenhof Klinglesmühle, Stimpfach",
+   "eyalet": "BW",
+   "neden": "işletme sitesi okunamadı ya da yok; bilgi yalnız rehberde"
   }
  ],
  "alinmaz": [
@@ -239,6 +475,11 @@
    "ad": "Forellenhof Ittertal",
    "eyalet": "HE",
    "neden": "rehberler Baden-Württemberg yazıyor, gölet Hessen'de (Sensbachtal)"
+  },
+  {
+   "ad": "Angelparadies Plüderhausen",
+   "eyalet": "BW",
+   "neden": "işletme kuralı: belge şart ve eyaletin boy ve dönem kuralları geçerli"
   }
  ]
 }

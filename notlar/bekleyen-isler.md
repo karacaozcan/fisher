@@ -29,7 +29,7 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
     - Av göletin sınırları içindeyse VE telefonun konumu o an göletteyse eyaletin gölet kuralı (`golet`) uygulanır; av raporunda göletin adı yazar. Haritadan elle seçilen yerde uygulanmaz.
     - Listede olmayan gölette normal eyalet kuralı geçer: av günlüğe kaydedilir, yasaksa paylaşılamaz. "Bu gölet listede yok" ile bildirilir; doğrulanıp eklenince paylaşılabilir (yönetici paneline bağlanır).
     - Ekranlar kodlanmadan önce taslak olarak gösterilir.
-    - Durum (31 Ara): 14 gölet işletmesinden doğrulandı, 5 aday, 7 elendi (`notlar/ulkeler/almanya-goletler.json`). Sınırlar henüz çizilmedi.
+    - Durum (31 Ara): 18 gölet işletmesinden doğrulandı, 41 aday (çoğunun işletme sitesi okunamadı), 8 elendi (`notlar/ulkeler/almanya-goletler.json`). Sınırlar henüz çizilmedi.
   - Kartı olmayan önemli Alman türleri: Äsche, Rapfen, Quappe, Seesaibling, Bachsaibling, Seeforelle, Meerforelle, Felchen, Nase, Aland, Huchen (kart yapılıp yapılmayacağına Özcan karar verir).
 
 ## Ertelenenler
