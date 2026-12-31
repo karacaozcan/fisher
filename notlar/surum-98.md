@@ -48,3 +48,5 @@ Bütün testler geçer → Claude sohbeti Firestore kuralını, sonra functions'
 - Balık adı olup yer adı da olabilen kelimeler (Fener, Aslan, Zurna, Gümüş…) mera adı olarak serbest.
 - Seçili tür Türkiye listesinde değilse liste "Tüm dünya" açılır.
 - Düzenlerken eklenen fotoğraf, fotoğrafı olmayan ava da eklenir.
+
+**Yayın durumu (31 Ara):** Firestore kuralları 13:11'de, functions 13:18'de yayında (31 işlevin hepsi güncellendi). Sırada uygulama ve APK.
