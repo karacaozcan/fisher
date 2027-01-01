@@ -5,12 +5,12 @@
 Türkçe adların çoğu resmî değildir, kart yapılırken kaynaktan bakılır. "Kural" = ülke kurallarında (İspanya, Fransa ya da bizim ABD dosyamız) adı geçen tür. İtalya, Afrika, Asya ve Avustralya'nın kuralları henüz taranmadı.
 
 ## Avrupa (kıyı, spin, surfcasting) (13)
-- [ ] Pollak · Pollack · *Pollachius pollachius* · kural
-- [ ] Kömür balığı · Saithe · *Pollachius virens* · kural
-- [ ] Morina · Atlantic cod · *Gadus morhua* · kural
-- [ ] Benekli levrek · Spotted seabass · *Dicentrarchus punctatus* · kural
-- [ ] Çivisiz kalkan · Brill · *Scophthalmus rhombus* · kural
-- [ ] Pisi · European plaice · *Pleuronectes platessa*
+- [x] çizim ONAYLI (1 Oca) Pollak · Pollack · *Pollachius pollachius* · kural
+- [x] çizim ONAYLI (1 Oca) Kömür balığı · Saithe · *Pollachius virens* · kural
+- [x] çizim ONAYLI (1 Oca) Morina · Atlantic cod · *Gadus morhua* · kural
+- [x] çizim ONAYLI (1 Oca) Benekli levrek · Spotted seabass · *Dicentrarchus punctatus* · kural
+- [x] çizim ONAYLI (1 Oca) Çivisiz kalkan · Brill · *Scophthalmus rhombus* · kural
+- [x] çizim ONAYLI (1 Oca) Pisi - Benekli · European plaice · *Pleuronectes platessa*
 - [ ] Limanda · Dab · *Limanda limanda*
 - [ ] Halibut · Atlantic halibut · *Hippoglossus hippoglossus*
 - [ ] Kırma mercan · Axillary seabream · *Pagellus acarne* · kural
