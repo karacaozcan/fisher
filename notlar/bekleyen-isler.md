@@ -9,7 +9,7 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 **Durum:** YAYINDA (kurallar, functions, uygulama ve APK 1.9). Kapsam ve kararlar: surum-98.md.
 
 ## Sürüm 99 (1 Oca)
-**Durum:** HAZIR, YAYINDA DEĞİL. Yayın sırası ve kararlar: surum-99.md.
+**Durum:** kurallar, dizinler ve functions YAYINDA (1 Oca 16:20); uygulama yayınlanacak. Yayın sırası ve kararlar: surum-99.md.
 
 ## v99 telefon testi (yayından sonra)
 - [ ] Keşfet'te dünya simgesi: başta yalnız Türkiye; eski gönderiler görünüyor.
