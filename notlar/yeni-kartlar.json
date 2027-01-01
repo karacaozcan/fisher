@@ -2371,6 +2371,66 @@
     "Unlike sea trout it has few spots, mostly above the lateral line, and a slender tail base."
    ],
    "uyari": null
+  },
+  {
+   "ad": "Tarpon",
+   "en": "Atlantic tarpon",
+   "img": "tarpon",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "atlantik tarponu",
+    "sábalo",
+    "silver king"
+   ],
+   "latince": "Megalops atlanticus",
+   "bilgi": [
+    "Atlantik’in sıcak kıyıları: Florida, Meksika Körfezi, Karayipler’den Brezilya’ya ve Batı Afrika; koylar, lagünler, nehir ağızları",
+    "0–40 m; çoğunlukla 0–15 m",
+    "Florida’da Nisan–Temmuz; bölgeye göre değişir",
+    "Canlı balık, yengeç, karides, suni sinek, maket balık, jig",
+    "Çok güçlüdür ve sudan sıçrar. Solungaç kapağı ince misinayı kesebilir; uzun ve kalın köstek kullan. Genelde yakalanıp bırakılır, büyüğünü sudan çıkarma."
+   ],
+   "info": [
+    "Warm Atlantic coasts: Florida, the Gulf of Mexico, the Caribbean to Brazil, and West Africa; bays, lagoons, river mouths",
+    "0–40 m; mostly 0–15 m",
+    "April–July in Florida; varies by region",
+    "Live fish, crab, shrimp, artificial flies, hard lures, jigs",
+    "Very strong and leaps clear of the water. Its gill plates can cut light line, so use a long, heavy leader. Usually caught and released; keep large fish in the water."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Orfoz - Dev (Goliath)",
+   "en": "Atlantic goliath grouper",
+   "img": "goliat",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "dev orfoz",
+    "goliath",
+    "goliath orfoz",
+    "goliath grouper",
+    "mero guasa"
+   ],
+   "latince": "Epinephelus itajara",
+   "bilgi": [
+    "Atlantik’in sıcak suları: Florida, Meksika Körfezi, Karayipler’den Brezilya’ya ve Batı Afrika; resifler, batıklar, köprü ve iskele ayakları",
+    "0–100 m; çoğunlukla 46 m’den sığ",
+    "Yıl boyu",
+    "Canlı balık, yengeç, karides",
+    "Atlantik’in en büyük orfozudur, 360 kiloya ulaşabilir. Sayısı çok azaldığı için ABD’de izinsiz alıkonamaz. Çok kalın takım kullan, büyüğünü sudan çıkarmadan bırak."
+   ],
+   "info": [
+    "Warm Atlantic waters: Florida, the Gulf of Mexico, the Caribbean to Brazil, and West Africa; reefs, wrecks, bridge and pier pilings",
+    "0–100 m; mostly shallower than 46 m",
+    "All year",
+    "Live fish, crab, shrimp",
+    "The largest grouper in the Atlantic, reaching 360 kg. Its numbers fell sharply, so it cannot be kept in the US without a permit. Use very heavy tackle and release large fish without lifting them from the water."
+   ],
+   "uyari": null
   }
  ],
  "uyarilar": {

@@ -20,8 +20,8 @@ Türkçe adların çoğu resmî değildir, kart yapılırken kaynaktan bakılır
 - [ ] Mermer alabalık · Marble trout · *Salmo marmoratus*
 
 ## Amerika, deniz (29)
-- [ ] Tarpon · Atlantic tarpon · *Megalops atlanticus* · kural · ÇİZİLDİ, onay bekliyor
-- [ ] Dev orfoz (Goliath) · Atlantic goliath grouper · *Epinephelus itajara* · kural · ÇİZİLDİ, onay bekliyor
+- [x] Tarpon · Atlantic tarpon · *Megalops atlanticus* · kural · çizim ONAYLANDI, kart yazıldı (1 Oca)
+- [x] Dev orfoz (Goliath) · Atlantic goliath grouper · *Epinephelus itajara* · kural · çizim ONAYLANDI, kart yazıldı (1 Oca)
 - [ ] Çizgili levrek · Striped bass · *Morone saxatilis* · kural
 - [ ] Kızıl davulcu · Red drum · *Sciaenops ocellatus* · kural
 - [ ] Kara davulcu · Black drum · *Pogonias cromis* · kural
