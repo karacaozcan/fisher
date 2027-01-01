@@ -28,7 +28,7 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 - [ ] Sohbet açılınca klavye çıkmıyor, son mesaj tam görünüyor.
 - [x] (1 Oca, Özcan telefonda) Meralarım'da mavi hap; takip penceresinde bitiş tarihi.
 - [x] (1 Oca, Özcan telefonda) Zehir uyarısı dışarı dokununca ve geri tuşuyla kapanıyor.
-- [ ] Fotoğrafsız gönderiye düzenlerken fotoğraf ekleme.
+- [x] (1 Oca, Özcan telefonda) Fotoğrafsız gönderiye düzenlerken fotoğraf ekleme.
 - [ ] APK 1.9: bildirim iznini kapat, Bildirimler'de "Bildirimlerin kapalı · Aç"; "Aç" telefonun ayarını açıyor, dönünce satır kalkıyor.
 - [ ] Yeni kartlar; "Seç" listesinde "Türkiye suları" ve "Tüm dünyayı göster".
 - [ ] Eski "Lokum" avları "Lokum - Gümüş" adıyla duruyor.
