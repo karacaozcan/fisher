@@ -22,7 +22,8 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 ## v98 telefon testi (yapılacak)
 - [x] (1 Oca, Özcan telefonda) Av ekle: doldurup kaydetmeden çıkınca form boş, saat o anki saat.
 - [ ] Av kaydettikten sonra da form boş açılıyor.
-- [ ] "Haritadan seç"e gidip dön: yazılanlar duruyor, düğme "Haritadan seçildi".
+- [x] (1 Oca, Özcan telefonda) "Haritadan seç"ten dönünce düğmede "Haritadan seçildi" yazıyor.
+- [ ] Haritadan dönünce yazılan balık ve boy duruyor (Özcan henüz söylemedi).
 - [ ] Düz mesajın telefon bildiriminde mesajın kendisi yazıyor.
 - [ ] Sohbet açılınca klavye çıkmıyor, son mesaj tam görünüyor.
 - [ ] Meralarım'da mavi hap; takip penceresinde bitiş tarihi.
