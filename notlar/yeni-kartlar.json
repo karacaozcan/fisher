@@ -2038,6 +2038,310 @@
     "Protected: fishing for it is fully banned in Türkiye. If caught, release it unharmed."
    ],
    "uyari": null
+  },
+  {
+   "ad": "Gölge balığı",
+   "en": "Grayling",
+   "img": "golgebaligi",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "grayling"
+   ],
+   "latince": "Thymallus thymallus",
+   "bilgi": [
+    "Serin, temiz, hızlı akan dereler ve nehirler; çakıllı dipler",
+    "Kaynaklarda kesin aralık yok; dibe yakın",
+    "Haziran–Aralık",
+    "Suni sinek, böcek larvası, kurt",
+    "Büyük sırt yüzgeciyle tanınır. Ağzı küçük ve yumuşaktır; küçük iğne kullan, yavaş çek."
+   ],
+   "info": [
+    "Cool, clean, fast-flowing streams and rivers; gravel bottoms",
+    "No exact range in sources; near the bottom",
+    "June–December",
+    "Artificial flies, insect larvae, maggots",
+    "Known by its large dorsal fin. The mouth is small and soft; use small hooks and play it gently."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kocaağız",
+   "en": "Asp",
+   "img": "kocaagiz",
+   "su": "ikisi",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "asp",
+    "kocaağız balığı"
+   ],
+   "latince": "Leuciscus aspius",
+   "bilgi": [
+    "Büyük ve orta nehirler, büyük göller, denizin tatlılaşmış kesimleri",
+    "Kaynaklarda kesin aralık yok; çoğunlukla yüzeye yakın avlanır",
+    "Mayıs–Ekim",
+    "Kaşık, küçük maket balık, suni sinek, canlı balık",
+    "Yüzeyde küçük balık kovalar; sıçrayan balıklara doğru at, hızlı sar."
+   ],
+   "info": [
+    "Large and medium rivers, big lakes, brackish parts of the sea",
+    "No exact range in sources; mostly hunts near the surface",
+    "May–October",
+    "Spoons, small hard lures, artificial flies, live fish",
+    "Chases small fish at the surface; cast toward the splashes and retrieve fast."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tatlı su gelinciği",
+   "en": "Burbot",
+   "img": "gelincik_tatli",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "burbot"
+   ],
+   "latince": "Lota lota",
+   "bilgi": [
+    "Soğuk, derin göllerin ve yavaş nehirlerin dibi; taş ve kök araları",
+    "1–700 m",
+    "Kasım–Mart",
+    "Solucan, balık fleto, küçük balık",
+    "Morina ailesinin tatlı sudaki tek türüdür. Geceleri beslenir; yemi dipte tut."
+   ],
+   "info": [
+    "Bottom of cold, deep lakes and slow rivers; among stones and roots",
+    "1–700 m",
+    "November–March",
+    "Earthworms, fish strips, small fish",
+    "The only freshwater member of its cod-like family. Feeds at night; keep the bait on the bottom."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Alp alabalığı",
+   "en": "Lake char",
+   "img": "alpalasi",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "göl alası",
+    "saibling"
+   ],
+   "latince": "Salvelinus umbla",
+   "bilgi": [
+    "Alpler’in derin buzul gölleri ve yüksek dağ gölleri",
+    "Derin sular; 30–120 m’de yumurtlar",
+    "Nisan–Eylül",
+    "Küçük kaşık, böcek taklidi, kurt",
+    "Yüzgeçlerinin önü beyaz kenarlıdır. Derinde durur; takımı durduğu derinliğe indir."
+   ],
+   "info": [
+    "Deep glacial lakes and high mountain lakes of the Alps",
+    "Deep water; spawns at 30–120 m",
+    "April–September",
+    "Small spoons, nymph imitations, maggots",
+    "Its fins have white front edges. It stays deep; lower the rig to the depth where it holds."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kaynak alabalığı",
+   "en": "Brook trout",
+   "img": "kaynakala",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "brook trout"
+   ],
+   "latince": "Salvelinus fontinalis",
+   "bilgi": [
+    "Soğuk, temiz dereler ve göller",
+    "15–27 m; derelerde sığda",
+    "Nisan–Eylül",
+    "Suni sinek, küçük kaşık, solucan",
+    "Sırtındaki kıvrımlı çizgilerle tanınır. Kuzey Amerika’dan getirilmiştir; başka sulara taşıma."
+   ],
+   "info": [
+    "Cold, clean streams and lakes",
+    "15–27 m; shallow in streams",
+    "April–September",
+    "Artificial flies, small spoons, earthworms",
+    "Known by the wavy lines on its back. Introduced from North America; do not move it to other waters."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Göl alabalığı",
+   "en": "Lake trout (brown trout)",
+   "img": "golala",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "seeforelle"
+   ],
+   "latince": "Salmo trutta (göl formu)",
+   "bilgi": [
+    "Büyük, derin ve soğuk göller; üremek için derelere girer",
+    "Derin sular; ilkbaharda yüzeye yakın",
+    "Mart–Eylül",
+    "Kaşık, maket balık; sırtı",
+    "Alabalığın gölde yaşayan, çok büyüyen hâlidir. Rengi gümüşiden sarımsı zeytine değişir."
+   ],
+   "info": [
+    "Large, deep, cold lakes; enters streams to spawn",
+    "Deep water; near the surface in spring",
+    "March–September",
+    "Spoons, hard lures; trolling",
+    "The lake-living form of brown trout that grows very large. Colour varies from silver to yellowish olive."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Deniz alabalığı",
+   "en": "Sea trout",
+   "img": "denizala",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "meerforelle",
+    "sea trout"
+   ],
+   "latince": "Salmo trutta (deniz formu)",
+   "bilgi": [
+    "Kıyı suları ve nehir ağızları; üremek için nehre girer",
+    "0–28 m; çoğunlukla 1–2 m",
+    "İlkbahar ve sonbahar",
+    "Kaşık, maket balık, suni sinek",
+    "Somondan farkı: yan çizginin altında da çok sayıda siyah benek vardır, kuyruk sapı kalındır."
+   ],
+   "info": [
+    "Coastal waters and river mouths; enters rivers to spawn",
+    "0–28 m; mostly 1–2 m",
+    "Spring and autumn",
+    "Spoons, hard lures, artificial flies",
+    "Unlike salmon it has many black spots below the lateral line too, and a thick tail base."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Koregon",
+   "en": "Whitefish",
+   "img": "koregon",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "felchen",
+    "beyaz balık"
+   ],
+   "latince": "Coregonus türleri",
+   "bilgi": [
+    "Oksijeni bol, soğuk ve derin göller",
+    "Açık suda; çoğunlukla 10–40 m",
+    "Mayıs–Ekim",
+    "Küçük böcek taklitli çoklu takım (hegene)",
+    "Ağzı küçük ve yumuşaktır; takımı çok yavaş oynat. Sürünün durduğu derinliği bul."
+   ],
+   "info": [
+    "Cold, deep, oxygen-rich lakes",
+    "Open water; mostly 10–40 m",
+    "May–October",
+    "Multi-hook rig with small nymphs (hegene)",
+    "The mouth is small and soft; move the rig very slowly. Find the depth where the school holds."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Karaburun",
+   "en": "Common nase",
+   "img": "karaburun",
+   "su": "tatli",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "karaburun balığı",
+    "nase"
+   ],
+   "latince": "Chondrostoma nasus",
+   "bilgi": [
+    "Orta ve hızlı akıntılı nehirler; taşlı, çakıllı dipler",
+    "Kaynaklarda kesin aralık yok; dipte",
+    "Haziran–Ekim",
+    "Kurt, küçük solucan, ekmek / hamur",
+    "Taşların üstündeki yosunu kazıyarak beslenir; ağzı burnunun altındadır. Yemi dipte sürükle."
+   ],
+   "info": [
+    "Rivers with moderate to fast current; stony, gravel bottoms",
+    "No exact range in sources; on the bottom",
+    "June–October",
+    "Maggots, small worms, bread / dough",
+    "Feeds by scraping algae off stones; the mouth lies under the snout. Drift the bait along the bottom."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Orfe",
+   "en": "Ide",
+   "img": "orfe",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "ide",
+    "aland"
+   ],
+   "latince": "Leuciscus idus",
+   "bilgi": [
+    "Büyük nehirlerin sakin kesimleri, göller; az tuzlu sular",
+    "Kaynaklarda kesin aralık yok; kışın derin çukurlarda",
+    "Mayıs–Ekim",
+    "Solucan, kurt, ekmek / hamur, mısır; irisine küçük maket balık",
+    "İrileri balıkla da beslenir. Ürkektir; ince misina kullan."
+   ],
+   "info": [
+    "Calm parts of large rivers, lakes; brackish water",
+    "No exact range in sources; in deep holes in winter",
+    "May–October",
+    "Earthworms, maggots, bread / dough, corn; small hard lures for big ones",
+    "Large ones also eat fish. Easily spooked; use thin line."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tuna alabalığı",
+   "en": "Huchen",
+   "img": "tunaala",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "tuna somonu",
+    "huchen"
+   ],
+   "latince": "Hucho hucho",
+   "bilgi": [
+    "Tuna havzasının soğuk, hızlı akan nehirleri",
+    "Kaynaklarda kesin aralık yok; derin çukurlarda durur",
+    "Ekim–Ocak",
+    "Büyük maket balık, silikon, suni sinek",
+    "Nesli tehlike altındadır. Alabalık ailesinin en büyüklerindendir; yakalarsan zarar vermeden bırak."
+   ],
+   "info": [
+    "Cold, fast-flowing rivers of the Danube basin",
+    "No exact range in sources; holds in deep pools",
+    "October–January",
+    "Large hard lures, soft lures, artificial flies",
+    "Endangered. One of the largest in the trout family; if you catch one, release it unharmed."
+   ],
+   "uyari": null
   }
  ],
  "uyarilar": {
