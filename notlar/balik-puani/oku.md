@@ -257,3 +257,5 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 - Mırmır: avcı kaynakları gece; mide çalışması gece yakalanan balıklarda (Gabes); fishipedia gündüzcü yazıyor. Av kayıtlarıyla doğrulanacak.
 - Kıyıdan avda geceye ek "kıyıya sokulma" payı EKLENMEDİ: tek tek türlerde kaynak yok, ışık kalemi bunu zaten taşıyor.
 
+## EN SON İŞ: beslenme saatleri için derin araştırma (1 Oca, Özcan istedi)
+- [ ] Balığa göre puanla ilgili bütün işler bitince, yayından ÖNCE: her kartın beslenme saati (gece, gündüz, gün doğumu ve batımı; mevsime ve su sıcaklığına göre değişimi) baştan, tür tür kaynakla araştırılır. Yukarıdaki ışık düzenleri o zamana kadar geçicidir. Sonuç Özcan'a özetlenir.
