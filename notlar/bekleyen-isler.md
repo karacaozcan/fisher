@@ -26,7 +26,7 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 - [x] (1 Oca, Özcan telefonda) Haritadan dönünce yazılan balık ve boy duruyor.
 - [ ] Düz mesajın telefon bildiriminde mesajın kendisi yazıyor.
 - [ ] Sohbet açılınca klavye çıkmıyor, son mesaj tam görünüyor.
-- [ ] Meralarım'da mavi hap; takip penceresinde bitiş tarihi.
+- [x] (1 Oca, Özcan telefonda) Meralarım'da mavi hap; takip penceresinde bitiş tarihi.
 - [x] (1 Oca, Özcan telefonda) Zehir uyarısı dışarı dokununca ve geri tuşuyla kapanıyor.
 - [ ] Fotoğrafsız gönderiye düzenlerken fotoğraf ekleme.
 - [ ] APK 1.9: bildirim iznini kapat, Bildirimler'de "Bildirimlerin kapalı · Aç"; "Aç" telefonun ayarını açıyor, dönünce satır kalkıyor.
