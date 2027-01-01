@@ -29,7 +29,8 @@ function parca(k,tur){var I=ISIK[tur.isik],G=GR[tur.g],tw=Math.max(0,1-k.al/1.5)
  var L=b+(I[1]-b)*Math.min(1,tw*1.3);if(I[1]<b)L=b;
  return {T:sic(k.t,tur.s,k.guven),L:L,D:k.dalga==null?null:yam(k.dalga,G.d),A:k.debi!=null?k.debi:aki(k.akint),B:bas(k.p,k.dp),M:.5+.5*(k.ay==null?.5:k.ay)}}
 function ham(k,tur){var x=parca(k,tur),w=GR[tur.g].w,v=[x.L,x.D,x.A,x.B,x.M],s=0,n=0;for(var i=0;i<5;i++)if(v[i]!=null){s+=w[i]*v[i];n+=w[i]}return (x.T==null?1:x.T)*s/n}
-function balikPuan(k,tur){var h=ham(k,tur),x=parca(k,tur),T=x.T==null?1:x.T,q=T>0?h/T:0;
+/* su sıcaklığı ya da su hareketi (dalga, akıntı, debi) bilinmiyorsa puan verilmez: null */
+function balikPuan(k,tur){if(k.t==null||(k.dalga==null&&k.akint==null&&k.debi==null))return null;var h=ham(k,tur),x=parca(k,tur),T=x.T==null?1:x.T,q=T>0?h/T:0;
  var s=100*T*Math.max(0,Math.min(1,(q-KAL[0])/(KAL[1]-KAL[0])));if((k.dalga!=null&&k.dalga>2)||(k.ws!=null&&k.ws>=30))s=Math.min(s,40);return Math.round(Math.max(5,Math.min(98,s)))}
 var KAL=[.52,.92];
 if(typeof module!=='undefined')module.exports={ISIK,GR,sic,yam,bas,aki,parca,ham,balikPuan,KAL};

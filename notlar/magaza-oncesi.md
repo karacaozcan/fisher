@@ -97,6 +97,7 @@ Mağazaya çıkmadan önce EN SON yapılacak: aşağıdakilerin hepsi Özcan'la 
 - Kullanıcı kabul ettiği metni okursa onu rahatsız edecek hiçbir şey görmemeli. Gereksiz izin istenmez; "sorumluluk almıyoruz" gibi ürküten cümle yazılmaz.
 - Metin sade ve kısa: ne yapıyoruz, ne yapmıyoruz. Her izin gerektiği anda, nedeniyle istenir.
 - Konum yalnız uygulama kullanılırken istenir; arka planda konum kullanılmaz, metinde de böyle yazar.
+- Kontrol (1 Oca): APK yalnız konum, kamera ve bildirim izni istiyor; arka plan konumu, rehber, mikrofon izni yok. Uygulamada reklam ya da izleme kodu bulunmadı. Bu böyle kalır; yeni izin eklenecekse önce Özcan'a sorulur.
 - Yazılan her cümle uygulamanın gerçekten yaptığıyla aynı olmalı ("veri satılmaz", "reklamcıya verilmez" yazılacaksa kullanılan bütün hizmetler önce kontrol edilir).
 - Temel metin AB ve ABD kurallarına göre; Türkiye için ayrı aydınlatma metni ve yurt dışına aktarım bölümü eklenir (avukata gösterilir).
 

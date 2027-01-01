@@ -11,7 +11,7 @@
 - **Basınç 10, ay 5:** bilimsel dayanakları zayıf olduğu için payları küçük. Basınç değerleri Özcan'ın verdiği tablo.
 - Sert havada (dalga > 2 m ya da rüzgâr ≥ 30 km/s) en fazla 40: aynı kural.
 - Tatlı suda su sıcaklığı tahmini olduğundan çarpan yumuşatılır (göl 0,8, nehir 0,5).
-- Verisi olmayan kalem hesaptan çıkar, ağırlığı ötekilere dağılır.
+- Verisi olmayan kalem hesaptan çıkar, ağırlığı ötekilere dağılır. Su sıcaklığı ya da su hareketinin (dalga, akıntı, debi) tamamı bilinmiyorsa balığa göre puan HİÇ verilmez; ekranda yalnız genel puan kalır.
 
 ## Gruplar
 | No | Grup | Ortak özellik | Işık | Dalga | Akıntı/debi | Basınç | Ay | Kartlar |
@@ -197,6 +197,11 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 - Yalnız av değil, o şartta balığa çıkılan süre de gerekir; yoksa "çok çıkılan saat" iyi saat sanılır.
 - Yeni kart gelince formül değişmez: türün grubu, ışık düzeni ve sıcaklık aralığı `turler.json`'a yazılır.
 - Özcan: "Gerçek, doğru, güvenilir veriler vermeliyiz Pro kullanıcısına." Dayanağı C (tahmin) olan türlerde kaynak bulunmadan puan açılmaz; yayından önce bu türler listelenir.
+
+## Güvenilirlik şartı (Özcan, 1 Oca: "Kritik bir sıkıntı olmamalı")
+- Yayından önce: (1) `node dene.js` ve yeni uygulama testleri geçer; (2) 14 tahminli tür kaynak bulunana kadar kapalı; (3) tatlı su grupları gerçek veriyle denenir; (4) formül birkaç hafta arkada çalışır, kaydedilen avlarla karşılaştırılır, sonuç Özcan'a gösterilir, sonra açılır.
+- Hata çıkarsa puan sunucudaki bir ayardan (`cfg`) uygulama güncellemesi beklemeden kapatılabilmeli; genel puan bundan hiç etkilenmez.
+- Avlardan öğrenmek için kullanıcı izni gerekir (magaza-oncesi.md, gizlilik).
 
 ## Kaynaklar
 - AquaMaps (tür başına çevre aralığı) ve FishBase (beslenme saati, sıcaklık, beslenme düzeyi): 222 tür.
