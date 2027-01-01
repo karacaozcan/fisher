@@ -65,7 +65,7 @@ Mağazaya çıkmadan önce EN SON yapılacak: aşağıdakilerin hepsi Özcan'la 
 4. Fotoğraf: EXIF GPS silinir; paylaşan fotoğrafın kendisine ait olduğunu kabul eder.
 5. Yaş beyanı (topluluk ve mesajlaşma için).
    - Karar (28 Ara): şimdilik kişi yaş seçimini kendisi değiştirebilir; bu kural değiştirilmez.
-   - Yaş doğrulama 10 Ekim 2026 tarihli yönetmeliğe uygun olacak (Türkiye'de e-Devlet yaş doğrulama belirteci). Ayrıntılar henüz kararlaştırılmadı, şimdi kodlanmaz.
+   - İSTEK (1 Oca, Özcan): e-Devlet ile yaş doğrulama istemiyor. AÇIK, avukata sorulacak: 10 Ekim 2026 yönetmeliği (1 Kasım'da yürürlükte) Türkiye'den erişilen sosyal ağlardan e-Devlet yaş belirteci istiyor; yaş kuralında kullanıcı sayısı eşiği yok, ceza yıllık cironun %3'üne kadar, eski hesaplar 31 Mart 2027'ye kadar doğrulanacak. Sorulacak: Bluehook sosyal ağ sağlayıcı sayılır mı, yoksa sosyal bölüm "ikincil ve yan hizmet" mi? Cevap gelmeden ne kodlanır ne de "gerekmez" varsayılır.
 6. Güvenlik: yüksek dalga/fırtınada "kayalık ve mendirekte dikkat" uyarısı.
 7. Yasal: yasak tür, boy altı ve yasak dönem avlarının paylaşımı engellenir; yasak alanlar haritada.
 8. Yapay zekâ: tanıma ve asistan cevaplarında "Yapay zekâ tahminidir, hata yapabilir" notu ve hatalı cevabı bildirme.
@@ -92,3 +92,19 @@ Mağazaya çıkmadan önce EN SON yapılacak: aşağıdakilerin hepsi Özcan'la 
 
 ## Avukata sorulacak (28 Ara)
 - Instagram'a benzeyen özellikler (hikaye, istek, kaydırmalı akış) telif ya da marka sorunu çıkarır mı? Bizim kural: Instagram'ın logosu, simgeleri ve "Reels" gibi adları kullanılmaz.
+
+## Gizlilik metninin temel kuralı (KARAR, 1 Oca, Özcan)
+- Kullanıcı kabul ettiği metni okursa onu rahatsız edecek hiçbir şey görmemeli. Gereksiz izin istenmez; "sorumluluk almıyoruz" gibi ürküten cümle yazılmaz.
+- Metin sade ve kısa: ne yapıyoruz, ne yapmıyoruz. Her izin gerektiği anda, nedeniyle istenir.
+- Konum yalnız uygulama kullanılırken istenir; arka planda konum kullanılmaz, metinde de böyle yazar.
+- Yazılan her cümle uygulamanın gerçekten yaptığıyla aynı olmalı ("veri satılmaz", "reklamcıya verilmez" yazılacaksa kullanılan bütün hizmetler önce kontrol edilir).
+- Temel metin AB ve ABD kurallarına göre; Türkiye için ayrı aydınlatma metni ve yurt dışına aktarım bölümü eklenir (avukata gösterilir).
+
+## Japonya araştırması (1 Oca, Özcan istedi)
+- En büyük yerli uygulama ANGLERS: 1,5 milyon+ indirme, web ile ayda 1,3 milyon kullanıcı, 7 milyon+ av kaydı. Pro karşılığı ayda 500 yen: reklamsız, 30 günlük av ısı haritası, profilde abone simgesi; ilk ay ücretsiz (31 Ekim 2025'te başladı).
+- Google Play'de ANGLERS 100.000+ indirmede görünüyor: indirmelerin çoğu iPhone'dan (ya da eski kayıttan) geliyor.
+- Telefonlar: ölçüme göre iPhone %46–68. Kaynaklar çelişiyor (MMD anketi Android %54; Statcounter iOS %60; Adjust %67–68).
+- Yıl içinde balığa çıkanlar nüfusun %5,6'sı (2024) ve azalıyor (2002'de %15,3).
+- Tuttuğu görülen özellikler: gelgit grafiği, fotoğraftan kendiliğinden av kaydı, balık tanıma, av ısı haritası. Aktivite puanı gösteren yabancı uygulama (Nautide) Japon listelerinde üst sıralarda.
+- Sonuç: pazar büyük ama iPhone ve Japonca olmadan güç; gelgit şart. Sıra önerisi: önce App Store sürümü.
+

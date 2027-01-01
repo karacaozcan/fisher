@@ -1,4 +1,4 @@
-# Ücretli gölet kuralı (sürüm 99)
+# Ücretli gölet kuralı (sürüm 100)
 
 Özcan 1 Oca 2027'de altı ekranı ONAYLADI (`almanya-ekran-taslak-1.png`, `-2.png`) ve bu kuralın çok titiz yazılmasını istedi: "Bize bir bildirim geldiği zaman, doğrulandıktan sonra av raporunun da paylaşılmasına izin verme kuralı çok titizlikle yazılmalı." Kodlarken buradaki her madde tek tek uygulanır ve sınanır. Şüphede kalınan her durumda sonuç: eyalet kuralı geçer, paylaşım KAPALI.
 
