@@ -11,9 +11,9 @@ Türkçe adların çoğu resmî değildir, kart yapılırken kaynaktan bakılır
 - [x] çizim ONAYLI (1 Oca) Benekli levrek · Spotted seabass · *Dicentrarchus punctatus* · kural
 - [x] çizim ONAYLI (1 Oca) Çivisiz kalkan · Brill · *Scophthalmus rhombus* · kural
 - [x] çizim ONAYLI (1 Oca) Pisi - Benekli · European plaice · *Pleuronectes platessa*
-- [ ] Pisi - Kum · Dab · *Limanda limanda* (ad: Özcan onayladı, 1 Oca; "limanda" arama adı olur)
+- [ ] Pisi - Kum · Dab · *Limanda limanda* (ad: Özcan onayladı, 1 Oca; Özcan: kartta "Limanda" yazmasın; arama adı da KONMAZ, öneride parantezde çıkıyor)
 - [ ] Halibut · Atlantic halibut · *Hippoglossus hippoglossus*
-- [ ] Karpuzcuk · Axillary seabream · *Pagellus acarne* · kural (ad: Özcan, 1 Oca; arama adı "yabani mercan". "Kırma mercan" bizim Mercan kartının adıdır, buraya YAZILMAZ)
+- [x] çizim ONAYLI (1 Oca, `karpuzcuk.jpg`) Karpuzcuk · Axillary seabream · *Pagellus acarne* · kural (ad: Özcan, 1 Oca; arama adı "yabani mercan". "Kırma mercan" bizim Mercan kartının adıdır, buraya YAZILMAZ)
 - [ ] Zebra sargoz · Zebra seabream · *Diplodus cervinus* · kural (Türkiye sularında VAR: İskenderun Körfezi-Yumurtalık, 1989 örneği; yeni gelen tür değil, Türkiye listesinde de çıkar. FishBase Türkçesi yalnız "karagöz balığı")
 - [ ] Tombik · Bullet tuna · *Auxis rochei* (yazılı orkinostan ayrı tür: göğsünde benek yok, iki sırt yüzgecinin arası açık, en çok 50 cm)
 - [ ] Tiryaki · Stargazer · *Uranoscopus scaber* (arama adı "kurbağa balığı". Trakonya ile aynı familya değil: Uranoscopidae. Solungaç üstünde sert diken; zehirli olup olmadığı kaynaklarda tartışmalı, kartta "dikenine dikkat" yazılır)
