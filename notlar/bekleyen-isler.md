@@ -24,7 +24,7 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 - [ ] Av kaydettikten sonra da form boş açılıyor.
 - [x] (1 Oca, Özcan telefonda) "Haritadan seç"ten dönünce düğmede "Haritadan seçildi" yazıyor.
 - [x] (1 Oca, Özcan telefonda) Haritadan dönünce yazılan balık ve boy duruyor.
-- [ ] Düz mesajın telefon bildiriminde mesajın kendisi yazıyor.
+- [x] (1 Oca, Özcan telefonda, uygulama kapalıyken) Düz mesajın telefon bildiriminde mesajın kendisi yazıyor.
 - [ ] Sohbet açılınca klavye çıkmıyor, son mesaj tam görünüyor.
 - [x] (1 Oca, Özcan telefonda) Meralarım'da mavi hap; takip penceresinde bitiş tarihi.
 - [x] (1 Oca, Özcan telefonda) Zehir uyarısı dışarı dokununca ve geri tuşuyla kapanıyor.
