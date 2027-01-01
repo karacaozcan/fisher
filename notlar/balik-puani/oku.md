@@ -1,6 +1,6 @@
 # Balığa göre puan (Pro): gruplar ve formül
 
-1 Oca 2027, Özcan istedi: genel puan herkese aynen kalır; Pro kullanıcı seçtiği balığın puanını görür. Türler, benzer şartlarda yaşayan ve beslenenler birlikte olacak biçimde gruplandı; kapsam dünya suları. **Taslak: formül ve ekran Özcan'ın onayını bekliyor, kodlanmaz.** Ekran: `taslak-1.png`, `taslak-2.png`. Kod: `formul.js`. Kart başına değerler: `turler.json`.
+1 Oca 2027, Özcan istedi: genel puan herkese aynen kalır; Pro kullanıcı seçtiği balığın puanını görür. Türler, benzer şartlarda yaşayan ve beslenenler birlikte olacak biçimde gruplandı; kapsam dünya suları. **Taslak: formül ve ekran Özcan'ın onayını bekliyor, kodlanmaz.** Ekran: `taslak-1.png`, `taslak-2.png`. Kod: `formul.js`. Kart başına değerler: `turler.json`. KARAR (1 Oca, Özcan): düğme ücretsiz kullanıcıda da görünür (yanında küçük "PRO", puan görünmez); düğme küçük, içinde balık simgesi ya da resmi YOK (yükseklik 26, yazı 12 px).
 
 ## Nasıl hesaplanır
 `puan = su sıcaklığı çarpanı × (ışık + dalga + akıntı ya da debi + basınç + ay)`; beş kalemin ağırlığı gruba göre değişir, sonuç 0–100'e yayılır (ham 0,52 → 0; 0,92 → 100).
