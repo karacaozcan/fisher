@@ -16,7 +16,8 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 - [x] (1 Oca, Özcan telefonda) "Tüm dünya" seçildi, uygulama kapanıp açılınca seçim duruyor. "Yalnız ülkem" henüz denenmedi.
 - [x] (1 Oca, Özcan telefonda) Gönderisi olmayan ülke (İspanya) seçilince Türkiye'nin gönderileri çıkıyor. (Karar değişti: sonraki sürümde tüm dünya gösterilecek, 0c.)
 - [x] (1 Oca, Özcan telefonda) Konumu gizli Mırmır gönderisi: kartta ve raporda ülke ve yer adı yok, "Konum gizli" ve yalnız "Pasif" yazıyor, gün doğumu ve batımı yok.
-- [ ] Yeni 14 kart ve resimleri; "somon" yazınca Somon.
+- [x] (1 Oca, Özcan telefonda) "somon" yazınca Somon kartı açılıyor, resmi düzgün.
+- [ ] Öteki 13 yeni kartın resimleri.
 
 ## v98 telefon testi (yapılacak)
 - [ ] Av ekle: doldurup kaydetmeden çık, yeniden aç: boş, saat ve yer o anki. Kayıttan sonra da.
