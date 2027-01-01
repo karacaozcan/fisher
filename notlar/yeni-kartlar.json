@@ -2342,6 +2342,35 @@
     "Endangered. One of the largest in the trout family; if you catch one, release it unharmed."
    ],
    "uyari": null
+  },
+  {
+   "ad": "Somon",
+   "en": "Atlantic salmon",
+   "img": "somon",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "atlantik somonu",
+    "lachs",
+    "salmon"
+   ],
+   "latince": "Salmo salar",
+   "bilgi": [
+    "Kuzey Atlantik; üremek için denizden nehirlere girer",
+    "0–210 m; çoğunlukla 10–23 m",
+    "Haziran–Ağustos; sezon ülkeye ve nehre göre değişir",
+    "Suni sinek, kaşık, maket balık",
+    "Deniz alabalığından farkı: benekleri azdır ve yan çizginin üstünde toplanır, kuyruk sapı incedir."
+   ],
+   "info": [
+    "North Atlantic; enters rivers from the sea to spawn",
+    "0–210 m; mostly 10–23 m",
+    "June–August; the season varies by country and river",
+    "Artificial flies, spoons, hard lures",
+    "Unlike sea trout it has few spots, mostly above the lateral line, and a slender tail base."
+   ],
+   "uyari": null
   }
  ],
  "uyarilar": {

@@ -8,10 +8,7 @@
 3. **Ücretli göletler**: karar bekleyen-isler.md'de. `almanya-goletler.json` içinde 17 göletin su sınırı hazır (`sinir`: gölet başına çokgen listesi, [enlem, boylam]). Balıkçı kıyıda durduğu için çokgenin 20 m çevresi de gölet sayılır; Klein Wall, Zippelsförde ve Ermstal'da dere yakın, orada 10 m. Sınırlar OpenStreetMap'ten: uygulamada "© OpenStreetMap katkıcıları" kaynağı yazılmalı. Adaylar doğrulanacak. Sınırı olmayan gölet kullanılmaz.
 4. **Taslaklar (Özcan onaylar)**: kartta eyalet kuralı, Av ekle'de gölet adı, "Bu gölet listede yok" bildirimi, av raporunda gölet adı.
 5. Notların İngilizcesi (`not`, `genel`, `golet`).
-6. **11 yeni kart HAZIR** (1 Oca; çizimleri Özcan onayladı, `cizim/onayli/`): Gölge balığı, Kocaağız, Tatlı su gelinciği, Alp, Kaynak, Göl ve Deniz alabalığı, Koregon, Karaburun, Orfe, Tuna alabalığı. `kartlar.py` çalışınca uygulamaya girer; test_v98'deki "74 yeni kart, toplam 142" sayıları 85 ve 153 olur. Alman sınır verisinde bu türler `tur`a taşındı. Koregon kartı Große Maräne, Blaufelchen, Felchen ve Renke kurallarını birlikte karşılar. Derinliği kaynakta olmayanlarda sayı yazılmadı. Dönem ve yem genel av bilgisidir, tek tek kaynakla doğrulanmadı.
-
-## Karar bekliyor
-- **Somon (Atlantik somonu, Lachs) kartı yok**: 16 eyaletin hepsinde kuralı var, uygulamada kartı yok. Yapılsın mı, Özcan'a soruldu.
+6. **12 yeni kart HAZIR** (1 Oca; çizimleri Özcan onayladı, `cizim/onayli/`): Gölge balığı, Kocaağız, Tatlı su gelinciği, Alp, Kaynak, Göl ve Deniz alabalığı, Koregon, Karaburun, Orfe, Tuna alabalığı, Somon (Atlantik somonu). `kartlar.py` çalışınca uygulamaya girer; test_v98'deki "74 yeni kart, toplam 142" sayıları 86 ve 154 olur. "somon" arama adı şimdi Karadeniz alabalığında: oradan çıkarılır ("karadeniz somonu" kalır), yoksa "somon" yazınca yanlış kart da çıkar. Alman sınır verisinde bu türler `tur`a taşındı. Koregon kartı Große Maräne, Blaufelchen, Felchen ve Renke kurallarını birlikte karşılar. Derinliği kaynakta olmayanlarda sayı yazılmadı. Dönem ve yem genel av bilgisidir, tek tek kaynakla doğrulanmadı.
 
 ## Test
 - Her eyaletten bir noktayla boy, dönem ve yasak tür; yıl dönümünü aşan dönemler; eyalet sınırı; gölet içinde ve dışında av; telefonu gölette olmadan haritadan seçilen yer (gölet kuralı uygulanmaz); Türkiye'deki avda hiçbir şey değişmez.

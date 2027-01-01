@@ -104,12 +104,7 @@
       ]
      ]
     },
-    "Koregon": {
-     "cm": 30
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    "Somon": {
      "cm": 60,
      "ban": [
       [
@@ -125,8 +120,12 @@
        28
       ]
      ]
+    },
+    "Koregon": {
+     "cm": 30
     }
    },
+   "kartsiz": {},
    "genel": [],
    "golet": {
     "kanun": 1,
@@ -242,6 +241,23 @@
       ]
      ]
     },
+    "Somon": {
+     "cm": 60,
+     "ban": [
+      [
+       9,
+       1,
+       12,
+       31
+      ],
+      [
+       1,
+       1,
+       3,
+       31
+      ]
+     ]
+    },
     "Koregon": {
      "cm": 30,
      "ban": [
@@ -260,25 +276,7 @@
      "banned": true
     }
    },
-   "kartsiz": {
-    "Lachs": {
-     "cm": 60,
-     "ban": [
-      [
-       9,
-       1,
-       12,
-       31
-      ],
-      [
-       1,
-       1,
-       3,
-       31
-      ]
-     ]
-    }
-   },
+   "kartsiz": {},
    "genel": [],
    "golet": {
     "kanun": null,
@@ -366,17 +364,16 @@
      "banned": true,
      "not": "yalnız aşılandığı suda, en az 25 cm"
     },
+    "Somon": {
+     "banned": true,
+     "not": "yalnız aşılandığı suda, en az 50 cm, 15 Eki-15 Mar kapalı"
+    },
     "Deniz alabalığı": {
      "banned": true,
      "not": "yalnız aşılandığı suda, en az 40 cm, 15 Eki-15 Şub kapalı"
     }
    },
-   "kartsiz": {
-    "Lachs": {
-     "banned": true,
-     "not": "yalnız aşılandığı suda, en az 50 cm, 15 Eki-15 Mar kapalı"
-    }
-   },
+   "kartsiz": {},
    "genel": [],
    "golet": {
     "kanun": 1,
@@ -480,10 +477,8 @@
        15
       ]
      ]
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    },
+    "Somon": {
      "cm": 60,
      "ban": [
       [
@@ -501,6 +496,7 @@
      ]
     }
    },
+   "kartsiz": {},
    "genel": [
     "1 Şub-15 May: sahte yem ve balık yemi yasak"
    ],
@@ -617,13 +613,12 @@
       ]
      ],
      "not": "günde 2"
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    },
+    "Somon": {
      "banned": true
     }
    },
+   "kartsiz": {},
    "genel": [
     "1 Şub-31 May: sahte yem ve ölü balık yemi yasak (yapay sinek; Elbe ana akıntısı; Bille ve Alster'in yukarısı hariç)",
     "Kleine Alster, Stadtparksee, Eppendorfer Mühlenteich ve § 9'daki öteki sularda yıl boyu av yasak"
@@ -807,6 +802,9 @@
     },
     "Deniz alabalığı": {
      "banned": true
+    },
+    "Somon": {
+     "banned": true
     }
    },
    "kartsiz": {
@@ -826,9 +824,6 @@
     },
     "Kleine Maräne": {
      "cm": 15
-    },
-    "Lachs": {
-     "banned": true
     },
     "Gründling": {
      "banned": true
@@ -949,6 +944,10 @@
     "Karaburun": {
      "banned": true
     },
+    "Somon": {
+     "banned": true,
+     "not": "aşılanmış balık en az 60 cm, 16 Eki-15 Nis kapalı"
+    },
     "Deniz alabalığı": {
      "banned": true,
      "not": "aşılanmış balık en az 60 cm, 16 Eki-15 Nis kapalı"
@@ -959,10 +958,6 @@
     }
    },
    "kartsiz": {
-    "Lachs": {
-     "banned": true,
-     "not": "aşılanmış balık en az 60 cm, 16 Eki-15 Nis kapalı"
-    },
     "Gründling": {
      "banned": true
     }
@@ -1078,6 +1073,9 @@
     },
     "Deniz alabalığı": {
      "banned": true
+    },
+    "Somon": {
+     "banned": true
     }
    },
    "kartsiz": {
@@ -1086,9 +1084,6 @@
     },
     "Kleine Maräne": {
      "cm": 12
-    },
-    "Lachs": {
-     "banned": true
     }
    },
    "genel": [
@@ -1306,16 +1301,7 @@
       ]
      ]
     },
-    "Orfe": {
-     "cm": 20
-    },
-    "Karaburun": {
-     "banned": true,
-     "not": "Elbe'de en az 40 cm, 1 Oca-15 Haz kapalı"
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    "Somon": {
      "cm": 60,
      "ban": [
       [
@@ -1331,8 +1317,16 @@
        30
       ]
      ]
+    },
+    "Orfe": {
+     "cm": 20
+    },
+    "Karaburun": {
+     "banned": true,
+     "not": "Elbe'de en az 40 cm, 1 Oca-15 Haz kapalı"
     }
    },
+   "kartsiz": {},
    "genel": [],
    "golet": {
     "kanun": null,
@@ -1470,13 +1464,12 @@
     },
     "Deniz alabalığı": {
      "banned": true
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    },
+    "Somon": {
      "banned": true
     }
    },
+   "kartsiz": {},
    "genel": [],
    "golet": {
     "kanun": null,
@@ -1618,13 +1611,12 @@
     },
     "Deniz alabalığı": {
      "banned": true
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    },
+    "Somon": {
      "banned": true
     }
    },
+   "kartsiz": {},
    "genel": [],
    "golet": {
     "kanun": 1,
@@ -1803,13 +1795,12 @@
     },
     "Tatlı su gelinciği": {
      "banned": true
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    },
+    "Somon": {
      "banned": true
     }
    },
+   "kartsiz": {},
    "genel": [
     "Bütün balıkları geri bırakarak yapılan av (catch and release) yasak"
    ],
@@ -1934,6 +1925,9 @@
     },
     "Deniz alabalığı": {
      "banned": true
+    },
+    "Somon": {
+     "banned": true
     }
    },
    "kartsiz": {
@@ -1942,9 +1936,6 @@
     },
     "Güster": {
      "cm": 15
-    },
-    "Lachs": {
-     "banned": true
     }
    },
    "genel": [
@@ -2053,13 +2044,12 @@
     },
     "Deniz alabalığı": {
      "banned": true
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    },
+    "Somon": {
      "banned": true
     }
    },
+   "kartsiz": {},
    "genel": [
     "Lüksemburg sınırındaki Mosel, Sauer ve Our ayrı (Grenzfischereiverordnung): Mosel ve Sauer 1 Mar-14 Haz, Our 1 Oca-31 Mar her türlü av yasak; turna (50 cm) ve sudak (45 cm) 1 Oca-14 Haz kapalı; günde en çok 3 alabalık türü ve 1 turna"
    ],
@@ -2322,13 +2312,12 @@
     },
     "Deniz alabalığı": {
      "banned": true
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    },
+    "Somon": {
      "banned": true
     }
    },
+   "kartsiz": {},
    "genel": [],
    "golet": {
     "kanun": 0,
@@ -2540,14 +2529,13 @@
     "Deniz alabalığı": {
      "banned": true,
      "not": "Elbe, Ren ve Weser havzası"
-    }
-   },
-   "kartsiz": {
-    "Lachs": {
+    },
+    "Somon": {
      "banned": true,
      "not": "Elbe, Ren ve Weser havzası"
     }
    },
+   "kartsiz": {},
    "genel": [
     "Kapanış saat 12:00'de başlar ve biter",
     "Ölçüsü tutan balık nedensiz geri bırakılamaz"

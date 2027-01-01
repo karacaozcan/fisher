@@ -289,7 +289,7 @@ P={'ST':(0,1,'R','FischO LSA § 24: balığı sahipli kapalı özel göletlerde 
 def b(x):
     a,c=x.split('-');d1,m1=map(int,a.split('.'));d2,m2=map(int,c.split('.'))
     return [[m1,d1,m2,d2]] if (m1,d1)<=(m2,d2) else [[m1,d1,12,31],[1,1,m2,d2]]
-M={'Äsche':'Gölge balığı','Rapfen':'Kocaağız','Quappe':'Tatlı su gelinciği','Seesaibling':'Alp alabalığı','Bachsaibling':'Kaynak alabalığı','Seeforelle':'Göl alabalığı','Meerforelle':'Deniz alabalığı','Große Maräne':'Koregon','Blaufelchen':'Koregon','Felchen':'Koregon','Renke':'Koregon','Nase':'Karaburun','Aland':'Orfe','Huchen':'Tuna alabalığı'} # 1 Oca 2027: kartı yapılan türler
+M={'Lachs':'Somon','Äsche':'Gölge balığı','Rapfen':'Kocaağız','Quappe':'Tatlı su gelinciği','Seesaibling':'Alp alabalığı','Bachsaibling':'Kaynak alabalığı','Seeforelle':'Göl alabalığı','Meerforelle':'Deniz alabalığı','Große Maräne':'Koregon','Blaufelchen':'Koregon','Felchen':'Koregon','Renke':'Koregon','Nase':'Karaburun','Aland':'Orfe','Huchen':'Tuna alabalığı'} # 1 Oca 2027: kartı yapılan türler
 YENI={k['ad'] for k in json.load(open(D+'/../yeni-kartlar.json',encoding='utf8'))['kartlar']}
 out={'aciklama':'Almanya iç suları, eyalet eyalet. Biçim uygulamadaki LIMITS ile aynı (cm en az, max en çok, ban [ay,gün,ay,gün], banned). kartsiz: uygulamada kartı olmayan türler (Almanca adıyla). genel: bütün türleri ilgilendiren yasaklar. golet: ücretli gölet. kaynak R: resmî metinden, 2: ikinci el. Üreten: almanya_yap.py','tarih':'2026-12-31','izin':'Su sahibinin izin belgesi (Erlaubnisschein) daha sıkı olabilir; o geçerlidir.','eyalet':{}}
 n=0
