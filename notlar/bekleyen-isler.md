@@ -25,7 +25,7 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 - [x] (1 Oca, Özcan telefonda) "Haritadan seç"ten dönünce düğmede "Haritadan seçildi" yazıyor.
 - [x] (1 Oca, Özcan telefonda) Haritadan dönünce yazılan balık ve boy duruyor.
 - [x] (1 Oca, Özcan telefonda, uygulama kapalıyken) Düz mesajın telefon bildiriminde mesajın kendisi yazıyor.
-- [ ] Sohbet açılınca klavye çıkmıyor, son mesaj tam görünüyor.
+- [x] (1 Oca, Özcan telefonda) Sohbet açılınca klavye çıkmıyor, son mesaj tam görünüyor.
 - [x] (1 Oca, Özcan telefonda) Meralarım'da mavi hap; takip penceresinde bitiş tarihi.
 - [x] (1 Oca, Özcan telefonda) Zehir uyarısı dışarı dokununca ve geri tuşuyla kapanıyor.
 - [x] (1 Oca, Özcan telefonda) Fotoğrafsız gönderiye düzenlerken fotoğraf ekleme.
@@ -132,7 +132,7 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 0d. **Av ekle'de ileri saat engellenecek** (KARAR, 1 Oca, Özcan: "güzel yakaladın, bunu düzeltelim"; sonraki sürüm): gün bugünse şu andan ileri bir saat seçilince saat kutusunun altında "Bu saat henüz gelmedi" yazar, Kaydet çalışmaz. Gün dün ya da daha eskiyse her saat serbest. Hata kendiliğinden değil, saat elle seçilmişti (23:16, 19:17'de paylaşıldı). Taslak `ileri-saat-taslak.png`, ONAYLANDI (1 Oca, Özcan).
    - Claude'un eklediği: kayıtlı avı düzenlerken de geçerli; karşılaştırma telefonun saatiyle yapılır, 1-2 dakikalık fark engel sayılmaz. EN: "This time hasn't come yet". Testte kaydedilen 23:16'lık Mırmır test avıdır, avlardan öğrenmede sayılmaz.
 0e. **Mesaj bildiriminden sohbet açılmıyor** (HATA, 1 Oca, v98 testi; uygulama kapalıyken): "Deneme mesajı 1" bildirimi geldi, sohbet yerine Mesajlar listesi açık göründü. Kodda neden: APK sayfa açıldıktan 1,5 sn sonra `bhGo('msg:uid')` çağırıyor; hesap henüz bağlanmamışsa (`FR.on` yok) `frChat` yerine `openMsgs()` çalışıyor ve sonra sohbete dönülmüyor. Düzeltme: hesap bağlanana kadar beklenir (en çok ~10 sn), sonra o kişinin sohbeti açılır; internet yoksa liste. Aynı bekleme `fr`, `fol`, `st`, `hb` hedeflerinde de denenir. Yavaş bağlanan hesapla test eklenir.
-0f. **Mesajlar listesinde eski mesajın günü yok** (EKSİK, 1 Oca, Claude buldu, onay bekliyor): yalnız saat yazıyor; 20:02'de listede "20:47" görünüyordu (önceki gün). Öneri: bugünse saat, dünse "Dün", daha eskiyse tarih ("30 Ara"). Mesaj isteklerinde de aynı.
+0f. **Mesajlar listesinde eski mesajın günü yok** (EKSİK, 1 Oca, Claude buldu, onay bekliyor): yalnız saat yazıyor; 20:02'de listede "20:47" görünüyordu (önceki gün). Öneri: bugünse saat, dünse "Dün", daha eskiyse tarih ("30 Ara"). Mesaj isteklerinde de aynı. Sohbetin içinde de günler ayrılmıyor: günün ilk mesajının üstünde ortada küçük "Bugün", "Dün" ya da "30 Aralık" yazar. Ayrıca sohbetteki gönderi kutusunda balık çiziminin başı ve kuyruğu kesiliyor; kart çizimi sığdırılır, kullanıcı fotoğrafı eskisi gibi kırpılır.
 0g. **Ad tutarsızlığı** (1 Oca, Claude buldu, Özcan'a sorulacak): telefon bildiriminde kullanıcı adı ("claude"), Mesajlar'da görünen ad ("bluehook") yazıyor; ikisi aynı olmalı.
 1. **Profilde ülke ve şehir** (İSTEK, 1 Oca, Özcan): kişi isterse kendi profilinde ülkesini ve şehrini yazabilir; profil kartında görünür. Açık adres alınmaz. İsteğe bağlıdır, boş bırakılabilir, sonradan değiştirilip silinebilir. Profildeki şehir gönderilerin konumuna hiçbir zaman yazılmaz. Önce taslak. Kural (`pub`) ve gizlilik politikası da güncellenir.
    - Claude'un eklediği, Özcan'ın onayı bekleniyor: 18 yaş altının şehri başkalarına gösterilmez (profil fotoğrafı kuralıyla aynı).
