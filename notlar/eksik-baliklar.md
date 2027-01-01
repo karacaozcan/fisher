@@ -1,0 +1,87 @@
+# Eksik balıklar: eklenecek kart adayları
+
+1 Oca 2027, Özcan istedi: tüm dünyada kıyıdan, spin ve surfcasting ile avlanan, bizde kartı olmayan türler. Önce isim listesi gösterilir; onayladıkları çizilir. Aynı tür başka ülkenin sularında da varsa tek kart olur, o ülkenin listesinde de çıkar.
+
+Türkçe adların çoğu resmî değildir, kart yapılırken kaynaktan bakılır. "Kural" = ülke kurallarında (İspanya, Fransa ya da bizim ABD dosyamız) adı geçen tür. İtalya, Afrika, Asya ve Avustralya'nın kuralları henüz taranmadı.
+
+## Avrupa (kıyı, spin, surfcasting) (13)
+- [ ] Pollak · Pollack · *Pollachius pollachius* · kural
+- [ ] Kömür balığı · Saithe · *Pollachius virens* · kural
+- [ ] Morina · Atlantic cod · *Gadus morhua* · kural
+- [ ] Benekli levrek · Spotted seabass · *Dicentrarchus punctatus* · kural
+- [ ] Çivisiz kalkan · Brill · *Scophthalmus rhombus* · kural
+- [ ] Pisi · European plaice · *Pleuronectes platessa*
+- [ ] Limanda · Dab · *Limanda limanda*
+- [ ] Halibut · Atlantic halibut · *Hippoglossus hippoglossus*
+- [ ] Kırma mercan · Axillary seabream · *Pagellus acarne* · kural
+- [ ] Zebra sargoz · Zebra seabream · *Diplodus cervinus* · kural
+- [ ] Tombik · Bullet tuna · *Auxis rochei*
+- [ ] Tiryaki · Stargazer · *Uranoscopus scaber*
+- [ ] Mermer alabalık · Marble trout · *Salmo marmoratus*
+
+## Amerika, deniz (29)
+- [ ] Tarpon · Atlantic tarpon · *Megalops atlanticus* · kural · ÇİZİLDİ, onay bekliyor
+- [ ] Dev orfoz (Goliath) · Atlantic goliath grouper · *Epinephelus itajara* · kural · ÇİZİLDİ, onay bekliyor
+- [ ] Çizgili levrek · Striped bass · *Morone saxatilis* · kural
+- [ ] Kızıl davulcu · Red drum · *Sciaenops ocellatus* · kural
+- [ ] Kara davulcu · Black drum · *Pogonias cromis* · kural
+- [ ] Benekli deniz alabalığı · Spotted seatrout · *Cynoscion nebulosus* · kural
+- [ ] Snook · Common snook · *Centropomus undecimalis* · kural
+- [ ] Bonefish · Bonefish · *Albula vulpes* · kural
+- [ ] Permit · Permit · *Trachinotus falcatus* · kural
+- [ ] Florida pompanosu · Florida pompano · *Trachinotus carolinus* · kural
+- [ ] Crevalle tralı · Crevalle jack · *Caranx hippos*
+- [ ] Kobya · Cobia · *Rachycentron canadum* · kural
+- [ ] Koyunbaş · Sheepshead · *Archosargus probatocephalus* · kural
+- [ ] Yaz pisisi · Summer flounder · *Paralichthys dentatus* · kural
+- [ ] Kingfish · Southern kingfish (whiting) · *Menticirrhus americanus*
+- [ ] Atlantik krokeri · Atlantic croaker · *Micropogonias undulatus* · kural
+- [ ] Kral uskumru · King mackerel · *Scomberomorus cavalla* · kural
+- [ ] İspanyol uskumrusu · Spanish mackerel · *Scomberomorus maculatus* · kural
+- [ ] Kızıl snapper · Red snapper · *Lutjanus campechanus* · kural
+- [ ] Gri snapper · Gray snapper · *Lutjanus griseus*
+- [ ] Kara deniz levreği · Black sea bass · *Centropristis striata*
+- [ ] Tautog · Tautog · *Tautoga onitis* · kural
+- [ ] Horoz balığı · Roosterfish · *Nematistius pectoralis*
+- [ ] Kaliforniya korbinası · California corbina · *Menticirrhus undulatus*
+- [ ] Dalga levreği · Barred surfperch · *Amphistichus argenteus* · kural
+- [ ] Kaliforniya halibutu · California halibut · *Paralichthys californicus* · kural
+- [ ] Lingcod · Lingcod · *Ophiodon elongatus* · kural
+- [ ] Kral somon · Chinook salmon · *Oncorhynchus tshawytscha* · kural
+- [ ] Gümüş somon · Coho salmon · *Oncorhynchus kisutch* · kural
+
+## Amerika, tatlı su (11)
+- [ ] Büyük ağızlı levrek · Largemouth bass · *Micropterus salmoides* · kural
+- [ ] Küçük ağızlı levrek · Smallmouth bass · *Micropterus dolomieu* · kural
+- [ ] Mavi solungaç · Bluegill · *Lepomis macrochirus* · kural
+- [ ] Crappie · Black crappie · *Pomoxis nigromaculatus* · kural
+- [ ] Amerikan sudağı · Walleye · *Sander vitreus* · kural
+- [ ] Muskie · Muskellunge · *Esox masquinongy*
+- [ ] Kanal yayını · Channel catfish · *Ictalurus punctatus* · kural
+- [ ] Mavi yayın · Blue catfish · *Ictalurus furcatus* · kural
+- [ ] Amerika göl alabalığı · Lake trout · *Salvelinus namaycush*
+- [ ] Tavus levreği · Peacock bass · *Cichla ocellaris* · kural
+- [ ] Dorado · Golden dorado · *Salminus brasiliensis*
+
+## Afrika (5)
+- [ ] Kob · Dusky kob / mulloway · *Argyrosomus japonicus*
+- [ ] Galjoen · Galjoen · *Dichistius capensis*
+- [ ] Beyaz steenbras · White steenbras · *Lithognathus lithognathus*
+- [ ] Nil levreği · Nile perch · *Lates niloticus*
+- [ ] Kaplan balığı · African tigerfish · *Hydrocynus vittatus*
+
+## Asya ve Avustralya (14)
+- [ ] Dev tral (GT) · Giant trevally · *Caranx ignobilis*
+- [ ] Mavi yüzgeçli tral · Bluefin trevally · *Caranx melampygus*
+- [ ] Kraliçe balığı · Talang queenfish · *Scomberoides commersonnianus*
+- [ ] Barramundi · Barramundi · *Lates calcarifer*
+- [ ] Japon levreği · Japanese seabass · *Lateolabrax japonicus*
+- [ ] Kızıl mercan (Madai) · Red seabream / snapper · *Pagrus major, P. auratus*
+- [ ] Avustralya somonu · Australian salmon · *Arripis trutta*
+- [ ] Yassıbaş · Dusky flathead · *Platycephalus fuscus*
+- [ ] Kum mezgiti · Sand whiting · *Sillago ciliata*
+- [ ] Sarıkuyruk · Yellowtail kingfish · *Seriola lalandi*
+- [ ] Mangrov snapperi · Mangrove jack · *Lutjanus argentimaculatus*
+- [ ] Yılanbaş · Snakehead · *Channa striata*
+- [ ] Murray morinası · Murray cod · *Maccullochella peelii*
+- [ ] Dev orfoz (Hint-Pasifik) · Giant grouper · *Epinephelus lanceolatus*
