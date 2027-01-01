@@ -2,7 +2,7 @@
 
 1 Oca 2027, Özcan: sürüm bölündü ("koda çok yüklenmemek adına"). Almanya kuralları ve göletler sürüm 100'de (`surum-100.md`), balığa göre puan ayrı bir sürümde (`balik-puani/oku.md`, onay bekliyor). "Güncelle" denmeden başlanmaz.
 
-**Durum (1 Oca):** üç madde kodlandı, testler geçti; kurallar, dizinler ve functions YAYINDA (1 Oca 16:20; Claude sohbeti). Dizinler hazır, `srv/cc` oluştu: 16 gönderi, 0 hata; 15'i TR. Bir eski gönderide (Minekop, 28 Ara) yer bilgisi olmadığı için ülke bulunamadı, yalnız "Tüm dünya"da görünür. Uygulama yayını bekleniyor (APK değişmedi).
+**Durum (1 Oca):** üç madde kodlandı, testler geçti; kurallar, dizinler ve functions YAYINDA (1 Oca 16:20; Claude sohbeti). Dizinler hazır, `srv/cc` oluştu: 16 gönderi, 0 hata; 15'i TR. Bir eski gönderide (Minekop, 28 Ara) yer bilgisi olmadığı için ülke bulunamadı, yalnız "Tüm dünya"da görünür. Uygulama da YAYINDA (1 Oca; APK değişmedi).
 
 ## Kapsam
 1. [x] **Balık kartı derinlikleri**: `python3 araclar/kartlar.py` çalıştırılır (35 kart düzeltildi, 14 kart eklendi).

@@ -55,7 +55,7 @@ Uygulama, sunucu ya da kural kodu değişmeden önce okunur; kendiliğinden yük
   - Av ekle: başlangıç hâli `lfZero()`; `S.lfLive` form yaşıyor, `S.lfPt` yeni formun hazır değerleri (haritadaki "Av kaydet"). Forma yeni alan eklenirse `lfZero`'dan geçer, `test_v98.py form` listesine de eklenir.
   - Köprü (APK 1.9): `noteOk()`, `noteSet()`; `onResume` → `window.__bhNote()`.
 
-- **v99 (1 Oca, hazır, yayında değil):** kod "v99" bloğunda; küçükler yerinde.
+- **v99 (1 Oca, yayında):** kod "v99" bloğunda; küçükler yerinde.
   - Gönderide `cc`: iki büyük harfli ülke kodu (yalnız `posts`). Uygulama `ulCc` ile yazar; yazmadıysa sunucu (`onPostCc`, eskiler için `ccFill`, işareti `srv/cc`). Başka yer bilgisi yazılmaz.
   - `ccAt` uygulamada ve `functions/ulke.js`'de harfi harfine aynı; `deneme/ulke.json` = `functions/ulke.json` (`araclar/ulkeler.py` üretir; `TR_SU` değişince yeniden çalıştırılır). `test_bildirim.js` denetler.
   - Telefonda `bit_ulke` (kendi ülkesi), `bit_ulf` (seçim: yok / `{a:1}` / `{c:['*','DE']}`). Akış dinleyicileri `kuStart` ile kurulur, `KSF.pub` oradan dolar.

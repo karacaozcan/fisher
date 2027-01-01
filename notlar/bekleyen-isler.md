@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özcan’ın telefonunda APK 1.8 kurulu, 1.9 kurulacak. Sırada v98 telefon testi ile v96 ve v97’den kalanlar. Yayındaki sürümü söylemeden önce siteden kontrol et.
+Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan’ın telefonunda APK 1.8 kurulu, 1.9 kurulacak. Sırada v99 ve v98 telefon testleri ile v96 ve v97’den kalanlar. Yayındaki sürümü söylemeden önce siteden kontrol et.
 
 ## Sürüm 97 (30 Ara)
 **Durum:** YAYINDA. Kapsam ve kararlar: surum-97.md. Yeni balık kartları, yeni resimler ve ülkeye göre balık listesi sürüm 98'de.
@@ -9,9 +9,9 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 **Durum:** YAYINDA (kurallar, functions, uygulama ve APK 1.9). Kapsam ve kararlar: surum-98.md.
 
 ## Sürüm 99 (1 Oca)
-**Durum:** kurallar, dizinler ve functions YAYINDA (1 Oca 16:20); uygulama yayınlanacak. Yayın sırası ve kararlar: surum-99.md.
+**Durum:** YAYINDA (kurallar, dizinler, functions ve uygulama; APK değişmedi). Kapsam ve kararlar: surum-99.md.
 
-## v99 telefon testi (yayından sonra)
+## v99 telefon testi (yapılacak)
 - [ ] Keşfet'te dünya simgesi: başta yalnız Türkiye; eski gönderiler görünüyor.
 - [ ] Başka ülke, "Tüm dünya", "Yalnız ülkem"; uygulama kapanıp açılınca seçim duruyor.
 - [ ] Gönderisi olmayan ülke seçilince Türkiye'nin gönderileri çıkıyor.
