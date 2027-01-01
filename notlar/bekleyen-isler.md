@@ -30,7 +30,7 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 - [x] (1 Oca, Özcan telefonda) Zehir uyarısı dışarı dokununca ve geri tuşuyla kapanıyor.
 - [x] (1 Oca, Özcan telefonda) Fotoğrafsız gönderiye düzenlerken fotoğraf ekleme.
 - [ ] APK 1.9: bildirim iznini kapat, Bildirimler'de "Bildirimlerin kapalı · Aç"; "Aç" telefonun ayarını açıyor, dönünce satır kalkıyor.
-- [ ] Yeni kartlar; "Seç" listesinde "Türkiye suları" ve "Tüm dünyayı göster".
+- [x] (1 Oca, Özcan telefonda) Yeni kartlar; "Seç" listesinde "Türkiye suları" ve "Tüm dünyayı göster".
 - [ ] Eski "Lokum" avları "Lokum - Gümüş" adıyla duruyor.
 
 ## Sonraki sürüme girecek veri (kapsam: surum-99.md)
