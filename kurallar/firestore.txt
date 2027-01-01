@@ -215,14 +215,14 @@ service cloud.firestore {
     }
     function okPost(d) {
       return d.uid == request.auth.uid
-        && d.keys().hasOnly(['uid', 'u', 'n', 'ts', 'ct', 'k', 'fish', 'len', 'w', 'bait', 'reg', 'rg', 'loc', 'lat', 'lon', 'sc', 'cd', 'cx', 'ph', 'lk', 'cm', 'rd', 'mn', 'isM', 'note', 'card', 'bg', 'tg', 'tu', 'cid'])
+        && d.keys().hasOnly(['uid', 'u', 'n', 'ts', 'ct', 'k', 'fish', 'len', 'w', 'bait', 'reg', 'rg', 'loc', 'lat', 'lon', 'sc', 'cd', 'cx', 'ph', 'lk', 'cm', 'rd', 'mn', 'isM', 'note', 'card', 'bg', 'tg', 'tu', 'cid', 'cc'])
         && d.lk == 0 && d.cm == 0 && d.k in ['c', 'm']
         && myName(d.u) && d.ts == request.time && dayOpen('su')
         && postOk(d);
     }
-    // cid: paylaşılan avın günlükteki kimliği
+    // cid: paylaşılan avın günlükteki kimliği · cc: ülke kodu (v99, Keşfet'teki ülke filtresi; iki büyük harf, başka yer bilgisi yok)
     function postOk(d) {
-      return optStr(d, 'cid', 40)
+      return optStr(d, 'cid', 40) && (!('cc' in d) || (d.cc is string && d.cc.matches('[A-Z]{2}')))
         && optStr(d, 'n', 60) && optStr(d, 'fish', 40) && optStr(d, 'bait', 40) && optStr(d, 'reg', 60) && optStr(d, 'rg', 60)
         && optStr(d, 'loc', 10) && optStr(d, 'mn', 60) && optStr(d, 'ph', 1000) && optStr(d, 'card', 1000)
         && optNum(d, 'ct') && optNum(d, 'len') && optNum(d, 'w') && optNum(d, 'lat') && optNum(d, 'lon') && optNum(d, 'sc') && optNum(d, 'cd')
@@ -235,7 +235,7 @@ service cloud.firestore {
     // v89: sahibi yayındaki gönderinin yalnız açıklama, etiket, konum ve av bilgisini değiştirebilir (fotoğraf ve görünürlük değişmez)
     function edOk() {
       return resource.data.uid == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['note', 'tg', 'tu', 'loc', 'reg', 'rg', 'lat', 'lon', 'fish', 'len', 'w', 'bait', 'sc', 'cd', 'cx', 'cid'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['note', 'tg', 'tu', 'loc', 'reg', 'rg', 'lat', 'lon', 'fish', 'len', 'w', 'bait', 'sc', 'cd', 'cx', 'cid', 'cc'])
         && postOk(request.resource.data);
     }
     // v98: fotoğrafı olmayan av gönderisine sonradan fotoğraf eklenebilir; fotoğrafı olanda fotoğraf ve arka plan değişmez
@@ -243,7 +243,7 @@ service cloud.firestore {
       let a = request.resource.data;
       let b = resource.data;
       return b.uid == request.auth.uid && b.get('ph', '') == '' && b.get('k', '') == 'c'
-        && a.diff(b).affectedKeys().hasOnly(['ph', 'bg', 'note', 'tg', 'tu', 'loc', 'reg', 'rg', 'lat', 'lon', 'fish', 'len', 'w', 'bait', 'sc', 'cd', 'cx', 'cid'])
+        && a.diff(b).affectedKeys().hasOnly(['ph', 'bg', 'note', 'tg', 'tu', 'loc', 'reg', 'rg', 'lat', 'lon', 'fish', 'len', 'w', 'bait', 'sc', 'cd', 'cx', 'cid', 'cc'])
         && a.get('ph', '') is string && a.get('ph', '') != '' && postOk(a);
     }
     function cntOk(col, pid) {

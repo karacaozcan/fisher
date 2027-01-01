@@ -90,6 +90,11 @@ let ok = true; const chk = async (ad, p) => { try { await p; console.log('✅ ' 
   await chk('v97: konum gizlenince saatler silinebilir', E(ed('a', { loc: 'yok', 'cx.sr': deleteField(), 'cx.ss': deleteField(), 'cx.sl': 'm' })));
   const gx = (await getDoc(doc(D('a'), 'posts/ed'))).data().cx; await chk('v97: kayıtta yalnız Minör kalır', JSON.stringify(gx) === JSON.stringify({ p: 1012, sl: 'm' }) ? Promise.resolve() : Promise.reject(new Error(JSON.stringify(gx))));
   await chk('av kimliğiyle gönderi', E(setDoc(doc(D('a'), 'posts/ci'), G({ cid: '1766900000000' })))); await chk('aşırı uzun av kimliği yok', H(setDoc(doc(D('a'), 'posts/ci2'), G({ cid: 'x'.repeat(41) }))));
+  // v99: ülke kodu (cc): yalnız iki büyük harf
+  await chk('v99: ülke koduyla gönderi', E(setDoc(doc(D('a'), 'posts/cc1'), G({ cc: 'TR' })))); await chk('v99: ülke kodu olmadan da (eski uygulama)', E(setDoc(doc(D('a'), 'posts/cc2'), G({}))));
+  for (const [i, v] of ['tr', 'TUR', 'T', '', 'T1', 'DE-BY', 'Türkiye', 7, null, ['TR'], { c: 'TR' }].entries()) await chk('v99: geçersiz ülke kodu yok: ' + JSON.stringify(v), H(setDoc(doc(D('a'), 'posts/ccx' + i), G({ cc: v }))));
+  for (const k of ['city', 'eyalet', 'st', 'ccn']) await chk('v99: başka yer alanı yok: ' + k, H(setDoc(doc(D('a'), 'posts/ccy' + k), G({ cc: 'DE', [k]: 'Berlin' }))));
+  await chk('v99: sahibi av değişince ülkeyi değiştirir', E(ed('a', { cc: 'DE' }))); await chk('v99: geçersiz koda değişmez', H(ed('a', { cc: 'Almanya' }))); await chk('v99: başkası ülkeyi değiştiremez', H(ed('b', { cc: 'FR' })));
   // v98: fotoğrafsız gönderiye sonradan fotoğraf
   for (const [c, x] of [['posts', {}], ['fposts', { rd: ['a', 'b'] }]]) {
     await srv(async d => { for (const [i, o] of [['f1', { ph: '' }], ['f2', {}], ['f3', { ph: 'x' }], ['f4', { ph: '', k: 'm', mn: 'Koy' }], ['f5', { ph: '' }]]) await setDoc(doc(d, c + '/' + i), { uid: 'a', u: 'a', lk: 3, cm: 1, k: 'c', fish: 'Levrek', note: '', ...x, ...o }); });

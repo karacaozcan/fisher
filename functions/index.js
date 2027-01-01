@@ -9,6 +9,7 @@
    - v91: profil fotoğrafının küçük kopyası (pub.ph, avatars/{uid}/), yalnız Google hesabındaki fotoğraftan
    - Sert hava uyarısı (herkese): bulunduğu yer ve ~30 km içindeki meralar; bir gün önce (yerel 19:00) ve aynı gün (yerel 07:00);
      birden fazla gün sürecekse süresi yazılır. Keşfet'e/topluluğa hiçbir şey yazılmaz.
+   - v99: gönderinin ülke kodu (posts.cc, Keşfet'teki ülke filtresi); uygulama yazar, yazılmamışsa sunucu doldurur
    - v97: mesajda gönderi paylaşma; "Haber ver" (habAlerts): takip edilen avın şartları kullanıcının meralarında yeniden oluşunca bildirim */
 const { onDocumentCreated, onDocumentUpdated, onDocumentDeleted } = require('firebase-functions/v2/firestore');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
@@ -17,6 +18,7 @@ const { setGlobalOptions } = require('firebase-functions/v2');
 const admin = require('firebase-admin');
 const crypto = require('crypto');
 const SC = require('./score');
+const UL = require('./ulke');
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -440,6 +442,26 @@ async function tagNote(k, id, d, extra) {
     await social(uid, d.uid, T[k], T[k + 'B'](n), k + id, go);
   }
 }
+/* v99: ülke kodu. Yalnız iki harf yazılır; şehir, bölge ya da koordinat yazılmaz. Sıra: gönderideki yer, günlükteki avın yeri, Türkiye bölgesi, kişinin son konumu. Bulunamazsa yazılmaz (yalnız "Tüm dünya"da görünür) */
+const ccOk = c => typeof c === 'string' && /^[A-Z]{2}$/.test(c);
+async function ccSet(pid, d) {
+  if (!d || ccOk(d.cc) || typeof d.uid !== 'string' || !d.uid) return;
+  const at = x => x && typeof x.lat === 'number' && typeof x.lon === 'number' ? UL.ccOf(x.lat, x.lon) : '';
+  const rd = async p => { const g = await db.doc(p).get(); return g.exists ? g.data() : null; };
+  let c = at(d);
+  if (!c && typeof d.cid === 'string' && /^[\w-]{1,40}$/.test(d.cid) && !/^__.*__$/.test(d.cid)) { const k = await rd('users/' + d.uid + '/catches/' + d.cid); if (k && !k.noloc) c = at(k); }
+  if (!c && d.rg) c = 'TR';
+  if (!c) c = at(await rd('tokens/' + d.uid));
+  if (c) await db.doc('posts/' + pid).update({ cc: c }).catch(e => { if (!e || e.code !== 5) throw e; });
+}
+exports.onPostCc = onDocumentCreated('posts/{pid}', ev => ccSet(ev.params.pid, ev.data && ev.data.data()));
+/* v99'dan önceki gönderiler bir kez doldurulur (stClean içinden); hata olanlar için en çok 5 kez denenir */
+async function ccFill() {
+  const m = await db.doc('srv/cc').get(), o = m.exists ? m.data() : { k: 0, e: 1 }; if (!o.e || o.k >= 5) return;
+  const q = await db.collection('posts').get(); let e = 0;
+  for (const d of q.docs) await ccSet(d.id, d.data()).catch(x => { e++; console.error('ülke', d.id, x && (x.code || x.message)); });
+  await db.doc('srv/cc').set({ n: q.docs.length, e, k: o.k + 1, ts: admin.firestore.FieldValue.serverTimestamp() });
+}
 const onPostNew = (col, pid, d) => d && tagNote('tp', pid, d, { pid, col, im: d.ph || '' });
 exports.onPostNewP = onDocumentCreated('posts/{pid}', ev => onPostNew('posts', ev.params.pid, ev.data && ev.data.data()));
 exports.onPostNewF = onDocumentCreated('fposts/{pid}', ev => onPostNew('fposts', ev.params.pid, ev.data && ev.data.data()));
@@ -525,6 +547,7 @@ exports.onStDel = onDocumentDeleted({ document: 'stories/{sid}', retry: true }, 
 exports.stClean = onSchedule({ schedule: '17 * * * *', timeZone: 'Etc/UTC', timeoutSeconds: 300 }, async () => {
   await nkFill().catch(e => console.error('nk', e && e.code));
   await avFill().catch(e => console.error('foto', e && e.code));
+  await ccFill().catch(e => console.error('ülke', e && e.code));
   /* kanca ayarları kaydı yoksa bir kez oluşturulur; sonra konsoldan değiştirilebilir */
   await db.doc('cfg/kanca').create({ ...KN }).catch(e => { if (e && e.code !== 6) console.error('cfg', e.code); });
   /* e-posta arama sayacı hesap kaydı silinince değil, günü geçince silinir; yoksa kayıt silinip sınır sıfırlanabilirdi */

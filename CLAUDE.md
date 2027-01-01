@@ -1,6 +1,6 @@
 # Bluehook — Claude Code devir notu
 
-Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code’da işi sürdürmek için yazıldı (deneme sürüm 98 yayında, 31 Ara 2026).
+Kullanıcı: Özcan (Türkçe konuşur; kısa, gereksiz açıklamasız yaz). Bu dosya Claude Code’da işi sürdürmek için yazıldı (deneme sürüm 98 yayında, 31 Ara 2026; sürüm 99 hazır, yayın onayı bekliyor).
 
 ## Notlar (her oturumda okunur)
 Aşağıdaki `@` ile başlayan notlar her oturumda kendiliğinden yüklenir. Yeni karar, kural ya da iş çıkınca ilgili nota hemen ekle ve aynı commit’te gönder. Biten iş bekleyen-isler.md’den `notlar/arsiv/`e taşınır (silinmez); içindeki kalıcı karar calisma-kurallari.md’ye, teknik bilgi teknik.md’ye yazılır.
@@ -14,7 +14,7 @@ Aşağıdaki `@` ile başlayan notlar her oturumda kendiliğinden yüklenir. Yen
 - `notlar/teknik.md`: veri alanları, sunucu kayıtları, kod kuralları, test dosyaları. `deneme/`, `functions/`, `kurallar/` ya da `testler/` içinde kod değiştirmeden önce MUTLAKA okunur.
 - `notlar/surum-97.md`: sürüm 97’nin kapsamı ve kararları. Keşfet, Av raporu, "Haber ver", Meralarım penceresi ya da "Seç" listesi değişirken ve sürüm 98 (balık listesi, madde 8) yapılırken.
 - `notlar/surum-98.md`: sürüm 98’in kapsamı ve kararları (v97 testinin düzeltmeleri, yeni balık kartları, ülkeye göre liste ve sınırlar). Yayında.
-- `notlar/surum-99.md`: sonraki sürümün kapsamı (yeni kartlar, Keşfet'te ülke filtresi).
+- `notlar/surum-99.md`: sürüm 99’un kapsamı ve kararları (yeni kartlar, Keşfet'te ülke filtresi). Hazır, yayında değil.
 - `notlar/surum-100.md`: ondan sonraki sürüm (Almanya kuralları, ücretli göletler).
 - `notlar/balik-puani/oku.md`: balığa göre puan (Pro), onay bekliyor.
 - `notlar/golet-kurali.md`: Almanya ücretli gölet kuralı; gölet, eyalet sınırı ya da paylaşım engeli kodlanırken MUTLAKA okunur.
@@ -37,7 +37,7 @@ Bluehook, dünya genelinde amatör balıkçılar için bir balık avı tahmin uy
 - `android/` — APK sarmalayıcı (Bluehook / Bluehook Pro / Deneme). Release: `apk-deneme`.
 - `kurallar/firestore.txt` — konsoldaki Firestore kurallarının tam kopyası; kural değişince ikisi birlikte güncellenir. `hikaye-storage.txt` Storage kuralının hikaye bölümü.
 - `testler/hepsi.sh`: bütün testler (yeni test dosyası kendiliğinden katılır; kural testi Java 25 ister). GitHub'da uygulama, sunucu, kural ya da test değişince aynı betik çalışır (`deneme-test.yml`). Tarayıcı testlerde dışarıya kapalıdır (`--host-resolver-rules`): sayfadaki engel çevrimdışı katmanı (sw.js) kapsamaz, gerçek Firebase'e gidebilir.
-- `araclar/`: `kartlar.py` (`notlar/yeni-kartlar.json` → uygulama; balık kartı değişince çalıştırılır), `turkiye_siniri.py` (Türkiye suları sınırı).
+- `araclar/`: `kartlar.py` (`notlar/yeni-kartlar.json` → uygulama; balık kartı değişince çalıştırılır), `turkiye_siniri.py` (Türkiye suları sınırı), `ulkeler.py` (ülke sınırları, `ulke.json`).
 - `etiket.sh` her sürüme `deneme-vNN` etiketi koyar.
 - Testlerde sayfa 127.0.0.1'den açılır; bu durumda `window.__bh` test kancası açılır (canlıda yok).
 

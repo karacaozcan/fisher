@@ -3,7 +3,7 @@
 Uygulama, sunucu ya da kural kodu değişmeden önce okunur; kendiliğinden yüklenmez. Yeni alan ya da teknik kural buraya yazılır.
 
 ## Testler
-- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_v89.py` (hikaye katmanları, kırpma, gönderi düzenleme, paylaşma, Bildirimler; sahte sunucuyu test_v88'den alır), `test_v90.py`, `test_v91.py`, `test_v92.py`, `test_v93.py` (iki telefon, tek sahte sunucu), `test_v94.py` (kapanan uygulama, internetsiz sıra; sahte sunucuyu test_v93'ten alır), `test_v95.py` (68 balık kartının resmi), `test_v96.py` (meralar, yakın mera kartı, balık adının seçilmesi; sahte Google haritası ve sahte hava), `test_v97.py` (Keşfet, Av raporu, Haber ver, mera penceresi, Seç listesi; yardımcıları test_v96'dan alır), `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
+- `testler/test.py` — genel otomatik test (`python3 testler/test.py deneme`). `test_hesap.py` (hesap değişince veri ayrılması), `test_yanit.py` (yoruma yanıt), `test_ekran.py`, `test_v87.py`, `test_v88.py` (düzenleme, Keşfet, istekler, profil), `test_v89.py` (hikaye katmanları, kırpma, gönderi düzenleme, paylaşma, Bildirimler; sahte sunucuyu test_v88'den alır), `test_v90.py`, `test_v91.py`, `test_v92.py`, `test_v93.py` (iki telefon, tek sahte sunucu), `test_v94.py` (kapanan uygulama, internetsiz sıra; sahte sunucuyu test_v93'ten alır), `test_v95.py` (68 balık kartının resmi), `test_v96.py` (meralar, yakın mera kartı, balık adının seçilmesi; sahte Google haritası ve sahte hava), `test_v98.py`, `test_v99.py` (Keşfet'te ülke filtresi), `test_v97.py` (Keşfet, Av raporu, Haber ver, mera penceresi, Seç listesi; yardımcıları test_v96'dan alır), `test_bildirim.js` (sunucu, `node` ile), `kural_testi.js` (Firestore kuralları; Firebase benzeticisi ve `npm i firebase @firebase/rules-unit-testing` ister).
 
 ## Sürüm sürüm alanlar ve kod kuralları
 - **v85 (27 Ara, deneme sitesinde):**
@@ -54,6 +54,11 @@ Uygulama, sunucu ya da kural kodu değişmeden önce okunur; kendiliğinden yük
   - Yasal sınır doğrudan `LIMITS`'ten okunmaz: `LM(tür, enlem, boylam)`; yer verilmezse seçili konum, o da yoksa telefonun bölge ayarı (`bhTR`). Sınır verisi `TR_SU` (`araclar/turkiye_siniri.py`, Natural Earth). `noLaw` kart metninden Türkiye kurallarını ayıklar.
   - Av ekle: başlangıç hâli `lfZero()`; `S.lfLive` form yaşıyor, `S.lfPt` yeni formun hazır değerleri (haritadaki "Av kaydet"). Forma yeni alan eklenirse `lfZero`'dan geçer, `test_v98.py form` listesine de eklenir.
   - Köprü (APK 1.9): `noteOk()`, `noteSet()`; `onResume` → `window.__bhNote()`.
+
+- **v99 (1 Oca, hazır, yayında değil):** kod "v99" bloğunda; küçükler yerinde.
+  - Gönderide `cc`: iki büyük harfli ülke kodu (yalnız `posts`). Uygulama `ulCc` ile yazar; yazmadıysa sunucu (`onPostCc`, eskiler için `ccFill`, işareti `srv/cc`). Başka yer bilgisi yazılmaz.
+  - `ccAt` uygulamada ve `functions/ulke.js`'de harfi harfine aynı; `deneme/ulke.json` = `functions/ulke.json` (`araclar/ulkeler.py` üretir; `TR_SU` değişince yeniden çalıştırılır). `test_bildirim.js` denetler.
+  - Telefonda `bit_ulke` (kendi ülkesi), `bit_ulf` (seçim: yok / `{a:1}` / `{c:['*','DE']}`). Akış dinleyicileri `kuStart` ile kurulur, `KSF.pub` oradan dolar.
 
 ## Notlardan taşınan teknik kurallar
 - Avda seçilen meranın kimliği: `mr`.
