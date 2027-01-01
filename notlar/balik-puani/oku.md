@@ -192,6 +192,12 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 - Tatlı su grupları (11–16) gerçek veriyle denenmedi. Fırat–Dicle ve Anadolu türlerinin sıcaklığı tahmin.
 - Dipteki ve derindeki balık için yüzey sıcaklığı kullanılıyor; yazın yanıltabilir (kalkan, mezgit, morina).
 
+## Av kayıtlarıyla ayarlama (İSTEK, 1 Oca, Özcan; formülde yeri ayrıldı)
+- Kaydedilen avlar arttıkça önce grubun, sonra türün değerleri gerçek avla düzeltilir. Başlangıç değeri bu dosyadaki kaynaklı değerdir; kayıt azken ona yakın kalınır, arttıkça ava kayar.
+- Yalnız av değil, o şartta balığa çıkılan süre de gerekir; yoksa "çok çıkılan saat" iyi saat sanılır.
+- Yeni kart gelince formül değişmez: türün grubu, ışık düzeni ve sıcaklık aralığı `turler.json`'a yazılır.
+- Özcan: "Gerçek, doğru, güvenilir veriler vermeliyiz Pro kullanıcısına." Dayanağı C (tahmin) olan türlerde kaynak bulunmadan puan açılmaz; yayından önce bu türler listelenir.
+
 ## Kaynaklar
 - AquaMaps (tür başına çevre aralığı) ve FishBase (beslenme saati, sıcaklık, beslenme düzeyi): 222 tür.
 - Sıcaklık: Coutant 1977; Elliott 1981; Bayerisches LfU literatür çalışması; FAO (sazan: 18–20 °C üstünde etkin, 8 °C altında keser); çipura 13 °C altında yemez (hrcak 468148); levrek en iyi 22–24 °C (Claridge ve Potter, aktaran ULPGC); çizgili levrek < 22 °C (USGS 2005); lambuka 25–29 °C (NC Sea Grant).
