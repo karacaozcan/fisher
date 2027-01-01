@@ -83,5 +83,20 @@ def hangi(la,lo):
 for o in O:
     if o['yaklasik']:assert hangi(*o['yaklasik'])==o['eyalet'],o['ad']
 f=lambda L:[dict(ad=a,eyalet=e,neden=n) for a,e,n in L]
+# Sınırlar: OpenStreetMap (ODbL, uygulamada kaynak yazılmalı), uydu görüntüsüyle tek tek bakıldı (1 Oca 2027). Biçim: no:enlem boylam, sonra farklar (1e-5 derece).
+C={'winkel':"Manne's Angelteich im Winkel",'werder':'Angelteiche Werdermühle','maert':'Angelteich Märtensmühle','gahrns':'Fischerhof Gahrns','ermst':'Ermstalfischerei Strobel','oetis':'Angelpark Ötisheim','neuem':'Angelpark Neue Mühle','wedd':'Angelpark Weddendorf','pasch':'Forellenhof Paschlewwer','weiss':'Fischerei Weissenfels','oberm':'Forellenteich Obermarchtal','letsch':'Fischhaus Letscher','klenz':'Forellenpark Kleinenztal','kwall':'Forellenanlage Klein Wall','berner':'Fischerhof Berner','zippel':'Fischzucht Zippelsförde','stolpe':'Angelteiche Stolpe'}
+NOT={'weiss':'Üç av göletinden hangileri olduğu sitede yazmıyor; yalnız yapay iki gölet çizildi, eski Saale kolları (Altarm) alınmadı.','klenz':'Büyük göl (8.900 m2) av göleti mi doğrulanmadı, alınmadı.','gahrns':'Yandaki havuzların kime ait olduğu bilinmiyor, alınmadı.','letsch':'Kuzeydeki büyük "Fischweiher" alınmadı.','oberm':'Tuna kıyısındaki eski kol alınmadı.','kwall':'Yalnız üç gölet; dere üstündeki geniş su alınmadı.'}
+by={o['ad']:o for o in O};k=None
+for l in open(D+'/almanya-golet-cizim.txt').read().split('\n'):
+  if not l:continue
+  if ':' not in l:
+    k=by[C[l]];k['sinir']=[]
+    if l in NOT:k['sinirNot']=NOT[l]
+    continue
+  v=list(map(int,l.split(':')[1].split()));la=lo=0;r=[]
+  for i in range(0,len(v),2):la+=v[i];lo+=v[i+1];r.append([la/1e5,lo/1e5])
+  k['sinir'].append(r)
+by['Forellenparadies Weinberger (yalnız Forellensee)']['sinirNot']='İki göletten hangisinin Forellensee olduğu kesinleşmedi; kesinleşene kadar kullanılmaz.'
+
 json.dump({'aciklama':'onayli: işletmesinin kendi sitesinden doğrulandı. sinir null oldukça uygulamada KULLANILMAZ (yaklasik nokta rehberden gelir, sınır değildir). aday: kanıt eksik. alinmaz: gölet kuralı uygulanmaz.','onayli':O,'aday':f(A),'alinmaz':f(R)},open(D+'/almanya-goletler.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 print(len(O),len(A),len(R))
