@@ -119,6 +119,8 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 Kurulum ve kontrol listesi: uzantilar.md.
 
 ## Onay bekleyen küçük fikirler
+- (1 Oca) Keşfet'te kullanıcının kendi yazısı (not, yorum, mesaj) yazıldığı dilde kalır; balık adı, hava, yem, rapor ve unvan okuyanın dilinde çıkar (v98'de denendi, doğru). Öneri: yabancı dildeki not ve yorumun altına "Çeviriyi gör". Çeviri hizmeti ücretli olabilir, önce Özcan'la konuşulur.
+- (1 Oca) İngilizce av raporunda ekipman boyu "4,20 m" virgüllü kalıyor, "4.20 m" olmalı.
 - Av ekle'de kamış seçilince Av disiplini boşsa kamışın tipi öneri olarak dolabilir.
 - Ekipmanlar'da birimler şimdilik metrik (m, g, mm, kg); ayarlardaki birime göre değişmiyor.
 - Sıcak koyu temalarda kurumsal mavi düğmeler uyumsuz (bilinçli bırakıldı).
