@@ -14,7 +14,7 @@
 
 7. **Keşfet'te ülke filtresi** (KARAR, 1 Oca, Özcan: örnek 1, "yer kaplamıyor"; taslak `kesfet-ulke-filtresi-taslak.png`): üstte "+" düğmesinin solunda dünya simgesi. Dokununca alttan "Ülke seç" açılır: kendi ülkesi en üstte ("Senin ülken"), "Tüm dünya", arama kutusu, tik kutulu ülkeler, "Yalnız ülkem" ve "Göster". Başta yalnız kendi ülkesi işaretli; seçim hatırlanır. Kendi gönderileri filtreden etkilenmez.
    - Gönderiye paylaşırken ülke kodu yazılır (kural ve sunucu değişir); eski gönderilerin ülkesi doldurulur. Ülkesi bilinmeyen gönderi yalnız "Tüm dünya"da çıkar.
-   - Seçilen ülkelerde gönderi yoksa ya da bitince boş ekran kalmaz: "Tüm dünyayı göster" düğmesi çıkar.
+   - KARAR (1 Oca, Özcan): altta ikinci bir pencere ya da "Tüm dünyayı göster" düğmesi YOK. Her şey otomatik kendi ülkesiyle çalışır: paylaşırken ülke sorulmaz, kendiliğinden yazılır; seçilen ülkelerde gönderi yoksa kendi ülkesinin gönderileri çıkar. Orada da yoksa yalnız kısa "Henüz paylaşım yok" yazısı.
    - KARAR (1 Oca, Özcan): konumu gizli gönderide ülke belli olabilir; o da ülkesine göre filtrelenir. Gönderiye yalnız ülke kodu yazılır: şehir, bölge, koordinat ve Almanya'da eyalet YAZILMAZ. Kartta ve raporda yine "Konum gizli" görünür, ülke adı ayrıca yazılmaz. Gizlilik politikasına eklenir.
    - Konumsuz kaydedilen avda ülke kullanıcının kayıtlı ülkesinden gelir.
 
