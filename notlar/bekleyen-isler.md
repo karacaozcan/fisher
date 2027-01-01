@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan’ın telefonunda APK 1.8 kurulu, 1.9 kurulacak. Sırada v99 ve v98 telefon testleri ile v96 ve v97’den kalanlar. Yayındaki sürümü söylemeden önce siteden kontrol et.
+Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan’ın telefonunda da APK 1.9 kurulu (1 Oca). v99 testi bitti, v98’den iki küçük madde kaldı; sonra v96 ve v97’den kalanlar. Yayındaki sürümü söylemeden önce siteden kontrol et.
 
 ## Sürüm 97 (30 Ara)
 **Durum:** YAYINDA. Kapsam ve kararlar: surum-97.md. Yeni balık kartları, yeni resimler ve ülkeye göre balık listesi sürüm 98'de.
@@ -29,7 +29,7 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 - [x] (1 Oca, Özcan telefonda) Meralarım'da mavi hap; takip penceresinde bitiş tarihi.
 - [x] (1 Oca, Özcan telefonda) Zehir uyarısı dışarı dokununca ve geri tuşuyla kapanıyor.
 - [x] (1 Oca, Özcan telefonda) Fotoğrafsız gönderiye düzenlerken fotoğraf ekleme.
-- [ ] APK 1.9: bildirim iznini kapat, Bildirimler'de "Bildirimlerin kapalı · Aç"; "Aç" telefonun ayarını açıyor, dönünce satır kalkıyor.
+- [x] (1 Oca, Özcan telefonda) APK 1.9: bildirim iznini kapat, Bildirimler'de "Bildirimlerin kapalı · Aç"; "Aç" telefonun ayarını açıyor, dönünce satır kalkıyor.
 - [x] (1 Oca, Özcan telefonda) Yeni kartlar; "Seç" listesinde "Türkiye suları" ve "Tüm dünyayı göster".
 - [ ] Eski "Lokum" avları "Lokum - Gümüş" adıyla duruyor.
 
