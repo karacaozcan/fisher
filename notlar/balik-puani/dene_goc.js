@@ -4,7 +4,7 @@ const SU={Trabzon:[12,10,10,12,16,23,26,27,26,21,17,15],'İstanbul Boğazı':[9,
 const YER={Trabzon:[41.01,39.72],'İstanbul Boğazı':[41.1,29.06],Bandırma:[40.36,27.97],'İzmir':[38.45,26.9],Antalya:[36.85,30.65],Brest:[48.3,-4.7],'Cape Cod':[41.7,-70],Miami:[25.8,-80.1]};
 let hata=0;const AY='Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara'.split(' ');
 console.log(' '.repeat(28)+AY.join(' '));
-for(const [ad,L] of [['Lüfer',['Trabzon','İstanbul Boğazı','Bandırma','İzmir','Cape Cod','Miami']],['Palamut',['Trabzon','İstanbul Boğazı','Bandırma','İzmir']],['Hamsi',['Trabzon']],['Lambuka',['Antalya']],['Levrek',['Brest']]])for(const y of L){
+for(const [ad,L] of [['Lüfer',['Trabzon','İstanbul Boğazı','Bandırma','İzmir','Cape Cod','Miami']],['Palamut',['Trabzon','İstanbul Boğazı','Bandırma','İzmir']],['Çipura',['İzmir','Antalya']],['Hamsi',['Trabzon']],['Lambuka',['Antalya']],['Levrek',['Brest']]])for(const y of L){
  const[g,isik,s]=V[ad],r=m=>{const k={t:SU[y][m],al:.2,gun:true,cc:40,dalga:.6,akint:1.2,p:1012,dp:-.8,ay:.5,ws:12};const a=F.balikPuan(k,{g,isik,s});k.mevsim=G.mevsim(ad,YER[y][0],YER[y][1],new Date(Date.UTC(2026,m,15)));if(k.mevsim==null)hata++;return[a,F.balikPuan(k,{g,isik,s})]};
  const R=AY.map((_,m)=>r(m));console.log((ad+' · '+y).padEnd(22)+'önce  '+R.map(x=>String(x[0]).padStart(3)).join(' '));console.log(' '.repeat(22)+'sonra '+R.map(x=>String(x[1]).padStart(3)).join(' '))}
 // günden güne sıçrama yok
