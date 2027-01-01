@@ -16,6 +16,7 @@
    - Gönderiye paylaşırken ülke kodu yazılır (kural ve sunucu değişir); eski gönderilerin ülkesi doldurulur. Ülkesi bilinmeyen gönderi yalnız "Tüm dünya"da çıkar.
    - KARAR (1 Oca, Özcan): altta ikinci bir pencere ya da "Tüm dünyayı göster" düğmesi YOK. Her şey otomatik kendi ülkesiyle çalışır: paylaşırken ülke sorulmaz, kendiliğinden yazılır; seçilen ülkelerde gönderi yoksa kendi ülkesinin gönderileri çıkar. Orada da yoksa yalnız kısa "Henüz paylaşım yok" yazısı.
    - KARAR (1 Oca, Özcan): konumu gizli gönderide ülke belli olabilir; o da ülkesine göre filtrelenir. Gönderiye yalnız ülke kodu yazılır: şehir, bölge, koordinat ve Almanya'da eyalet YAZILMAZ. Kartta ve raporda yine "Konum gizli" görünür, ülke adı ayrıca yazılmaz. Gizlilik politikasına eklenir.
+   - KARAR (1 Oca, Özcan ONAYLADI): filtre yalnız Keşfet'tedir. Hikayede ülke filtresi yok (takipçiler ve arkadaşlar görür). "Herkes"e paylaşılan gönderiyi, o ülkeyi seçen her ülkeden kullanıcı görür; konum gizli olsa da. "Sadece arkadaşlar" gönderisi bundan etkilenmez.
    - Konumsuz kaydedilen avda ülke kullanıcının kayıtlı ülkesinden gelir.
 
 ## Test
