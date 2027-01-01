@@ -26,6 +26,8 @@ Google Play'e (sonra App Store) çıkmadan önce yapılacaklar. Özcan sorunca b
 10. Kendi alan adı alınacak; Firebase doğrulama/şifre e-postalarında gönderen adı program adı, metinler Türkçe; alan adı gelince gönderen adresi de ona geçecek (noreply@…).
 11. Sürüm numarasının uygulamada nasıl gösterileceği (ör. "Sürüm 1.0" ya da hiç) mağazaya çıkarken belirlenecek.
 12. Ayarlara yeni diller eklemeyi mağazadan önce hatırlat. Rusça ve zıpkın seçeneği beklemede.
+    - İSTEK (1 Oca, Özcan: "bunu atlama"): kuralları eklenen ülkelerin dilleri uygulamada olacak. Kuralı ya da yasak bölgesi hazır ülkeler: İspanyolca, Fransızca, Almanca (ABD için İngilizce var). Sıradaki ülkelerle birlikte: Hırvatça, Portekizce, Norveççe. Yeni ülke eklenince dili de bu listeye yazılır.
+    - Her dilde tam olacak: ekranlar, balık adları ve kart bilgileri, yasal sınır ve yasak bölge notları, uyarılar, telefon bildirimleri (sunucu), gizlilik ve kullanım şartları. Yarım çevrilmiş ekran yayınlanmaz. Kullanıcının yazdığı mera adı çevrilmez. Dil ilk açılışta telefondan gelir, Ayarlar'dan değişir.
 13. Pro fiyatları (yıllık/aylık/haftalık; şu an örnek fiyatlar) mağazadan önce birlikte kontrol edilecek.
 14. Sohbet asistanı için küçük, ucuz bir yapay zekâ modeli seçilecek; Türkçe kalitesi ve fiyatı denenerek.
 15. Uygulama simgesi: profesyonel simge çalışması; Instagram profilindeki altın şafak aylı logo simgelere de uygulanacak. Bildirim simgesi: üst çubukta tek beyaz kanca; bildirim aşağı çekilince solda deniz mavisi yuvarlak içinde kanca, sağda renkli logo (aysız hali Gemini'den alınacak).

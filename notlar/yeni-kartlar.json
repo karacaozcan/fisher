@@ -2053,14 +2053,14 @@
    "bilgi": [
     "Serin, temiz, hızlı akan dereler ve nehirler; çakıllı dipler",
     "Kaynaklarda kesin aralık yok; dibe yakın",
-    "Haziran–Aralık",
+    "Eylül–Aralık",
     "Suni sinek, böcek larvası, kurt",
     "Büyük sırt yüzgeciyle tanınır. Ağzı küçük ve yumuşaktır; küçük iğne kullan, yavaş çek."
    ],
    "info": [
     "Cool, clean, fast-flowing streams and rivers; gravel bottoms",
     "No exact range in sources; near the bottom",
-    "June–December",
+    "September–December",
     "Artificial flies, insect larvae, maggots",
     "Known by its large dorsal fin. The mouth is small and soft; use small hooks and play it gently."
    ],
@@ -2081,15 +2081,15 @@
    "bilgi": [
     "Büyük ve orta nehirler, büyük göller, denizin tatlılaşmış kesimleri",
     "Kaynaklarda kesin aralık yok; çoğunlukla yüzeye yakın avlanır",
-    "Mayıs–Ekim",
-    "Kaşık, küçük maket balık, suni sinek, canlı balık",
+    "Mayıs–Eylül",
+    "Kaşık, küçük maket balık, suni sinek",
     "Yüzeyde küçük balık kovalar; sıçrayan balıklara doğru at, hızlı sar."
    ],
    "info": [
     "Large and medium rivers, big lakes, brackish parts of the sea",
     "No exact range in sources; mostly hunts near the surface",
-    "May–October",
-    "Spoons, small hard lures, artificial flies, live fish",
+    "May–September",
+    "Spoons, small hard lures, artificial flies",
     "Chases small fish at the surface; cast toward the splashes and retrieve fast."
    ],
    "uyari": null
@@ -2136,14 +2136,14 @@
    "bilgi": [
     "Alpler’in derin buzul gölleri ve yüksek dağ gölleri",
     "Derin sular; 30–120 m’de yumurtlar",
-    "Nisan–Eylül",
+    "Mayıs–Eylül",
     "Küçük kaşık, böcek taklidi, kurt",
     "Yüzgeçlerinin önü beyaz kenarlıdır. Derinde durur; takımı durduğu derinliğe indir."
    ],
    "info": [
     "Deep glacial lakes and high mountain lakes of the Alps",
     "Deep water; spawns at 30–120 m",
-    "April–September",
+    "May–September",
     "Small spoons, nymph imitations, maggots",
     "Its fins have white front edges. It stays deep; lower the rig to the depth where it holds."
    ],
@@ -2190,14 +2190,14 @@
    "bilgi": [
     "Büyük, derin ve soğuk göller; üremek için derelere girer",
     "Derin sular; ilkbaharda yüzeye yakın",
-    "Mart–Eylül",
+    "Mart–Eylül; en verimlisi ilkbahar",
     "Kaşık, maket balık; sırtı",
     "Alabalığın gölde yaşayan, çok büyüyen hâlidir. Rengi gümüşiden sarımsı zeytine değişir."
    ],
    "info": [
     "Large, deep, cold lakes; enters streams to spawn",
     "Deep water; near the surface in spring",
-    "March–September",
+    "March–September; best in spring",
     "Spoons, hard lures; trolling",
     "The lake-living form of brown trout that grows very large. Colour varies from silver to yellowish olive."
    ],
@@ -2218,14 +2218,14 @@
    "bilgi": [
     "Kıyı suları ve nehir ağızları; üremek için nehre girer",
     "0–28 m; çoğunlukla 1–2 m",
-    "İlkbahar ve sonbahar",
+    "İlkbahar (en çok Mart–Nisan) ve sonbahar",
     "Kaşık, maket balık, suni sinek",
     "Somondan farkı: yan çizginin altında da çok sayıda siyah benek vardır, kuyruk sapı kalındır."
    ],
    "info": [
     "Coastal waters and river mouths; enters rivers to spawn",
     "0–28 m; mostly 1–2 m",
-    "Spring and autumn",
+    "Spring (mainly March–April) and autumn",
     "Spoons, hard lures, artificial flies",
     "Unlike salmon it has many black spots below the lateral line too, and a thick tail base."
    ],
@@ -2246,14 +2246,14 @@
    "bilgi": [
     "Oksijeni bol, soğuk ve derin göller",
     "Açık suda; çoğunlukla 10–40 m",
-    "Mayıs–Ekim",
+    "Nisan–Ekim",
     "Küçük böcek taklitli çoklu takım (hegene)",
     "Ağzı küçük ve yumuşaktır; takımı çok yavaş oynat. Sürünün durduğu derinliği bul."
    ],
    "info": [
     "Cold, deep, oxygen-rich lakes",
     "Open water; mostly 10–40 m",
-    "May–October",
+    "April–October",
     "Multi-hook rig with small nymphs (hegene)",
     "The mouth is small and soft; move the rig very slowly. Find the depth where the school holds."
    ],
@@ -2276,7 +2276,7 @@
     "Kaynaklarda kesin aralık yok; dipte",
     "Haziran–Ekim",
     "Kurt, küçük solucan, ekmek / hamur",
-    "Taşların üstündeki yosunu kazıyarak beslenir; ağzı burnunun altındadır. Yemi dipte sürükle."
+    "Taşların üstündeki yosunu kazıyarak beslenir; ağzı burnunun altındadır. Yemi dibe yakın, akıntıyla birlikte sürükle."
    ],
    "info": [
     "Rivers with moderate to fast current; stony, gravel bottoms",
@@ -2302,15 +2302,15 @@
    "bilgi": [
     "Büyük nehirlerin sakin kesimleri, göller; az tuzlu sular",
     "Kaynaklarda kesin aralık yok; kışın derin çukurlarda",
-    "Mayıs–Ekim",
-    "Solucan, kurt, ekmek / hamur, mısır; irisine küçük maket balık",
+    "Mart–Nisan ve Haziran–Eylül",
+    "Solucan, kurt, ekmek / hamur, suni sinek; sonbaharda küçük kaşık",
     "İrileri balıkla da beslenir. Ürkektir; ince misina kullan."
    ],
    "info": [
     "Calm parts of large rivers, lakes; brackish water",
     "No exact range in sources; in deep holes in winter",
-    "May–October",
-    "Earthworms, maggots, bread / dough, corn; small hard lures for big ones",
+    "March–April and June–September",
+    "Worms, maggots, bread / dough, artificial flies; small spinners in autumn",
     "Large ones also eat fish. Easily spooked; use thin line."
    ],
    "uyari": null
@@ -2330,15 +2330,15 @@
    "bilgi": [
     "Tuna havzasının soğuk, hızlı akan nehirleri",
     "Kaynaklarda kesin aralık yok; derin çukurlarda durur",
-    "Ekim–Ocak",
-    "Büyük maket balık, silikon, suni sinek",
+    "Kasım–Ocak",
+    "Silikon, büyük maket balık, suni sinek",
     "Nesli tehlike altındadır. Alabalık ailesinin en büyüklerindendir; yakalarsan zarar vermeden bırak."
    ],
    "info": [
     "Cold, fast-flowing rivers of the Danube basin",
     "No exact range in sources; holds in deep pools",
-    "October–January",
-    "Large hard lures, soft lures, artificial flies",
+    "November–January",
+    "Soft lures, large hard lures, artificial flies",
     "Endangered. One of the largest in the trout family; if you catch one, release it unharmed."
    ],
    "uyari": null
