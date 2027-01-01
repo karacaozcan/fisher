@@ -8,6 +8,16 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 ## Sürüm 98 (31 Ara)
 **Durum:** YAYINDA (kurallar, functions, uygulama ve APK 1.9). Kapsam ve kararlar: surum-98.md.
 
+## Sürüm 99 (1 Oca)
+**Durum:** HAZIR, YAYINDA DEĞİL. Yayın sırası ve kararlar: surum-99.md.
+
+## v99 telefon testi (yayından sonra)
+- [ ] Keşfet'te dünya simgesi: başta yalnız Türkiye; eski gönderiler görünüyor.
+- [ ] Başka ülke, "Tüm dünya", "Yalnız ülkem"; uygulama kapanıp açılınca seçim duruyor.
+- [ ] Gönderisi olmayan ülke seçilince Türkiye'nin gönderileri çıkıyor.
+- [ ] Konumu gizli gönderi paylaş: kartta ve raporda ülke adı yok.
+- [ ] Yeni 14 kart ve resimleri; "somon" yazınca Somon.
+
 ## v98 telefon testi (yapılacak)
 - [ ] Av ekle: doldurup kaydetmeden çık, yeniden aç: boş, saat ve yer o anki. Kayıttan sonra da.
 - [ ] "Haritadan seç"e gidip dön: yazılanlar duruyor, düğme "Haritadan seçildi".
@@ -21,7 +31,7 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 - [ ] Eski "Lokum" avları "Lokum - Gümüş" adıyla duruyor.
 
 ## Sonraki sürüme girecek veri (kapsam: surum-99.md)
-- [ ] **Balık kartı derinlikleri** (31 Ara): 74 yeni kartın derinliği FishBase ile karşılaştırıldı, 35 kart `yeni-kartlar.json` içinde düzeltildi (TR ve EN). v98'den SONRA değişti: sonraki sürümde ya da `deneme/`, `testler/` ilk değiştiğinde `python3 araclar/kartlar.py` çalıştırılır; yoksa test_v98 "kart verisi aynı" kontrolü geçmez. Iskaroz ve Yaladerma 1–50 m yapıldı (Özcan, 1 Oca). Dönem ve yem bilgileri henüz kaynakla karşılaştırılmadı. Kaynağı eksik ya da kaynaktan ayrılıp bırakılanlar: Çatal balığı ve tatlı su türlerinin bir bölümü (derinlik yok).
+- [ ] **Balık kartı derinlikleri** (31 Ara): 74 yeni kartın derinliği FishBase ile karşılaştırıldı, 35 kart `yeni-kartlar.json` içinde düzeltildi (TR ve EN). Sürüm 99'da uygulamaya girdi (1 Oca). Eski not: v98'den SONRA değişti: sonraki sürümde ya da `deneme/`, `testler/` ilk değiştiğinde `python3 araclar/kartlar.py` çalıştırılır; yoksa test_v98 "kart verisi aynı" kontrolü geçmez. Iskaroz ve Yaladerma 1–50 m yapıldı (Özcan, 1 Oca). Dönem ve yem bilgileri henüz kaynakla karşılaştırılmadı. Kaynağı eksik ya da kaynaktan ayrılıp bırakılanlar: Çatal balığı ve tatlı su türlerinin bir bölümü (derinlik yok).
 
 - [ ] **Almanya iç suları** (31 Ara, Özcan: "çok önemli, titiz davran, bir sonraki sürüm için hazır hale getir"): 16 eyaletin boy, dönem ve yasak tür verisi hazır (`notlar/ulkeler/oku.md`). Kart sınırı, Av ekle uyarısı ve paylaşım engeli avın yapıldığı eyaletin kuralını kullanır.
   - KARAR (31 Ara, Özcan ONAYLADI): Ücretli göletler (Almanya). Kullanıcının işaretlediği kutu YOK. Yalnız bizim doğruladığımız gölet listesi kullanılır; Özcan: "özenle belirle".
