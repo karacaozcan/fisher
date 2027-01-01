@@ -30,7 +30,7 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
     - Listede olmayan gölette normal eyalet kuralı geçer: av günlüğe kaydedilir, yasaksa paylaşılamaz. "Bu gölet listede yok" ile bildirilir; doğrulanıp eklenince paylaşılabilir (yönetici paneline bağlanır).
     - Ekranlar kodlanmadan önce taslak olarak gösterilir.
     - Durum (31 Ara): 18 gölet işletmesinden doğrulandı, 41 aday (çoğunun işletme sitesi okunamadı), 8 elendi (`notlar/ulkeler/almanya-goletler.json`). 1 Oca: 17 göletin sınırı çizildi (Forellenparadies Weinberger kaldı: hangi göletin Forellensee olduğu belli değil).
-  - Kartı olmayan önemli Alman türleri: Äsche, Rapfen, Quappe, Seesaibling, Bachsaibling, Seeforelle, Meerforelle, Felchen, Nase, Aland, Huchen. KARAR (1 Oca, Özcan): 11 türe de kart yapılacak; 11 çizim hazır; Seeforelle (Göl alabalığı, sarımsı) ve Meerforelle (Deniz alabalığı, çok benekli) ONAYLANDI, 9’u Özcan’ın onayını bekliyor (1 Oca). Kart bilgileri (yer, derinlik, dönem, yem, ipucu) ve Türkçe adlar henüz kaynakla yazılmadı.
+  - Kartı olmayan önemli Alman türleri: Äsche, Rapfen, Quappe, Seesaibling, Bachsaibling, Seeforelle, Meerforelle, Felchen, Nase, Aland, Huchen. KARAR (1 Oca, Özcan): 11 türe de kart yapılacak; 11 çizimin HEPSİ ONAYLANDI (1 Oca). Kart bilgileri (yer, derinlik, dönem, yem, ipucu) ve Türkçe adlar henüz kaynakla yazılmadı.
 
 ## Ertelenenler
 - Hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
