@@ -52,7 +52,7 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 | Barakuda | 6 | 12.1 – 15.1 – 28.3 – 32.3 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (54 hücre) | B |
 | Barbun | 9 | 3.4 – 7.2 – 25.2 – 29.2 | gündüz (kart/avcı bilgisi) | grup ortalaması | C |
 | Çinekop | 1 | 4 – 11 – 29.4 – 33.4 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (850 hücre) | B |
-| Çipura | 3 | 13 – 17 – 27 – 31 | gün doğumu/batımı (kart/avcı bilgisi) | beslenme çalışmaları (13 °C altında keser) | A |
+| Çipura | 3 | 13 – 17 – 29 – 34 | gün doğumu/batımı (kart/avcı bilgisi) | beslenme çalışmaları (13 °C altında keser) | A |
 | Çizgili lahoz - Plaka gridası | 5 | 9 – 15.5 – 29.8 – 33.8 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (105 hücre) | B |
 | Dil balığı | 9 | 4.3 – 7.3 – 24.4 – 28.4 | gece | AquaMaps (692 hücre) | B |
 | Eşkina | 5 | 10.2 – 13.2 – 27.6 – 31.6 | gece | AquaMaps (135 hücre) | B |
@@ -243,5 +243,10 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 ## Çipura geçidinde fırtına (aday, kaynak aranacak)
 - Balıkçı kaynakları geçit çipurasının sert poyraz ya da lodosla kıyıya geldiğini ve fırtınayla gittiğini yazıyor (yelkenciningazetesi.com, memici.com.tr). Formül çipurayı durgun su balığı sayıyor; yalnız geçit aylarında "sert havadan sonraki 1-2 gün" artısı denenebilir. Av kayıtları ya da ikinci bağımsız dayanak olmadan EKLENMEZ. Sert hava kuralı (en fazla 40) her durumda geçerli.
 
-## Denetlenecek: Antalya'da yazın çipura
-- Deneme (1 Oca): Antalya'da Temmuz–Eylül çipura puanı çok düşük çıkıyor (Ağustos 29), çünkü üst sınır 27–31 °C ve yüzey suyu 29–30 °C. Kaynaklar yazın da (gece ve sabah erken) tutulduğunu yazıyor. Yüzey sıcaklığı dipteki sudan yüksek olabilir; üst sınır kaynakla yeniden bakılmadan formül yayına girmez. Aynı durum sıcak denizdeki öteki türlerde de taranır.
+## Antalya'da yaz çipurası (düzeltildi, 1 Oca)
+- Özcan (Antalya): temmuz ve ağustosta kıyıdan nadir çıkar, çıkınca daha çok gece. Akdeniz tablosunda Temmuz–Ağustos "az"; su 26 °C ve üstündeyken ışık düzeni gece ve alacakaranlığa döner (`isikDuzeni`).
+- Üst sıcaklık 27–31'den 29–34'e çıktı: yem alımı 28 °C'de en yüksek, 32 °C'de belirgin düşük ama sürüyor (researchsquare rs-10498170; gelişme 24–30 °C).
+
+## AÇIK SORUN: sıcak denizde üst sıcaklık sınırı (1 Oca, Claude buldu)
+- Dayanağı "B" olan türlerde üst sınır dünya dağılımının YILLIK ORTALAMA sıcaklığından geliyor; yazın yüzey suyu 29–30 °C olan Antalya'da Tekir, Barbun, Dil balığı, Trakonya, İstavrit, Zargana, İskorpit, Karagöz, Sargoz, Mırmır gibi kıyı türleri hak ettiğinden çok düşük çıkabilir. Yüzey sıcaklığı dipteki suyu da göstermez.
+- Düzeltilmeden ve her tür yaşadığı en sıcak denizin yazına göre yeniden bakılmadan formül yayına GİRMEZ.
