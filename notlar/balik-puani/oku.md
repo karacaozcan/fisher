@@ -217,3 +217,8 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 - Her göçmen kart için deniz ve ay tablosu: geçiş · var · az · yok. Geçiş ayı tam değer alır. Kaynağı bulunmayan deniz için tablo uydurulmaz: kartın genel ayları kullanılır, o da yoksa kalem hesaptan çıkar.
 - Güney yarımkürede aylar ters döner; göçmen olmayan türde yalnız av ayları kullanılır.
 - Durum: veri toplanacak, sonra formüle eklenip 18 kıyı denemesi yeniden yapılacak; sonuç Özcan'a özetlenir, "güncelle" denmeden uygulamaya girmez.
+
+## Avlardan öğrenme: süre sorulmaz (KARAR, 1 Oca, Özcan)
+- "Kaç saat avlandın?" Av ekle'ye KONMAZ; giriş ve çıkış saati de sorulmaz. O merada o balık çıktıysa av, kaç saatte tutulduğuna bakılmadan formüle işler.
+- Yukarıda ya da başka notta av süresi isteyen cümle varsa bu karar geçerlidir.
+- Kalabalık saatlerin yanıltmaması için kullanıcıya sorulmadan, arka planda: bir türün avları aynı bölge ve aydaki bütün avlarla karşılaştırılır (o saatte herkes çok av giriyorsa fark sayılmaz). Aynı kişinin aynı gün aynı meradaki birden çok avı tek av günü sayılır.
