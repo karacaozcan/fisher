@@ -20,7 +20,8 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 - [x] (1 Oca, Özcan telefonda) Öteki 13 yeni kartın resimleri açılıyor, bozuk yok.
 
 ## v98 telefon testi (yapılacak)
-- [ ] Av ekle: doldurup kaydetmeden çık, yeniden aç: boş, saat ve yer o anki. Kayıttan sonra da.
+- [x] (1 Oca, Özcan telefonda) Av ekle: doldurup kaydetmeden çıkınca form boş, saat o anki saat.
+- [ ] Av kaydettikten sonra da form boş açılıyor.
 - [ ] "Haritadan seç"e gidip dön: yazılanlar duruyor, düğme "Haritadan seçildi".
 - [ ] Düz mesajın telefon bildiriminde mesajın kendisi yazıyor.
 - [ ] Sohbet açılınca klavye çıkmıyor, son mesaj tam görünüyor.
