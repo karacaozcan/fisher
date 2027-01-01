@@ -13,8 +13,8 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 
 ## v99 telefon testi (yapılacak)
 - [x] (1 Oca, Özcan telefonda) Keşfet'te dünya simgesi var, eski gönderiler görünüyor. Başta yalnız Türkiye işaretli mi: henüz söylemedi.
-- [ ] Başka ülke, "Tüm dünya", "Yalnız ülkem"; uygulama kapanıp açılınca seçim duruyor.
-- [ ] Gönderisi olmayan ülke seçilince Türkiye'nin gönderileri çıkıyor.
+- [x] (1 Oca, Özcan telefonda) "Tüm dünya" seçildi, uygulama kapanıp açılınca seçim duruyor. "Yalnız ülkem" henüz denenmedi.
+- [x] (1 Oca, Özcan telefonda) Gönderisi olmayan ülke (İspanya) seçilince Türkiye'nin gönderileri çıkıyor.
 - [ ] Konumu gizli gönderi paylaş: kartta ve raporda ülke adı yok.
 - [ ] Yeni 14 kart ve resimleri; "somon" yazınca Somon.
 
@@ -123,6 +123,8 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 0. **Av disiplinlerine "Çapar" eklenecek** (İSTEK, 1 Oca, Özcan; sonraki sürüm): Av ekle'deki disiplin listesine "Çapar" gelir, EN "Sabiki". Claude'un eklediği: tanışma ekranı aynı listeyi kullandığı için orada da çıkar; listede "Jig"den sonra durur. Eski avlar değişmez; av raporu ve Keşfet'te iki dilde de doğru yazdığı denenir.
 0b. **Keşfet › "Ülke seç" listesi kısalacak** (KARAR, 1 Oca, Özcan, v99 testi; sonraki sürüm): bütün dünya ülkeleri listelenmez, yalnız yasak bölgesi ve kuralları uygulamada olan ülkeler çıkar. Şu an Türkiye, İspanya, Fransa. Almanya, ABD ve ötekiler verisi uygulamaya girdiği sürümde listeye eklenir (liste elle ayrı tutulmaz, kural verisinden gelir). "Tüm dünya" ve "Yalnız ülkem" kalır.
    - Claude'un eklediği: kullanıcının kendi ülkesi listede olmasa da en üstte "Senin ülken" olarak çıkar; listede olmayan ülkenin gönderisi "Tüm dünya"da görünür; önceden listeden kalkan bir ülke seçilmişse seçim kendi ülkesine döner. Liste kısa kaldıkça arama kutusuna gerek yok, kaldırılması Özcan'a sorulur.
+0c. **Keşfet'te "henüz paylaşım yok" uyarısı** (İSTEK, 1 Oca, Özcan; sonraki sürüm): seçilen ülkede gönderi yoksa kendi ülkesinin gönderileri gelmeye devam eder, ama üstte küçük tek satır bunu söyler: "İspanya’dan henüz paylaşım yok, Türkiye gösteriliyor." Taslak `ulke-uyarisi-taslak.png`, ONAY BEKLİYOR, onaysız kodlanmaz.
+   - Dokunulmaz, pencere açmaz; seçilen ülkeden gönderi gelince kendiliğinden kalkar; üst bölümle birlikte kaydırınca gizlenir. Türkçede ek ülke adına göre değişir (İspanya’dan, Almanya’dan, Fransa’dan). Birden çok ülke seçiliyse "Seçtiğin ülkelerden henüz paylaşım yok, Türkiye gösteriliyor." EN: "No posts from Spain yet, showing Türkiye."
 1. **Profilde ülke ve şehir** (İSTEK, 1 Oca, Özcan): kişi isterse kendi profilinde ülkesini ve şehrini yazabilir; profil kartında görünür. Açık adres alınmaz. İsteğe bağlıdır, boş bırakılabilir, sonradan değiştirilip silinebilir. Profildeki şehir gönderilerin konumuna hiçbir zaman yazılmaz. Önce taslak. Kural (`pub`) ve gizlilik politikası da güncellenir.
    - Claude'un eklediği, Özcan'ın onayı bekleniyor: 18 yaş altının şehri başkalarına gösterilmez (profil fotoğrafı kuralıyla aynı).
    - **Keşfet'te Pro simgesi** (İSTEK, 1 Oca, Özcan): gönderi paylaşan Pro kullanıcının adının yanında Pro olduğunu belirten küçük bir simge. KARAR (1 Oca, Özcan): simgede kanca OLMAZ (kanca puan birimi, karışır); yalnız "PRO" yazan, gerçekten küçük, gösterişsiz bir etiket. Taslak `pro-simgesi-taslak.png` ONAYLANDI (1 Oca, Özcan): kurumsal mavi zemin, beyaz 8,5 px yazı, 14 px yükseklik, köşe 4 px, adın hemen yanında; Pro olmayanda hiçbir şey görünmez. Sürüm 99'da YOK, sonraki sürümlerden birine girer. Simge bilgisi yalnız sunucunun doğruladığı Pro üyelikten gelmeli (magaza-oncesi.md madde 20), yoksa herkes kendine takabilir; Pro bitince kalkar.
