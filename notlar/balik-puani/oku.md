@@ -210,3 +210,10 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 - Saat: sazan avı en çok gece (yarışma verisi, 2021); dil ve limanda gece (ICES 1968); sinarit gece daha az hareketli ve ılık üst suyu seçiyor (Aspillaga 2017); Amerikan sudağı az ışıkta (Escanaba Gölü, 2021).
 - Dalga: sargoz fırtınada korunaklı yere çekiliyor (PMC4954665); dalgaya açık kıyıda balık sayısı artıyor (Clark 1997, Cape Town).
 - Ay: solunar tablo alabalık avını öngörmedi (Quigley 2023); turnada dolunay ve yeni ay etkili (Kuparinen 2010). Basınç: etkisi gösterilemedi.
+
+## Mevsim ve göç kalemi (KARAR, 1 Oca, Özcan)
+- Mevsim kalemi EKLENECEK. Av ayı dışında puan sıfırlanmaz, belirgin düşer (göç erken ya da geç gelebilir).
+- Göç de hesaba katılır ve DENİZE GÖRE tutulur: aynı balık bir denizden geçerken o denizde mevsimi açık, gittiği denizde kapalıdır (ör. lüfer ve palamut Karadeniz, Boğaz, Marmara, Ege'de ayrı aylarda).
+- Her göçmen kart için deniz ve ay tablosu: geçiş · var · az · yok. Geçiş ayı tam değer alır. Kaynağı bulunmayan deniz için tablo uydurulmaz: kartın genel ayları kullanılır, o da yoksa kalem hesaptan çıkar.
+- Güney yarımkürede aylar ters döner; göçmen olmayan türde yalnız av ayları kullanılır.
+- Durum: veri toplanacak, sonra formüle eklenip 18 kıyı denemesi yeniden yapılacak; sonuç Özcan'a özetlenir, "güncelle" denmeden uygulamaya girmez.
