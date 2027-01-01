@@ -1,6 +1,6 @@
 # Balığa göre puan (Pro): gruplar ve formül
 
-1 Oca 2027, Özcan istedi: genel puan herkese aynen kalır; Pro kullanıcı seçtiği balığın puanını görür. Türler, benzer şartlarda yaşayan ve beslenenler birlikte olacak biçimde gruplandı; kapsam dünya suları. **Taslak: formül ve ekran Özcan'ın onayını bekliyor, kodlanmaz.** Ekran: `taslak-1.png`, `taslak-2.png`. Kod: `formul.js`. Kart başına değerler: `turler.json`.
+1 Oca 2027, Özcan istedi: genel puan herkese aynen kalır; Pro kullanıcı seçtiği balığın puanını görür. Türler, benzer şartlarda yaşayan ve beslenenler birlikte olacak biçimde gruplandı; kapsam dünya suları. **EKRAN ONAYLANDI (1 Oca, Özcan; `taslak-1.png`, `taslak-2.png`). Formül (ağırlıklar, "mevsim" kalemi) onayını bekliyor; "güncelle" denmeden kodlanmaz.** Ekran: `taslak-1.png`, `taslak-2.png`. Kod: `formul.js`. Kart başına değerler: `turler.json`. KARAR (1 Oca, Özcan): düğme ücretsiz kullanıcıda da görünür (yanında küçük "PRO", puan görünmez); düğme küçük, içinde balık simgesi ya da resmi YOK (yükseklik 26, yazı 12 px). KARAR (1 Oca, Özcan): düğme haritanın karşısında, aşağıda kalır (puan kartının içine girmez); karttaki "Olası aktivite puanı" yazısı değişmez; balığa göre puanın ekranlarında "Genel puan" değil "Ortalama puan" yazılır.
 
 ## Nasıl hesaplanır
 `puan = su sıcaklığı çarpanı × (ışık + dalga + akıntı ya da debi + basınç + ay)`; beş kalemin ağırlığı gruba göre değişir, sonuç 0–100'e yayılır (ham 0,52 → 0; 0,92 → 100).
@@ -49,36 +49,36 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 | Akya | 6 | 8.9 – 14.7 – 29.6 – 33.6 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (110 hücre) | B |
 | Kuzu balığı | 6 | 9.1 – 16.1 – 30.2 – 34.2 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (699 hücre) | B |
 | Lipsöz | 5 | 9.8 – 14.1 – 29.3 – 33.3 | gece (kart/avcı bilgisi) | AquaMaps (343 hücre) | B |
-| Barakuda | 6 | 12.1 – 15.1 – 28.3 – 32.3 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (54 hücre) | B |
-| Barbun | 9 | 3.4 – 7.2 – 25.2 – 29.2 | gündüz (kart/avcı bilgisi) | grup ortalaması | C |
-| Çinekop | 1 | 4 – 11 – 29.4 – 33.4 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (850 hücre) | B |
-| Çipura | 3 | 13 – 17 – 27 – 31 | gün doğumu/batımı (kart/avcı bilgisi) | beslenme çalışmaları (13 °C altında keser) | A |
+| Barakuda | 6 | 12.1 – 15.1 – 28.5 – 33 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (54 hücre); üst sınır elle (sıcak deniz) | B |
+| Barbun | 9 | 3.4 – 7.2 – 26.5 – 32 | gündüz (kart/avcı bilgisi) | grup ortalaması; üst sınır elle (sıcak deniz) | C |
+| Çinekop | 1 | 4 – 11 – 29.4 – 33.4 | gün doğumu/batımı ve gece (avcı bilgisi, 1 Oca) | AquaMaps (850 hücre) | B |
+| Çipura | 3 | 13 – 17 – 29 – 34 | gün doğumu/batımı (kart/avcı bilgisi) | beslenme çalışmaları (13 °C altında keser) | A |
 | Çizgili lahoz - Plaka gridası | 5 | 9 – 15.5 – 29.8 – 33.8 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (105 hücre) | B |
-| Dil balığı | 9 | 4.3 – 7.3 – 24.4 – 28.4 | gece | AquaMaps (692 hücre) | B |
-| Eşkina | 5 | 10.2 – 13.2 – 27.6 – 31.6 | gece | AquaMaps (135 hücre) | B |
+| Dil balığı | 9 | 4.3 – 7.3 – 26.5 – 32 | gece | AquaMaps (692 hücre); üst sınır elle (sıcak deniz) | B |
+| Eşkina | 5 | 10.2 – 13.2 – 28 – 33 | gece | AquaMaps (135 hücre); üst sınır elle (sıcak deniz) | B |
 | Fangri | 4 | 8.9 – 14 – 29.6 – 33.6 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (561 hücre) | B |
 | Granyöz | 2 | 5.7 – 9.7 – 29.6 – 33.6 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (147 hücre) | B |
 | Iskarmoz | 6 | 11.7 – 15.3 – 30.5 – 34.5 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (158 hücre) | B |
 | İskatarya | 4 | 1.8 – 8.8 – 29.9 – 33.9 | gündüz (kart/avcı bilgisi) | AquaMaps (378 hücre) | B |
-| İskorpit | 5 | 9.7 – 12.7 – 26.4 – 30.4 | gece (kart/avcı bilgisi) | AquaMaps (248 hücre) | B |
-| İsparoz | 3 | 11.7 – 14.7 – 26.6 – 30.6 | gündüz (kart/avcı bilgisi) | AquaMaps (219 hücre) | B |
-| İstavrit | 8 | 1.9 – 7.2 – 24.7 – 28.7 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (1475 hücre) | B |
-| İzmarit | 8 | 11.7 – 14.7 – 26.6 – 30.6 | gündüz (kart/avcı bilgisi) | AquaMaps (162 hücre) | B |
+| İskorpit | 5 | 9.7 – 12.7 – 28 – 33 | gece (kart/avcı bilgisi) | AquaMaps (248 hücre); üst sınır elle (sıcak deniz) | B |
+| İsparoz | 3 | 11.7 – 14.7 – 28.5 – 33.5 | gündüz (kart/avcı bilgisi) | AquaMaps (219 hücre); üst sınır elle (sıcak deniz) | B |
+| İstavrit | 8 | 1.9 – 7.2 – 26 – 31.5 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (1475 hücre); üst sınır elle (sıcak deniz) | B |
+| İzmarit | 8 | 11.7 – 14.7 – 27 – 32.5 | gündüz (kart/avcı bilgisi) | AquaMaps (162 hücre); üst sınır elle (sıcak deniz) | B |
 | Kalkan balığı | 9 | 3.6 – 6.6 – 16.8 – 20.8 | her saat (kart/avcı bilgisi) | AquaMaps (644 hücre) | B |
-| Karagöz | 2 | 11.4 – 14.4 – 27.3 – 31.3 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (243 hücre) | B |
-| Kırlangıç | 9 | 2.5 – 7.2 – 24.6 – 28.6 | her saat (kart/avcı bilgisi) | AquaMaps (645 hücre) | B |
-| Kolyoz | 8 | 8.4 – 12.8 – 28.5 – 32.5 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (166 hücre) | B |
+| Karagöz | 2 | 11.4 – 14.4 – 27.5 – 32.5 | gün doğumu/batımı ve gece (avcı bilgisi, 1 Oca) | AquaMaps (243 hücre); üst sınır elle (sıcak deniz) | B |
+| Kırlangıç | 9 | 2.5 – 7.2 – 25.5 – 30.5 | her saat (kart/avcı bilgisi) | AquaMaps (645 hücre); üst sınır elle (sıcak deniz) | B |
+| Kolyoz | 8 | 8.4 – 12.8 – 28.5 – 33 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (166 hücre); üst sınır elle (sıcak deniz) | B |
 | Kum gridası | 5 | 14 – 17 – 29.9 – 33.9 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (210 hücre) | B |
 | Kupez | 8 | 7 – 12.8 – 29.6 – 33.6 | her saat | AquaMaps (488 hücre) | B |
 | Lambuka | 7 | 19 – 24 – 30 – 33 | gündüz | uydu etiketi (25–29 °C) | A |
-| Levrek | 1 | 7 – 13 – 27 – 31 | gün doğumu/batımı ve gece | beslenme çalışmaları; AquaMaps | A |
+| Levrek | 1 | 7 – 13 – 28 – 33 | gün doğumu/batımı ve gece | beslenme çalışmaları; AquaMaps; üst sınır elle (sıcak deniz) | A |
 | Lokum - Gümüş | 3 | 13 – 17 – 30 – 34 | gündüz (kart/avcı bilgisi) | grup ortalaması | C |
-| Lüfer | 1 | 4 – 11 – 29.4 – 33.4 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (850 hücre) | B |
+| Lüfer | 1 | 4 – 11 – 29.4 – 33.4 | gün doğumu/batımı ve gece (avcı bilgisi, 1 Oca) | AquaMaps (850 hücre) | B |
 | Melanurya | 2 | 10.3 – 13.8 – 29.6 – 33.6 | gün doğumu/batımı (kart/avcı bilgisi) | grup ortalaması | C |
-| Mercan | 4 | 9.8 – 12.8 – 27 – 31 | her saat (kart/avcı bilgisi) | AquaMaps (253 hücre) | B |
+| Mercan | 4 | 9.8 – 12.8 – 28 – 33 | her saat (kart/avcı bilgisi) | AquaMaps (253 hücre); üst sınır elle (sıcak deniz) | B |
 | Mezgit | 9 | 3.6 – 6.6 – 17.1 – 21.1 | her saat (kart/avcı bilgisi) | AquaMaps (938 hücre) | B |
-| Mırmır | 2 | 11.8 – 14.8 – 30.2 – 34.2 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (252 hücre) | B |
-| Minekop | 2 | 9.7 – 12.7 – 27.9 – 31.9 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (72 hücre) | B |
+| Mırmır | 2 | 11.8 – 14.8 – 30.2 – 34.2 | gece (avcı bilgisi, 1 Oca) | AquaMaps (252 hücre) | B |
+| Minekop | 2 | 9.7 – 12.7 – 28.5 – 33 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (72 hücre); üst sınır elle (sıcak deniz) | B |
 | Mavi yüzgeçli orkinos | 7 | 2.7 – 8.6 – 29.4 – 33.4 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (1516 hücre) | B |
 | Albakor | 7 | 6.7 – 13.7 – 29.9 – 33.9 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (8356 hücre) | B |
 | Yazılı orkinos | 6 | 9.3 – 16.3 – 29.9 – 34 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (394 hücre) | B |
@@ -86,12 +86,12 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 | Kılıç balığı | 7 | 7.4 – 14.4 – 30 – 34 | gece | AquaMaps (10684 hücre) | B |
 | Pisi | 9 | 3 – 6 – 19.6 – 23.6 | gece | AquaMaps (733 hücre) | B |
 | Palamut | 6 | 3.4 – 10.4 – 29.8 – 33.8 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (726 hücre) | B |
-| Sargoz | 2 | 10.8 – 13.8 – 27.7 – 31.7 | gün doğumu/batımı | AquaMaps (253 hücre) | B |
-| Sarpa | 3 | 11.5 – 14.5 – 28.5 – 32.5 | gündüz (kart/avcı bilgisi) | AquaMaps (253 hücre) | B |
-| Sinarit | 4 | 10 – 13 – 27.4 – 31.4 | gündüz | AquaMaps (163 hücre) | B |
-| Tekir | 9 | 0.2 – 7.2 – 25.5 – 29.5 | gündüz (kart/avcı bilgisi) | AquaMaps (756 hücre) | B |
+| Sargoz | 2 | 10.8 – 13.8 – 28.5 – 33.5 | gün doğumu/batımı ve gece (avcı bilgisi, 1 Oca) | AquaMaps (253 hücre); üst sınır elle (sıcak deniz) | B |
+| Sarpa | 3 | 11.5 – 14.5 – 28.5 – 33.5 | gündüz (kart/avcı bilgisi) | AquaMaps (253 hücre); üst sınır elle (sıcak deniz) | B |
+| Sinarit | 4 | 10 – 13 – 28 – 33 | gündüz | AquaMaps (163 hücre); üst sınır elle (sıcak deniz) | B |
+| Tekir | 9 | 0.2 – 7.2 – 27 – 32.5 | gündüz (kart/avcı bilgisi) | AquaMaps (756 hücre); üst sınır elle (sıcak deniz) | B |
 | Trança | 4 | 11.9 – 16.5 – 29.9 – 33.9 | gündüz (kart/avcı bilgisi) | AquaMaps (219 hücre) | B |
-| Zargana | 8 | -0.7 – 6.3 – 25.2 – 29.2 | gündüz (kart/avcı bilgisi) | AquaMaps (376 hücre) | B |
+| Zargana | 8 | -0.7 – 6.3 – 28 – 33 | gündüz (kart/avcı bilgisi) | AquaMaps (376 hücre); üst sınır elle (sıcak deniz) | B |
 | Züber - Şeytan | 5 | 11.2 – 15.6 – 29.7 – 33.7 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (130 hücre) | B |
 | Alabalık (doğal) | 11 | 3 – 9 – 17 – 22 | gün doğumu/batımı (kart/avcı bilgisi) | Elliott 1981; LfU Bayern | A |
 | Gökkuşağı alabalığı | 11 | 3 – 10 – 18 – 24 | gün doğumu/batımı (kart/avcı bilgisi) | Coutant 1977 | A |
@@ -110,12 +110,12 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 | Perch | 12 | 3 – 11 – 25 – 30 | gündüz | LfU Bayern | A |
 | Tatlı su turnası | 12 | 2 – 8 – 22 – 28 | gündüz | Elliott; LfU Bayern; Kuparinen 2010 | A |
 | Yayın | 16 | 8 – 16 – 27 – 32 | gece | tahmin | C |
-| Trakonya | 9 | 0.3 – 7.3 – 25.3 – 29.3 | gece | AquaMaps (380 hücre) | B |
+| Trakonya | 9 | 0.3 – 7.3 – 26.5 – 32 | gece | AquaMaps (380 hücre); üst sınır elle (sıcak deniz) | B |
 | Sokar | 3 | 19.7 – 22.7 – 31.8 – 35.8 | gündüz (kart/avcı bilgisi) | AquaMaps (37 hücre) | C |
-| Vatoz | 9 | 1.2 – 7.2 – 25.2 – 29.2 | gece | AquaMaps (842 hücre) | B |
+| Vatoz | 9 | 1.2 – 7.2 – 25.5 – 31 | gece | AquaMaps (842 hücre); üst sınır elle (sıcak deniz) | B |
 | Aslan balığı | 5 | 17.9 – 21.9 – 31 – 35 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (156 hücre) | B |
 | Barbun - Paşa (sarı çizgili) | 9 | 20.5 – 23.5 – 30.8 – 34.8 | her saat (kart/avcı bilgisi) | AquaMaps (306 hücre) | B |
-| Kedi balığı | 9 | 0.2 – 7.2 – 24.8 – 28.8 | gece | AquaMaps (933 hücre) | B |
+| Kedi balığı | 9 | 0.2 – 7.2 – 25 – 30 | gece | AquaMaps (933 hücre); üst sınır elle (sıcak deniz) | B |
 | Köpekbalığı - Adi | 9 | 5 – 8 – 29.2 – 33.2 | gece (kart/avcı bilgisi) | AquaMaps (474 hücre) | B |
 | Mercan - Kılkuyruk | 9 | 19.9 – 22.9 – 31 – 35 | gündüz (kart/avcı bilgisi) | AquaMaps (64 hücre) | B |
 | Ceylan balığı | 6 | 15.7 – 20.6 – 30.9 – 34.9 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (573 hücre) | B |
@@ -128,21 +128,21 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 | Dülger | 4 | 0.6 – 7.6 – 30.5 – 34.5 | gündüz (kart/avcı bilgisi) | AquaMaps (1485 hücre) | B |
 | Papağan balığı | 4 | 19.4 – 22.4 – 31.1 – 35.1 | gündüz (kart/avcı bilgisi) | AquaMaps (649 hücre) | B |
 | Lagos - Portakal benekli | 5 | 18.4 – 22.7 – 31.1 – 35.1 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (339 hücre) | B |
-| Iskaroz | 4 | 12.8 – 15.8 – 28 – 32 | gündüz (kart/avcı bilgisi) | AquaMaps (99 hücre) | B |
+| Iskaroz | 4 | 12.8 – 15.8 – 29 – 34 | gündüz (kart/avcı bilgisi) | AquaMaps (99 hücre); üst sınır elle (sıcak deniz) | B |
 | İskender balığı | 6 | 12.1 – 17.8 – 30.2 – 34.2 | gün doğumu/batımı (kart/avcı bilgisi) | grup ortalaması | C |
 | Hani | 4 | 10.4 – 14.8 – 29.6 – 33.6 | gündüz (kart/avcı bilgisi) | AquaMaps (420 hücre) | B |
-| Yazılı hani | 4 | 11.5 – 14.5 – 27.1 – 31.1 | gündüz (kart/avcı bilgisi) | AquaMaps (219 hücre) | B |
-| Kaya balığı | 4 | 3.4 – 6.4 – 25.3 – 29.3 | her saat (kart/avcı bilgisi) | AquaMaps (422 hücre) | B |
-| Lapin | 4 | 11.5 – 14.5 – 26.3 – 30.3 | gündüz (kart/avcı bilgisi) | AquaMaps (100 hücre) | B |
+| Yazılı hani | 4 | 11.5 – 14.5 – 28 – 33 | gündüz (kart/avcı bilgisi) | AquaMaps (219 hücre); üst sınır elle (sıcak deniz) | B |
+| Kaya balığı | 4 | 3.4 – 6.4 – 28 – 33 | her saat (kart/avcı bilgisi) | AquaMaps (422 hücre); üst sınır elle (sıcak deniz) | B |
+| Lapin | 4 | 11.5 – 14.5 – 28 – 33 | gündüz (kart/avcı bilgisi) | AquaMaps (100 hücre); üst sınır elle (sıcak deniz) | B |
 | Gün balığı | 4 | 10.3 – 14.5 – 29.6 – 33.6 | gündüz | AquaMaps (296 hücre) | B |
 | Yaladerma | 2 | 7.3 – 14.3 – 29.8 – 33.8 | gündüz (kart/avcı bilgisi) | AquaMaps (249 hücre) | B |
-| Mığrı | 5 | 1 – 7.4 – 25.3 – 29.3 | gece | AquaMaps (719 hücre) | B |
-| Müren | 5 | 11.5 – 14.5 – 27.3 – 31.3 | gece | AquaMaps (208 hücre) | B |
+| Mığrı | 5 | 1 – 7.4 – 26 – 31.5 | gece | AquaMaps (719 hücre); üst sınır elle (sıcak deniz) | B |
+| Müren | 5 | 11.5 – 14.5 – 28 – 33 | gece | AquaMaps (208 hücre); üst sınır elle (sıcak deniz) | B |
 | Gırtgırt | 3 | 13 – 17 – 30 – 34 | her saat (kart/avcı bilgisi) | grup ortalaması | C |
 | Gelincik | 5 | 3.3 – 7.8 – 24.9 – 28.9 | gece (kart/avcı bilgisi) | AquaMaps (154 hücre) | B |
-| Sardalya | 8 | 0.3 – 7.3 – 25.3 – 29.3 | gün doğumu/batımı ve gece | AquaMaps (714 hücre) | B |
+| Sardalya | 8 | 0.3 – 7.3 – 27 – 32 | gün doğumu/batımı ve gece | AquaMaps (714 hücre); üst sınır elle (sıcak deniz) | B |
 | Tirsi | 8 | 3.2 – 7 – 24.2 – 28.2 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (466 hücre) | B |
-| Gümüş balığı | 8 | 8.2 – 11.2 – 25.9 – 29.9 | her saat (kart/avcı bilgisi) | AquaMaps (162 hücre) | B |
+| Gümüş balığı | 8 | 8.2 – 11.2 – 28 – 33 | her saat (kart/avcı bilgisi) | AquaMaps (162 hücre); üst sınır elle (sıcak deniz) | B |
 | Elektrik balığı | 9 | 7.3 – 10.3 – 29.7 – 33.7 | gece | AquaMaps (342 hücre) | B |
 | Çapak | 14 | 5 – 13 – 26 – 31 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | LfU Bayern | A |
 | Kızılkanat | 15 | 6 – 14 – 28 – 33 | gündüz (kart/avcı bilgisi) | LfU Bayern | A |
@@ -161,7 +161,7 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 | Köpekbalığı - Hemşire | 5 | 15.9 – 22.9 – 30.2 – 34.2 | gece | AquaMaps (329 hücre) | B |
 | Köpekbalığı - Atlantik sivriburun | 6 | 13.4 – 18.3 – 29.5 – 33.5 | her saat (kart/avcı bilgisi) | AquaMaps (209 hücre) | B |
 | Sarı tral | 6 | 7.2 – 12.2 – 30 – 34 | gün doğumu/batımı (kart/avcı bilgisi) | AquaMaps (546 hücre) | B |
-| Sivriburun karagöz | 2 | 12.8 – 15.8 – 28 – 32 | her saat (kart/avcı bilgisi) | AquaMaps (109 hücre) | B |
+| Sivriburun karagöz | 2 | 12.8 – 15.8 – 28.5 – 33.5 | her saat (kart/avcı bilgisi) | AquaMaps (109 hücre); üst sınır elle (sıcak deniz) | B |
 | Hamsi | 8 | 4.2 – 7.2 – 31.3 – 35.3 | gün doğumu/batımı ve gece (kart/avcı bilgisi) | AquaMaps (863 hücre) | B |
 | Köpekbalığı - Küçük çekiç | 10 | 13.9 – 20.9 – 30.2 – 34.2 | gün doğumu/batımı ve gece | AquaMaps (243 hücre) | B |
 | Gölge balığı | 11 | 1 – 7 – 17 – 23 | gündüz (kart/avcı bilgisi) | LfU Bayern | A |
@@ -210,3 +210,56 @@ Eksik balık listesindeki adaylar da gruplandı (`turler.json`, `aday`): kart ya
 - Saat: sazan avı en çok gece (yarışma verisi, 2021); dil ve limanda gece (ICES 1968); sinarit gece daha az hareketli ve ılık üst suyu seçiyor (Aspillaga 2017); Amerikan sudağı az ışıkta (Escanaba Gölü, 2021).
 - Dalga: sargoz fırtınada korunaklı yere çekiliyor (PMC4954665); dalgaya açık kıyıda balık sayısı artıyor (Clark 1997, Cape Town).
 - Ay: solunar tablo alabalık avını öngörmedi (Quigley 2023); turnada dolunay ve yeni ay etkili (Kuparinen 2010). Basınç: etkisi gösterilemedi.
+
+## Mevsim ve göç kalemi (KARAR, 1 Oca, Özcan)
+- Mevsim kalemi EKLENECEK. Av ayı dışında puan sıfırlanmaz, belirgin düşer (göç erken ya da geç gelebilir).
+- Göç de hesaba katılır ve DENİZE GÖRE tutulur: aynı balık bir denizden geçerken o denizde mevsimi açık, gittiği denizde kapalıdır (ör. lüfer ve palamut Karadeniz, Boğaz, Marmara, Ege'de ayrı aylarda).
+- Her göçmen kart için deniz ve ay tablosu: geçiş · var · az · yok. Geçiş ayı tam değer alır. Kaynağı bulunmayan deniz için tablo uydurulmaz: kartın genel ayları kullanılır, o da yoksa kalem hesaptan çıkar.
+- Güney yarımkürede aylar ters döner; göçmen olmayan türde yalnız av ayları kullanılır.
+- Durum (1 Oca): ilk tablo ve kod HAZIR: `goc.js`, deneme `node dene_goc.js`. Çarpan: geçiş ayı 1 · var 0,9 · az 0,65 · yok 0,35; av ayı dışı 0,7. Değer ayın ortasında geçerlidir, günler arasında yumuşak geçer (bir günde en çok 1,8 puan).
+- Kaynaklı tablosu olanlar: Lüfer ve Çinekop (Karadeniz, Boğaz, Marmara, Ege, ABD kuzeydoğu, Florida), Palamut (Karadeniz, Boğaz, Marmara, Ege), Çipura (Ege, Akdeniz), Hamsi (Karadeniz), Lambuka (Akdeniz, Ege), Levrek (Atlantik). Kolyoz (Marmara, Ege: yazı Marmara'da, kışı Ege'de geçirir; zenodo 4558259), Mavi yüzgeçli orkinos (Doğu Akdeniz Mayıs–Temmuz, Ege ilkbahar ve sonbahar; Karakulak 2009, zenodo 4558246). Öteki göçmenler (uskumru, istavrit, yazılı orkinos, akya, kuzu balığı, kefal, albakor, somon, deniz alabalığı, tirsi, tarpon ve yeni türler) için kaynak aranacak; o zamana kadar karttaki av ayları, yalnız o kartın yazıldığı denizlerde.
+- Ay ay değerlerin DERECELERİ (geçiş/var/az) kaynaktaki göç aylarından Claude'un yorumudur; kaynak ay verir, derece vermez. Av kayıtları biriktikçe düzeltilir.
+- Deneme aylık ortalama su sıcaklığıyla, hep aynı iyi havada yapıldı; 18 kıyının gerçek saatlik verisiyle yeniden denenmedi (yapılacak).
+- Kaynaklar: lüfer: Alpbaz ve Kınacıgil 1988 (Ceyhan 2005 içinde; Eylül'den sonra Karadeniz'den Marmara ve Ege'ye, baharda geri), arkhelaisfishing.com göç takvimi; ters yön yazan tek kaynak (balikhaber.com) çoğunlukla çeliştiği için alınmadı. Palamut: NOAA Circular 432 (Nisan sonu–Haziran Karadeniz'e, Eylül–Kasım geri), TÜDAV 2025. Çipura (1 Oca, Özcan hatırlattı: "göç çipurası / geçit"): yılda iki geçit; kısa olanı Mayıs, büyüğü Ekim sonu–Kasım (Ege; Hürriyet 2016, yelkenciningazetesi.com), Akdeniz'de Ekim–Aralık; yazın lagün ve koylarda beslenir, Ekim–Aralık denizde ürer, kışın derine çekilir (telemetri, 222 balık: Ifremer 2026, PMC12927243). Marmara için tek kaynak var, tablo yazılmadı, kartın ayları geçerli. Hamsi: researchgate 312595380 (Türkiye Karadeniz avı Eylül–Ocak). Lambuka: Massutí ve Morales-Nin 1995 (Mayıs–Aralık, av en çok Eylül–Ekim). Levrek: Sci Rep 2024 s41598-024-63347-7 (kıyıda Mart/Haziran–Eylül/Kasım). ABD lüferi: NOAA 4039, NatureServe.
+
+## Avlardan öğrenme: süre sorulmaz (KARAR, 1 Oca, Özcan)
+- "Kaç saat avlandın?" Av ekle'ye KONMAZ; giriş ve çıkış saati de sorulmaz. O merada o balık çıktıysa av, kaç saatte tutulduğuna bakılmadan formüle işler.
+- Yukarıda ya da başka notta av süresi isteyen cümle varsa bu karar geçerlidir.
+- Kalabalık saatlerin yanıltmaması için kullanıcıya sorulmadan, arka planda: bir türün avları aynı bölge ve aydaki bütün avlarla karşılaştırılır (o saatte herkes çok av giriyorsa fark sayılmaz). Aynı kişinin aynı gün aynı meradaki birden çok avı tek av günü sayılır.
+- KARAR (1 Oca, Özcan: "bunu unutma formülde"): karşılaştırma yalnız bölge ve ayla değil, avın BÜTÜN verileriyle yapılır: su sıcaklığı, rüzgâr (hız, yön), basınç ve eğilimi, dalga, akıntı, bulut, hava sıcaklığı, gün ışığı/saat, ayın durumu, nehirde debi. Her verinin o balığa etkisi ötekiler aynı tutularak ayrı ölçülür (ör. rüzgâr etkisi, su sıcaklığı benzer avlar arasında bakılır).
+- EKSİK (1 Oca, Claude koddan baktı): av kaydındaki şartlarda (`cx`) basınç, eğilim, rüzgâr, dalga, su ve hava sıcaklığı, ay ve saat VAR; akıntı (hız, yön ve meranın 14 günlük normaline oranı), bulut, dalga yönü ve nehir debisi YOK. Erken eklenmeli: eklenmeden önceki avlarda bu veriler eksik kalır. Kullanıcıya görünmez, gönderiye yazılmaz (kendi kaydında durur).
+
+## Sonradan girilen av (1 Oca, Özcan sordu: "dün akşam tuttuğu avı ertesi sabah paylaşırsa?")
+- Koddan bakıldı: şartlar avın SEÇİLEN tarih, saat ve yerine göre geçmiş hava verisinden alınır (paylaşıldığı ana göre değil). Kullanıcı tarih, saat ve yeri doğru seçerse sorun yok.
+- RİSK: Av ekle o anki saat ve o anki yerle açılır; kullanıcı değiştirmeyi unutursa av yanlış hava ve yanlış yerle kaydedilir, formüle de yanlış işler.
+- ÖNERİ (onay bekliyor): galeriden seçilen fotoğrafın çekim tarihi ve saati okunur, form ona göre kendiliğinden dolar, kullanıcı değiştirebilir. Fotoğraf bugünden eskiyse yer o anki konumdan alınmaz, kullanıcıya seçtirilir. Çekim tarihi olmayan fotoğrafta (WhatsApp'tan gelen gibi) bugünkü gibi kalır. Kayıtta saatin nereden geldiği (fotoğraf, elle, hazır değer) tutulur; şüpheli av öğrenmeye girmez.
+- KARAR (1 Oca, Özcan: "bu kural düzgün çalışsın"): av sudan uzakta kaydedilirken uyarı çıkar. Taslak `notlar/yakinda-su-yok-taslak.png` (görünüm ONAYLANDI, 1 Oca, Özcan). Kaydet'e basınca, onay penceresinden ÖNCE: "Avın yerini kontrol et · Bulunduğun yerin yakınında deniz, göl ya da nehir görünmüyor. Balığı başka yerde tuttuysan haritadan seç." Düğmeler: "Yer doğru" ve "Haritadan seç" (form silinmez).
+  - Yalnız yer telefonun o anki konumundan geldiyse sorulur; haritadan seçilen, meradan gelen ya da konumsuz avda sorulmaz. Engellemez. "Yer doğru" denen nokta (100 m) bir daha sorulmaz.
+  - Ölçü: en yakın suya (deniz kıyısı, göl, nehir, dere, kanal, gölet) uzaklık 200 m'den fazlaysa (KARAR, 1 Oca, Özcan: "300 çok uzak"); konumun hata payı 200 m'den büyükse payın dışındaysa. Şimdiki `coastInfo` yalnız denizi, 600 m–3 km halkalarla ve yükseklikten anlıyor: YETMEZ (kıyıya 400 m'deki evi kaçırır, göl ve nehri bilmez). Harita su verisi (OpenStreetMap) gerekir; kullanım sınırı ve lisansı kodlamadan önce denetlenir, kaynağı yazılır.
+  - Su verisi alınamazsa (internetsiz, servis cevap vermiyor) uyarı ÇIKMAZ, "su yok" sanılmaz; av kaydedilir.
+  - Kıyıya yakın evlerde (200 m içinde) uyarı çıkmaz; saat için fotoğraf önerisi bunu tamamlar. "Yer doğru" denip sudan uzak kalan avın şartları öğrenmeye girmez.
+  - Test: kıyıda, mendirekte, teknede, göl ve dere kenarında uyarı çıkmaz; şehir içinde, köyde, dağda çıkar; internetsiz; haritadan seçilmiş yer.
+
+## Çipura geçidinde fırtına (aday, kaynak aranacak)
+- Balıkçı kaynakları geçit çipurasının sert poyraz ya da lodosla kıyıya geldiğini ve fırtınayla gittiğini yazıyor (yelkenciningazetesi.com, memici.com.tr). Formül çipurayı durgun su balığı sayıyor; yalnız geçit aylarında "sert havadan sonraki 1-2 gün" artısı denenebilir. Av kayıtları ya da ikinci bağımsız dayanak olmadan EKLENMEZ. Sert hava kuralı (en fazla 40) her durumda geçerli.
+
+## Antalya'da yaz çipurası (düzeltildi, 1 Oca)
+- Özcan (Antalya): temmuz ve ağustosta kıyıdan nadir çıkar, çıkınca daha çok gece. Akdeniz tablosunda Temmuz–Ağustos "az"; su 26 °C ve üstündeyken ışık düzeni gece ve alacakaranlığa döner (`isikDuzeni`).
+- Üst sıcaklık 27–31'den 29–34'e çıktı: yem alımı 28 °C'de en yüksek, 32 °C'de belirgin düşük ama sürüyor (researchsquare rs-10498170; gelişme 24–30 °C).
+
+## Sıcak denizde üst sıcaklık sınırı (düzeltildi, 1 Oca; 31 kart)
+- Sorun: dayanağı B olan türlerde üst sınır yıllık ortalamadan geliyordu; Antalya'da yazın (yüzey 29–30 °C) orada yaşayan kıyı balıkları neredeyse sıfır alıyordu. Üst sınır yalnız yükseltildi, hiçbiri düşürülmedi.
+- Kaynaklı olan: Levrek (28 °C'de iyi durumda, 33 °C yakınında düşüyor: PLoS One 0272510; Doğu Akdeniz soyu 30 °C'de iyi: trjfas 1445). Sargoz, levrekle aynı ısı dayanımında; Karagöz daha düşük (S1095643313001645), o yüzden sınırı da düşük.
+- Öteki kartlarda üst sınır Claude'un TAHMİNİDİR (dayanak: türün Levant kıyısında yazın da bulunması, ör. Antalya Körfezi 2009 yaz trolü). Derine çekilen türlere (barbun, tekir, trakonya, dil, mığrı, vatoz, istavrit, kırlangıç) daha düşük sınır verildi. Av kayıtlarıyla doğrulanacak.
+- Değişmeyen soğuk su türleri: Kalkan, Mezgit, Uskumru, Pisi, Tirsi, Gelincik, Deniz alabalığı.
+- Kalan sınır: elimizde yalnız YÜZEY sıcaklığı var; dip balığında yazın dipteki su daha serin olabilir. Ekranda ayrıca yazılmaz, hesapta bilinir.
+
+## Gece avı (1 Oca, Özcan: "kıyı balıklarında gece avı daha verimli, skorlamada dikkat et; sargoz gibi")
+- Formülde ışık kalemi zaten türe göre beş düzenli. Gözden geçirildi, değişenler: Sargoz, Karagöz, Lüfer, Çinekop: gün doğumu/batımından "gün doğumu/batımı ve gece"ye; Mırmır: geceye. Zaten geceye ağırlık verenler: Levrek, Minekop, Granyöz, Barakuda, İskarmoz (gün doğumu/batımı ve gece), Eşkina, İskorpit, Lipsöz, Dil balığı, Mığrı, Müren, Gelincik (gece). Çipura sıcak suda geceye döner.
+- Sargoz: bilim ikiye ayrılıyor: doğal kayalıkta gündüz, yapay resifte (mendirek benzeri) gece hareketli (Springer 2022 derlemesi; Giacalone). Türk avcı kaynaklarının çoğu alacakaranlık ve geceyi yazıyor. Bu yüzden yalnız gece değil, ikisi birlikte alındı.
+- Mırmır: avcı kaynakları gece; mide çalışması gece yakalanan balıklarda (Gabes); fishipedia gündüzcü yazıyor. Av kayıtlarıyla doğrulanacak. Özcan (1 Oca): mırmır gündüz de av verir, daha az; gece çok verir. Formül bununla uyumlu (aynı iyi havada öğle 54, gece 98); gündüz puanı sıfırlanmaz, kart metninde "yalnız gece" yazılmaz.
+- Minekop (Özcan sordu, 1 Oca): kontrol edildi, "gün doğumu/batımı ve gece" düzeninde kalır. Gece ve alacakaranlık: zokala.app, avrehberi.com, peche-assistant.fr; sabah ve akşam: extremeoutdoor, fishing-grid.fr; tersini yazan yuy.com.tr türü yanlış tanıtıyor (Sparidae), alınmadı. Kaynaklar dalgadan sonra bulanık suyu da öne çıkarıyor ("dinen dalga" kalemi için aday).
+- Kıyıdan avda geceye ek "kıyıya sokulma" payı EKLENMEDİ: tek tek türlerde kaynak yok, ışık kalemi bunu zaten taşıyor.
+
+## EN SON İŞ: beslenme saatleri için derin araştırma (1 Oca, Özcan istedi)
+- [ ] Balığa göre puanla ilgili bütün işler bitince, yayından ÖNCE: her kartın beslenme saati (gece, gündüz, gün doğumu ve batımı; mevsime ve su sıcaklığına göre değişimi) baştan, tür tür kaynakla araştırılır. Yukarıdaki ışık düzenleri o zamana kadar geçicidir. Sonuç Özcan'a özetlenir.

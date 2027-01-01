@@ -5,19 +5,19 @@
 Türkçe adların çoğu resmî değildir, kart yapılırken kaynaktan bakılır. "Kural" = ülke kurallarında (İspanya, Fransa ya da bizim ABD dosyamız) adı geçen tür. İtalya, Afrika, Asya ve Avustralya'nın kuralları henüz taranmadı.
 
 ## Avrupa (kıyı, spin, surfcasting) (13)
-- [ ] Pollak · Pollack · *Pollachius pollachius* · kural
-- [ ] Kömür balığı · Saithe · *Pollachius virens* · kural
-- [ ] Morina · Atlantic cod · *Gadus morhua* · kural
-- [ ] Benekli levrek · Spotted seabass · *Dicentrarchus punctatus* · kural
-- [ ] Çivisiz kalkan · Brill · *Scophthalmus rhombus* · kural
-- [ ] Pisi · European plaice · *Pleuronectes platessa*
-- [ ] Limanda · Dab · *Limanda limanda*
+- [x] çizim ONAYLI (1 Oca) Pollak · Pollack · *Pollachius pollachius* · kural
+- [x] çizim ONAYLI (1 Oca) Kömür balığı · Saithe · *Pollachius virens* · kural
+- [x] çizim ONAYLI (1 Oca) Morina · Atlantic cod · *Gadus morhua* · kural
+- [x] çizim ONAYLI (1 Oca) Benekli levrek · Spotted seabass · *Dicentrarchus punctatus* · kural
+- [x] çizim ONAYLI (1 Oca) Çivisiz kalkan · Brill · *Scophthalmus rhombus* · kural
+- [x] çizim ONAYLI (1 Oca) Pisi - Benekli · European plaice · *Pleuronectes platessa*
+- [x] çizim ONAYLI (1 Oca, `pisi-kum.jpg`) Pisi - Kum · Dab · *Limanda limanda* (ad: Özcan onayladı, 1 Oca; Özcan: kartta "Limanda" yazmasın; arama adı da KONMAZ, öneride parantezde çıkıyor)
 - [ ] Halibut · Atlantic halibut · *Hippoglossus hippoglossus*
-- [ ] Kırma mercan · Axillary seabream · *Pagellus acarne* · kural
-- [ ] Zebra sargoz · Zebra seabream · *Diplodus cervinus* · kural
-- [ ] Tombik · Bullet tuna · *Auxis rochei*
-- [ ] Tiryaki · Stargazer · *Uranoscopus scaber*
-- [ ] Mermer alabalık · Marble trout · *Salmo marmoratus*
+- [x] çizim ONAYLI (1 Oca, `karpuzcuk.jpg`) Karpuzcuk · Axillary seabream · *Pagellus acarne* · kural (ad: Özcan, 1 Oca; arama adı yalnız: erkek mercan. KARAR (Özcan, 1 Oca): "kırma mercan" ve "yabani mercan" buraya EKLENMEZ; "kırma mercan" yalnız bizim Mercan kartını bulur)
+- [x] çizim ONAYLI (1 Oca, `zebra-sargoz.jpg`), ortak ad "çizgili sargoz" (Özcan: aratınca mutlaka çıksın) Zebra sargoz · Zebra seabream · *Diplodus cervinus* · kural (Türkiye sularında VAR: İskenderun Körfezi-Yumurtalık, 1989 örneği; yeni gelen tür değil, Türkiye listesinde de çıkar. FishBase Türkçesi yalnız "karagöz balığı")
+- [x] çizim ONAYLI (1 Oca, `tombik.jpg`) Tombik · Bullet tuna · *Auxis rochei* (yazılı orkinostan ayrı tür: göğsünde benek yok, iki sırt yüzgecinin arası açık, en çok 50 cm)
+- [x] çizim ONAYLI (1 Oca, `tiryaki.jpg`) Tiryaki · Stargazer · *Uranoscopus scaber* (arama adı "kurbağa balığı". Trakonya ile aynı familya değil: Uranoscopidae. KARAR (1 Oca, Özcan: "bence zehirli"): trakonyadaki gibi kırmızı "Dikenleri zehirli" uyarısı ve ortak ilk yardım konur. Metin: "Solungaç kapaklarının üstündeki iki dikenin zehirli olduğu kabul edilir. Çıplak elle tutma; iğneyi penseyle çıkar." Zehir sırt yüzgecinde değil, orası yazılmaz. Kaynak: PMC10305571; zehri kesin kanıtlanmış değil)
+- [x] çizim ONAYLI (1 Oca, `mermerala.jpg`) Mermer alabalık · Marble trout · *Salmo marmoratus*
 
 ## Amerika, deniz (29)
 - [x] Tarpon · Atlantic tarpon · *Megalops atlanticus* · kural · çizim ONAYLANDI, kart yazıldı (1 Oca)
