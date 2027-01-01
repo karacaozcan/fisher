@@ -12,5 +12,10 @@
    - İki ayrı kaynakla uyan: Kocaağız, Orfe, Tatlı su gelinciği, Somon, Deniz alabalığı, Tuna alabalığı. Tek rehber ya da forum bilgisi: Gölge balığı, Alp, Kaynak ve Göl alabalığı, Karaburun, Koregon (Koregon'da kaynaklar ayrılıyor).
    - Kaynağın ayı Almanya'da yaygın yasağa girince kartta yasaksız bölüm yazıldı (Gölge balığı kaynakta Eylül–Şubat, Tuna alabalığı Kasım–Mart, Alp ve Kaynak alabalığı Ekim'e kadar).
 
+7. **Keşfet'te ülke filtresi** (KARAR, 1 Oca, Özcan: örnek 1, "yer kaplamıyor"; taslak `kesfet-ulke-filtresi-taslak.png`): üstte "+" düğmesinin solunda dünya simgesi. Dokununca alttan "Ülke seç" açılır: kendi ülkesi en üstte ("Senin ülken"), "Tüm dünya", arama kutusu, tik kutulu ülkeler, "Yalnız ülkem" ve "Göster". Başta yalnız kendi ülkesi işaretli; seçim hatırlanır. Kendi gönderileri filtreden etkilenmez.
+   - Gönderiye paylaşırken ülke kodu yazılır (kural ve sunucu değişir); eski gönderilerin ülkesi doldurulur. Ülkesi bilinmeyen gönderi yalnız "Tüm dünya"da çıkar.
+   - Seçilen ülkelerde gönderi yoksa ya da bitince boş ekran kalmaz: "Tüm dünyayı göster" düğmesi çıkar.
+   - AÇIK SORU (Özcan'a soruldu): konumu gizli gönderi ülkesine göre filtrelensin mi?
+
 ## Test
 - Her eyaletten bir noktayla boy, dönem ve yasak tür; yıl dönümünü aşan dönemler; eyalet sınırı; gölet içinde ve dışında av; telefonu gölette olmadan haritadan seçilen yer (gölet kuralı uygulanmaz); Türkiye'deki avda hiçbir şey değişmez.

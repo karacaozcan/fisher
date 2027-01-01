@@ -108,6 +108,7 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 Özcan ile Claude sohbetinde yapılan canlı testlerin bulguları. Yeni test bulguları bu dosyaya eklenir. Özcan "düzelt/güncelle" demeden kod değişmez; düzeltilen madde [x] yapılır ve sürümü yazılır.
 
 ## Sıradaki işler
+1. **Programın ilk açılış tanıtımı** (İSTEK, 1 Oca, Özcan): programı ilk indiren kişiye kısa, genel bir anlatım: aktivite puanı, meralar, av kaydı, Keşfet ve Keşfet'teki dünya simgesinden ülke seçebileceği. "Geç" ile atlanır, yalnız ilk açılışta çıkar, sonra Ayarlar'dan yeniden açılabilir. Şimdiki tanışma ekranı ve madde 2 (ülke sorusu) ile TEK akış olarak tasarlanır, aynı şey iki kez sorulmaz. Uygulamanın dilinde çıkar. Önce taslak gösterilir, onaysız kodlanmaz.
 2. **Tanışma ekranında ülke/bölge**: şu an sadece Türkiye bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, Göl ve nehirler); global uygulamayla tutarsız. Bölge seçimi dünya geneline göre olacak; ülke kendiliğinden bulunup kaydedilir (konum izni varsa konumdan, yoksa telefonun dil/bölge ayarından), "Ülken X olarak kaydedildi, değiştirmek ister misin?" diye sorulur; değiştirmek isterse listede önce kendi ülkesi çıkar. Önce resim göster.
 3. **Sert hava Pro bildirimi**: 7 gün içindeki sert hava için tarihli telefon bildirimi (olay başına bir kez); Bildirimler'de tarihiyle durur, gün geçince silinir; zil sayısı yalnız yeni uyarıda yanar. Bugün kutusu şu an bugün + 3 gün; Pro'da 7 gün. Sunucu bildirimi de uygulamadaki gibi gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr"); şu an eski cümleyi kullanıyor. Sunucu değişikliği gerekir.
 4. **Elle girilen ekipmanın öğrenilmesi (sunucu işi)**: listede olmayan marka/model/varyant elle girilince sunucuya kaydedilir; küfür filtresinden geçer; aynı model (varyantlarıyla) 4'ten fazla farklı kullanıcı tarafından girilince herkesin öneri listesine eklenir; yazım farkları birleştirilir.
@@ -119,8 +120,6 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 Kurulum ve kontrol listesi: uzantilar.md.
 
 ## Onay bekleyen küçük fikirler
-- (1 Oca, Özcan'ın isteği) **Keşfet'te ülke filtresi**: küçük düğme; dokununca ülkeler tik kutularıyla seçilir, başta yalnız kendi ülkesi işaretli. Üç taslak gösterildi, seçim bekleniyor; seçilmeden kodlanmaz.
-  - Gönderide şu an ülke yazmıyor: paylaşırken ülke kodu kaydedilmeli (eski gönderiler için de doldurulmalı). Konumu gizli avda ülkenin görünüp görünmeyeceği sorulacak.
 - (1 Oca) Keşfet'te kullanıcının kendi yazısı (not, yorum, mesaj) yazıldığı dilde kalır; balık adı, hava, yem, rapor ve unvan okuyanın dilinde çıkar (v98'de denendi, doğru). Öneri: yabancı dildeki not ve yorumun altına "Çeviriyi gör". Çeviri hizmeti ücretli olabilir, önce Özcan'la konuşulur.
 - (1 Oca) İngilizce av raporunda ekipman boyu "4,20 m" virgüllü kalıyor, "4.20 m" olmalı.
 - Av ekle'de kamış seçilince Av disiplini boşsa kamışın tipi öneri olarak dolabilir.
