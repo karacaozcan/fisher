@@ -15,6 +15,7 @@ Aşağıdaki `@` ile başlayan notlar her oturumda kendiliğinden yüklenir. Yen
 - `notlar/surum-97.md`: sürüm 97’nin kapsamı ve kararları. Keşfet, Av raporu, "Haber ver", Meralarım penceresi ya da "Seç" listesi değişirken ve sürüm 98 (balık listesi, madde 8) yapılırken.
 - `notlar/surum-98.md`: sürüm 98’in kapsamı ve kararları (v97 testinin düzeltmeleri, yeni balık kartları, ülkeye göre liste ve sınırlar). Yayında.
 - `notlar/surum-99.md`: sonraki sürümün kapsamı (hazırlanıyor).
+- `notlar/golet-kurali.md`: Almanya ücretli gölet kuralı; gölet, eyalet sınırı ya da paylaşım engeli kodlanırken MUTLAKA okunur.
 - `notlar/arsiv/surum-arsivi.md`: hangi sürümde ne yapıldı; yeni sürüm bitince buraya bir satır eklenir.
 - `notlar/arsiv/bekleyen-isler-biten.md`, `test-notlari.md`, `claude-md-eski.md`, `degisen-satirlar.md`: eski bir kararın ayrıntısı, ilk metni ya da eski bir hatanın geçmişi sorulunca.
 
