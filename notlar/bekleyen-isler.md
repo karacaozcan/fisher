@@ -32,7 +32,7 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
     - Durum (31 Ara): 18 gölet işletmesinden doğrulandı, 41 aday (çoğunun işletme sitesi okunamadı), 8 elendi (`notlar/ulkeler/almanya-goletler.json`). 1 Oca: 17 göletin sınırı çizildi (Forellenparadies Weinberger kaldı: hangi göletin Forellensee olduğu belli değil).
   - Kartı olmayan önemli Alman türleri: Äsche, Rapfen, Quappe, Seesaibling, Bachsaibling, Seeforelle, Meerforelle, Felchen, Nase, Aland, Huchen. KARAR (1 Oca, Özcan): 11 türe de kart yapılacak; 11 çizimin HEPSİ ONAYLANDI (1 Oca). Kart bilgileri ve adları `yeni-kartlar.json`'a yazıldı (surum-99.md madde 6). Somon (Lachs) kartı da yapıldı, çizimi ONAYLANDI (1 Oca).
 
-- [ ] **Eksik balıklar** (1 Oca, Özcan): dünyada kıyıdan, spin ve surfcasting ile avlanan, kartı olmayan 72 tür listelendi: `eksik-baliklar.md`. Tarpon ve dev orfoz (Goliath): çizimler ONAYLANDI, kartlar yazıldı (surum-99.md madde 6). Ötekiler listeyi onaylayınca çizilir. İtalya, Afrika, Asya ve Avustralya'nın av kuralları da taranacak.
+- [ ] **Eksik balıklar** (1 Oca, Özcan): dünyada kıyıdan, spin ve surfcasting ile avlanan, kartı olmayan 72 tür listelendi: `eksik-baliklar.md`. Tarpon ve dev orfoz (Goliath): çizimler ONAYLANDI, kartlar yazıldı (surum-99.md madde 6). Öteki 70 tür BEKLEMEDE (Özcan, 1 Oca: "listeyi şu an için durduralım"); o söylemeden çizilmez. İtalya, Afrika, Asya ve Avustralya'nın av kuralları da taranacak.
 
 ## Ertelenenler
 - Hikaye ve gönderide #etiket (ertelendi), video ile birlikte müzik.
@@ -112,6 +112,7 @@ Güncel durum: deneme sürüm 98 yayında (31 Ara 2026). APK 1.9 çıktı; Özca
 ## Sıradaki işler
 1. **Profilde ülke ve şehir** (İSTEK, 1 Oca, Özcan): kişi isterse kendi profilinde ülkesini ve şehrini yazabilir; profil kartında görünür. Açık adres alınmaz. İsteğe bağlıdır, boş bırakılabilir, sonradan değiştirilip silinebilir. Profildeki şehir gönderilerin konumuna hiçbir zaman yazılmaz. Önce taslak. Kural (`pub`) ve gizlilik politikası da güncellenir.
    - Claude'un eklediği, Özcan'ın onayı bekleniyor: 18 yaş altının şehri başkalarına gösterilmez (profil fotoğrafı kuralıyla aynı).
+   - **Keşfet'te Pro simgesi** (İSTEK, 1 Oca, Özcan): gönderi paylaşan Pro kullanıcının adının yanında Pro olduğunu belirten küçük bir simge. Önce taslak. Simge bilgisi yalnız sunucunun doğruladığı Pro üyelikten gelmeli (magaza-oncesi.md madde 20), yoksa herkes kendine takabilir; Pro bitince kalkar.
 2. Tanışma ekranında ülke/bölge ve ilk açılış tanıtımı: MAĞAZA ÖNCESİNE ALINDI (Özcan, 1 Oca; magaza-oncesi.md madde 21). Şimdi taslak da çizilmez.
 3. **Sert hava Pro bildirimi**: 7 gün içindeki sert hava için tarihli telefon bildirimi (olay başına bir kez); Bildirimler'de tarihiyle durur, gün geçince silinir; zil sayısı yalnız yeni uyarıda yanar. Bugün kutusu şu an bugün + 3 gün; Pro'da 7 gün. Sunucu bildirimi de uygulamadaki gibi gün gün yazmalı ("Bugün gök gürültülü sağanak, Yarın kuvvetli rüzgâr"); şu an eski cümleyi kullanıyor. Sunucu değişikliği gerekir.
 4. **Elle girilen ekipmanın öğrenilmesi (sunucu işi)**: listede olmayan marka/model/varyant elle girilince sunucuya kaydedilir; küfür filtresinden geçer; aynı model (varyantlarıyla) 4'ten fazla farklı kullanıcı tarafından girilince herkesin öneri listesine eklenir; yazım farkları birleştirilir.
