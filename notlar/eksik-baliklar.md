@@ -16,7 +16,7 @@ Türkçe adların çoğu resmî değildir, kart yapılırken kaynaktan bakılır
 - [x] çizim ONAYLI (1 Oca, `karpuzcuk.jpg`) Karpuzcuk · Axillary seabream · *Pagellus acarne* · kural (ad: Özcan, 1 Oca; arama adı yalnız: erkek mercan. KARAR (Özcan, 1 Oca): "kırma mercan" ve "yabani mercan" buraya EKLENMEZ; "kırma mercan" yalnız bizim Mercan kartını bulur)
 - [x] çizim ONAYLI (1 Oca, `zebra-sargoz.jpg`), ortak ad "çizgili sargoz" (Özcan: aratınca mutlaka çıksın) Zebra sargoz · Zebra seabream · *Diplodus cervinus* · kural (Türkiye sularında VAR: İskenderun Körfezi-Yumurtalık, 1989 örneği; yeni gelen tür değil, Türkiye listesinde de çıkar. FishBase Türkçesi yalnız "karagöz balığı")
 - [x] çizim ONAYLI (1 Oca, `tombik.jpg`) Tombik · Bullet tuna · *Auxis rochei* (yazılı orkinostan ayrı tür: göğsünde benek yok, iki sırt yüzgecinin arası açık, en çok 50 cm)
-- [x] çizim ONAYLI (1 Oca, `tiryaki.jpg`) Tiryaki · Stargazer · *Uranoscopus scaber* (arama adı "kurbağa balığı". Trakonya ile aynı familya değil: Uranoscopidae. Solungaç üstünde sert diken; zehirli olup olmadığı kaynaklarda tartışmalı, kartta "dikenine dikkat" yazılır)
+- [x] çizim ONAYLI (1 Oca, `tiryaki.jpg`) Tiryaki · Stargazer · *Uranoscopus scaber* (arama adı "kurbağa balığı". Trakonya ile aynı familya değil: Uranoscopidae. KARAR (1 Oca, Özcan: "bence zehirli"): trakonyadaki gibi kırmızı "Dikenleri zehirli" uyarısı ve ortak ilk yardım konur. Metin: "Solungaç kapaklarının üstündeki iki dikenin zehirli olduğu kabul edilir. Çıplak elle tutma; iğneyi penseyle çıkar." Zehir sırt yüzgecinde değil, orası yazılmaz. Kaynak: PMC10305571; zehri kesin kanıtlanmış değil)
 - [x] çizim ONAYLI (1 Oca, `mermerala.jpg`) Mermer alabalık · Marble trout · *Salmo marmoratus*
 
 ## Amerika, deniz (29)
