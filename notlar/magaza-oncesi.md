@@ -101,10 +101,16 @@ Mağazaya çıkmadan önce EN SON yapılacak: aşağıdakilerin hepsi Özcan'la 
 - Temel metin AB ve ABD kurallarına göre; Türkiye için ayrı aydınlatma metni ve yurt dışına aktarım bölümü eklenir (avukata gösterilir).
 
 ## Japonya araştırması (1 Oca, Özcan istedi)
-- En büyük yerli uygulama ANGLERS: 1,5 milyon+ indirme, web ile ayda 1,3 milyon kullanıcı, 7 milyon+ av kaydı. Pro karşılığı ayda 500 yen: reklamsız, 30 günlük av ısı haritası, profilde abone simgesi; ilk ay ücretsiz (31 Ekim 2025'te başladı).
-- Google Play'de ANGLERS 100.000+ indirmede görünüyor: indirmelerin çoğu iPhone'dan (ya da eski kayıttan) geliyor.
-- Telefonlar: ölçüme göre iPhone %46–68. Kaynaklar çelişiyor (MMD anketi Android %54; Statcounter iOS %60; Adjust %67–68).
-- Yıl içinde balığa çıkanlar nüfusun %5,6'sı (2024) ve azalıyor (2002'de %15,3).
-- Tuttuğu görülen özellikler: gelgit grafiği, fotoğraftan kendiliğinden av kaydı, balık tanıma, av ısı haritası. Aktivite puanı gösteren yabancı uygulama (Nautide) Japon listelerinde üst sıralarda.
-- Sonuç: pazar büyük ama iPhone ve Japonca olmadan güç; gelgit şart. Sıra önerisi: önce App Store sürümü.
+**İndirmeler (kendi açıklamaları, bağımsız doğrulama yok)**
+- Tide Graph BI (gelgit + saatlik "balığın tutulma kolaylığı" puanı): 3,5 milyon; Google Play'de 500 bin+. 2019'da çıktı, 2020'de 200 bindi. Puanı Bluehook'un aktivite puanına en yakın rakip.
+- Fish Pass (nehir için dijital av izni): 1,66 milyon kayıtlı kullanıcı.
+- ANGLERS (av kaydı + topluluk): 1,5 milyon; Google Play'de 100 bin+; web ile ayda 1,3 milyon kullanıcı. Abonelik ayda 500 yen: reklamsız, 30 günlük ısı haritası, profilde abone simgesi.
+- FishRanker (fotoğraftan tür tanıma): 2025'te 60 bin kullanıcı, yılda ikiye katlandı; Shimano ile ortak. Google Play'de 30 bin.
+- Tsuribaka Camera (av paylaşımı) 30 Nisan 2023'te kapandı.
 
+**Pazar**
+- Yılda en az bir kez balığa çıkan 5,4 milyon kişi (2024), nüfusun %5,6'sı; 2002'de %15,3'tü. Olta malzemesi pazarı 183 milyar yen (2024).
+- Telefon payı kaynağa göre değişiyor: iPhone %46 (MMD), %60 (Statcounter), %67-68 (Adjust). İki büyük uygulamada Google Play payı küçük.
+- Fishbrain'e Japon Recruit 2015'te yatırım yaptı; Japonya'daki kullanıcı sayısı bulunamadı. Nautide (İspanyol, puanlı) Japon listelerinde üstte: yabancı uygulama Japonca olunca tutunabiliyor.
+
+**Sonuç:** saatlik puan Japonya'da kendini kanıtlamış; Bluehook'un farkı balığa göre puan + topluluk + av günlüğünün birlikte olması. Girmeden önce şart: iPhone sürümü, tam Japonca, gelgit grafiği, yerel balıklar ve nehir av izni bilgisi. Japonya ilk ülke değil, App Store sürümünden sonra.
