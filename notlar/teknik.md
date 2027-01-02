@@ -73,7 +73,8 @@ Uygulama, sunucu ya da kural kodu değişmeden önce okunur; kendiliğinden yük
 - **v101 (2 Oca, yayın onayı bekliyor) + APK 1.10:**
   - Bütün telefon bildirimleri `NTB` tablosunda: etiket, hedef (`bhGo`), baktıkça kalktığı ekranlar (`ntSeen`), süreli mi. Uygulama yalnız `bhNotify(tür, başlık, yazı, değerler, biteceği an)` ile bildirim gönderir. Yeni tür, sunucudan gelen dahil, önce tabloya yazılır; yazılmazsa `test_v101.py tablo` kalır.
   - Köprü: `note(json)` `{t,b,tag,go,x}`; `clearNotes` sonunda `*` olan etiketi önek sayar. Telefon → sayfa: `bhGo(hedef, etiket)`, `__bhPush(etiket)`. Eski APK'da `notify` kullanılır. Web'de `sw.js` `notificationclick` → `postMessage` ya da `?go=&tag=`.
+  - Her bildirim kendi grubundadır (`setGroup(tag)`): telefon kendisi gruplarsa gruba dokununca hedef açılmaz, hepsi birden silinir (öykünücüde görüldü).
   - Aynı olay sunucudan ve uygulamadan gelirse tek bildirim (`BhMsgService.twin`, 60 sn). `wx…`/`hb…` günü geçince telefonda kendiliğinden kalkar.
   - Arama: `attachAC(..., {k, cc})`; ülke `acCc`, balık o ülkede mi `acIn`, veri `ULB`. Disiplin adı hep `dsN`/`dsT` ile yazılır ("Çapari" yem olarak da var, İngilizcesi farklı).
   - Ekipman bölümü `gearFormUI`, `egSet`; "Set oluştur" gidiş dönüşü `egNew`/`egBack` (`S.egR`).
-  - `apk.yml` yalnız main'de yayınlar, dalda APK'lar çıktı olarak kalır. `apk-test.yml` "bildirim" işi (dört parça) APK'yı `BH_TEST_HOME` ile yerel sayfaya bağlayıp öykünücüde dener.
+  - `apk.yml` yalnız main'de yayınlar, dalda APK'lar çıktı olarak kalır. `apk-test.yml` "bildirim" işi (on parça) APK'yı `BH_TEST_HOME` ile yerel sayfaya bağlayıp öykünücüde dener.

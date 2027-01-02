@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      matrix: { parca: [acik, arkada, kapali, kalan] }
+      matrix: { parca: [acik1, acik2, acik3, arkada1, arkada2, arkada3, kapali1, kapali2, kapali3, kalan] }
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
@@ -51,8 +51,11 @@ jobs:
           arch: x86_64
           cores: 4
           ram-size: 4096M
+          emulator-options: -no-window -no-snapshot -gpu swiftshader -noaudio -no-boot-anim -no-metrics
           disable-animations: true
           script: python3 android/test/bildirim_test.py ${{ matrix.parca }}
+      - if: failure()
+        run: sudo dmesg | tail -15; free -m
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'bildirim-ekranlari-${{ matrix.parca }}', path: shots }

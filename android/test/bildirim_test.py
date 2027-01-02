@@ -10,12 +10,13 @@ def sh(c,t=60):
     try:r=subprocess.run(c,shell=True,capture_output=True,text=True,timeout=t);return (r.stdout+r.stderr).strip()
     except subprocess.TimeoutExpired:return 'ZAMAN'
 # sayfanın sonuna eklenen kayıt: telefonun ilettiği her hedef
-EK=b"""<script>(()=>{const g=window.bhGo;window.bhGo=function(a,b){const L=JSON.parse(localStorage.getItem('__go')||'[]');L.push([a,b||'']);localStorage.setItem('__go',JSON.stringify(L));return g.apply(this,arguments)};if(!localStorage.getItem('bit_onb'))for(const[k,v]of Object.entries({bit_onb:1,bit_accq:1,bit_set:{age:'adult',lang:'tr'}}))localStorage.setItem(k,JSON.stringify(v))})()</script>"""
+EK=b"""<script>(()=>{const g=window.bhGo;window.bhGo=function(a,b){const L=JSON.parse(localStorage.getItem('__go')||'[]');L.push([a,b||'']);localStorage.setItem('__go',JSON.stringify(L));return g.apply(this,arguments)};})()</script>"""
+BAS=b"<script>if(!localStorage.getItem('bit_onb'))for(const[k,v]of Object.entries({bit_onb:1,bit_accq:1,bit_set:{age:'adult',lang:'tr'}}))localStorage.setItem(k,JSON.stringify(v))</script>"
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(self):
         if self.path.split('?')[0] in('/','/index.html'):
-            b=open(os.path.join(KOK,'index.html'),'rb').read()+EK;self.send_response(200);self.send_header('content-type','text/html; charset=utf-8');self.send_header('content-length',str(len(b)));self.end_headers();self.wfile.write(b);return
+            b=open(os.path.join(KOK,'index.html'),'rb').read().replace(b'<head>',b'<head>'+BAS,1)+EK;self.send_response(200);self.send_header('content-type','text/html; charset=utf-8');self.send_header('content-length',str(len(b)));self.end_headers();self.wfile.write(b);return
         if self.path.startswith('/sw.js'):self.send_error(404);return
         super().do_GET()
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Q,directory=KOK));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -107,15 +108,15 @@ def sina(durum,X):
             if not(g and k and v and t not in c and 'Kalan' in c):resim('hata_'+re.sub(r'\W','_',t));print(sh("adb logcat -d -t 400 | grep -E 'Bluehook|ActivityTaskManager|AndroidRuntime|NotificationService|chromium' | tail -14"),flush=True)
         except Exception as h:
             chk(False,f'{t}: {h!r}');sh('adb shell cmd statusbar collapse');ac();w=W()
-if PARCA in('acik','arkada','kapali'):
-    sina(PARCA,L);print('SONUC',ok);sys.exit(0 if ok else 1)
+if PARCA[:-1] in('acik','arkada','kapali'):
+    sina(PARCA[:-1],L[int(PARCA[-1])-1::3]);print('SONUC',ok);sys.exit(0 if ok else 1)
 if not PARCA:sina('acik',L);sina('arkada',L);sina('kapali',L)
 # son uygulamalardan açınca eski hedef yeniden açılmaz
 w.e("localStorage.setItem('__go','[]')");ev();ac();time.sleep(4);chk(w.e(GO)=='[]','simgeden açınca eski hedef yeniden açılmıyor')
 # hedefler karışmaz: birlikte duran bildirimler
 temiz();w.e("localStorage.setItem('__go','[]')");ev()
-for a,g,t in(('msga','msg:a','Kisi A'),('msgb','msg:b','Kisi B'),('lkz','post:z','Kisi C')):sunucu(t,'x',a,g)
-bekle(lambda:len(cubuk())>=3);dokun('Kisi B');chk(bekle(lambda:json.loads(w.e(GO))==[['msg:b','msgb']]) and {'Kisi A','Kisi C'}<=cubuk(),f'birlikte duran üç bildirimden dokunulanın hedefi {w.e(GO)}')
+for a,g,t in(('msga','msg:a','Kisi A'),('fra','fr','Kisi D'),('fob','fol','Kisi E'),('msgb','msg:b','Kisi B'),('lkz','post:z','Kisi C')):sunucu(t,'x',a,g)
+bekle(lambda:len(cubuk())>=5);dokun('Kisi B');chk(bekle(lambda:json.loads(w.e(GO))==[['msg:b','msgb']]) and {'Kisi A','Kisi C','Kisi D','Kisi E'}<=cubuk(),f'birlikte duran beş bildirimden dokunulanın hedefi {w.e(GO)}')
 # silme: tek etiket, önek
 w.e("BluehookAndroid.clearNotes('[\"msga\"]')");chk(bekle(lambda:'Kisi A' not in cubuk() and 'Kisi C' in cubuk(),8),'görülen bildirim tek başına kalkıyor');w.e("BluehookAndroid.clearNotes('[\"lk*\"]')");chk(bekle(lambda:'Kisi C' not in cubuk(),8),'önekle kalkıyor')
 # aynı etiket üst üste: tek bildirim; aynı olay sunucudan ve uygulamadan: tek bildirim, görüldükten sonra ötekinden gelen çıkmaz

@@ -77,6 +77,8 @@ public class BhMsgService extends FirebaseMessagingService {
         .setLargeIcon(BitmapFactory.decodeResource(c.getResources(), R.drawable.bh_note_large))
         .setContentTitle(t).setContentText(b).setStyle(new NotificationCompat.BigTextStyle().bigText(b))
         .setAutoCancel(true).setContentIntent(pi).setPriority(NotificationCompat.PRIORITY_HIGH).addExtras(ex).setOnlyAlertOnce(tw)
+        /* her bildirim kendi grubunda: telefon kendisi gruplarsa gruba dokununca hedef açılmaz ve hepsi birden silinir */
+        .setGroup(tag)
         .setCategory(wx ? NotificationCompat.CATEGORY_ALARM : app ? NotificationCompat.CATEGORY_MESSAGE : NotificationCompat.CATEGORY_SOCIAL);
       if (x > 0) nb.setTimeoutAfter(x - now);
       NotificationManagerCompat.from(c).notify(id, nb.build());
