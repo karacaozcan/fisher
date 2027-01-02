@@ -15,7 +15,14 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 **Durum:** YAYINDA (2 Oca; yalnız uygulama). Aşağıdaki 0–0h ve "Av kaydına eksik şartlar" bu sürümde. Kapsam ve kararlar: surum-100.md. Kural, functions ve APK değişmez.
 
 ## Sürüm 101
-**Durum:** HAZIRLANIYOR (2 Oca). Kapsam: surum-101.md (bildirimler, arama, ekipman bölümü). Almanya sürüm 102'de.
+**Durum:** KODLANDI, YAYIN ONAYI BEKLİYOR (2 Oca; dalda, APK 1.10 hazır). Aşağıdaki 0i, 0j, 0k, 0l ve "You've" metinleri bu sürümde. Kapsam ve durum: surum-101.md. Almanya sürüm 102'de.
+
+## v101 telefon testi (yayından sonra)
+- [ ] APK 1.10: gelen her bildirime dokununca kendi ekranı açılıyor (açık, arkada, kapalı).
+- [ ] Ekranına bakılan bildirim çubuktan kalkıyor; mera bildirimi saati geçince kendiliğinden kalkıyor.
+- [ ] Birden çok merada Majör: tek bildirim; dokununca Meralarım, o meralar en üstte.
+- [ ] "levrek" yazınca Levrek en üstte ✓ ile; "Tüm dünyayı göster".
+- [ ] Av ekle: ekipman bölümü; set seçip kapatınca av raporunda görünüyor; "Set oluştur"dan dönünce form duruyor.
 
 ## v100 telefon testi (bitti, 2 Oca)
 - [x] (2 Oca, Özcan telefonda) "levrek" ve "sarıkuyruk" yazınca eski kart seçiliyor. Liste değişecek: 0j; Özcan: ortak adlı bütün balıklarda levrekteki gibi olsun.

@@ -15,7 +15,13 @@ for ad,u in d['uyarilar'].items():
     # [renk, başlık, metin, ilk yardım: 1 ortak / liste / 0, ilk yardım başlığı, başa eklenen adım, İngilizceleri aynı sırayla]
     il=u.get('ilkyardim');uy[ad]=['r' if u['renk']=='kırmızı' else 'y',u['baslik'],u['metin'],1 if il=='ortak' else il or 0,u.get('ilk_baslik',''),u.get('ilk_ek',''),u['en_baslik'],u['en'],u.get('ilkyardim_en') or 0,u.get('ilk_baslik_en',''),u.get('ilk_ek_en','')]
 p=P('deneme','index.html');s=open(p,encoding='utf8').read();n='/*YK*/const YK='+J(kart)+',YU='+J(uy)+';/*YK-SON*/'
-s,c=re.subn(r'/\*YK\*/.*?/\*YK-SON\*/',lambda m:n,s,flags=re.S);assert c==1;open(p,'w',encoding='utf8').write(s)
+s,c=re.subn(r'/\*YK\*/.*?/\*YK-SON\*/',lambda m:n,s,flags=re.S);assert c==1
+# aramada ülke: notlar/balik-ulkeleri.json {"US": ["balık adı", …]} varsa yazılır; olmayan ülkede bütün balıklar çıkar. Türkiye buraya yazılmaz (kartın tr alanı)
+u=P('notlar','balik-ulkeleri.json')
+if os.path.exists(u):
+    u=json.load(open(u,encoding='utf8'));yok={n for L in u.values() for n in L if "'"+n+"'" not in s and J(n) not in s};assert not yok,('kartı olmayan ad',yok)
+    s,c=re.subn(r'/\*ULB\*/.*?/\*ULB-SON\*/',lambda m:'/*ULB*/const ULB='+J(u)+';/*ULB-SON*/',s,flags=re.S);assert c==1
+open(p,'w',encoding='utf8').write(s)
 p=P('deneme','sw.js');s=open(p,encoding='utf8').read()
 for k in kart:
     y="'img/"+k[2]+".jpg'"
