@@ -51,7 +51,7 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 - [x] (1 Oca, Özcan telefonda) Fotoğrafsız gönderiye düzenlerken fotoğraf ekleme.
 - [x] (1 Oca, Özcan telefonda) APK 1.9: bildirim iznini kapat, Bildirimler'de "Bildirimlerin kapalı · Aç"; "Aç" telefonun ayarını açıyor, dönünce satır kalkıyor.
 - [x] (1 Oca, Özcan telefonda) Yeni kartlar; "Seç" listesinde "Türkiye suları" ve "Tüm dünyayı göster".
-- [ ] Eski "Lokum" avları "Lokum - Gümüş" adıyla duruyor.
+- [x] (2 Oca) Eski "Lokum" avları: Özcan'ın günlüğünde Lokum avı yok, telefonda denenemedi; otomatik testte (test_v98) bakılıyor.
 
 ## Sonraki sürüme girecek veri (kapsam: surum-99.md)
 - [ ] **Balık kartı derinlikleri** (31 Ara): 74 yeni kartın derinliği FishBase ile karşılaştırıldı, 35 kart `yeni-kartlar.json` içinde düzeltildi (TR ve EN). Sürüm 99'da uygulamaya girdi (1 Oca). Eski not: v98'den SONRA değişti: sonraki sürümde ya da `deneme/`, `testler/` ilk değiştiğinde `python3 araclar/kartlar.py` çalıştırılır; yoksa test_v98 "kart verisi aynı" kontrolü geçmez. Iskaroz ve Yaladerma 1–50 m yapıldı (Özcan, 1 Oca). Dönem ve yem bilgileri henüz kaynakla karşılaştırılmadı. Kaynağı eksik ya da kaynaktan ayrılıp bırakılanlar: Çatal balığı ve tatlı su türlerinin bir bölümü (derinlik yok).
