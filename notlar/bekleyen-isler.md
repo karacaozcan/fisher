@@ -81,7 +81,7 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 - [x] (31 Ara, Özcan telefonda) Meralarım › "Haritada göster": gerçek Google haritasında mera ortada ve seçili; geri tuşu listede aynı yere dönüyor (testte harita sahteydi).
 - [x] (31 Ara) Minekop (15 Ara) Barakuda merasında hâlâ görünüyor; Özcan: sorun yok, aynı yer. 100 m kuralına uygun.
 - [x] (31 Ara) Yakın mera kartı, av eklerken: "Test 2 merasına ekle", "Ayrı mera olarak kaydet", "Vazgeç" çıkıyor.
-- [ ] Yakın mera kartı adsız yerin yanında da soruyor.
+- [ ] Yakın mera kartı adsız yerin yanında da soruyor (2 Oca: Özcan'ın adsız yeri yok, telefonda denenemedi; olunca bakılır).
 - [x] (31 Ara) Meralarım listesinde en yeni mera (Test 2) üstte; yakın mera uyarısında "Vazgeç" deyince mera kaydedilmiyor.
 - [x] (31 Ara) "Meralarımdan paylaş" listesinde de en yeni üstte.
 - [x] (31 Ara) Balıklar: "levrek" yazınca kendiliğinden seçiliyor, "kefal" yazınca Kefal ve İnci kefali öneri olarak kalıyor.
