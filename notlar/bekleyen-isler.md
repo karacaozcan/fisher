@@ -127,7 +127,7 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 ## Eski testlerden açık kalanlar
 - [ ] Bildirimden açılışta ilk ekranı atlayıp doğrudan hedef sayfa açılsın (1–2 sn gecikme).
 - Gözlem: Claude'un hikaye ilerleme çubuğu 2 parça gösteriyor; tek hikaye paylaşılmıştı. Sabah kontrol edilecek (eski/boş bir kayıt olabilir).
-- [ ] İkinci hikayede "Hikayene ekle".
+- [x] (2 Oca, Özcan telefonda) Etiketlendiği herkese açık hikayede "Hikayene ekle" çıkıyor; yalnız arkadaşlara olanda bilerek çıkmıyor.
 - [ ] İngilizcede Ayarlar'da "Mera puanı bildirimi (Pro)" satırı yarım çevrilmiş ("Spots puanı bildirimi (Pro)"). (Özcan 28 Ara: sonra yapılacak.)
 - [ ] E-postayla arama: anahtar sonradan açılınca sayfa yenilenmeden bulunuyor.
 - [ ] Üçüncü kişiyle yazışma: kabul edilen mesaj isteği listeden kalkıyor mu (üçüncü hesap gerekir, sonra).
@@ -159,6 +159,8 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
    - Aynı saatte birden çok merada Majör varsa TEK bildirim: "3 meranda Majör saat 1 saat içinde başlıyor". Tek mera varsa bugünkü gibi meranın adıyla. Şu an her mera için ayrı gidiyor (`snCheck`), telefonda 6 bildirim birikti.
    - Dokununca Meralarım açılır, Majör olan meralar en üstte; bildirim tek mera içinse o mera açılır. Şu an yalnız uygulama açılıyor: `showNote` hedef taşımıyor, `notify` köprüsüne hedef eklenir (`bhGo`). Uygulama kapalıyken de denenir. Eski APK'da bildirim bozulmaz.
    - Saati geçen bildirim çubuktan kalkar. EN metni ve testi eklenir.
+   - HATA (2 Oca, Özcan telefonda gördü, neden kodda bulundu): uygulama açılıp bakılsa da bu bildirimler telefon çubuğunda kalıyor. `bhClear` mera bildiriminin etiketini (`'sn'+meraId`) hiç silmiyor: `ntTags` bu türü tanımıyor ve Bildirimler listesinde satırı yok. Düzeltme: Meralarım ya da Bildirimler açılınca, bildirime dokununca ve saati geçince silinir.
+   - Telefon testi (Özcan istedi): bütün bildirim türlerinde (mesaj, beğeni, yorum, takip, arkadaşlık, etiket, hikaye beğenisi, sert hava, benzer şartlar, mera) dokununca doğru ekran açılıyor mu, bakılınca çubuktan kalkıyor mu.
 0j. **Balık aramasında seçilen balık da listede görünecek** (İSTEK, 2 Oca, Özcan, v100 testi; sonraki sürüm): "levrek" yazınca Levrek kendiliğinden seçiliyor ama alttaki öneri listesinde yalnız ötekiler (Benekli, Büyük ağızlı, Çizgili, Küçük ağızlı) var; asıl kart listede olmadığı için kafa karıştırıyor. Neden: `attachAC` seçileni `ms.filter(m=>m.n!==n)` ile çıkarıyor. Düzeltme: seçilen kart listenin en üstünde, açık mavi zemin ve ✓ ile durur; ötekiler altında. `AC_ASIL`'deki bütün ortak adlarda (sargoz, somon, mezgit, uskumru, pisi, yayın, morina, halibut, perch, göl alabalığı, sarıkuyruk) ve Av ekle'de aynı. Taslaklar: `arama-secili-taslak.png` (Türkiye), `arama-amerika-taslak.png` (Amerika); ONAYLANDI (2 Oca, Özcan). Listenin altında "Tüm dünyayı göster" satırı var.
    - KARAR (2 Oca, Özcan): arama da ülkeye göre çalışır. Türkiye'den açan "levrek" yazınca yalnız Türkiye sularındaki levrekleri görür (Levrek, Benekli levrek); ötekiler ancak "Tüm dünya" seçilince çıkar. Amerika'dan açan Amerika'daki levrekleri görür. Her ülkede yazdığı ada uyan ve seçilen balık listede de durur.
    - Gereken veri (Claude sohbeti hazırlar): 226 kartın hangi ülkelerde yaşadığı; şimdi yalnız `tr` alanı var. Öncelik: Türkiye, İspanya, Fransa, Almanya, ABD. Verisi olmayan ülkede bugünkü gibi bütün dünya çıkar.
