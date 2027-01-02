@@ -5,17 +5,30 @@
 Maddelerin tam kararı `bekleyen-isler.md` "Sıradaki işler"dedir (numarası parantezde); ikisi çelişirse oradaki geçerlidir.
 
 ## Kapsam
-1. [ ] **70 yeni balık kartı ve zehir uyarıları**: `kartlar-70.md` baştan sona uygulanır (kartlar.py, `AC_ASIL`, Çivisiz kalkan sınırı, test sayıları).
-2. [ ] **Disiplinlere "Çapar"** (0), EN "Sabiki", "Jig"den sonra; tanışma ve Av ekle aynı liste. Yem listesindeki "Çapari" ayrıdır, değişmez.
-3. [ ] **"Ülke seç" yalnız kuralı ve yasak bölgesi uygulamada olan ülkeler** (0b): liste veriden gelir. Arama kutusu şimdilik kalır.
-4. [ ] **Seçilen ülkede gönderi yoksa "Tüm dünya"** (0c), taslak `ulke-uyarisi-taslak.png`. test_v99'daki "kendi ülkesine döner" beklentisi değişir.
-5. [ ] **İleri saat engeli** (0d), taslak `ileri-saat-taslak.png`.
-6. [ ] **Mesaj bildiriminden sohbet açılması** (0e, hata): yavaş bağlanan hesapla test.
-7. [ ] **Mesajlarda gün ve sığan balık resmi** (0f), taslak `mesajlarda-gun-taslak.png`.
-8. [ ] **Mesajlar'da kullanıcı adı** (0g).
-9. [ ] **Av günlüğü kaydında "Av raporu"** (0h), taslak `av-gunlugu-rapor-taslak.png`; DENEME olarak girer, kesin kararı Özcan telefonda verir.
-10. [ ] **Av kaydına eksik şartlar**: akıntı (hız, yön, 14 günlük normale oranı), bulut, dalga yönü, nehirde debi (`balik-puani/oku.md`, "EKSİK"). Yalnız kullanıcının kendi av kaydına yazılır; ekranda, gönderide (`posts.cx`) ve Haber ver kaydında (kural yalnız 8 alan kabul eder) OLMAZ. Veri gelmezse av yine kaydedilir; eski avlar değişmez.
-11. [ ] İngilizce av raporunda ekipman boyu "4.20 m" (şimdi "4,20 m"). Bariz hata.
+1. [x] **70 yeni balık kartı ve zehir uyarıları**: `kartlar-70.md` baştan sona uygulanır (kartlar.py, `AC_ASIL`, Çivisiz kalkan sınırı, test sayıları).
+2. [x] **Disiplinlere "Çapar"** (0), EN "Sabiki", "Jig"den sonra; tanışma ve Av ekle aynı liste. Yem listesindeki "Çapari" ayrıdır, değişmez.
+3. [x] **"Ülke seç" yalnız kuralı ve yasak bölgesi uygulamada olan ülkeler** (0b): liste veriden gelir. Arama kutusu şimdilik kalır.
+4. [x] **Seçilen ülkede gönderi yoksa "Tüm dünya"** (0c), taslak `ulke-uyarisi-taslak.png`. test_v99'daki "kendi ülkesine döner" beklentisi değişir.
+5. [x] **İleri saat engeli** (0d), taslak `ileri-saat-taslak.png`.
+6. [x] **Mesaj bildiriminden sohbet açılması** (0e, hata): yavaş bağlanan hesapla test.
+7. [x] **Mesajlarda gün ve sığan balık resmi** (0f), taslak `mesajlarda-gun-taslak.png`.
+8. [x] **Mesajlar'da kullanıcı adı** (0g).
+9. [x] **Av günlüğü kaydında "Av raporu"** (0h), taslak `av-gunlugu-rapor-taslak.png`; DENEME olarak girer, kesin kararı Özcan telefonda verir.
+10. [x] **Av kaydına eksik şartlar**: akıntı (hız, yön, 14 günlük normale oranı), bulut, dalga yönü, nehirde debi (`balik-puani/oku.md`, "EKSİK"). Yalnız kullanıcının kendi av kaydına yazılır; ekranda, gönderide (`posts.cx`) ve Haber ver kaydında (kural yalnız 8 alan kabul eder) OLMAZ. Veri gelmezse av yine kaydedilir; eski avlar değişmez.
+11. [x] İngilizce av raporunda ekipman boyu "4.20 m" (şimdi "4,20 m"). Bariz hata.
+
+**Durum (2 Oca):** kodlandı, testler geçti, YAYIN ONAYI BEKLİYOR.
+
+## Kodlarken alınan kararlar
+- "Ülke seç" listesi: Türkiye + `BINTL.tam` (şimdi ES, FR). İtalya, Yunanistan, Kıbrıs, Mısır ve Fas'ın haritada yasak bölgeleri var ama Özcan üç ülke dediği için listede yok; verisi tamamlanan ülkenin kodu `BINTL.tam`'a yazılır.
+- Boş görünen ülke sunucuya bir kez daha sorulur; sorulamazsa seçim değişmez.
+- Kaydedilmiş avın saatini düzenleyen ekran uygulamada yok; ileri saat engeli yalnız Av ekle'de. Gece yarısını geçen formda elle seçilen saat ekranda yazan günde kalır.
+- Mesaj tarihinde yıl, yalnız başka yıldan ve altı aydan eskiyse yazar.
+- Gönderide disiplin Türkçe asıl adıyla saklanır, okuyanın dilinde çıkar.
+- Av günlüğündeki puan halkası açık temada 80+ için yeşil (kalıcı kural). Av raporunun içindeki 80+ dairesi açık temada hâlâ sarı: Özcan'a sorulacak.
+- Ek şartlar kayıttan sonra arkadan gelir; internet yoksa sırada bekler.
+- Hız (v99 ile aynı makinede): ilk açılış yavaşlamadı; çevrimdışı kurulum 20,3 MB'tan 26,9 MB'a çıktı, süresi 0,53 sn'den 0,61 sn'ye.
+- Görüldü, bu sürümde DEĞİŞMEDİ: İngilizcede "Photo ava eklenir, tür kendiliğinden tanınır" yarım çevrili; mesaj isteğinde "you'and seen" bozuk.
 
 ## Bu sürümde YOK
 - Almanya kuralları, göletler ve "yakında su yok" uyarısı: `surum-101.md`.

@@ -119,7 +119,10 @@ def deneme(yeni):
         pg.evaluate("p=>localStorage.setItem('bit_pro',JSON.stringify(p))",pro);pg.reload();W(1600);return E("document.body.innerText"),E("JSON.parse(localStorage.getItem('bit_pro'))")
     G={'freeUsed':1,'free':1000}
     for p in ('pro','free'):t,s=ac(p,G);chk('deneme' not in E("[...document.querySelectorAll('#pay,#pfFree,.ovl')].filter(n=>n.offsetParent||!n.hidden).map(n=>n.innerText).join()").lower() and not s.get('endShown') and 'denemen bitti' not in t,f"plan '{p}' + süresi geçmiş bit_pro: uyarı yok")
-    t,s=ac('pro',{'freeUsed':1,'free':9e15});chk('gün kaldı' not in t,'Pro uygulamasında deneme gün sayısı yok');t,s=ac('',G);chk(s.get('endShown')==1 and 'denemen bitti' in t.lower().replace('i̇','i'),'planı olmayan sürümde uyarı eskisi gibi');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
+    t,s=ac('pro',{'freeUsed':1,'free':9e15});chk('gün kaldı' not in t,'Pro uygulamasında deneme gün sayısı yok');t,s=ac('',G)
+    try:pg.wait_for_function("/denemen bitti/i.test(document.body.innerText.replace(/İ/g,'i'))");t,s=E("document.body.innerText"),E("JSON.parse(localStorage.getItem('bit_pro'))")
+    except Exception:pass
+    chk(s.get('endShown')==1 and 'denemen bitti' in t.lower().replace('i̇','i'),'planı olmayan sürümde uyarı eskisi gibi');chk(not pg.E,f'sayfa hatası yok {pg.E[:2]}')
 def renk(yeni):
     pg=yeni(400,860);E=pg.evaluate;W=pg.wait_for_timeout;sc=lambda n:pg.screenshot(path=f'{EK}/{n}.png');g=E(FOTO%'minekop');pg.evaluate("g=>__bh.stEdit({ph:g})",g);W(300);pg.click('#seA');W(200);pg.fill('#etT','Sabahın ilk balığı')
     r=E("(()=>{const c=document.querySelector('.etC');return [c.children.length,c.scrollWidth>c.clientWidth,getComputedStyle(c).overflowX]})()");chk(r==[20,True,'auto'],f'20 renk, satır yana kayıyor {r}')

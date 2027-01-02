@@ -12,7 +12,20 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 **Durum:** YAYINDA (kurallar, dizinler, functions ve uygulama; APK değişmedi). Kapsam ve kararlar: surum-99.md.
 
 ## Sürüm 100 (2 Oca)
-**Durum:** KODLANACAK; Özcan "yapalım" dedi (2 Oca). Kapsam: surum-100.md. Kural, functions ve APK değişmez.
+**Durum:** KODLANDI, testler geçti, yayın onayı bekliyor (2 Oca). Aşağıdaki 0–0h ve "Av kaydına eksik şartlar" bu sürümde. Kapsam ve kararlar: surum-100.md. Kural, functions ve APK değişmez.
+
+## v100 telefon testi (yayından sonra)
+- [ ] Yeni kartların resimleri; "levrek" ve "sarıkuyruk" yazınca eski kart seçiliyor.
+- [ ] Av günlüğünde "Av raporu" düğmesi ve halka (DENEME: kesin karar Özcan'ın).
+- [ ] Uygulama kapalıyken mesaj bildirimi doğrudan sohbeti açıyor.
+- [ ] Mesajlarda "Dün" ve tarih, kullanıcı adı, balık resmi kesilmiyor.
+- [ ] "Ülke seç" kısa; İspanya seçilince Tüm dünya ve uyarı satırı.
+- [ ] Av ekle'de ileri saat: "Bu saat henüz gelmedi", Kaydet çalışmıyor.
+- [ ] Disiplin listesinde "Çapar".
+
+## v100'de bulunan, karar bekleyen
+- [ ] Açık temada Av raporunun içindeki 80+ puan dairesi sarı; kurala göre yeşil olmalı mı?
+- [ ] İngilizce iki yarım çeviri: Av ekle'de "Photo ava eklenir…", mesaj isteğinde "you'and seen".
 
 ## v99 telefon testi (yapılacak)
 - [x] (1 Oca, Özcan telefonda) Keşfet'te dünya simgesi var, eski gönderiler görünüyor. Başta yalnız Türkiye işaretli mi: henüz söylemedi.
