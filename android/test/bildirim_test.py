@@ -84,6 +84,7 @@ def coktu():
     # öykünücünün kendisi kapandı (uygulama değil): parça yeni öykünücüde bir kez daha koşulur
     return not re.search(r'emulator-\d+\s+device',sh('adb devices'))
 def oldu():
+    print('  PID',pid(),sh("adb logcat -b events -d | grep -E 'am_(proc_died|kill|crash|anr|proc_start|wtf|low_memory)' | grep -E 'bluehook|low_mem|webview' | tail -14",20),flush=True);print(sh("adb logcat -d | grep -E 'bluehook|Bluehook|libc  |DEBUG|lmkd|lowmemory|cr_|chromium|WebView' | grep -vE 'finsky|Finsky' | tail -45",20)[-7000:],flush=True);resim('teshis')
     print(sh('adb logcat -b crash -d | tail -25',20)[:2500],flush=True)
 
     # öykünücü kapandıysa nedeni
