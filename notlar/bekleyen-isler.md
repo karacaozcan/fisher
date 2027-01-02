@@ -23,9 +23,9 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 - [ ] Av ekle'de ileri saat: "Bu saat henüz gelmedi", Kaydet çalışmıyor.
 - [ ] Disiplin listesinde "Çapar".
 
-## v100'de bulunan, karar bekleyen
-- [ ] Açık temada Av raporunun içindeki 80+ puan dairesi sarı; kurala göre yeşil olmalı mı?
-- [ ] İngilizce iki yarım çeviri: Av ekle'de "Photo ava eklenir…", mesaj isteğinde "you'and seen".
+## v100'de bulunup aynı sürümde düzeltilen (2 Oca, Özcan)
+- [x] Açık temada Av raporunun içindeki 80+ puan dairesi yeşil.
+- [x] İngilizcede Av ekle'deki fotoğraf cümlesi ve mesaj isteğindeki "you'and seen" düzeldi.
 
 ## v99 telefon testi (yapılacak)
 - [x] (1 Oca, Özcan telefonda) Keşfet'te dünya simgesi var, eski gönderiler görünüyor. Başta yalnız Türkiye işaretli mi: henüz söylemedi.

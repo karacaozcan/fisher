@@ -25,10 +25,10 @@ Maddelerin tam kararı `bekleyen-isler.md` "Sıradaki işler"dedir (numarası pa
 - Kaydedilmiş avın saatini düzenleyen ekran uygulamada yok; ileri saat engeli yalnız Av ekle'de. Gece yarısını geçen formda elle seçilen saat ekranda yazan günde kalır.
 - Mesaj tarihinde yıl, yalnız başka yıldan ve altı aydan eskiyse yazar.
 - Gönderide disiplin Türkçe asıl adıyla saklanır, okuyanın dilinde çıkar.
-- Av günlüğündeki puan halkası açık temada 80+ için yeşil (kalıcı kural). Av raporunun içindeki 80+ dairesi açık temada hâlâ sarı: Özcan'a sorulacak.
+- Av günlüğündeki puan halkası açık temada 80+ için yeşil (kalıcı kural). Av raporunun içindeki 80+ dairesi de açık temada yeşil (Özcan, 2 Oca).
 - Ek şartlar kayıttan sonra arkadan gelir; internet yoksa sırada bekler.
 - Hız (v99 ile aynı makinede): ilk açılış yavaşlamadı; çevrimdışı kurulum 20,3 MB'tan 26,9 MB'a çıktı, süresi 0,53 sn'den 0,61 sn'ye.
-- Görüldü, bu sürümde DEĞİŞMEDİ: İngilizcede "Photo ava eklenir, tür kendiliğinden tanınır" yarım çevrili; mesaj isteğinde "you'and seen" bozuk.
+- İngilizcede iki bozuk cümle düzeltildi (Özcan, 2 Oca): Av ekle'deki fotoğraf açıklaması ve mesaj isteği. İkincinin nedeni: çevrilen yazı ekranda ikinci kez çevriliyor, "you've" içindeki "ve" "and" oluyordu; İngilizce metinlerde "'ve" kullanılmaz.
 
 ## Bu sürümde YOK
 - Almanya kuralları, göletler ve "yakında su yok" uyarısı: `surum-101.md`.

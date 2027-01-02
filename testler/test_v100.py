@@ -144,6 +144,16 @@ def rapor(b):
         for i,loc in(('n1','tam'),('n2','yok')):
             x=E("([i,l])=>__bh.cxPub(__bh.S.catches.find(c=>c.id===i),l,'')",[i,loc]);chk(not set(x)&{'cv','cd','cn','cc','vd','rd'} and (loc!='yok' or 'sr' not in x and 'ss' not in x and x.get('sl')=='m'),f'{loc}: gönderiye ek şart ve gizli saat yazılmıyor {sorted(x)}')
         chk(not P.E,f'sayfa hatası yok {P.E[:2]}');P.context.close()
+def kusur(b):
+    # Av raporundaki puan dairesi: açık temada 80 ve üstü yeşil, altı ve koyu tema eskisi gibi
+    kur();P=ac(b,w=360,h=740,**G);E=P.evaluate;W=P.wait_for_timeout;P.click('nav.tabs [data-t=comm]');P.wait_for_selector('[data-kp="f:p1"]');YS='rgb(30, 158, 106)'
+    R_=lambda th,sc:E("([t,s])=>{__bh.U.th=t;__bh.applyTheme();const p=Object.assign({},__bh.KSF.pub.find(p=>p.id==='p1'),{sc:s});__bh.cmReport(p);const d=document.querySelector('#cmRp .scDot'),c=getComputedStyle(d);return [d.textContent,c.backgroundColor,c.color]}",[th,sc])
+    for s in(80,84,100):x=R_('acik',s);chk(x==[str(s),YS,'rgb(255, 255, 255)'],f'açık tema {s}: yeşil {x}')
+    R_('acik',84);W(300);P.screenshot(path=EK+'/kusur_rapor.png');x=[R_('acik',s)[1] for s in(79,60,49)];chk(x==['rgb(47, 116, 160)']*2+['rgb(46, 77, 107)'],f'80 altı değişmedi {x}');x=R_('gece',84);chk(x[1]=='rgb(245, 181, 68)',f'koyu tema değişmedi {x}');chk(not P.E,f'sayfa hatası yok {P.E[:2]}');P.context.close()
+    # İngilizce yarım çeviriler
+    for pro in(1,0):
+        kur();D['msgs/c1']={'f':'cemaydin','t':'me','p':'cemaydin_me','x':'Hi','ts':N()-6e4};P=ac(b,w=360,h=740,dil='en',pro=pro,**G);E=P.evaluate;W=P.wait_for_timeout;P.wait_for_function('__bh.FR.on');P.click('nav.tabs [data-t=add]');P.wait_for_selector('#llen');W(300);t=E("[...document.querySelectorAll('#lf .mute')].map(e=>e.innerText).find(t=>/Photo ava|photo is added|eklenir/i.test(t))||''").replace('\n',' ');chk(('The photo is added to your catch and the species is identified automatically · this week 5/5 left' if pro else 'The photo is added to your catch. ') in t and not TRH.search(t) and 'eklenir' not in t,f'Av ekle (Pro={pro}): {t[-130:]!r}');P.screenshot(path=f'{EK}/kusur_ekle_{pro}.png')
+        W(600);E("__bh.openMsgs()");W(300);P.click('#rqGo');W(300);P.click('[data-rq="cemaydin"]');W(400);t=P.inner_text('#chv');chk("They won't know you have seen it until you accept." in t and "'and" not in t,f'mesaj isteği cümlesi {t[-130:]!r}');P.screenshot(path=EK+'/kusur_istek.png');chk(not P.E,f'sayfa hatası yok {P.E[:2]}');P.context.close()
 def kayit(b):
     CE=('cv','cd','cn','cc','vd','rd')
     def ekle(P,**k):
@@ -170,5 +180,5 @@ def kayit(b):
 def surum(b):
     for a in('index.html','sw.js'):
         t=open(os.path.join(os.path.dirname(_v100),'..','deneme',a),encoding='utf8').read();chk(int((re.search(r'BH_V=(\d+)',t) or re.search(r'bit-deneme-v(\d+)',t))[1])>=100,a+' sürümü')
-B={'kart':kart,'disiplin':disiplin,'ulke':ulke,'cevrimdisi':cevrimdisi,'saat':saat,'bildirim':bildirim,'mesaj':mesaj,'rapor':rapor,'kayit':kayit,'surum':surum}
+B={'kart':kart,'disiplin':disiplin,'ulke':ulke,'cevrimdisi':cevrimdisi,'saat':saat,'bildirim':bildirim,'mesaj':mesaj,'rapor':rapor,'kayit':kayit,'kusur':kusur,'surum':surum}
 exec(_t97[_t97.index('if len(sys.argv)<2:'):])
