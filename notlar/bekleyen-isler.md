@@ -18,8 +18,8 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 - [x] (2 Oca, Özcan telefonda) "levrek" ve "sarıkuyruk" yazınca eski kart seçiliyor. Liste değişecek: 0j; Özcan: ortak adlı bütün balıklarda levrekteki gibi olsun.
 - [x] (2 Oca, Özcan telefonda) Yeni kartların resimleri düzgün.
 - [x] (2 Oca, Özcan telefonda) Av günlüğünde "Av raporu" düğmesi ve halka: KARAR, kalıcı.
-- [ ] Uygulama kapalıyken mesaj bildirimi doğrudan sohbeti açıyor.
-- [ ] Mesajlarda "Dün" ve tarih, kullanıcı adı, balık resmi kesilmiyor.
+- [x] (2 Oca, Özcan telefonda, ekran görüntüsü) Uygulama kapalıyken mesaj bildirimi sohbeti açıyor.
+- [x] (2 Oca, Özcan telefonda) Mesajlarda "Dün", "Bugün", kullanıcı adı doğru, balık resmi kesilmiyor.
 - [ ] "Ülke seç" kısa; İspanya seçilince Tüm dünya ve uyarı satırı.
 - [ ] Av ekle'de ileri saat: "Bu saat henüz gelmedi", Kaydet çalışmıyor.
 - [ ] Disiplin listesinde "Çapar".
