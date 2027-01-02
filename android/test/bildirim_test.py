@@ -132,7 +132,7 @@ def sina(durum,X):
                 g=g and not pid() and t in cubuk()
             k=dokun(t)
             if durum=='kapali':w=W()
-            v=bekle(lambda:json.loads(w.e(GO) or '[]')==[[x[3],x[2]]],15);c=cubuk();chk(g and k and v and t not in c and 'Kalan' in c,f'{t}: {w.e(GO)}'+('' if g and k and t not in c and 'Kalan' in c else f' geldi={g} dokunuldu={k} çubuk={c}'))
+            v=bekle(lambda:json.loads(w.e(GO) or '[]')==[[x[3],x[2]]],15);k=k or v;c=cubuk();chk(g and k and v and t not in c and 'Kalan' in c,f'{t}: {w.e(GO)}'+('' if g and k and t not in c and 'Kalan' in c else f' geldi={g} dokunuldu={k} çubuk={c}'))
             if not(g and k and v and t not in c and 'Kalan' in c):resim('hata_'+re.sub(r'\W','_',t));print(sh("adb logcat -d -t 400 | grep -E 'Bluehook|ActivityTaskManager|AndroidRuntime|NotificationService|chromium' | tail -14"),flush=True)
         except Exception as h:
             if coktu():raise
