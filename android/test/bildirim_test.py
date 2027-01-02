@@ -79,8 +79,13 @@ def dokun(t):
             X,Y=(a[0]+a[2])//2,(a[1]+a[3])//2;sh([f'adb shell input tap {X} {Y}',f'adb shell input swipe {X} {Y} {X} {Y} 90',f'adb shell input tap 160 {Y+4}'][tur])
             if bekle(lambda:tik()>n,5):return True
         print('  dokunuş ulaşmadı, yeniden',t,a,flush=True);print(sh("adb logcat -b all -d -t 300 | grep -iE 'falsing|clicker|StatusBarN|sysui|notification_|am_|wm_' | tail -12"),flush=True);resim(f'ulasmadi{tur}');sh('adb shell cmd statusbar collapse');time.sleep(1)
-    resim('bulunamadi');return False
+    print('  dump',sh('adb shell uiautomator dump /sdcard/u.xml')[:200],flush=True);resim('bulunamadi');return False
+def coktu():
+    # öykünücünün kendisi kapandı (uygulama değil): parça yeni öykünücüde bir kez daha koşulur
+    return not re.search(r'emulator-\d+\s+device',sh('adb devices'))
 def oldu():
+    print(sh('adb logcat -b crash -d | tail -25',20)[:2500],flush=True)
+
     # öykünücü kapandıysa nedeni
     print('  TEŞHİS',sh('adb devices').replace('\n',' '),'| qemu:',sh('pgrep -af qemu-system | cut -c1-90'),'| yük',sh('cat /proc/loadavg'),'| bellek',sh("free -m | sed -n 2p"),flush=True)
 ev=lambda:(sh('adb shell input keyevent 3'),time.sleep(1))
@@ -92,6 +97,11 @@ L=[('Mesaj','s','msgu1','msg:u1'),('Mesaj istegi','s','msgu2','msg:u2'),('Arkada
 def gonder(w,x,t):
     if x[1]=='s':sunucu(t,'deneme yazisi',x[2],x[3])
     else:w.e('BluehookAndroid.note('+json.dumps(json.dumps({'t':t,'b':'deneme yazisi','tag':x[2],'go':x[3],'x':gecen()+36*10**5}))+')')
+def _son(tip,h,iz):
+    import traceback;traceback.print_exception(tip,h,iz)
+    if coktu() and os.environ.get('TUR')=='1':print('ÖYKÜNÜCÜ ÇÖKTÜ, yeniden denenecek',flush=True);open('coktu','w').write('1');os._exit(0)
+    oldu();os._exit(1)
+sys.excepthook=_son
 print(sh('adb root'));time.sleep(4);print(sh('adb wait-for-device; adb reverse tcp:8099 tcp:8099'),sh('adb install -r test.apk',180))
 for p in('ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','CAMERA','POST_NOTIFICATIONS'):sh(f'adb shell pm grant {PK} android.permission.{p}')
 sh('adb shell settings put global heads_up_notifications_enabled 0');sh('adb shell svc power stayon true');ac();time.sleep(20);w=W();print('APK',w.e('BluehookAndroid.ver()'),'sayfa',w.e('BH_V'));chk(w.e('BluehookAndroid.ver()')=='1.10' and w.e('BH_V')>=101,'sürümler')
@@ -118,12 +128,16 @@ def sina(durum,X):
             v=bekle(lambda:json.loads(w.e(GO) or '[]')==[[x[3],x[2]]],15);c=cubuk();chk(g and k and v and t not in c and 'Kalan' in c,f'{t}: {w.e(GO)}'+('' if g and k and t not in c and 'Kalan' in c else f' geldi={g} dokunuldu={k} çubuk={c}'))
             if not(g and k and v and t not in c and 'Kalan' in c):resim('hata_'+re.sub(r'\W','_',t));print(sh("adb logcat -d -t 400 | grep -E 'Bluehook|ActivityTaskManager|AndroidRuntime|NotificationService|chromium' | tail -14"),flush=True)
         except Exception as h:
+            if coktu():raise
             chk(False,f'{t}: {h!r}');oldu();sh('adb shell cmd statusbar collapse');ac();w=W()
 if PARCA[:-1] in('acik','arkada','kapali'):
     sina(PARCA[:-1],L[int(PARCA[-1])-1::3]);print('SONUC',ok);sys.exit(0 if ok else 1)
 if not PARCA:sina('acik',L);sina('arkada',L);sina('kapali',L)
 # son uygulamalardan açınca eski hedef yeniden açılmaz
 w.e("localStorage.setItem('__go','[]')");ev();ac();time.sleep(4);chk(w.e(GO)=='[]','simgeden açınca eski hedef yeniden açılmıyor')
+# uygulama açıkken sistem kapatırsa: yeniden açılınca telefon son dokunuşu bir daha verir, hedef yinelenmez; sonraki bildirim yine çalışır
+temiz();ev();sunucu('Son dokunus','x','msgs','msg:s');bekle(lambda:'Son dokunus' in cubuk());dokun('Son dokunus');chk(bekle(lambda:json.loads(w.e(GO))==[['msg:s','msgs']]),'dokunuş geldi');w.e("localStorage.setItem('__go','[]')");time.sleep(1);sh(f'adb shell kill -9 {pid()}');time.sleep(2);ac();w=W();time.sleep(4);chk(w.e(GO)=='[]',f'uygulama kapanıp açılınca eski hedef yeniden açılmıyor {w.e(GO)}')
+sunucu('Yeni dokunus','x','msgs','msg:s');bekle(lambda:'Yeni dokunus' in cubuk());dokun('Yeni dokunus');chk(bekle(lambda:json.loads(w.e(GO))==[['msg:s','msgs']]),'aynı kişiden sonraki bildirim yine açılıyor')
 # hedefler karışmaz: birlikte duran bildirimler
 temiz();w.e("localStorage.setItem('__go','[]')");ev()
 for a,g,t in(('msga','msg:a','Kisi A'),('fra','fr','Kisi D'),('fob','fol','Kisi E'),('msgb','msg:b','Kisi B'),('lkz','post:z','Kisi C')):sunucu(t,'x',a,g)

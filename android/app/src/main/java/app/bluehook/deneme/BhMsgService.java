@@ -69,7 +69,7 @@ public class BhMsgService extends FirebaseMessagingService {
       long now = System.currentTimeMillis(); if (x <= 0) x = dayEnd(tag);
       if (x > 0 && x <= now) { if (app) return; x = 0; }
       Intent i = new Intent(c, MainActivity.class); i.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-      if (go != null && !go.isEmpty()) i.putExtra("go", go).putExtra("tag", tag);
+      if (go != null && !go.isEmpty()) i.putExtra("go", go).putExtra("tag", tag).putExtra("gid", id + "." + now);
       PendingIntent pi = PendingIntent.getActivity(c, id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
       Bundle ex = new Bundle(); ex.putString("bhTag", tag);
       NotificationCompat.Builder nb = new NotificationCompat.Builder(c, wx ? CH_WX : CH)

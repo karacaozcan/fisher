@@ -73,6 +73,7 @@ Uygulama, sunucu ya da kural kodu değişmeden önce okunur; kendiliğinden yük
 - **v101 (2 Oca, yayın onayı bekliyor) + APK 1.10:**
   - Bütün telefon bildirimleri `NTB` tablosunda: etiket, hedef (`bhGo`), baktıkça kalktığı ekranlar (`ntSeen`), süreli mi. Uygulama yalnız `bhNotify(tür, başlık, yazı, değerler, biteceği an)` ile bildirim gönderir. Yeni tür, sunucudan gelen dahil, önce tabloya yazılır; yazılmazsa `test_v101.py tablo` kalır.
   - Köprü: `note(json)` `{t,b,tag,go,x}`; `clearNotes` sonunda `*` olan etiketi önek sayar. Telefon → sayfa: `bhGo(hedef, etiket)`, `__bhPush(etiket)`. Eski APK'da `notify` kullanılır. Web'de `sw.js` `notificationclick` → `postMessage` ya da `?go=&tag=`.
+  - Her bildirimin `gid` kimliği var; aynı dokunuş iki kez işlenmez (uygulama kapanıp açılınca telefon eski dokunuşu yeniden verir).
   - Her bildirim kendi grubundadır (`setGroup(tag)`): telefon kendisi gruplarsa gruba dokununca hedef açılmaz, hepsi birden silinir (öykünücüde görüldü).
   - Aynı olay sunucudan ve uygulamadan gelirse tek bildirim (`BhMsgService.twin`, 60 sn). `wx…`/`hb…` günü geçince telefonda kendiliğinden kalkar.
   - Arama: `attachAC(..., {k, cc})`; ülke `acCc`, balık o ülkede mi `acIn`, veri `ULB`. Disiplin adı hep `dsN`/`dsT` ile yazılır ("Çapari" yem olarak da var, İngilizcesi farklı).

@@ -195,7 +195,14 @@ public class MainActivity extends Activity {
   }
   /* dokunulan bildirimin hedefi; sayfa hazır olana kadar bekler, son dokunulan geçerlidir */
   String pendingGo, pendingTag; boolean ready;
-  void takeGo(Intent i) { String g = i.getStringExtra("go"); if (g == null || g.isEmpty()) return; pendingGo = g; pendingTag = i.getStringExtra("tag"); i.removeExtra("go"); }
+  /* uygulama kapanıp yeniden açılınca telefon eski dokunuşun aynısını bir daha verebilir: her bildirimin kimliği (gid) bir kez işlenir, son 30'u tutulur */
+  boolean goUsed(String id) {
+    if (id == null) return false;
+    android.content.SharedPreferences p = getSharedPreferences("bh", MODE_PRIVATE); String s = p.getString("gid", "|"); if (s.contains("|" + id + "|")) return true;
+    s += id + "|"; String[] a = s.split("\\|"); if (a.length > 31) { StringBuilder b = new StringBuilder("|"); for (int k = a.length - 30; k < a.length; k++) b.append(a[k]).append("|"); s = b.toString(); }
+    p.edit().putString("gid", s).commit(); return false;
+  }
+  void takeGo(Intent i) { String g = i.getStringExtra("go"); if (g == null || g.isEmpty() || goUsed(i.getStringExtra("gid"))) return; pendingGo = g; pendingTag = i.getStringExtra("tag"); i.removeExtra("go"); }
   void sendGo() {
     if (!ready || pendingGo == null) return;
     String g = pendingGo, t = pendingTag == null ? "" : pendingTag; pendingGo = null;
