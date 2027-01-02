@@ -105,7 +105,12 @@ def _son(tip,h,iz):
 sys.excepthook=_son
 print(sh('adb root'));time.sleep(4);print(sh('adb wait-for-device; adb reverse tcp:8099 tcp:8099'),sh('adb install -r test.apk',180))
 for p in('ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','CAMERA','POST_NOTIFICATIONS'):sh(f'adb shell pm grant {PK} android.permission.{p}')
-sh('adb shell settings put global heads_up_notifications_enabled 0');sh('adb shell svc power stayon true');ac();time.sleep(20);w=W();print('APK',w.e('BluehookAndroid.ver()'),'sayfa',w.e('BH_V'));chk(w.e('BluehookAndroid.ver()')=='1.10' and w.e('BH_V')>=101,'sürümler')
+sh('adb shell settings put global heads_up_notifications_enabled 0');sh('adb shell svc power stayon true');ac();time.sleep(20)
+try:w=W()
+except RuntimeError:
+    # öykünücü ilk açılışta çok yoğun, sayfa siyah kalabiliyor
+    resim('ilk');sh(f'adb shell am force-stop {PK}');time.sleep(3);ac();time.sleep(15);w=W()
+print('APK',w.e('BluehookAndroid.ver()'),'sayfa',w.e('BH_V'));chk(w.e('BluehookAndroid.ver()')=='1.10' and w.e('BH_V')>=101,'sürümler')
 w.e("localStorage.setItem('__go','[]')");resim('acilis')
 temiz=lambda:w.e("BluehookAndroid.clearNotes('[\"*\"]')")
 def sina(durum,X):
@@ -113,7 +118,8 @@ def sina(durum,X):
     for i,x in enumerate(X):
         t=f'{x[0]} {durum}'
         try:
-            w.e("localStorage.setItem('__go','[]')");temiz();gonder(w,('','u','msgkal','msg:kal'),'Kalan')
+            # önceki satırın ekranı kapanır: bakılan ekranın bildirimi kural gereği çubuktan kalkar
+            w.e("(()=>{for(let i=0;i<4;i++)__bh.bhStep();__bh.showTab('fish')})()");w.e("localStorage.setItem('__go','[]')");temiz();gonder(w,('','u','msgkal','msg:kal'),'Kalan')
             if durum=='arkada' and x[1]=='s':ev()
             gonder(w,x,t);g=bekle(lambda:t in cubuk(),10)
             if durum=='arkada' and x[1]!='s':ev()
