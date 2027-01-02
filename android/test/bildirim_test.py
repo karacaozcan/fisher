@@ -2,6 +2,7 @@
 # APK yerel sayfayı açar (BH_TEST_HOME). Bildirim sunucudan (FCM yayını) ya da uygulamadan (köprü) gelir, çubuktan dokunulur,
 # sayfaya giden hedef (bhGo) okunur. Hedefin doğru ekranı açtığı tarayıcı testinde: testler/test_v101.py.
 import base64,io,json,os,re,subprocess,sys,threading,time,urllib.request,http.server,functools,websocket
+PARCA=sys.argv[1] if len(sys.argv)>1 else ''
 from datetime import date,timedelta
 PK='app.bluehook.deneme';KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','deneme');os.makedirs('shots',exist_ok=True);ok=True
 def chk(c,m):
@@ -16,7 +17,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(self):
         if self.path.split('?')[0] in('/','/index.html'):
-            b=open(os.path.join(KOK,'index.html'),'rb').read().replace(b'<head>',b'<head>'+BAS,1)+EK;self.send_response(200);self.send_header('content-type','text/html; charset=utf-8');self.send_header('content-length',str(len(b)));self.end_headers();self.wfile.write(b);return
+            b=(subprocess.run(['git','show','origin/main:deneme/index.html'],capture_output=True).stdout if PARCA=='kesfet100' else open(os.path.join(KOK,'index.html'),'rb').read()).replace(b'<head>',b'<head>'+BAS,1)+EK;self.send_response(200);self.send_header('content-type','text/html; charset=utf-8');self.send_header('content-length',str(len(b)));self.end_headers();self.wfile.write(b);return
         if self.path.startswith('/sw.js'):self.send_error(404);return
         super().do_GET()
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Q,directory=KOK));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -76,7 +77,7 @@ def dokun(t):
             if NR[0]<2:NR[0]+=1;resim(f'once{NR[0]}')
             sh(f'adb shell input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}')
             if bekle(lambda:tik()>n,5):return True
-        print('  dokunuş ulaşmadı, yeniden',t,a,flush=True);sh('adb shell cmd statusbar collapse');time.sleep(1)
+        print('  dokunuş ulaşmadı, yeniden',t,a,flush=True);print(sh("adb logcat -b all -d -t 300 | grep -iE 'falsing|clicker|StatusBarN|sysui|notification_|am_|wm_' | tail -12"),flush=True);resim(f'ulasmadi{tur}');sh('adb shell cmd statusbar collapse');time.sleep(1)
     resim('bulunamadi');return False
 def oldu():
     # öykünücü kapandıysa nedeni
@@ -85,7 +86,6 @@ ev=lambda:(sh('adb shell input keyevent 3'),time.sleep(1))
 def ac():sh(f'adb shell am start -n {PK}/{PK}.MainActivity');time.sleep(1)
 d=lambda i:(date.today()+timedelta(i)).isoformat();gecen=lambda:int(time.time()*1000)
 # ad, kaynak (s sunucu, u uygulama), etiket, hedef
-PARCA=sys.argv[1] if len(sys.argv)>1 else ''
 L=[('Mesaj','s','msgu1','msg:u1'),('Mesaj istegi','s','msgu2','msg:u2'),('Arkadaslik istegi','s','frr1','fr'),('Yeni arkadas','s','far2','fr'),('Yeni takipci','s','fou3','fol'),('Begeni','s','lkp1','post:p1'),('Yorum','s','cmp1','cmt:p1'),('Yanit','s','rpp1','cmt:p1'),('Yorumda etiket','s','mnp1','cmt:p1:c9'),('Gonderide etiket','s','tpp1','post:p1'),('Hikaye etiketi','s','tss1','sto:s1'),('Hikaye begenisi','s','sls1u4','st'),('Sert hava',"s",f'wx{d(0)}_same','wx'),('Benzer tek','s',f'hb{d(1)}','hb:m1:123'),('Benzer cok','s',f'hb{d(2)}','hb'),('Takip doldu','s','hbxk1','hb'),
  ('Uyg mesaj','u','msgu5','msg:u5'),('Uyg istek','u','frr5','fr'),('Gunun geliyor','u','pnLevrek','pn:Levrek'),('Mera tek','u','sn','mera:m1'),('Mera cok','u','sn','mera:m1,m2,m3'),('Hatirlatici','u','remr1','rem')]
 def gonder(w,x,t):
@@ -93,7 +93,7 @@ def gonder(w,x,t):
     else:w.e('BluehookAndroid.note('+json.dumps(json.dumps({'t':t,'b':'deneme yazisi','tag':x[2],'go':x[3],'x':gecen()+36*10**5}))+')')
 print(sh('adb root'));time.sleep(4);print(sh('adb wait-for-device; adb reverse tcp:8099 tcp:8099'),sh('adb install -r test.apk',180))
 for p in('ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','CAMERA','POST_NOTIFICATIONS'):sh(f'adb shell pm grant {PK} android.permission.{p}')
-sh('adb shell settings put global heads_up_notifications_enabled 0');sh('adb shell svc power stayon true');ac();time.sleep(20);w=W();print('APK',w.e('BluehookAndroid.ver()'),'sayfa',w.e('BH_V'));chk(w.e('BluehookAndroid.ver()')=='1.10' and w.e('BH_V')>=101,'sürümler')
+sh('adb shell settings put global heads_up_notifications_enabled 0');sh('adb shell svc power stayon true');ac();time.sleep(20);w=W();print('APK',w.e('BluehookAndroid.ver()'),'sayfa',w.e('BH_V'));chk(w.e('BluehookAndroid.ver()')=='1.10' and w.e('BH_V')>=(100 if PARCA=='kesfet100' else 101),'sürümler')
 w.e("localStorage.setItem('__go','[]')");resim('acilis')
 temiz=lambda:w.e("BluehookAndroid.clearNotes('[\"*\"]')")
 def sina(durum,X):
@@ -118,6 +118,14 @@ def sina(durum,X):
             if not(g and k and v and t not in c and 'Kalan' in c):resim('hata_'+re.sub(r'\W','_',t));print(sh("adb logcat -d -t 400 | grep -E 'Bluehook|ActivityTaskManager|AndroidRuntime|NotificationService|chromium' | tail -14"),flush=True)
         except Exception as h:
             chk(False,f'{t}: {h!r}');oldu();sh('adb shell cmd statusbar collapse');ac();w=W()
+if PARCA.startswith('kesfet'):
+    w.e("window.__son=Date.now();setInterval(()=>{const n=Date.now();if(n-__son>1500)console.warn('TAKILMA',n-__son);__son=n},200);showTab('comm')")
+    for i in range(6):
+        time.sleep(5);a=time.time()
+        try:print(i,'sayfa',w.e('document.body.innerText.length'),f'{time.time()-a:.1f} sn',flush=True)
+        except Exception as h:print(i,'sayfa yok',repr(h),flush=True)
+        print(sh("adb shell 'top -b -n1 -m 6 | tail -8; grep -E \"MemAvail|SwapFree\" /proc/meminfo'",15),f'{time.time()-a:.1f} sn',flush=True);resim(f'{PARCA}_{i}')
+    print(sh("adb logcat -d -t 1500 | grep -vE 'AndroidRuntime|nativeloader' | grep -E ' [EWF] |lowmem|kill' | tail -40",30)[-6000:]);oldu();sys.exit(0)
 if PARCA[:-1] in('acik','arkada','kapali'):
     sina(PARCA[:-1],L[int(PARCA[-1])-1::3]);print('SONUC',ok);sys.exit(0 if ok else 1)
 if not PARCA:sina('acik',L);sina('arkada',L);sina('kapali',L)
