@@ -14,7 +14,10 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 ## Sürüm 100 (2 Oca)
 **Durum:** YAYINDA (2 Oca; yalnız uygulama). Aşağıdaki 0–0h ve "Av kaydına eksik şartlar" bu sürümde. Kapsam ve kararlar: surum-100.md. Kural, functions ve APK değişmez.
 
-## v100 telefon testi (yapılacak)
+## Sürüm 101
+**Durum:** HAZIRLANIYOR (2 Oca). Kapsam: surum-101.md (bildirimler, arama, ekipman bölümü). Almanya sürüm 102'de.
+
+## v100 telefon testi (bitti, 2 Oca)
 - [x] (2 Oca, Özcan telefonda) "levrek" ve "sarıkuyruk" yazınca eski kart seçiliyor. Liste değişecek: 0j; Özcan: ortak adlı bütün balıklarda levrekteki gibi olsun.
 - [x] (2 Oca, Özcan telefonda) Yeni kartların resimleri düzgün.
 - [x] (2 Oca, Özcan telefonda) Av günlüğünde "Av raporu" düğmesi ve halka: KARAR, kalıcı.
@@ -61,7 +64,7 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
     - Listeye yalnız işletmesinin kendi sitesinden ya da resmî kaynaktan doğrulanan gölet girer (yeri, ücretli olta göleti olduğu, hâlâ açık olduğu). Şüpheli olan girmez, aday kalır.
     - Av göletin sınırları içindeyse VE telefonun konumu o an göletteyse eyaletin gölet kuralı (`golet`) uygulanır; av raporunda göletin adı yazar. Haritadan elle seçilen yerde uygulanmaz.
     - Listede olmayan gölette normal eyalet kuralı geçer: av günlüğe kaydedilir, yasaksa paylaşılamaz. "Bu gölet listede yok" ile bildirilir; doğrulanıp eklenince paylaşılabilir (yönetici paneline bağlanır).
-    - Ekranlar ONAYLANDI (1 Oca, Özcan). Doğrulama sonrası paylaşım kuralı çok titiz uygulanır: `golet-kurali.md` (Özcan'ın özel isteği). Göletleri Claude doğrular ve onaylar, Özcan'a onay sorulmaz (1 Oca). v101 yayına girince günlük bildirim kontrolü görevi kurulacak (Claude sohbeti).
+    - Ekranlar ONAYLANDI (1 Oca, Özcan). Doğrulama sonrası paylaşım kuralı çok titiz uygulanır: `golet-kurali.md` (Özcan'ın özel isteği). Göletleri Claude doğrular ve onaylar, Özcan'a onay sorulmaz (1 Oca). v102 yayına girince günlük bildirim kontrolü görevi kurulacak (Claude sohbeti).
     - Durum (31 Ara): 18 gölet işletmesinden doğrulandı, 41 aday (çoğunun işletme sitesi okunamadı), 8 elendi (`notlar/ulkeler/almanya-goletler.json`). 1 Oca: 17 göletin sınırı çizildi (Forellenparadies Weinberger kaldı: hangi göletin Forellensee olduğu belli değil).
   - Kartı olmayan önemli Alman türleri: Äsche, Rapfen, Quappe, Seesaibling, Bachsaibling, Seeforelle, Meerforelle, Felchen, Nase, Aland, Huchen. KARAR (1 Oca, Özcan): 11 türe de kart yapılacak; 11 çizimin HEPSİ ONAYLANDI (1 Oca). Kart bilgileri ve adları `yeni-kartlar.json`'a yazıldı (surum-99.md madde 6). Somon (Lachs) kartı da yapıldı, çizimi ONAYLANDI (1 Oca).
 

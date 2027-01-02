@@ -1,20 +1,38 @@
-# Sürüm 101: Almanya kuralları ve ücretli göletler (hazırlanıyor, "güncelle" denmeden başlanmaz)
+# Sürüm 101: bildirimler, balık araması, Av ekle'de ekipman
 
-## Hazır
-1. **Almanya iç su kuralları**: `notlar/ulkeler/almanya-sinirlar.json` ve `almanya-eyaletler.json`. Kart, Av ekle uyarısı ve paylaşım engeli avın yapıldığı eyalete göre çalışır. `max` (en çok boy) yeni. Eyalet sınırına 2 km'den yakında tek eyalet varsayılmaz.
+2 Oca 2027, Özcan: "gerekli güncellemeleri yap, bitmiş hâlde görmek istiyorum." Almanya, göletler ve "yakında su yok" uyarısı sürüm 102'ye geçti (`surum-102.md`). Ayrıntılar bekleyen-isler.md'deki maddelerde; taslaklar ONAYLI.
+Kural ve functions değişmez. **Yeni APK gerekir (1.10, versionCode 11).** Sıra: APK, sonra uygulama; eski APK 1.9'da hiçbir şey bozulmaz.
 
-## Kodlamadan önce tamamlanacak
-2. **Ücretli göletler**: karar bekleyen-isler.md'de. `almanya-goletler.json` içinde 17 göletin su sınırı hazır (`sinir`: gölet başına çokgen listesi, [enlem, boylam]). Balıkçı kıyıda durduğu için çokgenin 20 m çevresi de gölet sayılır; Klein Wall, Zippelsförde ve Ermstal'da dere yakın, orada 10 m. Sınırlar OpenStreetMap'ten: uygulamada "© OpenStreetMap katkıcıları" kaynağı yazılmalı. Adaylar doğrulanacak. Sınırı olmayan gölet kullanılmaz.
-3. **Ekranlar ONAYLANDI** (1 Oca, Özcan): `almanya-ekran-taslak-1.png` ve `-2.png` (kartta eyalet kuralı, Av ekle'de gölet adı, "Bu gölet listede yok", av raporunda gölet adı). **Gölet kuralı: `golet-kurali.md` MUTLAKA okunur**; paylaşımı açan şartlar ve zorunlu testler oradadır. Sunucu ve kural değişikliği gerekir (sıra: kurallar, functions, uygulama).
-4. Notların İngilizcesi (`not`, `genel`, `golet`).
+## Kapsam
+1. [ ] **Bütün bildirimlerde aynı kural** (KARAR, 2 Oca, Özcan: "bildirim gitmesi gereken her şeyde aynı kuralı uygula"):
+   - Dokununca HER bildirim kendi ekranını açar; uygulama açıkken, arka planda ve kapalıyken aynı.
+   - Karşılığı uygulamada görülünce ya da zamanı geçince telefon çubuğundan kalkar, simgedeki sayı düşer.
+   - Kodda bulunan eksik: sunucudan gelenlerin hedefi (`go`) var, ama uygulamanın kendi gösterdiği (`bhNotify` → `notify` → `showNote`) HİÇBİR bildirimin hedefi yok: arkadaşlık isteği, yeni arkadaş, mesaj, yeni takipçi, "Senin günün geliyor" ve mera puanı yalnız uygulamayı açıyor. Köprüye hedef eklenir (eski APK'da eski çağrı çalışır); her bildirimde ayrı `PendingIntent` kimliği kullanılır, yoksa hedefler birbirine karışır. Web'de de `notificationclick` aynı hedefe gider.
+   - `bhClear` mera etiketini (`sn`+mera) hiç silmiyor. Bütün etiketler tek tabloda toplanır (tür, etiket, hedef, ne zaman kalkar); yeni tür eklenip tabloya yazılmazsa test kalır.
 
-5. **Av ekle'de "yakında su yok" uyarısı** (sürüm 100'den buraya alındı, 2 Oca): su verisinin kaynağı, kullanım sınırı ve lisansı denetlenmeden kodlanmaz. Ayrıntı: `balik-puani/oku.md` sonu, taslak `yakinda-su-yok-taslak.png`.
+   | Bildirim | Dokununca | Ne zaman kalkar |
+   |---|---|---|
+   | Mesaj, mesaj isteği | o sohbet | sohbet açılınca |
+   | Arkadaşlık isteği, yeni arkadaş | Arkadaşlar | sayfa ya da Bildirimler açılınca |
+   | Yeni takipçi | Takipçiler | sayfa ya da Bildirimler açılınca |
+   | Beğeni, yorum, yanıt, etiket | o gönderi (yorumda yorum sayfası) | gönderi ya da Bildirimler açılınca |
+   | Hikaye etiketi, hikaye beğenisi | o hikaye | hikaye ya da Bildirimler açılınca |
+   | Sert hava | Bugün, uyarı | Bildirimler açılınca ya da gün geçince |
+   | Benzer şartlar ("Haber ver") | o mera ve karşılaştırma | açılınca ya da gün geçince |
+   | Senin günün geliyor | Bildirimler'deki satırı | açılınca ya da gün geçince |
+   | Mera puanı | Meralarım (tek meraysa o mera) | Meralarım ya da Bildirimler açılınca, saati geçince |
 
-6. **Mera puanı bildirimi** (KARAR, 2 Oca): tek bildirimde toplanır, dokununca Meralarım açılır, saati geçen kalkar. Ayrıntı: bekleyen-isler.md 0i. Yeni APK gerekir.
-7. **"You've" geçen 7 İngilizce metin**: bekleyen-isler.md, v100 telefon testi.
-8. **Balık aramasında ülke ve seçili balık** (KARAR, 2 Oca): bekleyen-isler.md 0j. Tür-ülke verisi gelmeden ülke süzmesi kodlanmaz; seçilen balığın listede görünmesi beklemez.
-9. **"Çapar" → "Çapari"**: bekleyen-isler.md 0k.
-10. **Av ekle'de ekipman bölümü kapalı gelir**: bekleyen-isler.md 0l.
+   - Zamanı geçen bildirim uygulama kapalıyken de kalkmalı: APK'da `setTimeoutAfter`.
+2. [ ] **Mera puanı bildirimi tek bildirimde**: bekleyen-isler.md 0i.
+3. [ ] **Balık aramasında seçilen balık listede ve ülkeye göre arama**: 0j. Türkiye süzmesi bu sürümde (`tr` ve eski 68 kart). Öteki ülkelerin verisi henüz yok: orada bugünkü gibi bütün dünya çıkar; veri gelince kod değişmeden çalışacak biçimde yazılır.
+4. [ ] **"Çapar" → "Çapari"**: 0k.
+5. [ ] **Av ekle'de ekipman bölümü**: 0l (yer, açılma, "Kayıtlı setlerim", "Set oluştur").
+6. [ ] **"You've" geçen 7 İngilizce metin**: bekleyen-isler.md, v100 telefon testi.
 
 ## Test
-- Her eyaletten bir noktayla boy, dönem ve yasak tür; yıl dönümünü aşan dönemler; eyalet sınırı; gölet içinde ve dışında av; telefonu gölette olmadan haritadan seçilen yer (gölet kuralı uygulanmaz); Türkiye'deki avda hiçbir şey değişmez.
+- Yukarıdaki tablonun HER satırı: uygulama açık, arka planda, kapalı; dokununca doğru ekran; bakılınca çubuktan kalkma. Sunucudan ve uygulamadan gelen aynı olay iki bildirim olmaz.
+- Eski APK (hedefsiz `notify`) ile hata yok. Hesap bağlanmadan dokunma: en çok 10 sn beklenir.
+- Aynı saatte 1, 2 ve 6 mera; mera silinmiş; mera bildirimi ayarı kapalı; Pro olmayan.
+- Arama: "levrek", "sargoz", "somon", "sarıkuyruk", "levreği" biten adlar; Türkiye ve Amerika; Tüm dünya; yasak tür; Av ekle'de yurt dışı.
+- Ekipman: set seç, tek ürün seç, hiç seçme; kapat ve kaydet; seti olmayan; hiç ekipmanı olmayan; "Set oluştur"dan dönünce form ve fotoğraf duruyor; geri tuşu.
+- Açık ve koyu tema, TR ve EN, 360 px. Eski testlerin hepsi.

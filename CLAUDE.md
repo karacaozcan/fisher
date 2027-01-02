@@ -17,7 +17,8 @@ Aşağıdaki `@` ile başlayan notlar her oturumda kendiliğinden yüklenir. Yen
 - `notlar/surum-99.md`: sürüm 99’un kapsamı ve kararları (yeni kartlar, Keşfet'te ülke filtresi). Yayında.
 - `notlar/surum-100.md`: sürüm 100'ün kapsamı (70 yeni kart, v98-v99 testinin düzeltmeleri, mesajlar, Keşfet ülke listesi). Yayında.
 - `notlar/kartlar-70.md`: 70 yeni balık kartı ve zehir uyarıları; sürüm 100'de okunur.
-- `notlar/surum-101.md`: ondan sonraki sürüm (Almanya kuralları, ücretli göletler, "yakında su yok" uyarısı).
+- `notlar/surum-101.md`: sıradaki sürüm (bildirimlerde tek kural, balık araması, Av ekle'de ekipman bölümü; yeni APK).
+- `notlar/surum-102.md`: ondan sonraki sürüm (Almanya kuralları, ücretli göletler, "yakında su yok" uyarısı).
 - `notlar/balik-puani/oku.md`: balığa göre puan (Pro), onay bekliyor.
 - `notlar/golet-kurali.md`: Almanya ücretli gölet kuralı; gölet, eyalet sınırı ya da paylaşım engeli kodlanırken MUTLAKA okunur.
 - `notlar/arsiv/surum-arsivi.md`: hangi sürümde ne yapıldı; yeni sürüm bitince buraya bir satır eklenir.

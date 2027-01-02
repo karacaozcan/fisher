@@ -1,6 +1,6 @@
 # Sürüm 99: yeni kartlar ve Keşfet'te ülke filtresi
 
-1 Oca 2027, Özcan: sürüm bölündü ("koda çok yüklenmemek adına"). Almanya kuralları ve göletler sürüm 101'de (`surum-101.md`), balığa göre puan ayrı bir sürümde (`balik-puani/oku.md`, onay bekliyor). "Güncelle" denmeden başlanmaz.
+1 Oca 2027, Özcan: sürüm bölündü ("koda çok yüklenmemek adına"). Almanya kuralları ve göletler sürüm 102'de (`surum-102.md`), balığa göre puan ayrı bir sürümde (`balik-puani/oku.md`, onay bekliyor). "Güncelle" denmeden başlanmaz.
 
 **Durum (1 Oca):** üç madde kodlandı, testler geçti; kurallar, dizinler ve functions YAYINDA (1 Oca 16:20; Claude sohbeti). Dizinler hazır, `srv/cc` oluştu: 16 gönderi, 0 hata; 15'i TR. Bir eski gönderide (Minekop, 28 Ara) yer bilgisi olmadığı için ülke bulunamadı, yalnız "Tüm dünya"da görünür. Uygulama da YAYINDA (1 Oca; APK değişmedi).
 

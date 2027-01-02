@@ -31,7 +31,7 @@ Maddelerin tam kararı `bekleyen-isler.md` "Sıradaki işler"dedir (numarası pa
 - İngilizcede iki bozuk cümle düzeltildi (Özcan, 2 Oca): Av ekle'deki fotoğraf açıklaması ve mesaj isteği. İkincinin nedeni: çevrilen yazı ekranda ikinci kez çevriliyor, "you've" içindeki "ve" "and" oluyordu; İngilizce metinlerde "'ve" kullanılmaz.
 
 ## Bu sürümde YOK
-- Almanya kuralları, göletler ve "yakında su yok" uyarısı: `surum-101.md`.
+- Almanya kuralları, göletler ve "yakında su yok" uyarısı: `surum-102.md`.
 - Taslağı ya da kararı eksik olanlar: profilde ülke ve şehir, profil resmini büyütme, Pro simgesi, fotoğraftan tarih ve saat. Balığa göre puan da ayrı sürümde.
 
 ## Test (Özcan: "Hata istemiyorum")

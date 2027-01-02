@@ -94,6 +94,7 @@ Bu dosya, Özcan'ın Claude ile nasıl çalışmak istediğini ve uygulamanın k
 - Paylaşılan mera kartında puan, okuyanın o anki güncel puanıdır; "Meralarıma kaydet"te adı kaydeden kişi yazar.
 
 ### Bildirimler ve engelleme
+- Her bildirim dokununca kendi ekranını açar; karşılığı görülünce ya da zamanı geçince telefon çubuğundan kalkar. Yeni eklenen bildirim türünde de aynı (Özcan, 2 Oca).
 - "Görüldü" ile "okundu" ayrıdır: sayfa açılınca zil ve telefon çubuğu temizlenir, satır ancak dokununca okunmuş olur. Bildirimler kullanıcı silene kadar kalır.
 - Engelde iki taraf birbirinin gönderi ve yorumlarını görmez; önceden mesajlaşma varsa eski sohbet Mesajlar'da kalır ve okunur ama yazılamaz; önceden mesajlaşma yoksa listede görünmez.
 - Ayarlarda henüz gönderilmemiş yaş ya da dil değişikliği sunucudaki eski değerle ezilmez.
