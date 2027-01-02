@@ -21,7 +21,7 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 - [x] (2 Oca, Özcan telefonda, ekran görüntüsü) Uygulama kapalıyken mesaj bildirimi sohbeti açıyor.
 - [x] (2 Oca, Özcan telefonda) Mesajlarda "Dün", "Bugün", kullanıcı adı doğru, balık resmi kesilmiyor.
 - [x] (2 Oca, Özcan telefonda) "Ülke seç"ten İspanya seçilince Tüm dünya ve uyarı satırı.
-- [ ] Av ekle'de ileri saat: "Bu saat henüz gelmedi", Kaydet çalışmıyor.
+- [x] (2 Oca, Özcan telefonda) Av ekle'de ileri saat: "Bu saat henüz gelmedi", Kaydet çalışmıyor.
 - [ ] Disiplin listesinde "Çapar".
 - [x] (2 Oca, Claude bilgisayarda) Site v100, dosyalar depoyla aynı; 226 resmin hepsi açılıyor; Mesajlar'da kullanıcı adı, "Dün" ve "28 Ara" doğru.
 - [ ] (sonraki sürüm, sorulmadan düzeltilir) İngilizcede "You've" geçen 7 metin ikinci çeviride "You'and" olabilir: "You've used today's 3 shares.", "…20 messages.", "…3 hook-earning shares.", "…email searches…", "…this week's 5 IDs…", "You've shared this catch before", "I've verified, continue". "You have" / "I have" yazılır, test eklenir.
