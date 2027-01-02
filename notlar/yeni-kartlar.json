@@ -2430,7 +2430,1924 @@
     "Live fish, crab, shrimp",
     "The largest grouper in the Atlantic, reaching 360 kg. Its numbers fell sharply, so it cannot be kept in the US without a permit. Use very heavy tackle and release large fish without lifting them from the water."
    ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "Pollak",
+   "en": "Pollack",
+   "img": "pollak",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Pollachius pollachius",
+   "bilgi": [
+    "Kuzeydoğu Atlantik: Norveç ve İzlanda’dan Biskay Körfezi’ne; kayalık kıyılar, batıklar, yosunlu dipler",
+    "Kıyıdan 200 m’ye kadar; çoğunlukla 40–100 m, yazın kıyıya yaklaşır",
+    "Mayıs–Ekim",
+    "Silikon balık, maket balık, metal jig, canlı balık, deniz kurdu",
+    "Yosun ve kaya kenarında durur, yemi alınca dibe dalar. Alacakaranlıkta yüzeye yakın çek."
+   ],
+   "info": [
+    "Northeast Atlantic: Norway and Iceland to the Bay of Biscay; rocky shores, wrecks, kelp beds",
+    "From the shore to 200 m; mostly 40–100 m, closer in during summer",
+    "May–October",
+    "Soft plastics, hard lures, metal jigs, live fish, marine worms",
+    "It holds beside weed and rock and dives when hooked. Retrieve near the surface at dusk."
+   ],
    "uyari": null
+  },
+  {
+   "ad": "Kömür balığı",
+   "en": "Saithe",
+   "img": "komur",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "coalfish",
+    "saithe",
+    "köhler"
+   ],
+   "latince": "Pollachius virens",
+   "bilgi": [
+    "Kuzey Atlantik: Norveç, İzlanda, Kuzey Denizi’nden Biskay’a; Kanada ve ABD’nin kuzeydoğusu",
+    "37–364 m; gençleri kıyıda ve limanlarda",
+    "Haziran–Kasım",
+    "Metal jig, kaşık, silikon balık, tüylü çapari, balık fleto",
+    "Sürü hâlinde gezer. Pollaktan farkı: yan çizgisi düz ve açık renklidir."
+   ],
+   "info": [
+    "North Atlantic: Norway, Iceland and the North Sea to Biscay; eastern Canada and the northeastern US",
+    "37–364 m; young fish along shores and in harbours",
+    "June–November",
+    "Metal jigs, spoons, soft plastics, feathered rigs, fish strips",
+    "It roams in schools. Unlike pollack, its lateral line is straight and pale."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Morina",
+   "en": "Atlantic cod",
+   "img": "morina",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "cod",
+    "kabeljau",
+    "dorsch"
+   ],
+   "latince": "Gadus morhua",
+   "bilgi": [
+    "Kuzey Atlantik: Kuzey Denizi, Norveç, İzlanda, Baltık; Kanada ve ABD’nin kuzeydoğusu",
+    "0–600 m; çoğunlukla 150–200 m, kışın kıyıya yaklaşır",
+    "Kasım–Şubat; Norveç’te yıl boyu",
+    "Deniz kurdu, kalamar, sübye, yengeç, balık fleto; metal jig",
+    "Kıyıdan gece ve dalgalı havada daha kolay yakalanır. Büyük iğne ve bol yem kullan."
+   ],
+   "info": [
+    "North Atlantic: North Sea, Norway, Iceland, Baltic; eastern Canada and the northeastern US",
+    "0–600 m; mostly 150–200 m, closer to shore in winter",
+    "November–February; all year in Norway",
+    "Marine worms, squid, cuttlefish, crab, fish strips; metal jigs",
+    "Easier from shore at night and in rough water. Use a large hook and plenty of bait."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Benekli levrek",
+   "en": "Spotted seabass",
+   "img": "beneklilev",
+   "su": "ikisi",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "levrek - benekli",
+    "baila"
+   ],
+   "latince": "Dicentrarchus punctatus",
+   "bilgi": [
+    "Doğu Atlantik: Biskay’dan Senegal’e; Akdeniz’in güneyi; kumlu kıyılar, lagünler, nehir ağızları",
+    "Kıyı suları; çoğunlukla sığ",
+    "Mayıs–Kasım",
+    "Canlı balık, karides, deniz kurdu, silikon, küçük maket balık",
+    "Levrekten küçüktür; yetişkini de siyah beneklidir. Dalga kıran kumsallarda ara."
+   ],
+   "info": [
+    "Eastern Atlantic: Biscay to Senegal; southern Mediterranean; sandy shores, lagoons, river mouths",
+    "Coastal waters; mostly shallow",
+    "May–November",
+    "Live fish, shrimp, marine worms, soft plastics, small hard lures",
+    "Smaller than European seabass; adults keep their black spots. Look for it in beach surf."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Çivisiz kalkan",
+   "en": "Brill",
+   "img": "civisiz",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "brill"
+   ],
+   "latince": "Scophthalmus rhombus",
+   "bilgi": [
+    "Doğu Atlantik, Akdeniz, Marmara ve Karadeniz; kumlu ve çakıllı dipler",
+    "5–50 m",
+    "Haziran–Ekim",
+    "Canlı balık, balık fleto, karides",
+    "Kalkandan farkı: sırtında kemik düğme yoktur, pulludur. Yemi dipte yavaş sürükle."
+   ],
+   "info": [
+    "Eastern Atlantic, Mediterranean, Marmara and Black Sea; sandy and gravelly bottoms",
+    "5–50 m",
+    "June–October",
+    "Live fish, fish strips, shrimp",
+    "Unlike turbot it has no bony knobs on its back and is scaled. Drag the bait slowly along the bottom."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Pisi - Benekli",
+   "en": "European plaice",
+   "img": "pisi2",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "plaice",
+    "scholle"
+   ],
+   "latince": "Pleuronectes platessa",
+   "bilgi": [
+    "Kuzeydoğu Atlantik: Norveç, Kuzey Denizi, Baltık, Manş; kumlu ve çamurlu dipler",
+    "0–200 m; çoğunlukla 10–50 m",
+    "Mart–Eylül",
+    "Deniz kurdu, midye, karides, yengeç",
+    "Sırtındaki turuncu beneklerden tanınır. Boncuklu, pullu takım ilgisini çeker; yemi yavaş sürükle."
+   ],
+   "info": [
+    "Northeast Atlantic: Norway, North Sea, Baltic, English Channel; sandy and muddy bottoms",
+    "0–200 m; mostly 10–50 m",
+    "March–September",
+    "Marine worms, mussels, shrimp, crab",
+    "Known by the orange spots on its back. Beads and spinners on the rig attract it; drag the bait slowly."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Pisi - Kum",
+   "en": "Dab",
+   "img": "pisi-kum",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "dab",
+    "kliesche"
+   ],
+   "latince": "Limanda limanda",
+   "bilgi": [
+    "Kuzeydoğu Atlantik: Biskay’dan İzlanda ve Norveç’e, Kuzey Denizi, Baltık; kumlu dipler",
+    "20–150 m; kışın kıyıya yaklaşır",
+    "Ekim–Mart",
+    "Deniz kurdu, midye, karides, küçük balık fleto",
+    "Ağzı küçüktür: küçük iğne ve ince yem kullan. Derisi kuyruktan başa doğru pürüzlüdür."
+   ],
+   "info": [
+    "Northeast Atlantic: Biscay to Iceland and Norway, North Sea, Baltic; sandy bottoms",
+    "20–150 m; closer to shore in winter",
+    "October–March",
+    "Marine worms, mussels, shrimp, small fish strips",
+    "It has a small mouth: use small hooks and slim baits. Its skin feels rough from tail to head."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Halibut",
+   "en": "Atlantic halibut",
+   "img": "halibut",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "heilbutt"
+   ],
+   "latince": "Hippoglossus hippoglossus",
+   "bilgi": [
+    "Kuzey Atlantik: Norveç, İzlanda, Grönland, Kanada; kumlu ve çakıllı dipler, akıntılı geçitler",
+    "50–2000 m; yazın daha sığa çıkar",
+    "Mart–Ekim",
+    "Büyük silikon balık, metal jig, canlı balık, balık fleto",
+    "Dünyanın en büyük yassı balığıdır, 300 kiloyu geçebilir. Çok kalın takım kullan; büyüğünü tekneye almadan bırak."
+   ],
+   "info": [
+    "North Atlantic: Norway, Iceland, Greenland, Canada; sand and gravel bottoms, channels with current",
+    "50–2000 m; moves shallower in summer",
+    "March–October",
+    "Large soft plastics, metal jigs, live fish, fish strips",
+    "The largest flatfish in the world, able to pass 300 kg. Use very heavy tackle and release big ones beside the boat."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Karpuzcuk",
+   "en": "Axillary seabream",
+   "img": "karpuzcuk",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "erkek mercan"
+   ],
+   "latince": "Pagellus acarne",
+   "bilgi": [
+    "Akdeniz ve Doğu Atlantik: Biskay’dan Senegal’e; kumlu, çamurlu ve çayırlı dipler",
+    "Kıyıdan 500 m’ye kadar; çoğunlukla 40–100 m",
+    "Mayıs–Kasım",
+    "Karides, deniz kurdu, kalamar, sübye, balık fleto",
+    "Göğüs yüzgecinin dibindeki koyu lekeden tanınır. Sürü hâlindedir; birini yakalayınca aynı yerde kal."
+   ],
+   "info": [
+    "Mediterranean and eastern Atlantic: Biscay to Senegal; sand, mud and seagrass bottoms",
+    "From the shore to 500 m; mostly 40–100 m",
+    "May–November",
+    "Shrimp, marine worms, squid, cuttlefish, fish strips",
+    "Known by the dark spot at the base of its pectoral fin. It schools, so stay put after the first catch."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Zebra sargoz",
+   "en": "Zebra seabream",
+   "img": "zebra-sargoz",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "çizgili sargoz"
+   ],
+   "latince": "Diplodus cervinus",
+   "bilgi": [
+    "Akdeniz ve Doğu Atlantik: Biskay’dan Güney Afrika’ya; kayalık dipler, kovuklar",
+    "30–300 m; kayalık kıyılarda daha sığda da bulunur",
+    "Mayıs–Kasım",
+    "Yengeç, midye, karides, deniz kurdu",
+    "Kalın dudaklı ve iri bir sargozdur, kayalara yakın durur."
+   ],
+   "info": [
+    "Mediterranean and eastern Atlantic: Biscay to South Africa; rocky bottoms and crevices",
+    "30–300 m; also shallower along rocky shores",
+    "May–November",
+    "Crab, mussels, shrimp, marine worms",
+    "A large, thick-lipped seabream that stays close to rocks."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tombik",
+   "en": "Bullet tuna",
+   "img": "tombik",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "bullet tuna"
+   ],
+   "latince": "Auxis rochei",
+   "bilgi": [
+    "Dünyanın ılık ve sıcak denizleri; Akdeniz ve Ege; açık su, kıyıya sürüyle yaklaşır",
+    "Açık su; çoğunlukla yüzeye yakın",
+    "Haziran–Kasım",
+    "Küçük metal jig, kaşık, tüylü çapari, küçük maket balık",
+    "Yazılı orkinostan farkı: göğsünde benek yoktur, iki sırt yüzgecinin arası açıktır. Hızlı çek."
+   ],
+   "info": [
+    "Warm and temperate seas worldwide; Mediterranean and Aegean; open water, with schools near shore",
+    "Open water; mostly near the surface",
+    "June–November",
+    "Small metal jigs, spoons, feathered rigs, small hard lures",
+    "Unlike little tunny it has no spots on its breast and its two dorsal fins are well apart. Retrieve fast."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tiryaki",
+   "en": "Stargazer",
+   "img": "tiryaki",
+   "su": "tuzlu",
+   "tr": 1,
+   "yasakTR": 0,
+   "takma": [
+    "kurbağa balığı"
+   ],
+   "latince": "Uranoscopus scaber",
+   "bilgi": [
+    "Akdeniz, Karadeniz ve Doğu Atlantik; kumlu ve çamurlu dipler, kuma gömülü bekler",
+    "15–400 m",
+    "Nisan–Ekim",
+    "Balık fleto, karides, canlı balık",
+    "Dip takımına gelir. Gözleri tepede, ağzı yukarı bakar; oltadan çıkarırken pense kullan."
+   ],
+   "info": [
+    "Mediterranean, Black Sea and eastern Atlantic; sandy and muddy bottoms, where it lies buried",
+    "15–400 m",
+    "April–October",
+    "Fish strips, shrimp, live fish",
+    "Taken on bottom rigs. Its eyes sit on top and its mouth points up; unhook it with pliers."
+   ],
+   "uyari": "tiryaki"
+  },
+  {
+   "ad": "Mermer alabalık",
+   "en": "Marble trout",
+   "img": "mermerala",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "marmorata",
+    "marble trout"
+   ],
+   "latince": "Salmo marmoratus",
+   "bilgi": [
+    "Adriyatik’e dökülen soğuk nehirler: Slovenya (Soça), Kuzey İtalya, Hırvatistan, Bosna-Hersek",
+    "Nehirlerin derin gölleri ve akıntı altları",
+    "Nisan–Eylül; sezon ülkeye göre değişir",
+    "Suni sinek, maket balık, kaşık, silikon",
+    "Nadir ve korunan bir türdür; pek çok yerde yalnız yakalanıp bırakılır. Sabah erken ve akşam derin göllerin girişini dene."
+   ],
+   "info": [
+    "Cold rivers flowing into the Adriatic: Slovenia (Soča), northern Italy, Croatia, Bosnia and Herzegovina",
+    "Deep river pools and undercut currents",
+    "April–September; the season varies by country",
+    "Artificial flies, hard lures, spoons, soft plastics",
+    "A rare, threatened species, catch and release only in many places. Try the head of deep pools at dawn and dusk."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Çizgili levrek",
+   "en": "Striped bass",
+   "img": "cizgili-levrek",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "striper"
+   ],
+   "latince": "Morone saxatilis",
+   "bilgi": [
+    "Kuzey Amerika’nın Atlantik kıyısı: Kanada’dan Florida’ya; Kaliforniya; kumsallar, koylar, nehirler",
+    "Kıyı suları; çoğunlukla sığ",
+    "Nisan–Haziran ve Eylül–Kasım",
+    "Canlı balık, deniz kurdu, balık fleto, maket balık, popper, silikon",
+    "Alacakaranlıkta ve gece dalga kıran kumsallarda avlanır. Büyüklerini geri bırakmak önerilir."
+   ],
+   "info": [
+    "Atlantic coast of North America: Canada to Florida; California; beaches, bays, rivers",
+    "Coastal waters; mostly shallow",
+    "April–June and September–November",
+    "Live fish, marine worms, fish strips, hard lures, poppers, soft plastics",
+    "Feeds in the surf at dusk and at night. Releasing large fish is recommended."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kızıl davulcu",
+   "en": "Red drum",
+   "img": "kizil-davulcu",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "redfish",
+    "red drum"
+   ],
+   "latince": "Sciaenops ocellatus",
+   "bilgi": [
+    "ABD’nin Atlantik kıyısı ve Meksika Körfezi; kumsallar, lagünler, istiridye resifleri",
+    "Kıyı suları; çoğunlukla sığ",
+    "Yıl boyu; en iyi Ağustos–Kasım",
+    "Karides, yengeç, canlı balık, balık fleto, kaşık, silikon",
+    "Kuyruğundaki siyah benekten tanınır. Büyükleri yem için kumsala akşam ve gece yaklaşır."
+   ],
+   "info": [
+    "US Atlantic coast and Gulf of Mexico; beaches, lagoons, oyster reefs",
+    "Coastal waters; mostly shallow",
+    "All year; best August–November",
+    "Shrimp, crab, live fish, fish strips, spoons, soft plastics",
+    "Known by the black spot on its tail. Large fish come to the beach to feed in the evening and at night."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kara davulcu",
+   "en": "Black drum",
+   "img": "kara-davulcu",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "black drum"
+   ],
+   "latince": "Pogonias cromis",
+   "bilgi": [
+    "Batı Atlantik: ABD’den Arjantin’e; koylar, nehir ağızları, köprü ve iskele ayakları",
+    "Kıyı suları; dipte",
+    "Mart–Haziran",
+    "Yengeç, karides, midye, istiridye",
+    "Çenesindeki bıyıklarla dipte yem arar; yem dipte durmalı. Büyükleri 50 kiloyu bulabilir."
+   ],
+   "info": [
+    "Western Atlantic: US to Argentina; bays, river mouths, bridge and pier pilings",
+    "Coastal waters; on the bottom",
+    "March–June",
+    "Crab, shrimp, mussels, oysters",
+    "It feels for food with its chin barbels, so keep the bait on the bottom. Large ones can reach 50 kg."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Benekli deniz alabalığı",
+   "en": "Spotted seatrout",
+   "img": "benekli-deniz-alabaligi",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "speckled trout",
+    "seatrout"
+   ],
+   "latince": "Cynoscion nebulosus",
+   "bilgi": [
+    "ABD’nin güneydoğusu ve Meksika Körfezi; deniz çayırları, koylar, nehir ağızları",
+    "Kıyı suları; çoğunlukla sığ",
+    "Mart–Haziran ve Ekim–Aralık",
+    "Karides, canlı balık, silikon, maket balık, popper",
+    "Alabalık değil, davulcu ailesindendir. Ağzı yumuşaktır, sert tasma vurma."
+   ],
+   "info": [
+    "Southeastern US and Gulf of Mexico; seagrass beds, bays, river mouths",
+    "Coastal waters; mostly shallow",
+    "March–June and October–December",
+    "Shrimp, live fish, soft plastics, hard lures, poppers",
+    "Not a trout but a member of the drum family. Its mouth is soft, so do not strike hard."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Snook",
+   "en": "Common snook",
+   "img": "snook",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "robalo",
+    "common snook"
+   ],
+   "latince": "Centropomus undecimalis",
+   "bilgi": [
+    "Florida, Meksika Körfezi, Karayipler’den Brezilya’ya; mangrovlar, nehir ağızları, kumsallar, köprüler",
+    "Kıyıdan 22 m’ye kadar",
+    "Nisan–Ekim; Florida’da av sezonu yılda iki kez kapanır",
+    "Canlı balık, karides, maket balık, silikon, suni sinek",
+    "Yanındaki siyah çizgiden tanınır. Solungaç kapağı misinayı keser; kalın köstek kullan."
+   ],
+   "info": [
+    "Florida, Gulf of Mexico, Caribbean to Brazil; mangroves, river mouths, beaches, bridges",
+    "From the shore to 22 m",
+    "April–October; Florida has seasonal closures",
+    "Live fish, shrimp, hard lures, soft plastics, artificial flies",
+    "Known by the black line along its side. Its gill plates cut line, so use a heavy leader."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Bonefish",
+   "en": "Bonefish",
+   "img": "bonefish",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "macabi"
+   ],
+   "latince": "Albula vulpes",
+   "bilgi": [
+    "Florida, Bahamalar ve Karayipler; kumlu ve çayırlı çok sığ düzlükler",
+    "0–84 m; çoğunlukla 1–15 m",
+    "Yıl boyu; en iyi Mart–Haziran ve Eylül–Kasım",
+    "Karides, küçük yengeç, suni sinek, küçük jig",
+    "Çok ürkektir; sessiz yaklaş ve yemi önüne bırak. Genelde yakalanıp bırakılır."
+   ],
+   "info": [
+    "Florida, Bahamas and Caribbean; very shallow sand and grass flats",
+    "0–84 m; mostly 1–15 m",
+    "All year; best March–June and September–November",
+    "Shrimp, small crabs, artificial flies, small jigs",
+    "Very wary; approach quietly and place the bait ahead of it. Usually caught and released."
+   ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "Permit",
+   "en": "Permit",
+   "img": "permit",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "palometa"
+   ],
+   "latince": "Trachinotus falcatus",
+   "bilgi": [
+    "Batı Atlantik: ABD’den Brezilya’ya, Bahamalar, Karayipler; düzlükler, resifler, batıklar",
+    "0–36 m",
+    "Nisan–Eylül",
+    "Yengeç, karides, yengeç taklidi sinek, jig",
+    "Dipte yengeç arar; canlı küçük yengeç en iyi yemidir. Çok güçlü çeker."
+   ],
+   "info": [
+    "Western Atlantic: US to Brazil, Bahamas, Caribbean; flats, reefs, wrecks",
+    "0–36 m",
+    "April–September",
+    "Crab, shrimp, crab flies, jigs",
+    "It hunts crabs on the bottom; a small live crab is the best bait. Pulls very hard."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Florida pompanosu",
+   "en": "Florida pompano",
+   "img": "florida-pompanosu",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "pompano"
+   ],
+   "latince": "Trachinotus carolinus",
+   "bilgi": [
+    "ABD’nin doğusu, Meksika Körfezi’nden Brezilya’ya; dalga kıran kumsallar, koy ağızları",
+    "1–70 m; çoğunlukla kumsal dibinde",
+    "Mart–Mayıs ve Ekim–Kasım",
+    "Kum yengeci, karides, midye, küçük jig",
+    "Surfcasting’in gözde balığıdır. Kumsalda dalganın kırıldığı çukurlara at."
+   ],
+   "info": [
+    "Eastern US and Gulf of Mexico to Brazil; surf beaches, inlets",
+    "1–70 m; mostly just off the beach",
+    "March–May and October–November",
+    "Sand crabs (sand fleas), shrimp, clams, small jigs",
+    "A favourite of surf anglers. Cast into the troughs where the waves break."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Crevalle tralı",
+   "en": "Crevalle jack",
+   "img": "crevalle-trali",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Caranx hippos",
+   "bilgi": [
+    "Atlantik’in iki yakası: ABD’den Uruguay’a, Batı Afrika; koylar, kumsallar, limanlar",
+    "1–350 m; çoğunlukla kıyıya yakın",
+    "Mayıs–Eylül",
+    "Canlı balık, popper, kaşık, maket balık, metal jig",
+    "Sürüyle küçük balığı yüzeye sıkıştırır; suyun kaynadığı yere at ve hızlı çek."
+   ],
+   "info": [
+    "Both sides of the Atlantic: US to Uruguay, West Africa; bays, beaches, harbours",
+    "1–350 m; mostly near shore",
+    "May–September",
+    "Live fish, poppers, spoons, hard lures, metal jigs",
+    "Schools push baitfish to the surface; cast to the boiling water and retrieve fast."
+   ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "Kobya",
+   "en": "Cobia",
+   "img": "kobya",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "cobia"
+   ],
+   "latince": "Rachycentron canadum",
+   "bilgi": [
+    "Dünyanın sıcak denizleri (Doğu Pasifik hariç); şamandıra, batık ve iskele çevresi",
+    "Yüzeyden 1200 m’ye kadar; çoğunlukla yüzeye yakın",
+    "Nisan–Ekim",
+    "Canlı balık, yengeç, kalamar, sübye, büyük jig, silikon",
+    "Şamandıraların ve vatozların yanında gezer, görerek avlanır. Tekneye alınca çok çırpınır, dikkat et."
+   ],
+   "info": [
+    "Warm seas worldwide except the eastern Pacific; around buoys, wrecks and piers",
+    "From the surface to 1200 m; mostly near the surface",
+    "April–October",
+    "Live fish, crab, squid, cuttlefish, large jigs, soft plastics",
+    "It follows buoys and rays and can be sight-fished. It thrashes hard once landed, so take care."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Koyunbaş",
+   "en": "Sheepshead",
+   "img": "koyunbas",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "sheepshead"
+   ],
+   "latince": "Archosargus probatocephalus",
+   "bilgi": [
+    "ABD’nin doğusu ve Meksika Körfezi’nden Brezilya’ya; iskele ayakları, kayalıklar, istiridye resifleri",
+    "Kıyı suları; iskele ve kaya dibinde",
+    "Ocak–Nisan",
+    "Yengeç, karides, midye, istiridye",
+    "Yemi belli etmeden çalar; en küçük dokunuşta tasma vur. Dişleri çok güçlüdür, parmağını uzak tut."
+   ],
+   "info": [
+    "Eastern US and Gulf of Mexico to Brazil; pier pilings, rocks, oyster reefs",
+    "Coastal waters; beside pilings and rocks",
+    "January–April",
+    "Crab, shrimp, mussels, oysters",
+    "A subtle bait thief; strike at the slightest touch. Its teeth are powerful, so keep fingers clear."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Yaz pisisi",
+   "en": "Summer flounder",
+   "img": "yaz-pisisi",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "fluke"
+   ],
+   "latince": "Paralichthys dentatus",
+   "bilgi": [
+    "ABD’nin Atlantik kıyısı: Maine’den Florida’ya; kumlu dipler, koylar, nehir ağızları",
+    "10–183 m; yazın kıyıda, çoğunlukla 37 m’den sığ",
+    "Mayıs–Ekim",
+    "Canlı balık, balık fleto, kalamar, sübye, silikon",
+    "Yemi akıntıyla dipte sürükle. Gözleri sol yandadır; ağzı büyük ve dişlidir."
+   ],
+   "info": [
+    "US Atlantic coast: Maine to Florida; sandy bottoms, bays, river mouths",
+    "10–183 m; inshore in summer, mostly shallower than 37 m",
+    "May–October",
+    "Live fish, fish strips, squid, cuttlefish, soft plastics",
+    "Drift the bait along the bottom with the current. Its eyes are on the left side; the mouth is large and toothed."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kingfish",
+   "en": "Southern kingfish",
+   "img": "kingfish",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "sea mullet",
+    "whiting",
+    "southern kingfish"
+   ],
+   "latince": "Menticirrhus americanus",
+   "bilgi": [
+    "Batı Atlantik: ABD’den Arjantin’e; dalga kıran kumsallar",
+    "Kıyıdan 40 m’ye kadar",
+    "Nisan–Ekim",
+    "Karides, kum yengeci, deniz kurdu, kalamar, sübye",
+    "Kumsalda ilk dalga çukurunda gezer; uzağa atmaya gerek yok. Küçük iğne kullan."
+   ],
+   "info": [
+    "Western Atlantic: US to Argentina; surf beaches",
+    "From the shore to 40 m",
+    "April–October",
+    "Shrimp, sand crabs, marine worms, squid, cuttlefish",
+    "It patrols the first trough off the beach, so long casts are not needed. Use small hooks."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Atlantik krokeri",
+   "en": "Atlantic croaker",
+   "img": "atlantik-krokeri",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "kroker",
+    "croaker"
+   ],
+   "latince": "Micropogonias undulatus",
+   "bilgi": [
+    "ABD’nin doğusu ve Meksika Körfezi; kumlu ve çamurlu dipler, koylar, nehir ağızları",
+    "Kıyıdan 100 m’ye kadar",
+    "Mart–Kasım",
+    "Karides, deniz kurdu, kalamar, sübye, balık fleto",
+    "Dipte avlanır, akşam ve gece daha isteklidir. Yakalanınca kurbağa gibi ses çıkarır."
+   ],
+   "info": [
+    "Eastern US and Gulf of Mexico; sand and mud bottoms, bays, river mouths",
+    "From the shore to 100 m",
+    "March–November",
+    "Shrimp, marine worms, squid, cuttlefish, fish strips",
+    "A bottom feeder, keener in the evening and at night. It croaks when caught."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kral uskumru",
+   "en": "King mackerel",
+   "img": "kral-uskumru",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "king mackerel"
+   ],
+   "latince": "Scomberomorus cavalla",
+   "bilgi": [
+    "Batı Atlantik: ABD’den Brezilya’ya, Meksika Körfezi, Karayipler; açık kıyılar, iskeleler, resifler",
+    "5–140 m; çoğunlukla 5–15 m",
+    "Mayıs–Ekim",
+    "Canlı balık, kaşık, büyük maket balık",
+    "Dişleri misinayı keser; çelik tel köstek kullan. İlk kaçışı çok hızlıdır, kaloma açık olsun."
+   ],
+   "info": [
+    "Western Atlantic: US to Brazil, Gulf of Mexico, Caribbean; open coast, piers, reefs",
+    "5–140 m; mostly 5–15 m",
+    "May–October",
+    "Live fish, spoons, large hard lures",
+    "Its teeth cut line, so use a wire leader. The first run is very fast; set the drag loose."
+   ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "İspanyol uskumrusu",
+   "en": "Spanish mackerel",
+   "img": "ispanyol-uskumrusu",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "spanish mackerel"
+   ],
+   "latince": "Scomberomorus maculatus",
+   "bilgi": [
+    "ABD’nin doğusu ve Meksika Körfezi; kumsallar, iskeleler, koy ağızları",
+    "10–35 m; kıyıya ve yüzeye yakın",
+    "Nisan–Ekim",
+    "Küçük kaşık, metal jig, tüylü çapari, canlı balık",
+    "Yanındaki altın beneklerden tanınır. Küçük ve parlak yemi çok hızlı çek."
+   ],
+   "info": [
+    "Eastern US and Gulf of Mexico; beaches, piers, inlets",
+    "10–35 m; near shore and surface",
+    "April–October",
+    "Small spoons, metal jigs, feathered rigs, live fish",
+    "Known by the golden spots on its sides. Retrieve small, shiny lures very fast."
+   ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "Kızıl snapper",
+   "en": "Red snapper",
+   "img": "kizil-snapper",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "red snapper"
+   ],
+   "latince": "Lutjanus campechanus",
+   "bilgi": [
+    "Meksika Körfezi ve ABD’nin güneydoğusu; resifler, batıklar, kayalık dipler",
+    "10–190 m; çoğunlukla 30–130 m",
+    "Yıl boyu; ABD’de sezon kısadır ve her yıl değişir",
+    "Canlı balık, balık fleto, kalamar, sübye, metal jig",
+    "Batık ve resif üstünde durur. Derinden hızlı çekilince şişer; bırakacaksan dibe indirme ağırlığı kullan."
+   ],
+   "info": [
+    "Gulf of Mexico and southeastern US; reefs, wrecks, rocky bottoms",
+    "10–190 m; mostly 30–130 m",
+    "All year; the US season is short and changes yearly",
+    "Live fish, fish strips, squid, cuttlefish, metal jigs",
+    "It holds over wrecks and reefs. Fish brought up fast bloat; use a descending device when releasing."
+   ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "Gri snapper",
+   "en": "Gray snapper",
+   "img": "gri-snapper",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "gray snapper"
+   ],
+   "latince": "Lutjanus griseus",
+   "bilgi": [
+    "Florida, Bahamalar, Meksika Körfezi, Karayipler; mangrovlar, iskeleler, resifler",
+    "5–180 m; çoğunlukla 50 m’den sığ",
+    "Yıl boyu; en iyi Mayıs–Eylül",
+    "Karides, canlı balık, balık fleto, kalamar, sübye",
+    "Ürkek ve akıllıdır; ince misina ve küçük iğne kullan. Gece daha isteklidir."
+   ],
+   "info": [
+    "Florida, Bahamas, Gulf of Mexico, Caribbean; mangroves, piers, reefs",
+    "5–180 m; mostly shallower than 50 m",
+    "All year; best May–September",
+    "Shrimp, live fish, fish strips, squid, cuttlefish",
+    "Wary and clever; use thin line and small hooks. Bites better at night."
+   ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "Kara deniz levreği",
+   "en": "Black sea bass",
+   "img": "kara-deniz-levregi",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "black sea bass"
+   ],
+   "latince": "Centropristis striata",
+   "bilgi": [
+    "ABD’nin Atlantik kıyısı ve Meksika Körfezi’nin doğusu; kayalıklar, batıklar, mendirekler",
+    "Kıyıdan açığa, dipte",
+    "Mayıs–Aralık",
+    "Kalamar, sübye, yengeç, karides, balık fleto, metal jig",
+    "Dipte, yapının hemen yanında avlanır. Sırt dikenleri ve solungaç kapağı çok keskindir; tutarken dikkat et."
+   ],
+   "info": [
+    "US Atlantic coast and eastern Gulf of Mexico; rocks, wrecks, jetties",
+    "From the shore outward, on the bottom",
+    "May–December",
+    "Squid, cuttlefish, crab, shrimp, fish strips, metal jigs",
+    "Taken on the bottom close to structure. Its dorsal spines and gill covers are very sharp; handle with care."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tautog",
+   "en": "Tautog",
+   "img": "tautog",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "blackfish"
+   ],
+   "latince": "Tautoga onitis",
+   "bilgi": [
+    "ABD’nin kuzeydoğusu ve Kanada: kayalıklar, batıklar, mendirekler, midye yatakları",
+    "1–75 m",
+    "Nisan–Mayıs ve Ekim–Aralık",
+    "Yengeç, midye, karides",
+    "Yemi kayaya çeker; dokunduğunu hissedince hemen kaldır. Dibe takılmaya hazır, yedek takımla git."
+   ],
+   "info": [
+    "Northeastern US and Canada: rocks, wrecks, jetties, mussel beds",
+    "1–75 m",
+    "April–May and October–December",
+    "Crab, mussels, shrimp",
+    "It drags the bait into the rocks, so lift at once when you feel it. Expect snags and bring spare rigs."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Horoz balığı",
+   "en": "Roosterfish",
+   "img": "horoz-baligi",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "roosterfish",
+    "pez gallo"
+   ],
+   "latince": "Nematistius pectoralis",
+   "bilgi": [
+    "Doğu Pasifik: Meksika’dan Peru’ya, Kosta Rika, Panama, Galapagos; kumsallar, kayalık burunlar",
+    "Dalga kıran sığ kıyılar",
+    "Mayıs–Ekim; Orta Amerika’da yıl boyu",
+    "Canlı balık, popper, stickbait, metal jig",
+    "Kovalarken sırtındaki uzun dikenleri suyun üstünde görünür. Yemi durdurmadan çok hızlı çek; genelde bırakılır."
+   ],
+   "info": [
+    "Eastern Pacific: Mexico to Peru, Costa Rica, Panama, Galápagos; beaches, rocky points",
+    "Shallow surf along the shore",
+    "May–October; all year in Central America",
+    "Live fish, poppers, stickbaits, metal jigs",
+    "Its long dorsal spines break the surface when it chases. Retrieve very fast without stopping; usually released."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kaliforniya korbinası",
+   "en": "California corbina",
+   "img": "kaliforniya-korbinasi",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "korbina",
+    "corbina"
+   ],
+   "latince": "Menticirrhus undulatus",
+   "bilgi": [
+    "Kaliforniya’dan Peru’ya; dalga kıran kumsallar",
+    "Kıyıdan 14 m’ye kadar; çok kez diz boyu suda",
+    "Temmuz–Eylül",
+    "Kum yengeci, deniz kurdu, midye, karides",
+    "Dalganın ardında yem arar; kıyıya çok yakın at. Yumuşak kabuklu kum yengeci en iyisidir."
+   ],
+   "info": [
+    "California to Peru; surf beaches",
+    "From the shore to 14 m; often in knee-deep water",
+    "July–September",
+    "Sand crabs, marine worms, mussels, shrimp",
+    "It feeds behind the waves, so cast very close to shore. Soft-shelled sand crabs are best."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Dalga levreği",
+   "en": "Barred surfperch",
+   "img": "dalga-levregi",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "surfperch"
+   ],
+   "latince": "Amphistichus argenteus",
+   "bilgi": [
+    "Kaliforniya ve Baja California’nın kuzeyi; dalga kıran kumsallar",
+    "0–73 m; çoğunlukla dalga çizgisinde",
+    "Ekim–Mayıs",
+    "Kum yengeci, deniz kurdu, midye, küçük silikon",
+    "Kum yengeçlerinin olduğu çukurlarda gezer. Hafif takım yeter; yükselen suda dene."
+   ],
+   "info": [
+    "California and northern Baja California; surf beaches",
+    "0–73 m; mostly in the surf line",
+    "October–May",
+    "Sand crabs, marine worms, mussels, small soft plastics",
+    "It cruises troughs near sand crab beds. Light tackle is enough; try the rising tide."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kaliforniya halibutu",
+   "en": "California halibut",
+   "img": "kaliforniya-halibutu",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "california halibut"
+   ],
+   "latince": "Paralichthys californicus",
+   "bilgi": [
+    "ABD’nin batısından Baja California’ya; kumlu dipler, koylar, kumsallar",
+    "0–183 m; çoğunlukla 60 m’den sığ",
+    "Mayıs–Ekim",
+    "Canlı balık, silikon, maket balık, kalamar, sübye",
+    "Kuma gömülü bekler; yemi dibe yakın yavaş çek. Dişleri keskindir, iğneyi penseyle çıkar."
+   ],
+   "info": [
+    "Western US to Baja California; sandy bottoms, bays, beaches",
+    "0–183 m; mostly shallower than 60 m",
+    "May–October",
+    "Live fish, soft plastics, hard lures, squid, cuttlefish",
+    "It waits buried in sand; retrieve slowly near the bottom. Its teeth are sharp, so unhook it with pliers."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Lingcod",
+   "en": "Lingcod",
+   "img": "lingcod",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "ling cod"
+   ],
+   "latince": "Ophiodon elongatus",
+   "bilgi": [
+    "Kuzey Amerika’nın batısı: Alaska’dan Baja California’ya; kayalık dipler, mendirekler",
+    "0–475 m",
+    "Nisan–Kasım; sezon eyalete göre değişir",
+    "Canlı balık, büyük silikon, metal jig, kalamar, sübye",
+    "Kaya kovuğundan saldırır; yakalanınca hemen dipten kaldır. Dişleri çok keskindir, elini ağzına sokma."
+   ],
+   "info": [
+    "Western North America: Alaska to Baja California; rocky bottoms, jetties",
+    "0–475 m",
+    "April–November; the season varies by state",
+    "Live fish, large soft plastics, metal jigs, squid, cuttlefish",
+    "It strikes from rock holes; lift it off the bottom at once. Its teeth are very sharp, so keep hands out of its mouth."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kral somon",
+   "en": "Chinook salmon",
+   "img": "kral-somon",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "chinook",
+    "king salmon"
+   ],
+   "latince": "Oncorhynchus tshawytscha",
+   "bilgi": [
+    "Kuzey Pasifik: Alaska’dan Kaliforniya’ya, Japonya, Rusya; üremek için nehirlere girer; Büyük Göller’e de getirildi",
+    "0–375 m",
+    "Mayıs–Eylül; nehre göre değişir",
+    "Kaşık, maket balık, balık fleto, balık yumurtası, suni sinek",
+    "Pasifik somonlarının en büyüğüdür. Kuyruğunun iki yarısı da beneklidir, diş etleri siyahtır."
+   ],
+   "info": [
+    "North Pacific: Alaska to California, Japan, Russia; enters rivers to spawn; also stocked in the Great Lakes",
+    "0–375 m",
+    "May–September; varies by river",
+    "Spoons, hard lures, fish strips, fish roe, artificial flies",
+    "The largest Pacific salmon. Both tail lobes are spotted and its gums are black."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Gümüş somon",
+   "en": "Coho salmon",
+   "img": "gumus-somon",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "coho",
+    "silver salmon"
+   ],
+   "latince": "Oncorhynchus kisutch",
+   "bilgi": [
+    "Kuzey Pasifik: Alaska’dan Kaliforniya’ya, Japonya, Rusya; üremek için nehirlere girer",
+    "0–250 m; çoğunlukla yüzeye yakın",
+    "Ağustos–Ekim",
+    "Kaşık, döner kaşık, maket balık, suni sinek, balık yumurtası",
+    "Kral somondan farkı: kuyruğunda benek yalnız üst yarıdadır, diş etleri açık renklidir. Yakalanınca sudan sıçrar."
+   ],
+   "info": [
+    "North Pacific: Alaska to California, Japan, Russia; enters rivers to spawn",
+    "0–250 m; mostly near the surface",
+    "August–October",
+    "Spoons, spinners, hard lures, artificial flies, fish roe",
+    "Unlike chinook, only the upper tail lobe is spotted and its gums are pale. It leaps when hooked."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Büyük ağızlı levrek",
+   "en": "Largemouth bass",
+   "img": "buyuk-agizli-levrek",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "black bass",
+    "largemouth"
+   ],
+   "latince": "Micropterus salmoides",
+   "bilgi": [
+    "Kuzey Amerika; pek çok ülkeye getirildi (İspanya, Fransa, İtalya, Japonya, Güney Afrika); otlu göller, yavaş nehirler",
+    "0–6 m",
+    "Mart–Haziran ve Eylül–Ekim",
+    "Silikon kurt, maket balık, döner kaşık, popper, canlı balık",
+    "Ot, ağaç ve iskele diplerinde bekler. Üst çenesi gözün arkasını geçer; bununla küçük ağızlıdan ayrılır."
+   ],
+   "info": [
+    "North America; introduced widely (Spain, France, Italy, Japan, South Africa); weedy lakes, slow rivers",
+    "0–6 m",
+    "March–June and September–October",
+    "Soft plastic worms, hard lures, spinnerbaits, poppers, live fish",
+    "It waits by weeds, timber and docks. Its upper jaw reaches past the eye, unlike smallmouth bass."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Küçük ağızlı levrek",
+   "en": "Smallmouth bass",
+   "img": "kucuk-agizli-levrek",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "smallmouth"
+   ],
+   "latince": "Micropterus dolomieu",
+   "bilgi": [
+    "Kuzey Amerika; başka ülkelere de getirildi; berrak, taşlı nehirler ve göller",
+    "1–7 m",
+    "Mayıs–Ekim",
+    "Silikon, jig, döner kaşık, maket balık, kerevit",
+    "Serin ve akıntılı suyu sever; kaya ve akıntı kenarını dene. Boyuna göre çok güçlüdür."
+   ],
+   "info": [
+    "North America; introduced elsewhere; clear, rocky rivers and lakes",
+    "1–7 m",
+    "May–October",
+    "Soft plastics, jigs, spinners, hard lures, crayfish",
+    "It likes cool, flowing water; try rocks and current edges. Very strong for its size."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Mavi solungaç",
+   "en": "Bluegill",
+   "img": "mavi-solungac",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "bluegill"
+   ],
+   "latince": "Lepomis macrochirus",
+   "bilgi": [
+    "Kuzey Amerika; pek çok ülkeye getirildi; otlu göller, göletler, yavaş nehirler",
+    "Kıyıda, ot kenarlarında; yazın biraz derinde",
+    "Mayıs–Ağustos",
+    "Solucan, böcek, küçük suni sinek, küçük jig",
+    "Ağzı çok küçüktür: küçük iğne ve şamandıra kullan. Haziran’da kıyıdaki yuvaların başında durur."
+   ],
+   "info": [
+    "North America; introduced widely; weedy lakes, ponds, slow rivers",
+    "Along the shore and weed edges; a little deeper in summer",
+    "May–August",
+    "Worms, insects, small artificial flies, small jigs",
+    "It has a tiny mouth: use small hooks and a float. In June it guards nests close to shore."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Crappie",
+   "en": "Black crappie",
+   "img": "crappie",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "black crappie"
+   ],
+   "latince": "Pomoxis nigromaculatus",
+   "bilgi": [
+    "Kuzey Amerika; berrak ve otlu göller, barajlar, yavaş nehirler",
+    "Kıyıdan açığa; ilkbaharda sığda, kışın derinde",
+    "Mart–Mayıs",
+    "Küçük canlı balık, küçük jig, silikon",
+    "Batık dalların çevresinde sürüyle durur. Ağzı yumuşaktır, yavaşça kaldır."
+   ],
+   "info": [
+    "North America; clear, weedy lakes, reservoirs, slow rivers",
+    "Shallow in spring, deeper in winter",
+    "March–May",
+    "Small live fish, small jigs, soft plastics",
+    "It schools around sunken brush. Its mouth is soft, so lift gently."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Amerikan sudağı",
+   "en": "Walleye",
+   "img": "amerikan-sudagi",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "walleye"
+   ],
+   "latince": "Sander vitreus",
+   "bilgi": [
+    "Kanada ve ABD’nin kuzeyi; büyük göller ve nehirler",
+    "0–27 m",
+    "Mayıs–Haziran ve Eylül–Ekim",
+    "Jig, solucan, canlı balık, maket balık",
+    "Gözü ışığa duyarlıdır: sabah, akşam ve gece avlan. Kuyruğunun alt ucu beyazdır."
+   ],
+   "info": [
+    "Canada and northern US; large lakes and rivers",
+    "0–27 m",
+    "May–June and September–October",
+    "Jigs, worms, live fish, hard lures",
+    "Its eyes are sensitive to light: fish at dawn, dusk and night. The lower tail tip is white."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Muskie",
+   "en": "Muskellunge",
+   "img": "muskie",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "muskellunge"
+   ],
+   "latince": "Esox masquinongy",
+   "bilgi": [
+    "Büyük Göller, Kanada’nın güneydoğusu ve ABD’nin kuzeyi; otlu göller ve yavaş nehirler",
+    "Otluk kenarları ve kırıklar",
+    "Haziran–Kasım; en iyi Eylül–Kasım",
+    "Büyük maket balık, büyük döner kaşık, canlı balık",
+    "Az vurur, sabır ister; yemi kıyıda sekiz çizerek bitir. Çelik köstek ve uzun pense şart; dişleri çok keskindir."
+   ],
+   "info": [
+    "Great Lakes, southeastern Canada and northern US; weedy lakes and slow rivers",
+    "Weed edges and drop-offs",
+    "June–November; best September–November",
+    "Large hard lures, large bucktail spinners, live fish",
+    "Strikes are rare, so be patient and finish each cast with a figure eight. A wire leader and long pliers are essential; its teeth are very sharp."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kanal yayını",
+   "en": "Channel catfish",
+   "img": "kanal-yayini",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "channel catfish"
+   ],
+   "latince": "Ictalurus punctatus",
+   "bilgi": [
+    "Kuzey Amerika; başka ülkelere de getirildi; nehirler, göller, barajlar",
+    "0–15 m",
+    "Nisan–Eylül",
+    "Solucan, balık fleto, tavuk ciğeri, kokulu yem",
+    "Kokuyla bulur; yemi dipte beklet, akşam ve geceyi dene. Küçüklerinin dikenleri daha sivridir."
+   ],
+   "info": [
+    "North America; introduced elsewhere; rivers, lakes, reservoirs",
+    "0–15 m",
+    "April–September",
+    "Worms, fish strips, chicken liver, stink bait",
+    "It feeds by smell; leave the bait on the bottom and try evenings and nights. Small ones have sharper spines."
+   ],
+   "uyari": "kanalyayin"
+  },
+  {
+   "ad": "Mavi yayın",
+   "en": "Blue catfish",
+   "img": "mavi-yayin",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "blue catfish"
+   ],
+   "latince": "Ictalurus furcatus",
+   "bilgi": [
+    "ABD’nin güneyi ve Meksika; büyük nehirler ve barajlar, derin akıntılı yerler",
+    "Kıyıdan 50 m’ye kadar",
+    "Nisan–Kasım; büyükleri kışın da yakalanır",
+    "Balık fleto, canlı balık",
+    "Kuzey Amerika’nın en büyük yayınıdır, 60 kiloyu geçebilir. Kanal yayınından farkı: beneksizdir, anüs yüzgecinin kenarı düzdür."
+   ],
+   "info": [
+    "Southern US and Mexico; large rivers and reservoirs, deep places with current",
+    "From the shore to 50 m",
+    "April–November; large fish also in winter",
+    "Fish strips, live fish",
+    "The largest catfish in North America, able to pass 60 kg. Unlike channel catfish it has no spots and a straight-edged anal fin."
+   ],
+   "uyari": "kanalyayin"
+  },
+  {
+   "ad": "Amerika göl alabalığı",
+   "en": "Lake trout",
+   "img": "amerika-gol-alabaligi",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "lake trout",
+    "namaycush"
+   ],
+   "latince": "Salvelinus namaycush",
+   "bilgi": [
+    "Kanada ve ABD’nin kuzeyi; soğuk, derin ve berrak göller; Alp göllerine de getirildi",
+    "3–61 m; çoğunlukla 18–53 m",
+    "Mayıs–Eylül; kışın buz altından",
+    "Kaşık, metal jig, büyük silikon, canlı balık",
+    "Soğuk su ister: ilkbaharda sığda, yazın dipte ara. Yavaş büyür, büyüğünü bırakmak önerilir."
+   ],
+   "info": [
+    "Canada and northern US; cold, deep, clear lakes; also introduced to Alpine lakes",
+    "3–61 m; mostly 18–53 m",
+    "May–September; through the ice in winter",
+    "Spoons, metal jigs, large soft plastics, live fish",
+    "It needs cold water: look shallow in spring, deep in summer. It grows slowly, so releasing large fish is recommended."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Tavus levreği",
+   "en": "Peacock bass",
+   "img": "tavus-levregi",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "tucunare",
+    "peacock bass"
+   ],
+   "latince": "Cichla ocellaris",
+   "bilgi": [
+    "Güney Amerika’nın kuzeyi: Guyana, Surinam; Florida’ya getirildi; sıcak nehirler, göller, kanallar",
+    "Kıyıya yakın, sığ su",
+    "Güney Amerika’da kurak dönem (Ekim–Mart); Florida’da Mart–Haziran",
+    "Popper, maket balık, jig, canlı balık",
+    "Yalnız gündüz avlanır ve yüzey yemine çok sert saldırır. Kuyruğundaki göz benzeri benekten tanınır."
+   ],
+   "info": [
+    "Northern South America: Guyana, Suriname; introduced to Florida; warm rivers, lakes, canals",
+    "Shallow water close to shore",
+    "Dry season in South America (October–March); March–June in Florida",
+    "Poppers, hard lures, jigs, live fish",
+    "It feeds only by day and hits surface lures very hard. Known by the eye-like spot on its tail."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Dorado",
+   "en": "Golden dorado",
+   "img": "dorado",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "golden dorado",
+    "dourado"
+   ],
+   "latince": "Salminus brasiliensis",
+   "bilgi": [
+    "Arjantin, Brezilya, Paraguay, Uruguay, Bolivya; Paraná ve Uruguay nehirleri",
+    "Hızlı akıntılar, kaya ve kütük çevresi",
+    "Eylül–Nisan; yere göre yıl boyu",
+    "Büyük maket balık, kaşık, suni sinek, canlı balık",
+    "Çelik köstek kullan: dişleri keskin, çenesi çok güçlüdür. Yakalanınca defalarca sıçrar; pek çok yerde bırakmak zorunludur."
+   ],
+   "info": [
+    "Argentina, Brazil, Paraguay, Uruguay, Bolivia; Paraná and Uruguay rivers",
+    "Fast currents, around rocks and logs",
+    "September–April; all year in places",
+    "Large hard lures, spoons, artificial flies, live fish",
+    "Use a wire leader: its teeth are sharp and its jaws very strong. It leaps again and again; release is mandatory in many places."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kob",
+   "en": "Dusky kob",
+   "img": "kob",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "mulloway",
+    "jewfish",
+    "kabeljou"
+   ],
+   "latince": "Argyrosomus japonicus",
+   "bilgi": [
+    "Güney Afrika, Avustralya, Japonya, Çin, Hindistan; kumsallar, nehir ağızları, mendirekler",
+    "Kıyı suları; dalga ve nehir ağzında çok sığa girer",
+    "Güney Afrika’da Kasım–Mart; Avustralya’da Mart–Ağustos",
+    "Canlı balık, balık fleto, kalamar, sübye, silikon",
+    "Gece ve bulanık suda kıyıya yaklaşır. 70 kiloyu bulabilir; kumsalda dalga çukurlarına at."
+   ],
+   "info": [
+    "South Africa, Australia, Japan, China, India; beaches, river mouths, jetties",
+    "Coastal waters; very shallow in surf and river mouths",
+    "November–March in South Africa; March–August in Australia",
+    "Live fish, fish strips, squid, cuttlefish, soft plastics",
+    "It comes close to shore at night and in murky water. Can reach 70 kg; cast into the surf gullies."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Galjoen",
+   "en": "Galjoen",
+   "img": "galjoen",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [],
+   "latince": "Dichistius capensis",
+   "bilgi": [
+    "Angola’nın güneyinden Güney Afrika’ya; dalga döven kayalıklar",
+    "Dalga çizgisi; köpüklü sığ suda",
+    "Mayıs–Eylül; Güney Afrika’da av sezonu Ekim–Şubat arası kapalı",
+    "Midye, deniz kurdu, deniz tulumu (red bait), karides",
+    "Güney Afrika’nın ulusal balığıdır. Köpüğün içine at; dalgalı hava daha iyidir."
+   ],
+   "info": [
+    "Southern Angola to South Africa; wave-beaten rocks",
+    "Surf line; in shallow white water",
+    "May–September; seasonal closure October–February in South Africa",
+    "Mussels, marine worms, red bait, shrimp",
+    "The national fish of South Africa. Cast into the foam; rough seas are better."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Beyaz steenbras",
+   "en": "White steenbras",
+   "img": "beyaz-steenbras",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "steenbras",
+    "pignose grunter"
+   ],
+   "latince": "Lithognathus lithognathus",
+   "bilgi": [
+    "Yalnız Güney Afrika ve Namibya sınırı; kumsallar, nehir ağızları",
+    "Kıyıdan 150 m’ye kadar; çoğunlukla dalga çizgisinde",
+    "Yıl boyu; en iyi Şubat–Mayıs",
+    "Midye, kum karidesi, deniz kurdu",
+    "Mırmırın akrabasıdır, kumu burnuyla eşeler. Sayısı çok azaldı; bırakmak önerilir."
+   ],
+   "info": [
+    "Only South Africa and the Namibian border; beaches, river mouths",
+    "From the shore to 150 m; mostly in the surf line",
+    "All year; best February–May",
+    "Mussels, sand prawns, marine worms",
+    "A relative of striped seabream that digs in the sand with its snout. Its numbers fell sharply; release is recommended."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Nil levreği",
+   "en": "Nile perch",
+   "img": "nil-levregi",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "nile perch"
+   ],
+   "latince": "Lates niloticus",
+   "bilgi": [
+    "Afrika: Nil, Nasır Gölü, Viktorya Gölü, Nijer, Senegal, Çad; büyük nehirler ve göller",
+    "10–60 m; gece ve sabah kıyıya yaklaşır",
+    "Yıl boyu; Nasır Gölü’nde en iyi Mart–Haziran",
+    "Canlı balık, büyük maket balık, silikon",
+    "Dünyanın en büyük tatlı su balıklarındandır, 200 kiloya ulaşabilir. Kayalık burunların önünü dene."
+   ],
+   "info": [
+    "Africa: Nile, Lake Nasser, Lake Victoria, Niger, Senegal, Chad; large rivers and lakes",
+    "10–60 m; closer to shore at night and dawn",
+    "All year; best March–June on Lake Nasser",
+    "Live fish, large hard lures, soft plastics",
+    "One of the largest freshwater fish, able to reach 200 kg. Try off rocky points."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kaplan balığı",
+   "en": "African tigerfish",
+   "img": "kaplan-baligi",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "tigerfish"
+   ],
+   "latince": "Hydrocynus vittatus",
+   "bilgi": [
+    "Afrika: Zambezi, Okavango, Kongo, Nijer; Kariba ve Jozini gölleri",
+    "Yüzeye yakın, akıntılı açık su",
+    "Ağustos–Kasım",
+    "Kaşık, döner kaşık, maket balık, balık fleto, suni sinek",
+    "Dişleri jilet gibidir: çelik köstek kullan, iğneyi uzun penseyle çıkar. Çenesi serttir, sert tasma vur."
+   ],
+   "info": [
+    "Africa: Zambezi, Okavango, Congo, Niger; lakes Kariba and Jozini",
+    "Near the surface in open, flowing water",
+    "August–November",
+    "Spoons, spinners, hard lures, fish strips, artificial flies",
+    "Its teeth are razor sharp: use a wire leader and unhook with long pliers. The jaw is hard, so strike firmly."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Dev tral (GT)",
+   "en": "Giant trevally",
+   "img": "dev-tral",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "giant trevally"
+   ],
+   "latince": "Caranx ignobilis",
+   "bilgi": [
+    "Hint ve Pasifik okyanusları: Kızıldeniz, Maldivler, Umman, Avustralya, Hawaii; resif kenarları, geçitler",
+    "10–188 m; resif kenarında yüzeye de çıkar",
+    "Yıl boyu; yere göre değişir",
+    "Büyük popper, stickbait, metal jig, canlı balık",
+    "Kıyıdan avlanan en güçlü balıklardandır, 80 kiloyu bulabilir. En kalın takımla git; genelde bırakılır."
+   ],
+   "info": [
+    "Indian and Pacific oceans: Red Sea, Maldives, Oman, Australia, Hawaii; reef edges, channels",
+    "10–188 m; also hunts at the surface along reefs",
+    "All year; varies by place",
+    "Large poppers, stickbaits, metal jigs, live fish",
+    "One of the strongest fish taken from shore, able to reach 80 kg. Use the heaviest tackle; usually released."
+   ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "Mavi yüzgeçli tral",
+   "en": "Bluefin trevally",
+   "img": "mavi-yuzgecli-tral",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "bluefin trevally",
+    "omilu"
+   ],
+   "latince": "Caranx melampygus",
+   "bilgi": [
+    "Hint ve Pasifik okyanusları: Kızıldeniz’den Hawaii’ye, Meksika ve Panama; resifler, kayalık kıyılar",
+    "0–190 m",
+    "Yıl boyu",
+    "Popper, maket balık, metal jig, kaşık, canlı balık",
+    "Resif kenarında sabah erken avlanır. Yemi hızlı ve durdurarak çek."
+   ],
+   "info": [
+    "Indian and Pacific oceans: Red Sea to Hawaii, Mexico and Panama; reefs, rocky shores",
+    "0–190 m",
+    "All year",
+    "Poppers, hard lures, metal jigs, spoons, live fish",
+    "It hunts reef edges early in the morning. Retrieve fast with pauses."
+   ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "Kraliçe balığı",
+   "en": "Talang queenfish",
+   "img": "kralice-baligi",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "queenfish"
+   ],
+   "latince": "Scomberoides commersonnianus",
+   "bilgi": [
+    "Hint Okyanusu ve Batı Pasifik: Kızıldeniz, Basra Körfezi, Güneydoğu Asya, Kuzey Avustralya; koylar, kumsallar, resifler",
+    "Kıyıdan 50 m’ye kadar",
+    "Yıl boyu; Kuzey Avustralya’da en iyi Mayıs–Ekim",
+    "Popper, kaşık, metal jig, maket balık, canlı balık",
+    "Yüzeyde sürüyle kovalar, yakalanınca sıçrar. Yemi çok hızlı çek."
+   ],
+   "info": [
+    "Indian Ocean and western Pacific: Red Sea, Persian Gulf, Southeast Asia, northern Australia; bays, beaches, reefs",
+    "From the shore to 50 m",
+    "All year; best May–October in northern Australia",
+    "Poppers, spoons, metal jigs, hard lures, live fish",
+    "It chases in schools at the surface and leaps when hooked. Retrieve very fast."
+   ],
+   "uyari": "kralice"
+  },
+  {
+   "ad": "Barramundi",
+   "en": "Barramundi",
+   "img": "barramundi",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "barra",
+    "asya levreği"
+   ],
+   "latince": "Lates calcarifer",
+   "bilgi": [
+    "Kuzey Avustralya, Güneydoğu Asya, Hindistan, Basra Körfezi’nin doğusu; nehir ağızları, mangrovlar, lagünler",
+    "Kıyıdan 40 m’ye kadar",
+    "Kuzey Avustralya’da Mart–Mayıs ve Eylül–Kasım; bazı eyaletlerde av sezonu yaz başında kapanır",
+    "Maket balık, silikon, popper, canlı balık, karides",
+    "Batık ağaç ve mangrov dibinde bekler. Solungaç kapağı jilet gibidir; kalın köstek kullan, oradan tutma."
+   ],
+   "info": [
+    "Northern Australia, Southeast Asia, India, eastern Persian Gulf; river mouths, mangroves, lagoons",
+    "From the shore to 40 m",
+    "March–May and September–November in northern Australia; seasonal closure in early summer in some states",
+    "Hard lures, soft plastics, poppers, live fish, shrimp",
+    "It waits by sunken timber and mangroves. Its gill plates are razor sharp: use a heavy leader and never hold it there."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Japon levreği",
+   "en": "Japanese seabass",
+   "img": "japon-levregi",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "suzuki",
+    "japanese seabass"
+   ],
+   "latince": "Lateolabrax japonicus",
+   "bilgi": [
+    "Japonya, Kore ve Çin kıyıları; limanlar, nehir ağızları, kumsallar",
+    "Kıyı suları; limanlarda ve nehirde çok sığ",
+    "Mart–Haziran ve Eylül–Aralık",
+    "Maket balık, silikon, metal jig, canlı balık, deniz kurdu",
+    "Gece, liman ve köprü ışığının gölge sınırında avlanır. Japonya’da kıyıdan en sevilen hedeftir."
+   ],
+   "info": [
+    "Coasts of Japan, Korea and China; harbours, river mouths, beaches",
+    "Coastal waters; very shallow in harbours and rivers",
+    "March–June and September–December",
+    "Hard lures, soft plastics, metal jigs, live fish, marine worms",
+    "At night it hunts along the shadow line of harbour and bridge lights. A favourite shore target in Japan."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Kızıl mercan (Madai)",
+   "en": "Red seabream",
+   "img": "madai",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "red seabream"
+   ],
+   "latince": "Pagrus major",
+   "bilgi": [
+    "Japonya, Kore, Çin ve Tayvan; kayalık ve kumlu dipler",
+    "10–200 m; ilkbaharda sığa çıkar",
+    "Nisan–Haziran ve Ekim–Kasım",
+    "Karides, deniz kurdu, kalamar, sübye, metal jig",
+    "Japonya’da uğur sayılır. Dibe indirip sabit ve yavaş çek; dururken bırakır."
+   ],
+   "info": [
+    "Japan, Korea, China and Taiwan; rocky and sandy bottoms",
+    "10–200 m; moves shallower in spring",
+    "April–June and October–November",
+    "Shrimp, marine worms, squid, cuttlefish, metal jigs",
+    "A symbol of good luck in Japan. Drop to the bottom and retrieve slowly and steadily; it lets go if you stop."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Avustralya somonu",
+   "en": "Australian salmon",
+   "img": "avustralya-somonu",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "kahawai",
+    "australian salmon"
+   ],
+   "latince": "Arripis trutta",
+   "bilgi": [
+    "Avustralya’nın güneydoğusu, Tazmanya ve Yeni Zelanda; kumsallar, kayalık burunlar, koylar",
+    "Kıyıdan 39 m’ye kadar; yüzeye yakın",
+    "Nisan–Ekim",
+    "Balık fleto, metal jig, kaşık, popper, suni sinek",
+    "Somon ailesinden değildir. Kumsalda sürüyü koyu leke gibi görürsün; önüne at, hızlı çek."
+   ],
+   "info": [
+    "Southeastern Australia, Tasmania and New Zealand; beaches, rocky points, bays",
+    "From the shore to 39 m; near the surface",
+    "April–October",
+    "Fish strips, metal jigs, spoons, poppers, artificial flies",
+    "Not a true salmon. Schools show as dark patches off the beach; cast ahead and retrieve fast."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Yassıbaş",
+   "en": "Dusky flathead",
+   "img": "yassibas",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "flathead"
+   ],
+   "latince": "Platycephalus fuscus",
+   "bilgi": [
+    "Avustralya’nın doğusu: Cairns’ten Victoria’ya; kumlu koylar, nehir ağızları",
+    "0–30 m",
+    "Eylül–Nisan",
+    "Silikon, canlı balık, balık fleto, karides",
+    "Kuma gömülü pusuya yatar; silikonu dipte zıplatarak çek. Büyükleri dişidir, bırakmak önerilir."
+   ],
+   "info": [
+    "Eastern Australia: Cairns to Victoria; sandy bays, river mouths",
+    "0–30 m",
+    "September–April",
+    "Soft plastics, live fish, fish strips, shrimp",
+    "It ambushes from under the sand; hop soft plastics along the bottom. Large ones are females, so releasing them is recommended."
+   ],
+   "uyari": "yassibas"
+  },
+  {
+   "ad": "Kum mezgiti",
+   "en": "Sand whiting",
+   "img": "kum-mezgiti",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "sand whiting",
+    "sillago"
+   ],
+   "latince": "Sillago ciliata",
+   "bilgi": [
+    "Avustralya’nın doğusu, Yeni Kaledonya; kumsallar, nehir ağızları, kum düzlükleri",
+    "0–46 m; yazın çok sığda",
+    "Eylül–Nisan",
+    "Deniz kurdu, kum karidesi, midye, küçük popper",
+    "Sığ kumda dalgayla gezer; yemi yavaş çek. Mezgit değildir, ağzı küçüktür: küçük iğne kullan."
+   ],
+   "info": [
+    "Eastern Australia, New Caledonia; beaches, river mouths, sand flats",
+    "0–46 m; very shallow in summer",
+    "September–April",
+    "Marine worms, sand prawns, pipis, small poppers",
+    "It moves over shallow sand with the waves; retrieve slowly. Not a true whiting; its mouth is small, so use small hooks."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Sarıkuyruk - Okyanus",
+   "en": "Yellowtail kingfish",
+   "img": "sarikuyruk",
+   "su": "tuzlu",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "yellowtail",
+    "hiramasa"
+   ],
+   "latince": "Seriola lalandi",
+   "bilgi": [
+    "Avustralya, Yeni Zelanda, Japonya, Güney Afrika, Kaliforniya, Şili; resifler, kayalık burunlar, şamandıralar",
+    "3–825 m; çoğunlukla 50 m’den sığ",
+    "Avustralya’da Kasım–Nisan; Kaliforniya’da Nisan–Ekim",
+    "Canlı balık, metal jig, stickbait, popper, kalamar, sübye",
+    "Yakalanınca kayalığa dalar; kalın takımla hemen kaldır. Akyanın akrabasıdır, 90 kiloyu bulabilir."
+   ],
+   "info": [
+    "Australia, New Zealand, Japan, South Africa, California, Chile; reefs, rocky points, buoys",
+    "3–825 m; mostly shallower than 50 m",
+    "November–April in Australia; April–October in California",
+    "Live fish, metal jigs, stickbaits, poppers, squid, cuttlefish",
+    "It dives for the rocks when hooked; lift it at once with heavy tackle. Related to amberjack and able to reach 90 kg."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Mangrov snapperi",
+   "en": "Mangrove jack",
+   "img": "mangrov-snapperi",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "mangrove jack"
+   ],
+   "latince": "Lutjanus argentimaculatus",
+   "bilgi": [
+    "Hint Okyanusu ve Batı Pasifik: Doğu Afrika’dan Avustralya ve Samoa’ya; mangrovlar, nehir ağızları, resifler",
+    "1–120 m",
+    "Avustralya’da Kasım–Mayıs",
+    "Canlı balık, maket balık, silikon, popper, karides",
+    "Gençleri nehirde, büyükleri resiftedir. Vurunca dala kaçar; kısa mesafede sert tut. Köpek dişlerine dikkat."
+   ],
+   "info": [
+    "Indian Ocean and western Pacific: East Africa to Australia and Samoa; mangroves, river mouths, reefs",
+    "1–120 m",
+    "November–May in Australia",
+    "Live fish, hard lures, soft plastics, poppers, shrimp",
+    "Young fish live in rivers, adults on reefs. It bolts for cover, so hold hard at short range. Watch its canine teeth."
+   ],
+   "uyari": "siguatera"
+  },
+  {
+   "ad": "Yılanbaş",
+   "en": "Striped snakehead",
+   "img": "yilanbas",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "snakehead"
+   ],
+   "latince": "Channa striata",
+   "bilgi": [
+    "Pakistan ve Hindistan’dan Tayland, Vietnam, Endonezya ve Güney Çin’e; pirinç tarlaları, otlu göl ve kanallar",
+    "1–10 m; çoğunlukla 1–2 m",
+    "Yıl boyu; yağmur döneminde daha istekli",
+    "Silikon kurbağa, popper, canlı balık, kurbağa",
+    "Havadan nefes alır, yüzeyde yakalanır. Bazı ülkelerde istilacıdır; yakalanan balık bırakılmaz, kuralı kontrol et."
+   ],
+   "info": [
+    "Pakistan and India to Thailand, Vietnam, Indonesia and southern China; rice fields, weedy lakes and canals",
+    "1–10 m; mostly 1–2 m",
+    "All year; keener in the rainy season",
+    "Hollow frogs, poppers, live fish, frogs",
+    "It breathes air and strikes at the surface. Invasive in some countries, where it must not be released; check the rules."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Murray morinası",
+   "en": "Murray cod",
+   "img": "murray-morinasi",
+   "su": "tatli",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "murray cod"
+   ],
+   "latince": "Maccullochella peelii",
+   "bilgi": [
+    "Avustralya: Murray-Darling nehirleri ve barajları; kütüklü derin göller",
+    "Kıyıdan 5 m’ye kadar; kütük dibinde",
+    "Nisan–Ağustos ve Aralık; eyaletlerin çoğunda av sezonu Eylül–Kasım kapalı",
+    "Büyük maket balık, döner kaşık, silikon, kerevit, solucan",
+    "Avustralya’nın en büyük tatlı su balığıdır, 100 kiloyu geçebilir. Batık kütüğe çok yakın at; büyüğünü bırak."
+   ],
+   "info": [
+    "Australia: Murray-Darling rivers and reservoirs; deep pools with timber",
+    "From the shore to 5 m; beside timber",
+    "April–August and December; seasonal closure September–November in most states",
+    "Large hard lures, spinnerbaits, soft plastics, crayfish, worms",
+    "The largest freshwater fish in Australia, able to pass 100 kg. Cast very close to sunken timber and release large fish."
+   ],
+   "uyari": null
+  },
+  {
+   "ad": "Orfoz - Dev (Hint-Pasifik)",
+   "en": "Giant grouper",
+   "img": "dev-orfoz-hint-pasifik",
+   "su": "ikisi",
+   "tr": 0,
+   "yasakTR": 0,
+   "takma": [
+    "dev orfoz",
+    "giant grouper",
+    "queensland grouper"
+   ],
+   "latince": "Epinephelus lanceolatus",
+   "bilgi": [
+    "Hint ve Pasifik okyanusları: Kızıldeniz’den Hawaii’ye, Japonya, Avustralya; resifler, batıklar, mağaralar",
+    "1–200 m; çoğunlukla 50 m’den sığ",
+    "Yıl boyu",
+    "Canlı balık, yengeç, kalamar, sübye",
+    "Resiflerin en büyük kemikli balığıdır, 400 kiloya ulaşabilir. Nesli tehlikede, yerel kuralı kontrol et; büyüğünü sudan çıkarmadan bırak."
+   ],
+   "info": [
+    "Indian and Pacific oceans: Red Sea to Hawaii, Japan, Australia; reefs, wrecks, caves",
+    "1–200 m; mostly shallower than 50 m",
+    "All year",
+    "Live fish, crab, squid, cuttlefish",
+    "The largest bony fish on reefs, able to reach 400 kg. Threatened, so follow local rules; release large fish without lifting them from the water."
+   ],
+   "uyari": "siguatera"
   }
  ],
  "uyarilar": {
@@ -2514,6 +4431,57 @@
    "en_baslik": "Do not eat the roe",
    "metin": "Yumurtası (havyarı) kusma ve ishal yapar. Temizlerken yumurtasını ayır ve at.",
    "en": "Its roe causes vomiting and diarrhoea. Remove and discard it when cleaning the fish."
+  },
+  "tiryaki": {
+   "renk": "kırmızı",
+   "baslik": "Dikenleri zehirli",
+   "en_baslik": "Venomous spines",
+   "metin": "Solungaç kapaklarının üstündeki iki dikenin zehirli olduğu kabul edilir. Çıplak elle tutma; iğneyi penseyle çıkar.",
+   "en": "The two spines above its gill covers are considered venomous. Do not hold it with bare hands; unhook it with pliers.",
+   "ilkyardim": "ortak"
+  },
+  "yassibas": {
+   "renk": "kırmızı",
+   "baslik": "Dikenleri zehirli",
+   "en_baslik": "Venomous spines",
+   "metin": "Başının iki yanındaki dikenler ve yüzgeç dikenleri hafif zehirlidir, çok acıtır. Ölü balık da sokabilir. Çıplak elle tutma; iğneyi penseyle çıkar.",
+   "en": "The spines on the sides of its head and in its fins are mildly venomous and very painful. Even a dead fish can sting. Do not hold it with bare hands; unhook it with pliers.",
+   "ilkyardim": "ortak"
+  },
+  "kanalyayin": {
+   "renk": "kırmızı",
+   "baslik": "Dikenleri zehirli",
+   "en_baslik": "Venomous spines",
+   "metin": "Sırt yüzgecinin ve iki göğüs yüzgecinin önündeki dikenler hafif zehirlidir. Ölü balık da sokabilir. Elini dikenlerin arkasından tut; iğneyi penseyle çıkar. Bıyıkları sokmaz.",
+   "en": "The spines at the front of its dorsal fin and both pectoral fins are mildly venomous. Even a dead fish can sting. Grip it behind the spines and unhook it with pliers. Its whiskers do not sting.",
+   "ilkyardim": "ortak"
+  },
+  "kralice": {
+   "renk": "kırmızı",
+   "baslik": "Dikenleri zehirli olabilir",
+   "en_baslik": "Spines may be venomous",
+   "metin": "Çok yakın akrabasında sırttaki kısa dikenlerin ve anüs yüzgecinin önündeki iki dikenin zehirli olduğu gösterildi; saatlerce acıtabilir. Çıplak elle tutma; iğneyi penseyle çıkar.",
+   "en": "In a very close relative, the short spines on the back and the two in front of the anal fin are proven venomous and can hurt for hours. Do not hold it with bare hands; unhook it with pliers.",
+   "ilkyardim": "ortak"
+  },
+  "siguatera": {
+   "renk": "sarı",
+   "baslik": "Tropik sularda zehirleyebilir",
+   "en_baslik": "Can be poisonous in the tropics",
+   "metin": "Sıcak denizlerdeki resiflerde büyük balıkların etinde siguatera zehri birikebilir. Görünüşü, kokusu ve tadı değişmez; pişirmek ya da dondurmak zehri yok etmez. Yemeden önce yörede sor, büyüğünü yeme; başını, iç organlarını ve yumurtasını hiç yeme.",
+   "en": "On warm-water reefs, large fish can build up ciguatera poison in their flesh. It does not change the look, smell or taste, and cooking or freezing does not destroy it. Ask locally before eating, avoid large fish, and never eat the head, organs or roe.",
+   "ilk_baslik": "Yedikten sonra belirti olursa",
+   "ilk_baslik_en": "If you feel ill after eating it",
+   "ilkyardim": [
+    "Belirtiler: kusma, ishal, dudakta ve parmaklarda uyuşma, soğuğun yakıyormuş gibi gelmesi.",
+    "Doktora git ve hangi balığı yediğini söyle.",
+    "Nefes darlığı, bayılma ya da çok yavaş nabız olursa hemen acil servisi ara (Türkiye’de 112)."
+   ],
+   "ilkyardim_en": [
+    "Signs: vomiting, diarrhoea, numb lips and fingers, cold things feeling hot.",
+    "See a doctor and say which fish you ate.",
+    "If there is trouble breathing, fainting or a very slow pulse, call emergency services at once (112 in Türkiye)."
+   ]
   }
  }
 }
