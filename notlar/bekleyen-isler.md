@@ -198,6 +198,11 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 Kurulum ve kontrol listesi: uzantilar.md.
 
 ## Onay bekleyen küçük fikirler
+- (2 Oca, Özcan'ın onayı bekleniyor) **Fotoğraf trafiğini azaltma.** Akışta küçük ön izleme YOK (Özcan: kaliteyi düşürür). Ölçüm: gönderi fotoğrafı yüklenirken zaten en çok 1350 px'e küçülüyor; son 12 fotoğraf ortalama 108 KB.
+  1. Bir kez inen fotoğraf telefonda saklansın: şimdi `cache-control: private, max-age=0`, `sw.js` de saklamıyor. Ayrı önbellek, sınırı ~100 MB, en eski silinir. Hesaptan çıkınca, gönderi silinince, engellenince kopya da silinir.
+  2. Yeni yüklenen fotoğraf WebP (kalite .8): aynı 12 fotoğrafta %28 küçük. iPhone'da canvas WebP üretmeyebilir, o zaman JPEG kalır. Kalite gözle karşılaştırılıp Özcan'a gösterilir.
+  3. Büyüyünce: fotoğraflar indirme ücreti almayan bir depoya (Cloudflare R2) taşınabilir; önce Özcan'la konuşulur.
+  4. Saatlik sunucu kontrolleri her kullanıcıyı her saat okumasın.
 - (1 Oca) Keşfet'te kullanıcının kendi yazısı (not, yorum, mesaj) yazıldığı dilde kalır; balık adı, hava, yem, rapor ve unvan okuyanın dilinde çıkar (v98'de denendi, doğru). Öneri: yabancı dildeki not ve yorumun altına "Çeviriyi gör". Çeviri hizmeti ücretli olabilir, önce Özcan'la konuşulur.
 - (1 Oca) İngilizce av raporunda ekipman boyu "4,20 m" virgüllü kalıyor, "4.20 m" olmalı.
 - Av ekle'de kamış seçilince Av disiplini boşsa kamışın tipi öneri olarak dolabilir.
