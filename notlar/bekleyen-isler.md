@@ -169,7 +169,8 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
    - Seçim (Özcan): açılınca kayıtlı seti seçerse kamış, makine ve ip kendiliğinden dolar; tek tek ürün de seçebilir. Seçilenler bölüm kapalıyken de ava kaydedilir ve av raporunda görünür. Test: set seç, kapat, kaydet; tek ürün seç, kapat, kaydet; hiç seçmeden kaydet.
    - Başlık (Özcan): açılan bölümde "Olta seti" yerine "Kayıtlı setlerim" yazar (EN "My saved setups"); amaç, kişiyi Ekipmanlar'da set kaydetmeye özendirmek.
    - Set seçilince alttaki Kamış, Makine, Ana ip ve Lider kutuları kaybolur, yalnız set satırı ve ayrıntı oku kalır; seçim kaldırılınca geri gelir (Özcan, 2 Oca; bugün de böyle, `lgInd`, bozulmasın).
-   - ÖNERİ (Claude, onay bekliyor): kayıtlı seti olmayanda bu satır bugün hiç çıkmıyor, yani özendirmez. "Kayıtlı setlerim" altında "Henüz setin yok · Set oluştur" yazsın; set kaydedilince forma dönülsün, yazılanlar silinmesin.
+   - Seti olmayanda (KARAR, 2 Oca, Özcan): bu satır bugün hiç çıkmıyor; "Kayıtlı setlerim" altında "Henüz setin yok · Set oluştur" yazar (EN "No saved setups yet · Create a setup"). "Set oluştur"a basınca doğrudan Profil › Ekipmanlar'daki set oluşturma sayfası açılır. Set kaydedilince ya da geri basınca Av ekle'ye dönülür, formda yazılanlar (fotoğraf dahil) silinmez, yeni set seçili gelir.
+   - Claude'un eklediği: hiç kamış, makine, ip kaydı da yoksa set oluşturulamaz; o zaman Ekipmanlar açılır, kişi önce ürünlerini ekler.
    - Kapanma (Özcan): oka yeniden basınca, geri tuşuyla ya da ekranın başka yerine dokununca kapanır ve form açılmadan önceki hâline döner. Geri tuşu önce bölümü kapatır, formdan çıkarmaz.
    - Claude'un eklediği: bölümün içine dokunmak ve sayfayı kaydırmak kapatmaz; başka bir kutuya dokununca bölüm kapanır ama dokunulan kutu da çalışır. "Yem / sahte" bölümün dışında, hep görünür.
    - Claude'un eklediği: kapatınca girilenler silinmez; kayıtlı av düzenlenirken de kapalı gelir.
