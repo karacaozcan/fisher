@@ -168,6 +168,8 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
    - Yeri (Özcan): saat, av disiplini, yem ve nottan SONRA, Konum'dan önce. Kapalı satırda her zaman "isteğe bağlı" yazar, seçilen setin adı yazılmaz. Ekipman seçilmeden av kaydedilir.
    - Seçim (Özcan): açılınca kayıtlı seti seçerse kamış, makine ve ip kendiliğinden dolar; tek tek ürün de seçebilir. Seçilenler bölüm kapalıyken de ava kaydedilir ve av raporunda görünür. Test: set seç, kapat, kaydet; tek ürün seç, kapat, kaydet; hiç seçmeden kaydet.
    - Başlık (Özcan): açılan bölümde "Olta seti" yerine "Kayıtlı setlerim" yazar (EN "My saved setups"); amaç, kişiyi Ekipmanlar'da set kaydetmeye özendirmek.
+   - Set seçilince alttaki Kamış, Makine, Ana ip ve Lider kutuları kaybolur, yalnız set satırı ve ayrıntı oku kalır; seçim kaldırılınca geri gelir (Özcan, 2 Oca; bugün de böyle, `lgInd`, bozulmasın).
+   - ÖNERİ (Claude, onay bekliyor): kayıtlı seti olmayanda bu satır bugün hiç çıkmıyor, yani özendirmez. "Kayıtlı setlerim" altında "Henüz setin yok · Set oluştur" yazsın; set kaydedilince forma dönülsün, yazılanlar silinmesin.
    - Kapanma (Özcan): oka yeniden basınca, geri tuşuyla ya da ekranın başka yerine dokununca kapanır ve form açılmadan önceki hâline döner. Geri tuşu önce bölümü kapatır, formdan çıkarmaz.
    - Claude'un eklediği: bölümün içine dokunmak ve sayfayı kaydırmak kapatmaz; başka bir kutuya dokununca bölüm kapanır ama dokunulan kutu da çalışır. "Yem / sahte" bölümün dışında, hep görünür.
    - Claude'un eklediği: kapatınca girilenler silinmez; kayıtlı av düzenlenirken de kapalı gelir.
