@@ -1,0 +1,117 @@
+# Telefonun bildirim çubuğu (öykünücüde, GitHub'da çalışır: apk-test.yml "bildirim").
+# APK yerel sayfayı açar (BH_TEST_HOME). Bildirim sunucudan (FCM yayını) ya da uygulamadan (köprü) gelir, çubuktan dokunulur,
+# sayfaya giden hedef (bhGo) okunur. Hedefin doğru ekranı açtığı tarayıcı testinde: testler/test_v101.py.
+import json,os,re,subprocess,sys,threading,time,urllib.request,http.server,functools,websocket
+from datetime import date,timedelta
+PK='app.bluehook.deneme';KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','deneme');os.makedirs('shots',exist_ok=True);ok=True
+def chk(c,m):
+    global ok;print(('✅ ' if c else '❌ ')+m,flush=True);ok=ok and bool(c)
+def sh(c,t=60):
+    try:r=subprocess.run(c,shell=True,capture_output=True,text=True,timeout=t);return (r.stdout+r.stderr).strip()
+    except subprocess.TimeoutExpired:return 'ZAMAN'
+# sayfanın sonuna eklenen kayıt: telefonun ilettiği her hedef
+EK=b"""<script>(()=>{const g=window.bhGo;window.bhGo=function(a,b){const L=JSON.parse(localStorage.getItem('__go')||'[]');L.push([a,b||'']);localStorage.setItem('__go',JSON.stringify(L));return g.apply(this,arguments)};if(!localStorage.getItem('bit_onb'))for(const[k,v]of Object.entries({bit_onb:1,bit_accq:1,bit_set:{age:'adult',lang:'tr'}}))localStorage.setItem(k,JSON.stringify(v))})()</script>"""
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a):pass
+    def do_GET(self):
+        if self.path.split('?')[0] in('/','/index.html'):
+            b=open(os.path.join(KOK,'index.html'),'rb').read()+EK;self.send_response(200);self.send_header('content-type','text/html; charset=utf-8');self.send_header('content-length',str(len(b)));self.end_headers();self.wfile.write(b);return
+        if self.path.startswith('/sw.js'):self.send_error(404);return
+        super().do_GET()
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Q,directory=KOK));threading.Thread(target=srv.serve_forever,daemon=True).start()
+pid=lambda:sh(f'adb shell pidof {PK}')
+class W:
+    def __init__(s):
+        s.n=0;son=None
+        for _ in range(40):
+            try:
+                sh(f'adb forward tcp:9222 localabstract:webview_devtools_remote_{pid()}');T=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json',timeout=5));u=[t for t in T if t.get('type')=='page'][0]['webSocketDebuggerUrl'];s.w=websocket.create_connection(u,timeout=40,suppress_origin=True)
+                if s.e("typeof window.bhGo==='function'&&!!window.__bh&&document.readyState==='complete'") is True:return
+            except Exception as x:son=x
+            time.sleep(1.5)
+        raise RuntimeError(f'sayfaya bağlanılamadı {son}')
+    def e(s,x):
+        s.n+=1;s.w.send(json.dumps({'id':s.n,'method':'Runtime.evaluate','params':{'expression':x,'awaitPromise':True,'returnByValue':True,'userGesture':True}}))
+        while 1:
+            m=json.loads(s.w.recv())
+            if m.get('id')==s.n:return m.get('result',{}).get('result',{}).get('value')
+GO="localStorage.getItem('__go')||'[]'"
+def bekle(f,sn=15):
+    t=time.time()
+    while time.time()-t<sn:
+        if f():return True
+        time.sleep(.5)
+    return False
+def cubuk():
+    # bu uygulamanın çubuktaki bildirimleri: {başlık}
+    o=sh('adb shell dumpsys notification --noredact',60);o=o.split('Notification List:')[1] if 'Notification List:' in o else o;o=re.split(r'\n  [A-Z]\w.*?:\n',o)[0];r=set()
+    for q in re.split(r'NotificationRecord\(',o)[1:]:
+        if f'pkg={PK}' in q.split('\n')[0]:
+            m=re.search(r'android\.title=\w+ \((.*?)\)\n',q);m and r.add(m[1])
+    return r
+tirnak=lambda s:"'"+s.replace("'","'\\''")+"'"
+def sunucu(t,b,tag,go):
+    c=f'am broadcast -a com.google.android.c2dm.intent.RECEIVE -n {PK}/com.google.firebase.iid.FirebaseInstanceIdReceiver --es t {tirnak(t)} --es b {tirnak(b)} --es tag {tirnak(tag)} --es go {tirnak(go)}';return subprocess.run(['adb','shell',c],capture_output=True,text=True).stdout
+def dokun(t):
+    sh('adb shell cmd statusbar expand-notifications');time.sleep(1.2)
+    for i in range(6):
+        sh('adb shell uiautomator dump /sdcard/u.xml');x=sh('adb shell cat /sdcard/u.xml');m=re.search(r'text="'+re.escape(t)+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
+        if m:
+            a=[int(v) for v in m.groups()];sh(f'adb shell input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}');return True
+        if i==3:sh('adb shell input swipe 500 900 500 500 200')
+        time.sleep(.8)
+    sh(f'adb exec-out screencap -p > shots/yok_{re.sub(chr(92)+"W","_",t)}.png');return False
+ev=lambda:(sh('adb shell input keyevent 3'),time.sleep(1))
+def ac():sh(f'adb shell am start -n {PK}/{PK}.MainActivity');time.sleep(1)
+d=lambda i:(date.today()+timedelta(i)).isoformat();gecen=lambda:int(time.time()*1000)
+# ad, kaynak (s sunucu, u uygulama), etiket, hedef
+L=[('Mesaj','s','msgu1','msg:u1'),('Mesaj istegi','s','msgu2','msg:u2'),('Arkadaslik istegi','s','frr1','fr'),('Yeni arkadas','s','far2','fr'),('Yeni takipci','s','fou3','fol'),('Begeni','s','lkp1','post:p1'),('Yorum','s','cmp1','cmt:p1'),('Yanit','s','rpp1','cmt:p1'),('Yorumda etiket','s','mnp1','cmt:p1:c9'),('Gonderide etiket','s','tpp1','post:p1'),('Hikaye etiketi','s','tss1','sto:s1'),('Hikaye begenisi','s','sls1u4','st'),('Sert hava',"s",f'wx{d(0)}_same','wx'),('Benzer tek','s',f'hb{d(1)}','hb:m1:123'),('Benzer cok','s',f'hb{d(2)}','hb'),('Takip doldu','s','hbxk1','hb'),
+ ('Uyg mesaj','u','msgu5','msg:u5'),('Uyg istek','u','frr5','fr'),('Gunun geliyor','u','pnLevrek','pn:Levrek'),('Mera tek','u','sn','mera:m1'),('Mera cok','u','sn','mera:m1,m2,m3'),('Hatirlatici','u','remr1','rem')]
+def gonder(w,x,t):
+    if x[1]=='s':sunucu(t,'deneme yazisi',x[2],x[3])
+    else:w.e('BluehookAndroid.note('+json.dumps(json.dumps({'t':t,'b':'deneme yazisi','tag':x[2],'go':x[3],'x':gecen()+36*10**5}))+')')
+print(sh('adb root'));time.sleep(4);print(sh('adb wait-for-device; adb reverse tcp:8099 tcp:8099'),sh('adb install -r test.apk',180))
+for p in('ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','CAMERA','POST_NOTIFICATIONS'):sh(f'adb shell pm grant {PK} android.permission.{p}')
+sh('adb shell settings put global heads_up_notifications_enabled 0');sh('adb shell svc power stayon true');ac();time.sleep(20);w=W();print('APK',w.e('BluehookAndroid.ver()'),'sayfa',w.e('BH_V'));chk(w.e('BluehookAndroid.ver()')=='1.10' and w.e('BH_V')>=101,'sürümler')
+w.e("localStorage.setItem('__go','[]')");sh('adb exec-out screencap -p > shots/acilis.png')
+temiz=lambda:w.e("BluehookAndroid.clearNotes('[\"*\"]')")
+def sina(durum,X):
+    global w
+    for i,x in enumerate(X):
+        t=f'{x[0]} {durum}'
+        try:
+            w.e("localStorage.setItem('__go','[]')");temiz();gonder(w,('','u','msgkal','msg:kal'),'Kalan')
+            if durum=='arkada' and x[1]=='s':ev()
+            gonder(w,x,t);g=bekle(lambda:t in cubuk(),10)
+            if durum=='arkada' and x[1]!='s':ev()
+            if durum=='kapali':
+                ev();
+                for _ in range(8):
+                    sh(f'adb shell am kill {PK}');time.sleep(1)
+                    if not pid():break
+                if pid():sh(f'adb shell kill -9 {pid()}');time.sleep(1)
+                g=g and not pid() and t in cubuk()
+            k=dokun(t)
+            if durum=='kapali':w=W()
+            v=bekle(lambda:json.loads(w.e(GO) or '[]')==[[x[3],x[2]]],15);c=cubuk();chk(g and k and v and t not in c and 'Kalan' in c,f'{t}: {w.e(GO)}'+('' if g and k and t not in c and 'Kalan' in c else f' geldi={g} dokunuldu={k} çubuk={c}'))
+            if durum!='kapali' and i==0:sh(f'adb exec-out screencap -p > shots/{durum}.png')
+        except Exception as h:
+            chk(False,f'{t}: {h!r}');sh('adb shell cmd statusbar collapse');ac();w=W()
+sina('acik',L);sina('arkada',L);sina('kapali',L)
+# son uygulamalardan açınca eski hedef yeniden açılmaz
+w.e("localStorage.setItem('__go','[]')");ev();ac();time.sleep(4);chk(w.e(GO)=='[]','simgeden açınca eski hedef yeniden açılmıyor')
+# hedefler karışmaz: birlikte duran bildirimler
+temiz();w.e("localStorage.setItem('__go','[]')");ev()
+for a,g,t in(('msga','msg:a','Kisi A'),('msgb','msg:b','Kisi B'),('lkz','post:z','Kisi C')):sunucu(t,'x',a,g)
+bekle(lambda:len(cubuk())>=3);dokun('Kisi B');chk(bekle(lambda:json.loads(w.e(GO))==[['msg:b','msgb']]) and {'Kisi A','Kisi C'}<=cubuk(),f'birlikte duran üç bildirimden dokunulanın hedefi {w.e(GO)}')
+# silme: tek etiket, önek
+w.e("BluehookAndroid.clearNotes('[\"msga\"]')");chk(bekle(lambda:'Kisi A' not in cubuk() and 'Kisi C' in cubuk(),8),'görülen bildirim tek başına kalkıyor');w.e("BluehookAndroid.clearNotes('[\"lk*\"]')");chk(bekle(lambda:'Kisi C' not in cubuk(),8),'önekle kalkıyor')
+# aynı etiket üst üste: tek bildirim; aynı olay sunucudan ve uygulamadan: tek bildirim, görüldükten sonra ötekinden gelen çıkmaz
+temiz();gonder(w,('','u','msgk','msg:k'),'Ikiz uyg');sunucu('Ikiz sun','x','msgk','msg:k');time.sleep(3);c=cubuk();chk(len([x for x in c if x.startswith('Ikiz')])==1,f'aynı olay tek bildirim {c}')
+temiz();gonder(w,('','u','msgq','msg:q'),'Gor uyg');bekle(lambda:'Gor uyg' in cubuk());w.e("BluehookAndroid.clearNotes('[\"msgq\"]')");time.sleep(1);sunucu('Gor sun','x','msgq','msg:q');time.sleep(3);chk(not [x for x in cubuk() if x.startswith('Gor')],'görülmüş olayın öteki bildirimi çıkmıyor');sunucu('Gor yeni','x','msgq','msg:q');chk(bekle(lambda:'Gor yeni' in cubuk(),8),'sonraki yeni mesaj çıkıyor')
+# süre: uygulama kapalıyken de kalkar
+temiz();w.e('BluehookAndroid.note('+json.dumps(json.dumps({'t':'Sureli','b':'x','tag':'sn','go':'mera:m1','x':gecen()+25000}))+')');gonder(w,('','u','pnA','pn:A'),'Suresiz');g=bekle(lambda:'Sureli' in cubuk(),8);ev();sh(f'adb shell am kill {PK}');time.sleep(1);p=pid();chk(g and bekle(lambda:'Sureli' not in cubuk(),60) and 'Suresiz' in cubuk(),f'zamanı geçen bildirim kendiliğinden kalkıyor (uygulama {"açık" if p else "kapalı"})')
+ac();w=W();w.e('BluehookAndroid.note('+json.dumps(json.dumps({'t':'Gecmis','b':'x','tag':'sn','go':'mera:m1','x':gecen()-1000}))+')');time.sleep(2);chk('Gecmis' not in cubuk(),'zamanı geçmiş olan hiç çıkmıyor')
+# eski sayfa: hedefsiz köprü
+temiz();w.e("localStorage.setItem('__go','[]')");w.e("BluehookAndroid.notify('Eski','x','eski1')");bekle(lambda:'Eski' in cubuk());k=dokun('Eski');time.sleep(3);chk(k and w.e(GO)=='[]' and 'Eski' not in cubuk(),'hedefsiz eski çağrı uygulamayı açıyor, hata yok')
+c=sh("adb logcat -d | grep -E 'FATAL EXCEPTION|Bluehook: .*failed' | head");chk(not c,f'çökme ve hata yok {c[:300]}');print('SONUC',ok);sys.exit(0 if ok else 1)

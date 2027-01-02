@@ -11,15 +11,14 @@ import android.util.Log;
 import android.widget.Toast;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.graphics.BitmapFactory;
 import android.os.Build;
-import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.lang.ref.WeakReference;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.CancellationSignal;
@@ -31,17 +30,23 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
-  static final String HOME = "https://karacaozcan.github.io/fisher/deneme/";
+  static final String HOME = BuildConfig.HOME;
   static final String WEB_CLIENT = "166179321907-fhk0s09atn4a0mrba5ahp89iq6kbgjvs.apps.googleusercontent.com";
   static final String T_GID = "com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL";
   static final String K_TOK = "com.google.android.libraries.identity.googleid.BUNDLE_KEY_ID_TOKEN";
   public class Bridge {
     @JavascriptInterface public void googleSignIn() { runOnUiThread(MainActivity.this::google); }
     @JavascriptInterface public void share(String text, String b64, String mime, String name) { Log.i("Bluehook", "share called len=" + (b64 == null ? 0 : b64.length())); runOnUiThread(() -> doShare(text, b64, mime, name)); }
-    @JavascriptInterface public String ver() { return "1.9"; }
+    @JavascriptInterface public String ver() { return "1.10"; }
     @JavascriptInterface public String fcmToken() { return getSharedPreferences("bh", MODE_PRIVATE).getString("fcm", ""); }
-    @JavascriptInterface public void notify(String t, String b, String tag) { runOnUiThread(() -> showNote(t, b, tag)); }
-    /* uygulamada görülen ya da silinen bildirimler çubuktan kalkar: etiket listesi (JSON), "*" hepsi */
+    /* eski sayfa: hedefsiz bildirim, dokununca yalnız uygulama açılır */
+    @JavascriptInterface public void notify(String t, String b, String tag) { runOnUiThread(() -> BhMsgService.show(MainActivity.this, t, b, tag, null, 0, true)); }
+    /* 1.10: {t başlık, b yazı, tag etiket, go dokununca açılacak ekran, x kalkacağı an (ms, 0 yok)} */
+    @JavascriptInterface public void note(String json) { runOnUiThread(() -> {
+      try { JSONObject o = new JSONObject(json); BhMsgService.show(MainActivity.this, o.optString("t"), o.optString("b"), o.optString("tag", "bh"), o.optString("go"), o.optLong("x"), true); }
+      catch (Exception e) { Log.e("Bluehook", "note failed", e); }
+    }); }
+    /* uygulamada görülen ya da silinen bildirimler çubuktan kalkar: etiket listesi (JSON); "*" hepsi, sonunda * olan o harflerle başlayanlar */
     @JavascriptInterface public void clearNotes(String tags) { runOnUiThread(() -> clearNote(tags)); }
     @JavascriptInterface public void askNotify() { runOnUiThread(MainActivity.this::askNote); }
     /* telefonda bildirim açık mı (izin, uygulama anahtarı ve mesaj kanalı) */
@@ -83,38 +88,22 @@ public class MainActivity extends Activity {
       });
     } catch (Exception e) { fail("Start:" + e.getClass().getSimpleName()); }
   }
-  static final String CH = "bh_msgs";
-  void ensureCh() {
-    if (Build.VERSION.SDK_INT >= 26) {
-      NotificationManager nm = getSystemService(NotificationManager.class);
-      if (nm.getNotificationChannel(CH) == null) { NotificationChannel c = new NotificationChannel(CH, "Mesajlar ve bildirimler", NotificationManager.IMPORTANCE_HIGH); c.setDescription("Arkadaş mesajları, arkadaşlık istekleri ve Bluehook bildirimleri"); c.enableLights(true); c.setLightColor(0xFF5E99C9); nm.createNotificationChannel(c); }
-    }
-  }
   void askNote() {
     if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED && !getSharedPreferences("bh", MODE_PRIVATE).getBoolean("askedNote", false)) {
       getSharedPreferences("bh", MODE_PRIVATE).edit().putBoolean("askedNote", true).apply();
       requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 5);
     }
   }
-  void showNote(String t, String b, String tag) {
-    try {
-      ensureCh();
-      if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return;
-      Intent i = new Intent(this, MainActivity.class); i.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-      PendingIntent pi = PendingIntent.getActivity(this, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-      NotificationCompat.Builder nb = new NotificationCompat.Builder(this, CH)
-        .setSmallIcon(R.drawable.ic_stat_hook).setColor(0xFF5E99C9)
-        .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.bh_note_large))
-        .setContentTitle(t).setContentText(b).setStyle(new NotificationCompat.BigTextStyle().bigText(b))
-        .setAutoCancel(true).setContentIntent(pi).setPriority(NotificationCompat.PRIORITY_HIGH).setCategory(NotificationCompat.CATEGORY_MESSAGE);
-      NotificationManagerCompat.from(this).notify(tag == null ? 1 : tag.hashCode(), nb.build());
-    } catch (Exception e) { Log.e("Bluehook", "notify failed", e); }
-  }
   void clearNote(String tags) {
     try {
       NotificationManagerCompat nm = NotificationManagerCompat.from(this);
       JSONArray a = new JSONArray(tags);
-      for (int i = 0; i < a.length(); i++) { String t = a.getString(i); if ("*".equals(t)) nm.cancelAll(); else nm.cancel(t.hashCode()); }
+      for (int i = 0; i < a.length(); i++) {
+        String t = a.getString(i);
+        if ("*".equals(t)) nm.cancelAll();
+        else if (t.endsWith("*")) BhMsgService.cancelPrefix(this, t.substring(0, t.length() - 1));
+        else nm.cancel(t.hashCode());
+      }
     } catch (Exception e) { Log.e("Bluehook", "clear failed", e); }
   }
   String AUTH() { return getPackageName() + ".files"; }
@@ -156,6 +145,7 @@ public class MainActivity extends Activity {
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
+    cur = new WeakReference<>(this);
     WebView.setWebContentsDebuggingEnabled(true);
     w = new WebView(this);
     WebSettings s = w.getSettings();
@@ -186,10 +176,12 @@ public class MainActivity extends Activity {
     setContentView(w);
     BhMsgService.channels(this);
     try { com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken().addOnSuccessListener(t -> { getSharedPreferences("bh", MODE_PRIVATE).edit().putString("fcm", t).apply(); js("window.__bhFcm&&window.__bhFcm(" + JSONObject.quote(t) + ")"); }); } catch (Exception e) { Log.e("Bluehook", "fcm", e); }
-    pendingGo = getIntent() == null ? null : getIntent().getStringExtra("go");
+    /* yeniden kurulan ya da son uygulamalardan açılan ekranda eski bildirimin hedefi bir daha açılmaz */
+    if (b == null && getIntent() != null && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) takeGo(getIntent());
     w.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return MainActivity.this.override(r.getUrl()); }
-      @Override public void onPageFinished(WebView v, String u) { if (pendingGo != null) { String g = pendingGo; pendingGo = null; v.postDelayed(() -> js("window.bhGo&&window.bhGo(" + JSONObject.quote(g) + ")"), 1500); } }
+      @Override public void onPageStarted(WebView v, String u, Bitmap i) { ready = false; }
+      @Override public void onPageFinished(WebView v, String u) { v.postDelayed(() -> { ready = true; sendGo(); }, 1500); }
     });
     if (b != null) w.restoreState(b); else w.loadUrl(HOME);
   }
@@ -201,14 +193,24 @@ public class MainActivity extends Activity {
     if (c == 2 && fileCb != null) { fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); fileCb = null; }
     if (c == 4 && fileCb != null) { fileCb.onReceiveValue(r == RESULT_OK && camUri != null ? new Uri[]{camUri} : null); fileCb = null; }
   }
-  String pendingGo;
+  /* dokunulan bildirimin hedefi; sayfa hazır olana kadar bekler, son dokunulan geçerlidir */
+  String pendingGo, pendingTag; boolean ready;
+  void takeGo(Intent i) { String g = i.getStringExtra("go"); if (g == null || g.isEmpty()) return; pendingGo = g; pendingTag = i.getStringExtra("tag"); i.removeExtra("go"); }
+  void sendGo() {
+    if (!ready || pendingGo == null) return;
+    String g = pendingGo, t = pendingTag == null ? "" : pendingTag; pendingGo = null;
+    js("window.bhGo&&window.bhGo(" + JSONObject.quote(g) + "," + JSONObject.quote(t) + ")");
+  }
+  /* uygulama açıkken gelen sunucu bildirimi: o ekran zaten açıksa sayfa bildirimi kaldırır */
+  static WeakReference<MainActivity> cur = new WeakReference<>(null);
+  static void pushed(String tag) { MainActivity a = cur.get(); if (a != null && a.w != null && !a.isDestroyed()) a.js("window.__bhPush&&__bhPush(" + JSONObject.quote(tag == null ? "" : tag) + ")"); }
   boolean override(Uri u) {
     String h = u.getHost() == null ? "" : u.getHost();
     if (h.equals("karacaozcan.github.io") || h.endsWith("firebaseapp.com") || h.endsWith("google.com") && u.getPath() != null && u.getPath().startsWith("/o/oauth2")) return false;
     try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) {}
     return true;
   }
-  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); String g = i.getStringExtra("go"); if (g != null) js("window.bhGo&&window.bhGo(" + JSONObject.quote(g) + ")"); }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); takeGo(i); sendGo(); }
   @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); w.saveState(o); }
   @Override public void onBackPressed() {
     if (w.canGoBack()) { w.goBack(); return; }

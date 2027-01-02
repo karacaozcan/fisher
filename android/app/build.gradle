@@ -2,13 +2,18 @@ plugins { id 'com.android.application'; id 'com.google.gms.google-services' }
 android {
   namespace 'app.bluehook.deneme'
   compileSdk 34
-  defaultConfig { applicationId 'app.bluehook.deneme'; minSdk 24; targetSdk 34; versionCode 10; versionName '1.9-deneme' }
+  defaultConfig { applicationId 'app.bluehook.deneme'; minSdk 24; targetSdk 34; versionCode 11; versionName '1.10-deneme'
+    /* BH_TEST_HOME yalnız emülatör testinde verilir; yayın APK'sı hep siteyi açar */
+    def testHome = System.getenv('BH_TEST_HOME')
+    buildConfigField 'String', 'HOME', '"' + (testHome ?: 'https://karacaozcan.github.io/fisher/deneme/') + '"'
+    manifestPlaceholders = [clear: testHome ? 'true' : 'false']
+  }
   buildFeatures { buildConfig true }
   flavorDimensions 'plan'
   productFlavors {
-    deneme { dimension 'plan'; applicationId 'app.bluehook.deneme'; buildConfigField 'String', 'PLAN', '""'; manifestPlaceholders = [appLabel: 'Bluehook Deneme'] }
-    basit { dimension 'plan'; applicationId 'app.bluehook.basit'; buildConfigField 'String', 'PLAN', '"free"'; manifestPlaceholders = [appLabel: 'Bluehook'] }
-    pro { dimension 'plan'; applicationId 'app.bluehook.pro'; buildConfigField 'String', 'PLAN', '"pro"'; manifestPlaceholders = [appLabel: 'Bluehook Pro'] }
+    deneme { dimension 'plan'; applicationId 'app.bluehook.deneme'; buildConfigField 'String', 'PLAN', '""'; manifestPlaceholders += [appLabel: 'Bluehook Deneme'] }
+    basit { dimension 'plan'; applicationId 'app.bluehook.basit'; buildConfigField 'String', 'PLAN', '"free"'; manifestPlaceholders += [appLabel: 'Bluehook'] }
+    pro { dimension 'plan'; applicationId 'app.bluehook.pro'; buildConfigField 'String', 'PLAN', '"pro"'; manifestPlaceholders += [appLabel: 'Bluehook Pro'] }
   }
   signingConfigs {
     bh {

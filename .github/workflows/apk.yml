@@ -26,7 +26,9 @@ jobs:
           cp app/build/outputs/apk/pro/release/*.apk ../Bluehook-pro.apk
       - uses: actions/upload-artifact@v4
         with: { name: Bluehook-deneme-apk, path: 'Bluehook-*.apk' }
+      # yayın yalnız main'den; dalda derlenince APK'lar çıktı (artifact) olarak kalır
       - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
         with:
           tag_name: apk-deneme
           name: Bluehook Deneme APK

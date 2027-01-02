@@ -48,11 +48,11 @@ def disiplin(b):
     for dil in('tr','en'):
         en=dil=='en';kur();D['posts/p1']['cx']['ds']='Çapar';D['posts/p2']['cx']['ds']='Sabiki';D['posts/p2']['cx']['gr']='Shimano Aerlex 4,20 m';D['posts/p3']['cx']['ds']='Trolling';D['posts/p3']['bait']='Çapari'
         P=ac(b,w=360,h=740,dil=dil,bit_catches=[{'id':'a1','fish':'Levrek','len':'50','w':'','bait':'Karides','dis':'capar','g':{'rod':'Shimano Aerlex 4,20 m'},'date':'1 Ocak 2027','time':'06:00','lat':36.85,'lon':30.6,'cx':{'p':1012},'score':50}],**G);E=P.evaluate;W=P.wait_for_timeout;P.wait_for_function('__bh.KSF.on')
-        x=E("__bh.ONB_M.map(o=>__bh.T(o[1]))");chk(len(x)==12 and x.index('Sabiki' if en else 'Çapar')==x.index('Jig')+1,f'listede Jig’den sonra {x}')
-        P.click('nav.tabs [data-t=add]');P.wait_for_selector('#llen');t=E("[...document.querySelectorAll('#tab-log select option,#lf option')].map(o=>o.textContent)");chk(('Sabiki' if en else 'Çapar') in t,'Av ekle listesinde')
+        x=E("__bh.ONB_M.map(o=>__bh.T(o[1]))");chk(len(x)==12 and x.index('Sabiki rig' if en else 'Çapari')==x.index('Jig')+1,f'listede Jig’den sonra {x}')
+        P.click('nav.tabs [data-t=add]');P.wait_for_selector('#llen');t=E("[...document.querySelectorAll('#tab-log select option,#lf option')].map(o=>o.textContent)");chk(('Sabiki' if en else 'Çapari') in t,'Av ekle listesinde')
         rp=lambda i:(E("i=>__bh.cmReport(__bh.CM.find(p=>p.id===i))",i),W(250),P.inner_text('#cmRp'),E("__bh.bhStep()"),W(150))[2]
         P.click('nav.tabs [data-t=comm]');P.wait_for_selector('[data-kp="f:p1"]');W(300);a,c,d=rp('p1'),rp('p2'),rp('p3');chk(('Sabiki' in a and 'Çapar' not in a and 'Sabiki' in c) if en else ('Çapar' in a and 'Çapar' in c and 'Sabiki' not in c),'raporda okuyanın dilinde, eski İngilizce kayıt da');chk(('Trolling' if en else 'Sırtı avı') in d and ('Sabiki rig' if en else 'Çapari') in d,f'öteki disiplin ve "Çapari" yemi bozulmadı')
-        chk('4.20 m' in c if en else '4,20 m' in c,'ekipman boyu '+('4.20 m' if en else '4,20 m'));x=E("()=>__bh.cxPub(__bh.S.catches[0],'tam','')");chk(x.get('ds')=='Çapar',f'gönderiye Türkçe asıl adı yazılıyor {x.get("ds")}');chk(not P.E,f'sayfa hatası yok {P.E[:2]}');P.context.close()
+        chk('4.20 m' in c if en else '4,20 m' in c,'ekipman boyu '+('4.20 m' if en else '4,20 m'));x=E("()=>__bh.cxPub(__bh.S.catches[0],'tam','')");chk(x.get('ds')=='Çapari',f'gönderiye Türkçe asıl adı yazılıyor {x.get("ds")}');chk(not P.E,f'sayfa hatası yok {P.E[:2]}');P.context.close()
 LI="[...document.querySelectorAll('#kpB [data-kp]')].map(s=>s.dataset.kp.slice(2)).sort()"
 ULF="JSON.parse(localStorage.getItem('bit_ulf'))";TIK="[...document.querySelectorAll('#ulS [aria-checked=true]')].map(b=>b.dataset.ul)"
 def veri(**k):
