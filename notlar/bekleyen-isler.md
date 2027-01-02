@@ -130,7 +130,7 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 ## Eski testlerden açık kalanlar
 - [ ] Bildirimden açılışta ilk ekranı atlayıp doğrudan hedef sayfa açılsın (1–2 sn gecikme).
 - Gözlem: Claude'un hikaye ilerleme çubuğu 2 parça gösteriyor; tek hikaye paylaşılmıştı. Sabah kontrol edilecek (eski/boş bir kayıt olabilir).
-- [x] (2 Oca, Özcan telefonda) Etiketlendiği herkese açık hikayede "Hikayene ekle" çıkıyor; yalnız arkadaşlara olanda bilerek çıkmıyor.
+- [x] (2 Oca, Özcan telefonda) Etiketlendiği herkese açık hikayede "Hikayene ekle" çıkıyor; yalnız arkadaşlara olanda bilerek çıkmıyor. Karşı hesapta kartıyla doğru göründü; asıl hikaye silinince paylaşılanı da kalktı.
 - [ ] İngilizcede Ayarlar'da "Mera puanı bildirimi (Pro)" satırı yarım çevrilmiş ("Spots puanı bildirimi (Pro)"). (Özcan 28 Ara: sonra yapılacak.)
 - [ ] E-postayla arama: anahtar sonradan açılınca sayfa yenilenmeden bulunuyor.
 - [ ] Üçüncü kişiyle yazışma: kabul edilen mesaj isteği listeden kalkıyor mu (üçüncü hesap gerekir, sonra).
