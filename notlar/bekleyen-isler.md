@@ -174,6 +174,7 @@ Kurulum ve kontrol listesi: uzantilar.md.
 
 ## Onay bekleyen küçük fikirler
 - (2 Oca, Claude gördü; Özcan'ın onayı bekleniyor) Mera puanı bildirimi (`snCheck`) her mera için ayrı gidiyor; Özcan'ın telefonunda Bluehook simgesinde 6 bildirim birikti (okuduğu ikisi Majör saat bildirimiydi). Öneri: aynı saatte birden çok merada Majör varsa tek bildirim ("3 meranda Majör saat 1 saat içinde başlıyor"), saati geçen bildirim çubuktan kalksın.
+  - Dokununca (Özcan sordu, 2 Oca): bugün bu bildirim yalnız uygulamayı açıyor, hedefi yok (`showNote` hedef taşımıyor). Öneri: dokununca Meralarım açılsın, Majör olan meralar en üstte; tek mera varsa o mera açılsın. `notify` köprüsüne hedef eklenmesi gerekir, yani yeni APK.
 - (1 Oca) Keşfet'te kullanıcının kendi yazısı (not, yorum, mesaj) yazıldığı dilde kalır; balık adı, hava, yem, rapor ve unvan okuyanın dilinde çıkar (v98'de denendi, doğru). Öneri: yabancı dildeki not ve yorumun altına "Çeviriyi gör". Çeviri hizmeti ücretli olabilir, önce Özcan'la konuşulur.
 - (1 Oca) İngilizce av raporunda ekipman boyu "4,20 m" virgüllü kalıyor, "4.20 m" olmalı.
 - Av ekle'de kamış seçilince Av disiplini boşsa kamışın tipi öneri olarak dolabilir.
