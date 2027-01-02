@@ -41,7 +41,7 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 
 ## v98 telefon testi (yapılacak)
 - [x] (1 Oca, Özcan telefonda) Av ekle: doldurup kaydetmeden çıkınca form boş, saat o anki saat.
-- [ ] Av kaydettikten sonra da form boş açılıyor.
+- [x] (2 Oca, Özcan telefonda) Av kaydettikten sonra da form boş açılıyor.
 - [x] (1 Oca, Özcan telefonda) "Haritadan seç"ten dönünce düğmede "Haritadan seçildi" yazıyor.
 - [x] (1 Oca, Özcan telefonda) Haritadan dönünce yazılan balık ve boy duruyor.
 - [x] (1 Oca, Özcan telefonda, uygulama kapalıyken) Düz mesajın telefon bildiriminde mesajın kendisi yazıyor.
