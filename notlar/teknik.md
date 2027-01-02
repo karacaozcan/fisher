@@ -59,7 +59,7 @@ Uygulama, sunucu ya da kural kodu değişmeden önce okunur; kendiliğinden yük
   - Gönderide `cc`: iki büyük harfli ülke kodu (yalnız `posts`). Uygulama `ulCc` ile yazar; yazmadıysa sunucu (`onPostCc`, eskiler için `ccFill`, işareti `srv/cc`). Başka yer bilgisi yazılmaz.
   - `ccAt` uygulamada ve `functions/ulke.js`'de harfi harfine aynı; `deneme/ulke.json` = `functions/ulke.json` (`araclar/ulkeler.py` üretir; `TR_SU` değişince yeniden çalıştırılır). `test_bildirim.js` denetler.
   - Telefonda `bit_ulke` (kendi ülkesi), `bit_ulf` (seçim: yok / `{a:1}` / `{c:['*','DE']}`). Akış dinleyicileri `kuStart` ile kurulur, `KSF.pub` oradan dolar.
-- **v100 (2 Oca, onay bekliyor):** kod "v100" bloğunda; küçükler yerinde.
+- **v100 (2 Oca, yayında):** kod "v100" bloğunda; küçükler yerinde.
   - Avda `cx` ek alanları (`CXE`): `cv`, `cd` akıntı hızı ve yönü, `cn` önceki 14 günün ortalamasına oranı, `cc` bulut, `vd` dalga yönü, `rd` nehir debisi. `cxEk` kayıttan sonra yazar; sıra `bit_cxq`. `cxPub` siler: gönderiye hiç yazılmaz.
   - `BINTL.tam`: Keşfet'te "Ülke seç" listesine giren ülkeler. `KU.m`: "henüz paylaşım yok" satırı (yalnız bellekte).
 

@@ -1,6 +1,6 @@
 # Bekleyen işler ve verilen kararlar
 
-Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan’ın telefonunda da APK 1.9 kurulu (1 Oca). v99 testi bitti, v98’den iki küçük madde kaldı; sonra v96 ve v97’den kalanlar. Yayındaki sürümü söylemeden önce siteden kontrol et.
+Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özcan’ın telefonunda da APK 1.9 kurulu (1 Oca). v99 testi bitti, v98’den iki küçük madde kaldı; sonra v96 ve v97’den kalanlar. Yayındaki sürümü söylemeden önce siteden kontrol et.
 
 ## Sürüm 97 (30 Ara)
 **Durum:** YAYINDA. Kapsam ve kararlar: surum-97.md. Yeni balık kartları, yeni resimler ve ülkeye göre balık listesi sürüm 98'de.
@@ -12,9 +12,9 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 **Durum:** YAYINDA (kurallar, dizinler, functions ve uygulama; APK değişmedi). Kapsam ve kararlar: surum-99.md.
 
 ## Sürüm 100 (2 Oca)
-**Durum:** KODLANDI, testler geçti, yayın onayı bekliyor (2 Oca). Aşağıdaki 0–0h ve "Av kaydına eksik şartlar" bu sürümde. Kapsam ve kararlar: surum-100.md. Kural, functions ve APK değişmez.
+**Durum:** YAYINDA (2 Oca; yalnız uygulama). Aşağıdaki 0–0h ve "Av kaydına eksik şartlar" bu sürümde. Kapsam ve kararlar: surum-100.md. Kural, functions ve APK değişmez.
 
-## v100 telefon testi (yayından sonra)
+## v100 telefon testi (yapılacak)
 - [ ] Yeni kartların resimleri; "levrek" ve "sarıkuyruk" yazınca eski kart seçiliyor.
 - [ ] Av günlüğünde "Av raporu" düğmesi ve halka (DENEME: kesin karar Özcan'ın).
 - [ ] Uygulama kapalıyken mesaj bildirimi doğrudan sohbeti açıyor.
@@ -26,6 +26,7 @@ Güncel durum: deneme sürüm 99 yayında (1 Oca 2027). APK 1.9 çıktı; Özcan
 ## v100'de bulunup aynı sürümde düzeltilen (2 Oca, Özcan)
 - [x] Açık temada Av raporunun içindeki 80+ puan dairesi yeşil.
 - [x] İngilizcede Av ekle'deki fotoğraf cümlesi ve mesaj isteğindeki "you'and seen" düzeldi.
+- [ ] (Claude gördü, denenmedi) Aynı neden "You've used today's…" ve "You've shared this catch before" gibi uyarılarda da "You'and" yazdırabilir; taranıp düzeltilmesi Özcan'a sorulacak.
 
 ## v99 telefon testi (yapılacak)
 - [x] (1 Oca, Özcan telefonda) Keşfet'te dünya simgesi var, eski gönderiler görünüyor. Başta yalnız Türkiye işaretli mi: henüz söylemedi.

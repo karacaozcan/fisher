@@ -17,7 +17,7 @@ Maddelerin tam kararı `bekleyen-isler.md` "Sıradaki işler"dedir (numarası pa
 10. [x] **Av kaydına eksik şartlar**: akıntı (hız, yön, 14 günlük normale oranı), bulut, dalga yönü, nehirde debi (`balik-puani/oku.md`, "EKSİK"). Yalnız kullanıcının kendi av kaydına yazılır; ekranda, gönderide (`posts.cx`) ve Haber ver kaydında (kural yalnız 8 alan kabul eder) OLMAZ. Veri gelmezse av yine kaydedilir; eski avlar değişmez.
 11. [x] İngilizce av raporunda ekipman boyu "4.20 m" (şimdi "4,20 m"). Bariz hata.
 
-**Durum (2 Oca):** kodlandı, testler geçti, YAYIN ONAYI BEKLİYOR.
+**Durum (2 Oca):** YAYINDA.
 
 ## Kodlarken alınan kararlar
 - "Ülke seç" listesi: Türkiye + `BINTL.tam` (şimdi ES, FR). İtalya, Yunanistan, Kıbrıs, Mısır ve Fas'ın haritada yasak bölgeleri var ama Özcan üç ülke dediği için listede yok; verisi tamamlanan ülkenin kodu `BINTL.tam`'a yazılır.
