@@ -59,6 +59,7 @@ Bu dosya, Özcan'ın Claude ile nasıl çalışmak istediğini ve uygulamanın k
 - Mera adı YALNIZ bir balık adı olamaz (yanına kelime eklenir); eski meralar değişmez, yalnız adı düzenlenirken sorulur. Kullanıcının yazdığı mera adı hiçbir dilde çevrilmez.
 - "Meralarıma da kaydet" yalnız "Konumu gizli tut" işaretliyken çıkar, boş gelir; mera adı zorunlu, hazır öneri yok, adsız ne av ne mera kaydedilir. 5 mera sınırı burada da geçerli; sınır doluysa av yine kaydedilir.
 - Balık adı sonuna kadar yazılınca ve yalnız o balık eşleşiyorsa kendiliğinden seçilir; birden çok balık eşleşirse (Kefal, Barbun, Karagöz) öneriler açık kalır, "kılıç", "kalkan", "dil" için "balığı" beklenir. Kutunun kendi tamamladığı harfler yazılmış sayılmaz, silerken yeniden seçilmez.
+- Av günlüğünde açılan kayıtta "Av raporu" düğmesi ve puan halkası durur; dokununca Keşfet'tekiyle aynı rapor açılır (Özcan, 2 Oca).
 
 ### Hesap ve internetsiz kullanım
 - Avlar, meralar, ekipmanlar ve kanca hesaptadır; aynı hesap her telefonda aynı veriyi görür. İnternetsiz değişiklik saklanır, bağlanınca gider. İki telefonda son değişen kalır; silinen geri gelmez, yalnız yedekten bilerek geri yüklenirse döner. Misafirken eklenenler hesaba geçer, hesaplar karışmaz.

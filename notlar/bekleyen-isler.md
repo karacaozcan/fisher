@@ -17,7 +17,7 @@ Güncel durum: deneme sürüm 100 yayında (2 Oca 2027). APK 1.9 çıktı; Özca
 ## v100 telefon testi (yapılacak)
 - [x] (2 Oca, Özcan telefonda) "levrek" ve "sarıkuyruk" yazınca eski kart seçiliyor. Liste değişecek: 0j; Özcan: ortak adlı bütün balıklarda levrekteki gibi olsun.
 - [x] (2 Oca, Özcan telefonda) Yeni kartların resimleri düzgün.
-- [ ] Av günlüğünde "Av raporu" düğmesi ve halka (DENEME: kesin karar Özcan'ın).
+- [x] (2 Oca, Özcan telefonda) Av günlüğünde "Av raporu" düğmesi ve halka: KARAR, kalıcı.
 - [ ] Uygulama kapalıyken mesaj bildirimi doğrudan sohbeti açıyor.
 - [ ] Mesajlarda "Dün" ve tarih, kullanıcı adı, balık resmi kesilmiyor.
 - [ ] "Ülke seç" kısa; İspanya seçilince Tüm dünya ve uyarı satırı.
