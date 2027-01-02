@@ -76,4 +76,4 @@ Uygulama, sunucu ya da kural kodu değişmeden önce okunur; kendiliğinden yük
   - Aynı olay sunucudan ve uygulamadan gelirse tek bildirim (`BhMsgService.twin`, 60 sn). `wx…`/`hb…` günü geçince telefonda kendiliğinden kalkar.
   - Arama: `attachAC(..., {k, cc})`; ülke `acCc`, balık o ülkede mi `acIn`, veri `ULB`. Disiplin adı hep `dsN`/`dsT` ile yazılır ("Çapari" yem olarak da var, İngilizcesi farklı).
   - Ekipman bölümü `gearFormUI`, `egSet`; "Set oluştur" gidiş dönüşü `egNew`/`egBack` (`S.egR`).
-  - `apk.yml` yalnız main'de yayınlar, dalda APK'lar çıktı olarak kalır. `apk-test.yml` "bildirim" işi APK'yı `BH_TEST_HOME` ile yerel sayfaya bağlayıp öykünücüde dener.
+  - `apk.yml` yalnız main'de yayınlar, dalda APK'lar çıktı olarak kalır. `apk-test.yml` "bildirim" işi (dört parça) APK'yı `BH_TEST_HOME` ile yerel sayfaya bağlayıp öykünücüde dener.

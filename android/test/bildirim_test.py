@@ -1,7 +1,7 @@
 # Telefonun bildirim çubuğu (öykünücüde, GitHub'da çalışır: apk-test.yml "bildirim").
 # APK yerel sayfayı açar (BH_TEST_HOME). Bildirim sunucudan (FCM yayını) ya da uygulamadan (köprü) gelir, çubuktan dokunulur,
 # sayfaya giden hedef (bhGo) okunur. Hedefin doğru ekranı açtığı tarayıcı testinde: testler/test_v101.py.
-import json,os,re,subprocess,sys,threading,time,urllib.request,http.server,functools,websocket
+import base64,io,json,os,re,subprocess,sys,threading,time,urllib.request,http.server,functools,websocket
 from datetime import date,timedelta
 PK='app.bluehook.deneme';KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','deneme');os.makedirs('shots',exist_ok=True);ok=True
 def chk(c,m):
@@ -49,22 +49,32 @@ def cubuk():
         if f'pkg={PK}' in q.split('\n')[0]:
             m=re.search(r'android\.title=\w+ \((.*?)\)\n',q);m and r.add(m[1])
     return r
+def resim(ad):
+    # çıktı dosyası indirilemeyen yerde de bakılabilsin diye küçük hâli günlüğe yazılır: RESIM ad base64
+    from PIL import Image
+    try:
+        b=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,timeout=30).stdout;open(f'shots/{ad}.png','wb').write(b);i=Image.open(io.BytesIO(b)).convert('RGB');i.thumbnail((300,660));o=io.BytesIO();i.save(o,'JPEG',quality=45);print('RESIM',ad,base64.b64encode(o.getvalue()).decode(),flush=True)
+    except Exception as h:print('resim yok',ad,repr(h)[:120],flush=True)
 tirnak=lambda s:"'"+s.replace("'","'\\''")+"'"
 def sunucu(t,b,tag,go):
     c=f'am broadcast -a com.google.android.c2dm.intent.RECEIVE -n {PK}/com.google.firebase.iid.FirebaseInstanceIdReceiver --es t {tirnak(t)} --es b {tirnak(b)} --es tag {tirnak(tag)} --es go {tirnak(go)}';return subprocess.run(['adb','shell',c],capture_output=True,text=True).stdout
+NR=[0]
 def dokun(t):
-    sh('adb shell cmd statusbar expand-notifications');time.sleep(1.2)
-    for i in range(6):
-        sh('adb shell uiautomator dump /sdcard/u.xml');x=sh('adb shell cat /sdcard/u.xml');m=re.search(r'text="'+re.escape(t)+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
-        if m:
-            a=[int(v) for v in m.groups()];sh(f'adb shell input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}');return True
-        if i==3:sh('adb shell input swipe 500 900 500 500 200')
-        time.sleep(.8)
-    sh(f'adb exec-out screencap -p > shots/yok_{re.sub(chr(92)+"W","_",t)}.png');return False
+    sh('adb shell cmd statusbar expand-notifications');son=None
+    for i in range(8):
+        time.sleep(.6);sh('adb shell uiautomator dump /sdcard/u.xml');x=sh('adb shell cat /sdcard/u.xml');m=re.search(r'text="'+re.escape(t)+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x);a=[int(v) for v in m.groups()] if m else None
+        # yer iki kez aynı çıkınca dokunulur: çubuk o sırada kaymıyor
+        if a and a==son:
+            if NR[0]<6:NR[0]+=1;resim(f'once{NR[0]}')
+            print('  dokunuş',t,a,flush=True);sh(f'adb shell input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}');return True
+        son=a
+        if not a and i==4:sh('adb shell input swipe 500 900 500 500 200')
+    resim('bulunamadi');return False
 ev=lambda:(sh('adb shell input keyevent 3'),time.sleep(1))
 def ac():sh(f'adb shell am start -n {PK}/{PK}.MainActivity');time.sleep(1)
 d=lambda i:(date.today()+timedelta(i)).isoformat();gecen=lambda:int(time.time()*1000)
 # ad, kaynak (s sunucu, u uygulama), etiket, hedef
+PARCA=sys.argv[1] if len(sys.argv)>1 else ''
 L=[('Mesaj','s','msgu1','msg:u1'),('Mesaj istegi','s','msgu2','msg:u2'),('Arkadaslik istegi','s','frr1','fr'),('Yeni arkadas','s','far2','fr'),('Yeni takipci','s','fou3','fol'),('Begeni','s','lkp1','post:p1'),('Yorum','s','cmp1','cmt:p1'),('Yanit','s','rpp1','cmt:p1'),('Yorumda etiket','s','mnp1','cmt:p1:c9'),('Gonderide etiket','s','tpp1','post:p1'),('Hikaye etiketi','s','tss1','sto:s1'),('Hikaye begenisi','s','sls1u4','st'),('Sert hava',"s",f'wx{d(0)}_same','wx'),('Benzer tek','s',f'hb{d(1)}','hb:m1:123'),('Benzer cok','s',f'hb{d(2)}','hb'),('Takip doldu','s','hbxk1','hb'),
  ('Uyg mesaj','u','msgu5','msg:u5'),('Uyg istek','u','frr5','fr'),('Gunun geliyor','u','pnLevrek','pn:Levrek'),('Mera tek','u','sn','mera:m1'),('Mera cok','u','sn','mera:m1,m2,m3'),('Hatirlatici','u','remr1','rem')]
 def gonder(w,x,t):
@@ -73,7 +83,7 @@ def gonder(w,x,t):
 print(sh('adb root'));time.sleep(4);print(sh('adb wait-for-device; adb reverse tcp:8099 tcp:8099'),sh('adb install -r test.apk',180))
 for p in('ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','CAMERA','POST_NOTIFICATIONS'):sh(f'adb shell pm grant {PK} android.permission.{p}')
 sh('adb shell settings put global heads_up_notifications_enabled 0');sh('adb shell svc power stayon true');ac();time.sleep(20);w=W();print('APK',w.e('BluehookAndroid.ver()'),'sayfa',w.e('BH_V'));chk(w.e('BluehookAndroid.ver()')=='1.10' and w.e('BH_V')>=101,'sürümler')
-w.e("localStorage.setItem('__go','[]')");sh('adb exec-out screencap -p > shots/acilis.png')
+w.e("localStorage.setItem('__go','[]')");resim('acilis')
 temiz=lambda:w.e("BluehookAndroid.clearNotes('[\"*\"]')")
 def sina(durum,X):
     global w
@@ -94,10 +104,12 @@ def sina(durum,X):
             k=dokun(t)
             if durum=='kapali':w=W()
             v=bekle(lambda:json.loads(w.e(GO) or '[]')==[[x[3],x[2]]],15);c=cubuk();chk(g and k and v and t not in c and 'Kalan' in c,f'{t}: {w.e(GO)}'+('' if g and k and t not in c and 'Kalan' in c else f' geldi={g} dokunuldu={k} çubuk={c}'))
-            if durum!='kapali' and i==0:sh(f'adb exec-out screencap -p > shots/{durum}.png')
+            if not(g and k and v and t not in c and 'Kalan' in c):resim('hata_'+re.sub(r'\W','_',t));print(sh("adb logcat -d -t 400 | grep -E 'Bluehook|ActivityTaskManager|AndroidRuntime|NotificationService|chromium' | tail -14"),flush=True)
         except Exception as h:
             chk(False,f'{t}: {h!r}');sh('adb shell cmd statusbar collapse');ac();w=W()
-sina('acik',L);sina('arkada',L);sina('kapali',L)
+if PARCA in('acik','arkada','kapali'):
+    sina(PARCA,L);print('SONUC',ok);sys.exit(0 if ok else 1)
+if not PARCA:sina('acik',L);sina('arkada',L);sina('kapali',L)
 # son uygulamalardan açınca eski hedef yeniden açılmaz
 w.e("localStorage.setItem('__go','[]')");ev();ac();time.sleep(4);chk(w.e(GO)=='[]','simgeden açınca eski hedef yeniden açılmıyor')
 # hedefler karışmaz: birlikte duran bildirimler

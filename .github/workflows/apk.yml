@@ -24,6 +24,16 @@ jobs:
           cp app/build/outputs/apk/basit/release/*.apk ../Bluehook.apk
           cp ../Bluehook.apk ../Bluehook-basit.apk
           cp app/build/outputs/apk/pro/release/*.apk ../Bluehook-pro.apk
+      # imza yayındaki APK ile aynı olmalı, yoksa telefonda güncellenmez
+      - run: |
+          S=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          i() { $S/apksigner verify --print-certs "$1" | grep -m1 'SHA-256 digest'; }
+          for p in deneme basit pro; do
+            curl -sfL -o eski.apk https://github.com/karacaozcan/fisher/releases/download/apk-deneme/Bluehook-$p.apk
+            i eski.apk; i Bluehook-$p.apk; [ "$(i eski.apk)" = "$(i Bluehook-$p.apk)" ]
+            $S/aapt dump badging Bluehook-$p.apk | grep -m1 package
+          done; rm eski.apk
+        working-directory: ${{ github.workspace }}
       - uses: actions/upload-artifact@v4
         with: { name: Bluehook-deneme-apk, path: 'Bluehook-*.apk' }
       # yayın yalnız main'den; dalda derlenince APK'lar çıktı (artifact) olarak kalır

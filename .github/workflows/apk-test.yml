@@ -25,6 +25,10 @@ jobs:
   # bildirimler: dokununca doğru hedef (açık, arkada, kapalı), bakılınca ve zamanı geçince kalkma
   bildirim:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: { parca: [acik, arkada, kapali, kalan] }
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
@@ -39,14 +43,16 @@ jobs:
       - run: gradle assembleDenemeDebug --no-daemon && cp app/build/outputs/apk/deneme/debug/*.apk ../test.apk
         working-directory: android
         env: { BH_TEST_HOME: 'http://127.0.0.1:8099/' }
-      - run: pip install websocket-client
+      - run: pip install websocket-client pillow
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
+          cores: 4
+          ram-size: 4096M
           disable-animations: true
-          script: python3 android/test/bildirim_test.py
+          script: python3 android/test/bildirim_test.py ${{ matrix.parca }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: bildirim-ekranlari, path: shots }
+        with: { name: 'bildirim-ekranlari-${{ matrix.parca }}', path: shots }
