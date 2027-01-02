@@ -60,17 +60,27 @@ tirnak=lambda s:"'"+s.replace("'","'\\''")+"'"
 def sunucu(t,b,tag,go):
     c=f'am broadcast -a com.google.android.c2dm.intent.RECEIVE -n {PK}/com.google.firebase.iid.FirebaseInstanceIdReceiver --es t {tirnak(t)} --es b {tirnak(b)} --es tag {tirnak(tag)} --es go {tirnak(go)}';return subprocess.run(['adb','shell',c],capture_output=True,text=True).stdout
 NR=[0]
+# telefonun olay kaydı: dokunuş bildirime gerçekten ulaştı mı (ulaştıysa bir daha dokunulmaz; hedef gelmezse hata uygulamadadır)
+tik=lambda:len(re.findall('notification_clicked.*'+re.escape(PK),sh('adb logcat -b events -d')))
 def dokun(t):
-    sh('adb shell cmd statusbar expand-notifications');son=None
-    for i in range(8):
-        time.sleep(.6);sh('adb shell uiautomator dump /sdcard/u.xml');x=sh('adb shell cat /sdcard/u.xml');m=re.search(r'text="'+re.escape(t)+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x);a=[int(v) for v in m.groups()] if m else None
-        # yer iki kez aynı çıkınca dokunulur: çubuk o sırada kaymıyor
-        if a and a==son:
-            if NR[0]<6:NR[0]+=1;resim(f'once{NR[0]}')
-            print('  dokunuş',t,a,flush=True);sh(f'adb shell input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}');return True
-        son=a
-        if not a and i==4:sh('adb shell input swipe 500 900 500 500 200')
+    n=tik()
+    for tur in range(3):
+        sh('adb shell cmd statusbar expand-notifications');son=None
+        for i in range(7):
+            time.sleep(.6);sh('adb shell uiautomator dump /sdcard/u.xml');x=sh('adb shell cat /sdcard/u.xml');m=re.search(r'text="'+re.escape(t)+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x);a=[int(v) for v in m.groups()] if m else None
+            # yer iki kez aynı çıkınca dokunulur: çubuk o sırada kaymıyor
+            if a and a==son:break
+            son=a;a=None
+            if not son and i==2:sh('adb shell cmd statusbar expand-notifications')
+        if a:
+            if NR[0]<2:NR[0]+=1;resim(f'once{NR[0]}')
+            sh(f'adb shell input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}')
+            if bekle(lambda:tik()>n,5):return True
+        print('  dokunuş ulaşmadı, yeniden',t,a,flush=True);sh('adb shell cmd statusbar collapse');time.sleep(1)
     resim('bulunamadi');return False
+def oldu():
+    # öykünücü kapandıysa nedeni
+    print('  TEŞHİS',sh('adb devices').replace('\n',' '),'| qemu:',sh('pgrep -af qemu-system | cut -c1-90'),'| yük',sh('cat /proc/loadavg'),'| bellek',sh("free -m | sed -n 2p"),flush=True)
 ev=lambda:(sh('adb shell input keyevent 3'),time.sleep(1))
 def ac():sh(f'adb shell am start -n {PK}/{PK}.MainActivity');time.sleep(1)
 d=lambda i:(date.today()+timedelta(i)).isoformat();gecen=lambda:int(time.time()*1000)
@@ -107,7 +117,7 @@ def sina(durum,X):
             v=bekle(lambda:json.loads(w.e(GO) or '[]')==[[x[3],x[2]]],15);c=cubuk();chk(g and k and v and t not in c and 'Kalan' in c,f'{t}: {w.e(GO)}'+('' if g and k and t not in c and 'Kalan' in c else f' geldi={g} dokunuldu={k} çubuk={c}'))
             if not(g and k and v and t not in c and 'Kalan' in c):resim('hata_'+re.sub(r'\W','_',t));print(sh("adb logcat -d -t 400 | grep -E 'Bluehook|ActivityTaskManager|AndroidRuntime|NotificationService|chromium' | tail -14"),flush=True)
         except Exception as h:
-            chk(False,f'{t}: {h!r}');sh('adb shell cmd statusbar collapse');ac();w=W()
+            chk(False,f'{t}: {h!r}');oldu();sh('adb shell cmd statusbar collapse');ac();w=W()
 if PARCA[:-1] in('acik','arkada','kapali'):
     sina(PARCA[:-1],L[int(PARCA[-1])-1::3]);print('SONUC',ok);sys.exit(0 if ok else 1)
 if not PARCA:sina('acik',L);sina('arkada',L);sina('kapali',L)
