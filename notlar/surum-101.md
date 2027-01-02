@@ -12,6 +12,7 @@
 
 6. **Mera puanı bildirimi** (KARAR, 2 Oca): tek bildirimde toplanır, dokununca Meralarım açılır, saati geçen kalkar. Ayrıntı: bekleyen-isler.md 0i. Yeni APK gerekir.
 7. **"You've" geçen 7 İngilizce metin**: bekleyen-isler.md, v100 telefon testi.
+8. **Balık aramasında ülke ve seçili balık** (KARAR, 2 Oca): bekleyen-isler.md 0j. Tür-ülke verisi gelmeden ülke süzmesi kodlanmaz; seçilen balığın listede görünmesi beklemez.
 
 ## Test
 - Her eyaletten bir noktayla boy, dönem ve yasak tür; yıl dönümünü aşan dönemler; eyalet sınırı; gölet içinde ve dışında av; telefonu gölette olmadan haritadan seçilen yer (gölet kuralı uygulanmaz); Türkiye'deki avda hiçbir şey değişmez.
