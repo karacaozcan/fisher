@@ -4,6 +4,8 @@ on:
     inputs:
       api: { description: 'Android API (bildirim testi)', default: '34' }
       parca: { description: 'bildirim testinin parçaları', default: '["acik1","acik2","acik3","arkada1","arkada2","arkada3","kapali1","kapali2","kapali3","kalan"]' }
+permissions:
+  contents: read
 jobs:
   emu:
     runs-on: ubuntu-latest
@@ -35,7 +37,6 @@ jobs:
       matrix: { parca: "${{ fromJSON(inputs.parca) }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: git fetch --depth 1 origin main:refs/remotes/origin/main
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -60,7 +61,8 @@ jobs:
           disk-size: 4096M
           emulator-options: -no-window -no-snapshot -gpu swiftshader -noaudio -no-boot-anim -no-metrics
           disable-animations: true
-          script: python3 android/test/bildirim_test.py ${{ matrix.parca }}
+          script: python3 android/test/bildirim_test.py
+        env: { PARCA: '${{ matrix.parca }}' }
       - if: failure()
         run: sudo dmesg | tail -15; free -m
       - uses: actions/upload-artifact@v4

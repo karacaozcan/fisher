@@ -2,7 +2,7 @@
 # APK yerel sayfayı açar (BH_TEST_HOME). Bildirim sunucudan (FCM yayını) ya da uygulamadan (köprü) gelir, çubuktan dokunulur,
 # sayfaya giden hedef (bhGo) okunur. Hedefin doğru ekranı açtığı tarayıcı testinde: testler/test_v101.py.
 import base64,io,json,os,re,subprocess,sys,threading,time,urllib.request,http.server,functools,websocket
-PARCA=sys.argv[1] if len(sys.argv)>1 else ''
+PARCA=os.environ.get('PARCA','')
 from datetime import date,timedelta
 PK='app.bluehook.deneme';KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','deneme');os.makedirs('shots',exist_ok=True);ok=True
 def chk(c,m):
@@ -10,14 +10,15 @@ def chk(c,m):
 def sh(c,t=60):
     try:r=subprocess.run(c,shell=True,capture_output=True,text=True,timeout=t);return (r.stdout+r.stderr).strip()
     except subprocess.TimeoutExpired:return 'ZAMAN'
-# sayfanın sonuna eklenen kayıt: telefonun ilettiği her hedef
-EK=b"""<script>(()=>{const g=window.bhGo;window.bhGo=function(a,b){const L=JSON.parse(localStorage.getItem('__go')||'[]');L.push([a,b||'']);localStorage.setItem('__go',JSON.stringify(L));return g.apply(this,arguments)};})()</script>"""
+# sayfanın sonuna eklenen kayıt: telefonun ilettiği her hedef. Keşfet'i açan hedefler yalnız kaydedilir: GitHub'ın öykünücüsü Keşfet çizilince çöküyor
+# (yayındaki v100 sayfasında da; telefonda sorun yok). O ekranların açıldığı testler/test_v101.py içinde denenir
+EK=b"""<script>(()=>{const g=window.bhGo;window.bhGo=function(a,b){const L=JSON.parse(localStorage.getItem('__go')||'[]');L.push([a,b||'']);localStorage.setItem('__go',JSON.stringify(L));if(/^(post|cmt|sto):|^st$/.test(a))return;return g.apply(this,arguments)};})()</script>"""
 BAS=b"<script>if(!localStorage.getItem('bit_onb'))for(const[k,v]of Object.entries({bit_onb:1,bit_accq:1,bit_set:{age:'adult',lang:'tr'}}))localStorage.setItem(k,JSON.stringify(v))</script>"
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(self):
         if self.path.split('?')[0] in('/','/index.html'):
-            b=(subprocess.run(['git','show','origin/main:deneme/index.html'],capture_output=True).stdout if PARCA=='kesfet100' else open(os.path.join(KOK,'index.html'),'rb').read()).replace(b'<head>',b'<head>'+BAS,1)+EK;self.send_response(200);self.send_header('content-type','text/html; charset=utf-8');self.send_header('content-length',str(len(b)));self.end_headers();self.wfile.write(b);return
+            b=open(os.path.join(KOK,'index.html'),'rb').read().replace(b'<head>',b'<head>'+BAS,1)+EK;self.send_response(200);self.send_header('content-type','text/html; charset=utf-8');self.send_header('content-length',str(len(b)));self.end_headers();self.wfile.write(b);return
         if self.path.startswith('/sw.js'):self.send_error(404);return
         super().do_GET()
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Q,directory=KOK));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -75,7 +76,7 @@ def dokun(t):
             if not son and i==2:sh('adb shell cmd statusbar expand-notifications')
         if a:
             if NR[0]<2:NR[0]+=1;resim(f'once{NR[0]}')
-            sh(f'adb shell input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}')
+            X,Y=(a[0]+a[2])//2,(a[1]+a[3])//2;sh([f'adb shell input tap {X} {Y}',f'adb shell input swipe {X} {Y} {X} {Y} 90',f'adb shell input tap 160 {Y+4}'][tur])
             if bekle(lambda:tik()>n,5):return True
         print('  dokunuş ulaşmadı, yeniden',t,a,flush=True);print(sh("adb logcat -b all -d -t 300 | grep -iE 'falsing|clicker|StatusBarN|sysui|notification_|am_|wm_' | tail -12"),flush=True);resim(f'ulasmadi{tur}');sh('adb shell cmd statusbar collapse');time.sleep(1)
     resim('bulunamadi');return False
@@ -93,7 +94,7 @@ def gonder(w,x,t):
     else:w.e('BluehookAndroid.note('+json.dumps(json.dumps({'t':t,'b':'deneme yazisi','tag':x[2],'go':x[3],'x':gecen()+36*10**5}))+')')
 print(sh('adb root'));time.sleep(4);print(sh('adb wait-for-device; adb reverse tcp:8099 tcp:8099'),sh('adb install -r test.apk',180))
 for p in('ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','CAMERA','POST_NOTIFICATIONS'):sh(f'adb shell pm grant {PK} android.permission.{p}')
-sh('adb shell settings put global heads_up_notifications_enabled 0');sh('adb shell svc power stayon true');ac();time.sleep(20);w=W();print('APK',w.e('BluehookAndroid.ver()'),'sayfa',w.e('BH_V'));chk(w.e('BluehookAndroid.ver()')=='1.10' and w.e('BH_V')>=(100 if PARCA=='kesfet100' else 101),'sürümler')
+sh('adb shell settings put global heads_up_notifications_enabled 0');sh('adb shell svc power stayon true');ac();time.sleep(20);w=W();print('APK',w.e('BluehookAndroid.ver()'),'sayfa',w.e('BH_V'));chk(w.e('BluehookAndroid.ver()')=='1.10' and w.e('BH_V')>=101,'sürümler')
 w.e("localStorage.setItem('__go','[]')");resim('acilis')
 temiz=lambda:w.e("BluehookAndroid.clearNotes('[\"*\"]')")
 def sina(durum,X):
@@ -118,14 +119,6 @@ def sina(durum,X):
             if not(g and k and v and t not in c and 'Kalan' in c):resim('hata_'+re.sub(r'\W','_',t));print(sh("adb logcat -d -t 400 | grep -E 'Bluehook|ActivityTaskManager|AndroidRuntime|NotificationService|chromium' | tail -14"),flush=True)
         except Exception as h:
             chk(False,f'{t}: {h!r}');oldu();sh('adb shell cmd statusbar collapse');ac();w=W()
-if PARCA.startswith('kesfet'):
-    w.e("window.__son=Date.now();setInterval(()=>{const n=Date.now();if(n-__son>1500)console.warn('TAKILMA',n-__son);__son=n},200);showTab('comm')")
-    for i in range(6):
-        time.sleep(5);a=time.time()
-        try:print(i,'sayfa',w.e('document.body.innerText.length'),f'{time.time()-a:.1f} sn',flush=True)
-        except Exception as h:print(i,'sayfa yok',repr(h),flush=True)
-        print(sh("adb shell 'top -b -n1 -m 6 | tail -8; grep -E \"MemAvail|SwapFree\" /proc/meminfo'",15),f'{time.time()-a:.1f} sn',flush=True);resim(f'{PARCA}_{i}')
-    print(sh("adb logcat -d -t 1500 | grep -vE 'AndroidRuntime|nativeloader' | grep -E ' [EWF] |lowmem|kill' | tail -40",30)[-6000:]);oldu();sys.exit(0)
 if PARCA[:-1] in('acik','arkada','kapali'):
     sina(PARCA[:-1],L[int(PARCA[-1])-1::3]);print('SONUC',ok);sys.exit(0 if ok else 1)
 if not PARCA:sina('acik',L);sina('arkada',L);sina('kapali',L)
@@ -135,6 +128,17 @@ w.e("localStorage.setItem('__go','[]')");ev();ac();time.sleep(4);chk(w.e(GO)=='[
 temiz();w.e("localStorage.setItem('__go','[]')");ev()
 for a,g,t in(('msga','msg:a','Kisi A'),('fra','fr','Kisi D'),('fob','fol','Kisi E'),('msgb','msg:b','Kisi B'),('lkz','post:z','Kisi C')):sunucu(t,'x',a,g)
 bekle(lambda:len(cubuk())>=5);dokun('Kisi B');chk(bekle(lambda:json.loads(w.e(GO))==[['msg:b','msgb']]) and {'Kisi A','Kisi C','Kisi D','Kisi E'}<=cubuk(),f'birlikte duran beş bildirimden dokunulanın hedefi {w.e(GO)}')
+if PARCA=='kalan':
+    # telefonun kendi denetimi: başka bir uygulamanın (kabuk) bildirimleriyle aynı dokunuş
+    temiz();ev()
+    for q in 'abc':sh(f"adb shell cmd notification post -t 'Kabuk {q}' -c broadcast k{q} deneme")
+    time.sleep(2);sh('adb shell cmd statusbar expand-notifications');time.sleep(2);sh('adb logcat -b events -c');sh('adb shell uiautomator dump /sdcard/u.xml');x=sh('adb shell cat /sdcard/u.xml')
+    for q in 'abc':
+        m=re.search(r'text="Kabuk '+q+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
+        if m:a=[int(v) for v in m.groups()];sh(f'adb shell input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}');time.sleep(2);print('  kabuk',q,a,sh('adb logcat -b events -d | grep notification_clicked'),flush=True);sh('adb logcat -b events -c');sh('adb shell cmd statusbar expand-notifications');time.sleep(1.5)
+    sh('adb shell cmd statusbar collapse')
+    for a,g,t in(('msga','msg:a','Kisi A'),('fob','fol','Kisi E'),('lkz','post:z','Kisi C')):sunucu(t,'x',a,g)
+    time.sleep(3)
 # silme: tek etiket, önek
 w.e("BluehookAndroid.clearNotes('[\"msga\"]')");chk(bekle(lambda:'Kisi A' not in cubuk() and 'Kisi C' in cubuk(),8),'görülen bildirim tek başına kalkıyor');w.e("BluehookAndroid.clearNotes('[\"lk*\"]')");chk(bekle(lambda:'Kisi C' not in cubuk(),8),'önekle kalkıyor')
 # aynı etiket üst üste: tek bildirim; aynı olay sunucudan ve uygulamadan: tek bildirim, görüldükten sonra ötekinden gelen çıkmaz
