@@ -1,12 +1,35 @@
-# Sürüm 100: Almanya kuralları ve ücretli göletler (hazırlanıyor, "güncelle" denmeden başlanmaz)
+# Sürüm 100: yeni kartlar, mesajlar, Keşfet ve test düzeltmeleri
 
-## Hazır
-1. **Almanya iç su kuralları**: `notlar/ulkeler/almanya-sinirlar.json` ve `almanya-eyaletler.json`. Kart, Av ekle uyarısı ve paylaşım engeli avın yapıldığı eyalete göre çalışır. `max` (en çok boy) yeni. Eyalet sınırına 2 km'den yakında tek eyalet varsayılmaz.
+2 Oca 2027, Özcan: "Tamam, yapalım o zaman", "Hata istemiyorum". Kodlama başlayabilir; yayın yine onun onayıyla (`/surum`). Yalnız uygulama değişir: kural, functions, dizin ve APK değişmez. Değiştirmek gerekirse önce sorulur.
 
-## Kodlamadan önce tamamlanacak
-2. **Ücretli göletler**: karar bekleyen-isler.md'de. `almanya-goletler.json` içinde 17 göletin su sınırı hazır (`sinir`: gölet başına çokgen listesi, [enlem, boylam]). Balıkçı kıyıda durduğu için çokgenin 20 m çevresi de gölet sayılır; Klein Wall, Zippelsförde ve Ermstal'da dere yakın, orada 10 m. Sınırlar OpenStreetMap'ten: uygulamada "© OpenStreetMap katkıcıları" kaynağı yazılmalı. Adaylar doğrulanacak. Sınırı olmayan gölet kullanılmaz.
-3. **Ekranlar ONAYLANDI** (1 Oca, Özcan): `almanya-ekran-taslak-1.png` ve `-2.png` (kartta eyalet kuralı, Av ekle'de gölet adı, "Bu gölet listede yok", av raporunda gölet adı). **Gölet kuralı: `golet-kurali.md` MUTLAKA okunur**; paylaşımı açan şartlar ve zorunlu testler oradadır. Sunucu ve kural değişikliği gerekir (sıra: kurallar, functions, uygulama).
-4. Notların İngilizcesi (`not`, `genel`, `golet`).
+Maddelerin tam kararı `bekleyen-isler.md` "Sıradaki işler"dedir (numarası parantezde); ikisi çelişirse oradaki geçerlidir.
 
-## Test
-- Her eyaletten bir noktayla boy, dönem ve yasak tür; yıl dönümünü aşan dönemler; eyalet sınırı; gölet içinde ve dışında av; telefonu gölette olmadan haritadan seçilen yer (gölet kuralı uygulanmaz); Türkiye'deki avda hiçbir şey değişmez.
+## Kapsam
+1. [ ] **70 yeni balık kartı ve zehir uyarıları**: `kartlar-70.md` baştan sona uygulanır (kartlar.py, `AC_ASIL`, Çivisiz kalkan sınırı, test sayıları).
+2. [ ] **Disiplinlere "Çapar"** (0), EN "Sabiki", "Jig"den sonra; tanışma ve Av ekle aynı liste. Yem listesindeki "Çapari" ayrıdır, değişmez.
+3. [ ] **"Ülke seç" yalnız kuralı ve yasak bölgesi uygulamada olan ülkeler** (0b): liste veriden gelir. Arama kutusu şimdilik kalır.
+4. [ ] **Seçilen ülkede gönderi yoksa "Tüm dünya"** (0c), taslak `ulke-uyarisi-taslak.png`. test_v99'daki "kendi ülkesine döner" beklentisi değişir.
+5. [ ] **İleri saat engeli** (0d), taslak `ileri-saat-taslak.png`.
+6. [ ] **Mesaj bildiriminden sohbet açılması** (0e, hata): yavaş bağlanan hesapla test.
+7. [ ] **Mesajlarda gün ve sığan balık resmi** (0f), taslak `mesajlarda-gun-taslak.png`.
+8. [ ] **Mesajlar'da kullanıcı adı** (0g).
+9. [ ] **Av günlüğü kaydında "Av raporu"** (0h), taslak `av-gunlugu-rapor-taslak.png`; DENEME olarak girer, kesin kararı Özcan telefonda verir.
+10. [ ] **Av kaydına eksik şartlar**: akıntı (hız, yön, 14 günlük normale oranı), bulut, dalga yönü, nehirde debi (`balik-puani/oku.md`, "EKSİK"). Yalnız kullanıcının kendi av kaydına yazılır; ekranda, gönderide (`posts.cx`) ve Haber ver kaydında (kural yalnız 8 alan kabul eder) OLMAZ. Veri gelmezse av yine kaydedilir; eski avlar değişmez.
+11. [ ] İngilizce av raporunda ekipman boyu "4.20 m" (şimdi "4,20 m"). Bariz hata.
+
+## Bu sürümde YOK
+- Almanya kuralları, göletler ve "yakında su yok" uyarısı: `surum-101.md`.
+- Taslağı ya da kararı eksik olanlar: profilde ülke ve şehir, profil resmini büyütme, Pro simgesi, fotoğraftan tarih ve saat. Balığa göre puan da ayrı sürümde.
+
+## Test (Özcan: "Hata istemiyorum")
+- Her madde için `testler/test_v100.py`; eski testlerin hepsi geçmeden yayın sorulmaz. Her madde TR ve EN, açık ve koyu tema, 360 px genişlikte ekran görüntüsüyle bakılır.
+- 1: 70 kartın her biri açılır (resim, su etiketi, uyarı); "levrek", "mezgit", "uskumru", "pisi", "yayın", "sarıkuyruk" eski kartı seçer; eski av, gönderi, favori ve takipler değişmez; Çivisiz kalkan 44 cm, yasak dönem ve yurt dışı; 226 karta çıkınca ilk açılış ve çevrimdışı kurulum süresi v99 ile karşılaştırılır.
+- 3-4: listeden kalkmış ülke seçiliyse; kendi ülkesi listede yoksa; internetsizken seçim değişmez; birden çok ülke; kendi gönderisi sayılmaz; filtre değişince uyarı kalkar.
+- 5: bugün, dün, gece yarısı geçişi, kayıtlı avı düzenleme, 1-2 dakika fark.
+- 6: uygulama kapalıyken, yavaş bağlanan hesap, internetsiz; `fr`, `fol`, `st`, `hb` hedefleri de.
+- 7-8: bugün, dün, geçen yıl; kullanıcı adı olmayan kişi; mesaj istekleri; "Gönder" penceresi; kullanıcının dikey fotoğrafı.
+- 9: konumu gizli av, konumsuz av, puanı olmayan eski av; kendi kaydında saatler görünür, gönderide görünmez.
+- 10: gönderiye ve Haber ver kaydına yeni alanların yazılmadığını sınayan test.
+
+## Yayından sonra telefonda denenecek
+Yeni kartların resimleri, Av günlüğünde rapor (karar), mesaj bildiriminden sohbet, mesaj günleri, "Ülke seç", ileri saat.
